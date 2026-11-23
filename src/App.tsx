@@ -47,6 +47,7 @@ import { GoogleAnalytics } from './components/GoogleAnalytics'
 import { FloatingHotline } from './components/FloatingHotline'
 import { LanguageProvider } from './i18n/LanguageProvider'
 import { DocumentTranslator } from './i18n/DocumentTranslator'
+import { SearchPage } from './pages/SearchPage'
 
 const legacyCategoryPaths = [
   ['/EquipmentPage', '/giai-phau-benh'],
@@ -88,6 +89,7 @@ export default function App() {
           <Route path="/hang-dai-dien" element={<BrandPage />} />
           <Route path="/BrandPage" element={<LegacyBrandRedirect />} />
           <Route path="/tin-tuc" element={<NewsPage />} />
+          <Route path="/tim-kiem" element={<SearchPage />} />
           <Route path="/tin-tuc/:slug" element={<NewsDetailPage />} />
           <Route path="/san-pham" element={<ProductsOverviewPage />} />
           <Route path="/giai-phau-benh" element={<EquipmentCatalogPage />} />

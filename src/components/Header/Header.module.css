@@ -134,6 +134,13 @@
   font-size: max(14px, calc(14px / var(--figma-scale, 1)));
 }
 
+.searchAll { display: block; width: 100%; border: 0; border-top: 1px solid #dce9ee; padding: 13px 16px; background: #fff; color: #187093; text-align: left; font: inherit; font-size: max(14px, calc(14px / var(--figma-scale, 1))); font-weight: 700; cursor: pointer; }
+.searchAll:hover { background: #eef8fb; }
+.popularSearches { display: flex; flex-wrap: wrap; gap: 8px; padding: 16px; color: #173f50; }
+.popularSearches strong { width: 100%; font-size: 14px; }
+.popularSearches button { width: auto; height: auto; border: 1px solid #d5e7ed; border-radius: 999px; padding: 7px 10px; background: #f6fbfc; color: #187093; font: inherit; font-size: 13px; cursor: pointer; }
+.popularSearches button:hover { background: #e5f4f8; }
+
 .contactItem {
   display: grid;
   grid-template-columns: 28px 1fr;

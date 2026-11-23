@@ -18,6 +18,7 @@ import type { Brand } from '../../data/brands'
 import { productMainImageUrl } from '../../lib/productImages'
 import styles from './Header.module.css'
 import { useLanguage } from '../../i18n/language'
+import { matchesSiteSearch } from '../../lib/siteSearch'
 
 type SearchForm = { query: string }
 
@@ -39,6 +40,8 @@ const productMenu = [
   { label: 'Kháng thể', to: '/khang-the' },
   { label: 'Đường tiếp cận mạch máu', to: '/hoi-suc-tich-cuc' },
 ]
+
+const popularSearches = ['Máy in lam kính', 'Máy xử lý mô', 'Bàn phẫu tích', 'Lam kính tích điện', 'Máy quét Huron', 'Kháng thể Ki-67']
 
 export function Header() {
   const { language, setLanguage } = useLanguage()
@@ -120,11 +123,11 @@ export function Header() {
     return () => { alive = false }
   }, [])
 
-  const trimmed = query.trim().toLowerCase()
+  const trimmed = query.trim()
   const matched = useMemo(() => {
     if (!trimmed) return []
     return allProducts
-      .filter((p) => p.searchText.includes(trimmed))
+      .filter((p) => matchesSiteSearch(trimmed, p.searchText))
       .sort((a, b) => b.updatedAt - a.updatedAt)
       .slice(0, 6)
   }, [allProducts, trimmed])
@@ -137,7 +140,15 @@ export function Header() {
   }
 
   const onSearch = () => {
-    if (matched[0]) goDetail(matched[0].target)
+    if (!trimmed) return
+    navigate(`/tim-kiem?q=${encodeURIComponent(trimmed)}`)
+    setOpenForRoute(null)
+  }
+
+  const goSearch = (term: string) => {
+    navigate(`/tim-kiem?q=${encodeURIComponent(term)}`)
+    setOpenForRoute(null)
+    reset({ query: term })
   }
 
   return (
@@ -161,9 +172,12 @@ export function Header() {
               <FaSearch />
             </button>
           </form>
-          {open && trimmed ? (
+          {open ? (
             <div className={styles.searchResultBox}>
-              {matched.length ? (
+              {!trimmed ? <div className={styles.popularSearches}>
+                <strong>Tìm kiếm phổ biến</strong>
+                {popularSearches.map((term) => <button key={term} type="button" onClick={() => goSearch(term)}>{term}</button>)}
+              </div> : matched.length ? (
                 matched.map((p) => (
                   <button key={p.id} className={styles.searchResultItem} onClick={() => goDetail(p.target)} type="button">
                     {p.imageUrl ? <img src={p.imageUrl} alt="" /> : <span />}
@@ -173,6 +187,7 @@ export function Header() {
               ) : (
                 <div className={styles.searchEmpty}>Không tìm thấy sản phẩm phù hợp</div>
               )}
+              {trimmed && <button className={styles.searchAll} type="button" onClick={() => goSearch(trimmed)}>Xem tất cả kết quả cho “{trimmed}” →</button>}
             </div>
           ) : null}
         </div>
