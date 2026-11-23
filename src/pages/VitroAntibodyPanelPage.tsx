@@ -5,6 +5,7 @@ import { QuoteRequestModal } from '../components/QuoteRequestModal'
 import { SeoHead } from '../components/SeoHead'
 import { VITRO_ANTIBODY_PANELS, VITRO_ANTIBODY_SOURCE, vitroPanelUrl } from '../data/vitroAntibodyPanels'
 import antibodyNames from '../data/vitroAntibodyNames.json'
+import { parseVitroAntibody } from '../data/vitroAntibodies'
 import styles from './VitroAntibodyPanelPage.module.css'
 
 const siteUrl = 'https://eco-link.vn'
@@ -19,7 +20,7 @@ export function VitroAntibodyPanelPage() {
 
   const path = vitroPanelUrl(panel.slug)
   const names = antibodyNames[panel.slug as keyof typeof antibodyNames]
-  const filteredNames = names.filter((name) => name.toLocaleLowerCase().includes(query.trim().toLocaleLowerCase()))
+  const filteredAntibodies = names.map(parseVitroAntibody).filter((antibody) => antibody.fullName.toLocaleLowerCase().includes(query.trim().toLocaleLowerCase()))
   const source = names.length ? panel.pdf : VITRO_ANTIBODY_SOURCE
   const breadcrumb = [
     { label: 'Trang chủ', to: '/' },
@@ -55,7 +56,7 @@ export function VitroAntibodyPanelPage() {
             <span className={styles.eyebrow}>VITRO · HÓA MÔ MIỄN DỊCH</span>
             <h1>{panel.title}</h1>
             <p>{panel.description}</p>
-            <p className={styles.disclaimer}>Danh sách tên được tham chiếu từ tài liệu nhà sản xuất. Vui lòng gửi yêu cầu để Ecolink xác nhận mã hàng và khả năng cung cấp.</p>
+            <p className={styles.disclaimer}>Tên và clone được tham chiếu từ tài liệu nhà sản xuất. Mã hàng, quy cách và khả năng cung cấp sẽ được Ecolink xác nhận khi báo giá.</p>
             <div className={styles.headingLinks}>
               <Link to={parentPath}>← Tất cả nhóm kháng thể</Link>
               {names.length > 0 && <a href={panel.pdf} target="_blank" rel="noopener noreferrer">Xem PDF Vitro ↗</a>}
@@ -73,15 +74,21 @@ export function VitroAntibodyPanelPage() {
                   <input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Nhập tên hoặc clone" />
                 </label>
               </div>
-              {filteredNames.length > 0 ? (
+              {filteredAntibodies.length > 0 ? (
                 <div className={styles.grid}>
-                  {filteredNames.map((name) => (
-                    <article className={styles.card} key={name}>
+                  {filteredAntibodies.map((antibody) => (
+                    <article className={styles.card} key={antibody.fullName}>
                       <div>
                         <span className={styles.cardLabel}>KHÁNG THỂ VITRO</span>
-                        <h3>{name}</h3>
+                        <h3>{antibody.name}</h3>
+                        {(antibody.clone || antibody.type) && <dl className={styles.cardMeta}>
+                          <div><dt>{antibody.clone ? 'Clone' : 'Loại'}</dt><dd>{antibody.clone || antibody.type}</dd></div>
+                        </dl>}
                       </div>
-                      <button type="button" onClick={() => setQuotedName(name)} aria-label={`Yêu cầu báo giá kháng thể ${name}`}>Báo giá →</button>
+                      <div className={styles.cardActions}>
+                        <button type="button" onClick={() => setQuotedName(antibody.fullName)} aria-label={`Yêu cầu báo giá kháng thể ${antibody.fullName}`}>Báo giá →</button>
+                        <a href={panel.pdf} target="_blank" rel="noopener noreferrer">Tài liệu hãng ↗</a>
+                      </div>
                     </article>
                   ))}
                 </div>

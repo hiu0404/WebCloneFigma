@@ -25,7 +25,7 @@ const brands = [
   {
     id: "huron",
     image: "/assetsFull/huron.svg",
-    name: "Huron Digital Pathology",
+    name: "Huron Technologies",
     country: "Canada",
     url: "https://www.hurontechnologies.com/",
     desc: "Giải pháp scan lam kính và số hóa tiêu bản giải phẫu bệnh.",

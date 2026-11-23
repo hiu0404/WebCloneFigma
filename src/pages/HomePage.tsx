@@ -75,7 +75,7 @@ const partners = [
   { image: '/assetsFull/bio.png', name: 'Bio-Optica', url: 'https://www.bio-optica.it/' },
   { image: '/assetsFull/lupetec.png', name: 'Lupetec', url: 'https://lupetec.com.br/' },
   { image: '/assetsFull/citotest.webp', name: 'Citotest', url: 'https://www.citotest.com/' },
-  { image: '/assetsFull/logo HR 1.png', name: 'Huron Digital Pathology', url: 'https://www.hurontechnologies.com/' },
+  { image: '/assetsFull/logo HR 1.png', name: 'Huron Technologies', url: 'https://www.hurontechnologies.com/' },
   { image: '/assetsFull/Plan1Health.png', name: 'Plan1Health', url: 'https://www.p1h.it/en/homepage-new-english/' },
 ]
 

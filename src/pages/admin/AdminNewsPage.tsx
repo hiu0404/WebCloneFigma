@@ -111,7 +111,7 @@ export function AdminNewsPage() {
       <div className={styles.panelHeader}>
         <div>
           <h2 className={styles.panelTitle}>{editingId ? 'Chỉnh sửa bài viết' : 'Thêm bài viết'}</h2>
-          <p className={styles.panelSub}>Viết nội dung bằng tiếng Việt. Mỗi đoạn cách nhau một dòng trống.</p>
+          <p className={styles.panelSub}>Viết nội dung bằng tiếng Việt. Cách đoạn bằng một dòng trống; dùng “## ” cho tiêu đề mục và “- ” cho danh sách.</p>
         </div>
         <button type="button" className={styles.secondaryButton} onClick={clear}><FiRefreshCw /> Làm mới</button>
       </div>

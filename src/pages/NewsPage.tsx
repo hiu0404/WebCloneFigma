@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { FiChevronDown } from 'react-icons/fi'
+import { FiChevronDown, FiSearch } from 'react-icons/fi'
 import { Link, useSearchParams } from 'react-router-dom'
 import { FigmaImage } from '../components/FigmaImage'
 import { SeoHead } from '../components/SeoHead'
@@ -8,6 +8,10 @@ import { apiGetNews } from '../services/newsService'
 import styles from './NewsPage.module.css'
 
 const ARTICLES_PER_PAGE = 6
+
+function normalizeSearch(value: string) {
+  return value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/gi, 'd').toLocaleLowerCase('vi').trim()
+}
 
 function NewsCard({ article }: { article: NewsArticle }) {
   const body = <>
@@ -18,6 +22,7 @@ function NewsCard({ article }: { article: NewsArticle }) {
     <div className={styles.newsBody}>
       <span className={styles.category}>{article.category}</span>
       <h2>{article.title}</h2>
+      <p className={styles.excerpt}>{article.excerpt}</p>
       <time dateTime={article.publishedAt}>{newsDate(article.publishedAt)}</time>
     </div>
   </>
@@ -46,7 +51,10 @@ export default function NewsPage() {
   const categories = ['Tất cả', ...new Set(items.map((item) => item.category))]
   const categoryParam = searchParams.get('category')
   const selectedCategory = categoryParam && categories.includes(categoryParam) ? categoryParam : 'Tất cả'
-  const visible = selectedCategory === 'Tất cả' ? items : items.filter((item) => item.category === selectedCategory)
+  const query = searchParams.get('q') || ''
+  const normalizedQuery = normalizeSearch(query)
+  const categoryItems = selectedCategory === 'Tất cả' ? items : items.filter((item) => item.category === selectedCategory)
+  const visible = normalizedQuery ? categoryItems.filter((item) => normalizeSearch(`${item.title} ${item.category} ${item.excerpt}`).includes(normalizedQuery)) : categoryItems
   const totalPages = Math.max(1, Math.ceil(visible.length / ARTICLES_PER_PAGE))
   const pageParam = Number(searchParams.get('page'))
   const currentPage = Math.min(Number.isInteger(pageParam) && pageParam > 0 ? pageParam : 1, totalPages)
@@ -72,6 +80,16 @@ export default function NewsPage() {
     window.scrollTo({ top: 0, behavior: 'auto' })
   }
 
+  function changeQuery(value: string) {
+    setSearchParams((previous) => {
+      const next = new URLSearchParams(previous)
+      if (value.trim()) next.set('q', value)
+      else next.delete('q')
+      next.delete('page')
+      return next
+    }, { replace: true })
+  }
+
   return <div className={styles.page}>
     <SeoHead title="Tin tức và cập nhật | Ecolink" description="Tin tức về sản phẩm, thiết bị và giải pháp được Ecolink giới thiệu trong lĩnh vực khoa học và y tế." canonical="/tin-tuc" />
     <main className={styles.content}>
@@ -80,17 +98,24 @@ export default function NewsPage() {
       </nav>
       <h1 className={styles.visuallyHidden}>Tin tức và sự kiện Ecolink</h1>
       <div className={styles.filterBar}>
-        <label htmlFor="news-category">Lọc theo danh mục:</label>
-        <div className={styles.selectWrap}>
-          <select id="news-category" value={selectedCategory} onChange={(event) => changeCategory(event.target.value)}>
-            {categories.map((category) => <option key={category} value={category}>{category === 'Tất cả' ? 'Chọn danh mục' : category}</option>)}
-          </select>
-          <FiChevronDown aria-hidden="true" />
+        <div className={styles.filterGroup}>
+          <label htmlFor="news-category">Lọc theo danh mục:</label>
+          <div className={styles.selectWrap}>
+            <select id="news-category" value={selectedCategory} onChange={(event) => changeCategory(event.target.value)}>
+              {categories.map((category) => <option key={category} value={category}>{category === 'Tất cả' ? 'Chọn danh mục' : category}</option>)}
+            </select>
+            <FiChevronDown aria-hidden="true" />
+          </div>
+        </div>
+        <div className={styles.searchWrap}>
+          <label className={styles.visuallyHidden} htmlFor="news-search">Tìm bài viết theo tên sản phẩm hoặc chủ đề</label>
+          <FiSearch aria-hidden="true" />
+          <input id="news-search" type="search" value={query} onChange={(event) => changeQuery(event.target.value)} placeholder="Tìm thiết bị, model hoặc chủ đề..." />
         </div>
       </div>
       {loading ? <p className={styles.state}>Đang tải tin tức...</p> : error ?
         <p className={styles.state} role="alert">{error}</p> : visible.length === 0 ?
-          <p className={styles.state}>Chưa có bài viết trong danh mục này.</p> :
+          <p className={styles.state}>Không tìm thấy bài viết phù hợp. Hãy thử tên thiết bị hoặc chủ đề khác.</p> :
           <>
             <section className={styles.newsGrid} aria-label="Danh sách tin tức">
               {pageItems.map((article) => <NewsCard article={article} key={article.id} />)}

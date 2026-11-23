@@ -1370,6 +1370,7 @@ const vitroPanelNames = {
 }
 
 app.get('/sitemap.xml', (_req, res) => {
+  res.set('Cache-Control', 'no-store')
   const urls = new Map()
   const add = (pathName, lastmod) => urls.set(pathName, lastmod ? new Date(lastmod).toISOString().slice(0, 10) : null)
   ;['/', '/gioi-thieu', '/tin-tuc', '/san-pham', '/giai-phau-benh', '/vat-tu-tieu-hao', '/hoa-chat', '/khang-the', '/kinh-hien-vi', '/hoi-suc-tich-cuc', '/giam-dinh-hinh-su', '/lien-he', '/hang-dai-dien', '/dich-vu-ho-tro'].forEach((pathName) => add(pathName))
@@ -2124,9 +2125,12 @@ if (isProd && fs.existsSync(path.join(distDir, 'index.html'))) {
       const schema = {
         '@context': 'https://schema.org', '@type': 'Article',
         headline: article.title, description: article.excerpt,
-        datePublished: article.publishedAt, dateModified: new Date(article.updatedAt || article.createdAt).toISOString(),
-        mainEntityOfPage: canonical,
+        datePublished: `${article.publishedAt}T00:00:00+07:00`, dateModified: new Date(article.updatedAt || article.createdAt).toISOString(),
+        mainEntityOfPage: canonical, url: canonical, inLanguage: 'vi-VN', articleSection: article.category,
+        author: { '@type': 'Organization', name: 'Ecolink', url: SITE_URL },
+        publisher: { '@type': 'Organization', name: 'Ecolink', url: SITE_URL },
         ...(image ? { image } : {}),
+        ...(article.sourceUrl ? { citation: article.sourceUrl } : {}),
       }
       const head = `<meta name="description" content="${escapeHtml(article.excerpt)}"><link rel="canonical" href="${escapeHtml(canonical)}"><meta property="og:type" content="article"><meta property="og:title" content="${escapeHtml(title)}"><meta property="og:description" content="${escapeHtml(article.excerpt)}"><meta property="og:url" content="${escapeHtml(canonical)}">${image ? `<meta property="og:image" content="${escapeHtml(image)}">` : ''}<script type="application/ld+json">${JSON.stringify(schema).replace(/</g, '\\u003c')}</script>`
       html = html.replace('<title>Ecolink</title>', `<title>${escapeHtml(title)}</title>`)

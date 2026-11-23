@@ -53,7 +53,7 @@ const values = [
 const partners = [
   { image: '/assetsFull/Lecia.svg', name: 'Leica Microsystems', url: 'https://www.leica-microsystems.com/' },
   { image: '/assetsFull/bio.png', name: 'Bio-Optica', url: 'https://www.bio-optica.it/' },
-  { image: '/assetsFull/huron.svg', name: 'Huron Digital Pathology', url: 'https://www.hurontechnologies.com/' },
+  { image: '/assetsFull/huron.svg', name: 'Huron Technologies', url: 'https://www.hurontechnologies.com/' },
   { image: '/assetsFull/lupetec.png', name: 'Lupetec', url: 'https://lupetec.com.br/' },
   { image: '/assetsFull/vitro.png', name: 'Vitro', url: 'https://www.vitro.bio/' },
   { image: '/assetsFull/citotest.webp', name: 'Citotest', url: 'https://www.citotest.com/' },

@@ -30,11 +30,16 @@ function NewsArticleView({ slug }: { slug: string }) {
       <nav className={styles.breadcrumb} aria-label="Đường dẫn trang"><Link to="/">Trang chủ</Link><span>›</span><Link to="/tin-tuc">Tin tức</Link><span>›</span><span aria-current="page">{article?.title || 'Bài viết'}</span></nav>
       {loading ? <p>Đang tải bài viết...</p> : error || !article ? <div className={styles.empty}><h1>Không tìm thấy bài viết</h1><Link to="/tin-tuc"><FiArrowLeft /> Quay lại tin tức</Link></div> :
         <article className={styles.article}>
-          <div className={styles.head}><span className={styles.category}>{article.category}</span><time dateTime={article.publishedAt}>{newsDate(article.publishedAt)}</time></div>
+          <div className={styles.head}><span className={styles.category}>{article.category}</span><time dateTime={article.publishedAt}>{newsDate(article.publishedAt)}</time><span>Biên soạn bởi Ecolink</span></div>
           <h1>{article.title}</h1>
           <p className={styles.lead}>{article.excerpt}</p>
           {article.imageUrl && <img className={styles.hero} src={article.imageUrl} alt={article.title} />}
-          <div className={styles.body}>{article.content.split(/\n\s*\n/).filter(Boolean).map((paragraph, index) => <p key={index}>{paragraph}</p>)}</div>
+          <div className={styles.body}>{article.content.split(/\n\s*\n/).filter(Boolean).map((block, index) => {
+            const lines = block.trim().split('\n')
+            if (lines.length === 1 && lines[0].startsWith('## ')) return <h2 key={index}>{lines[0].slice(3)}</h2>
+            if (lines.every((line) => line.startsWith('- '))) return <ul key={index}>{lines.map((line, lineIndex) => <li key={lineIndex}>{line.slice(2)}</li>)}</ul>
+            return <p key={index}>{block}</p>
+          })}</div>
           <div className={styles.links}>
             {article.relatedProductUrl && <Link className={styles.primary} to={article.relatedProductUrl}>Xem sản phẩm liên quan <FiArrowRight /></Link>}
             {article.sourceUrl && <a href={article.sourceUrl} target="_blank" rel="noopener noreferrer">Nguồn tham khảo <FiExternalLink /></a>}

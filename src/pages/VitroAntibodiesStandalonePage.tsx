@@ -9,6 +9,8 @@ import styles from './VitroAntibodiesStandalonePage.module.css'
 
 const media = 'https://vitro.bio/wp-content/uploads/2026'
 const dossier = `${media}/07/IHQ-ANTIBODIES-FOR-USE-IN-VITROSTAINER_compressed-1.pdf`
+const detectionSystem = 'https://vitro.bio/en/anatomical-pathology-reagent/anatomical-pathology-immunohistochemistry-reagents/cellular-pathology-immunohistochemistry-reagents-detection-system/'
+const anapath = 'https://vitro.bio/en/pathological-anatomy-anapath-software/'
 
 const panelImages = [
   ['cabecera-neuropatologia.webp', 'neuropatologia.webp'],
@@ -40,7 +42,7 @@ const solutions = [
     image: 'anapath.webp',
     title: 'Anapath',
     description: 'Phần mềm quản lý quy trình giải phẫu bệnh được Vitro giới thiệu.',
-    to: VITRO_ANTIBODY_SOURCE,
+    to: anapath,
     label: 'Tìm hiểu tại Vitro',
   },
 ] as const
@@ -50,6 +52,27 @@ const features = [
   { image: '5.webp', label: 'Dấu ấn chuyên biệt' },
   { image: '3-1.webp', label: 'Tương thích quy trình tự động' },
   { image: '4.webp', label: 'Độ nhất quán giữa các lô' },
+] as const
+
+const guides = [
+  {
+    category: 'KHÁNG THỂ',
+    title: 'Tra cứu 8 nhóm kháng thể Vitro theo lĩnh vực bệnh lý',
+    description: 'Cách tìm tên, clone và tài liệu hãng trước khi yêu cầu báo giá.',
+    to: 'https://eco-link.vn/tin-tuc/khang-the-hoa-mo-mien-dich-vitro-tam-nhom-benh-ly',
+  },
+  {
+    category: 'THIẾT BỊ',
+    title: 'VitroStainer 42: các điểm cần xem khi chọn máy nhuộm tự động',
+    description: 'Đối chiếu công suất, quy trình xử lý lam và thuốc thử với nhu cầu sử dụng.',
+    to: 'https://eco-link.vn/tin-tuc/vitrostainer-42-may-nhuom-hoa-mo-mien-dich-tu-dong',
+  },
+  {
+    category: 'GIẢI PHÁP',
+    title: 'Hệ phát hiện IHC: HRP, AP và nhuộm kép',
+    description: 'Những thông tin cần xác nhận về kỹ thuật và tính tương thích.',
+    to: 'https://eco-link.vn/tin-tuc/he-phat-hien-ihc-vitro-hrp-ap-nhuom-kep',
+  },
 ] as const
 
 export function VitroAntibodiesStandalonePage() {
@@ -77,7 +100,7 @@ export function VitroAntibodiesStandalonePage() {
         </div>
       </section>
 
-      <section className={styles.panels} aria-label="Các nhóm kháng thể Vitro">
+      <section className={styles.panels} id="vitro-panels" aria-label="Các nhóm kháng thể Vitro">
         <div className={styles.panelGrid}>
           {VITRO_ANTIBODY_PANELS.map((panel, index) => (
             <article className={styles.panelCard} key={panel.original}>
@@ -107,6 +130,22 @@ export function VitroAntibodiesStandalonePage() {
               </div>
             </article>
           ))}
+        </div>
+      </section>
+
+      <section className={styles.workflow} aria-labelledby="vitro-workflow-title">
+        <div className={styles.workflowInner}>
+          <div className={styles.workflowHeading}>
+            <span className={styles.eyebrow}>TỪ NHU CẦU ĐẾN GIẢI PHÁP</span>
+            <h2 id="vitro-workflow-title">Tìm giải pháp nhuộm hóa mô miễn dịch</h2>
+            <p>Chọn nhóm dấu ấn cần khảo sát, đối chiếu hệ phát hiện và thiết bị, sau đó gửi yêu cầu để Ecolink xác nhận cấu hình và khả năng cung cấp.</p>
+          </div>
+          <ol className={styles.workflowSteps}>
+            <li><span>01</span><h3>Chọn kháng thể</h3><p>Tra tên và clone theo từng nhóm bệnh lý trong danh mục Vitro.</p><a href="#vitro-panels">Xem 8 nhóm kháng thể →</a></li>
+            <li><span>02</span><h3>Đối chiếu hệ phát hiện</h3><p>Tham khảo hệ phát hiện IHC và tài liệu tương thích do Vitro công bố.</p><a href={detectionSystem} target="_blank" rel="noopener noreferrer">Xem thông tin hãng ↗</a></li>
+            <li><span>03</span><h3>Chọn thiết bị nhuộm</h3><p>Tìm hiểu máy nhuộm tự động và trao đổi cấu hình phù hợp với phòng xét nghiệm.</p><Link to="/giai-phau-benh/immunohistochemistry">Xem thiết bị Ecolink →</Link></li>
+          </ol>
+          <Link className={styles.workflowContact} to="/lien-he">Yêu cầu tư vấn giải pháp →</Link>
         </div>
       </section>
 
@@ -154,6 +193,23 @@ export function VitroAntibodiesStandalonePage() {
               <h3>{feature.label}</h3>
             </div>
           ))}
+        </div>
+      </section>
+
+      <section className={styles.guides} aria-labelledby="vitro-guides-title">
+        <div className={styles.guidesInner}>
+          <div className={styles.guidesHeading}>
+            <h2 id="vitro-guides-title">Tìm hiểu trước khi chọn sản phẩm</h2>
+            <p>Thông tin tiếng Việt được biên soạn từ tài liệu Vitro, kèm đường dẫn nguồn trong từng bài viết.</p>
+          </div>
+          <div className={styles.guideGrid}>
+            {guides.map((guide) => <article className={styles.guideCard} key={guide.to}>
+              <span>{guide.category}</span>
+              <h3><a href={guide.to}>{guide.title}</a></h3>
+              <p>{guide.description}</p>
+              <a href={guide.to} aria-label={`Đọc bài ${guide.title}`}>Đọc bài viết →</a>
+            </article>)}
+          </div>
         </div>
       </section>
 
