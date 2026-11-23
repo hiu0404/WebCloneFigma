@@ -1392,6 +1392,9 @@ app.get('/sitemap.xml', (_req, res) => {
       : `/kinh-hien-vi/${encodeURIComponent(category.slug)}`)
   }
   for (const product of allSeoProducts({ activeOnly: true })) add(product.canonicalPath, product.updatedAt)
+  for (const article of newsStore.published()) {
+    add(`/tin-tuc/${encodeURIComponent(article.slug)}`, article.updatedAt || article.createdAt || article.publishedAt)
+  }
   const body = [...urls.entries()].map(([pathName, lastmod]) => `  <url><loc>${SITE_URL}${pathName}</loc>${lastmod ? `<lastmod>${lastmod}</lastmod>` : ''}</url>`).join('\n')
   res.type('application/xml').send(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${body}\n</urlset>`)
 })
