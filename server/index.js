@@ -1369,11 +1369,23 @@ const vitroPanelNames = {
   'benh-ly-tuyen-giap': 'Bệnh lý tuyến giáp',
 }
 
+const publicPolicySeo = {
+  'dieu-khoan-su-dung': ['Điều khoản sử dụng', 'Phạm vi sử dụng website, thông tin sản phẩm và cách hình thành giao dịch với Ecolink.'],
+  'chinh-sach-noi-dung': ['Chính sách nội dung', 'Nguồn nội dung, cách sử dụng hình ảnh và giới hạn của thông tin kỹ thuật trên website Ecolink.'],
+  'tiep-nhan-va-giai-quyet-khieu-nai': ['Tiếp nhận và giải quyết phản ánh, yêu cầu, khiếu nại', 'Kênh liên hệ và các bước Ecolink xử lý phản ánh về sản phẩm, giao nhận hoặc dịch vụ.'],
+  'chinh-sach-gia': ['Chính sách giá và báo giá', 'Cách Ecolink xác nhận giá, cấu hình và các chi phí liên quan trước khi khách hàng đặt mua.'],
+  'chinh-sach-thanh-toan': ['Chính sách thanh toán', 'Thanh toán theo thông tin trong báo giá hoặc hợp đồng; website Ecolink không thu tiền trực tuyến.'],
+  'dieu-kien-cung-cap': ['Điều kiện và hạn chế cung cấp', 'Thông tin về khả năng cung cấp, cấu hình, phạm vi giao hàng và điều kiện sử dụng sản phẩm Ecolink.'],
+  'giao-hang-doi-tra-hoan-tien': ['Giao hàng, kiểm hàng, đổi trả và hoàn tiền', 'Cách xác nhận giao nhận, kiểm tra hàng và xử lý trường hợp sai lệch hoặc hư hỏng.'],
+  'ho-tro-truc-tuyen': ['Hình thức hỗ trợ trực tuyến', 'Các kênh tư vấn sản phẩm, hướng dẫn sử dụng và tiếp nhận yêu cầu kỹ thuật tại Ecolink.'],
+}
+
 app.get('/sitemap.xml', (_req, res) => {
   res.set('Cache-Control', 'no-store')
   const urls = new Map()
   const add = (pathName, lastmod) => urls.set(pathName, lastmod ? new Date(lastmod).toISOString().slice(0, 10) : null)
-  ;['/', '/gioi-thieu', '/tin-tuc', '/san-pham', '/giai-phau-benh', '/vat-tu-tieu-hao', '/hoa-chat', '/khang-the', '/kinh-hien-vi', '/hoi-suc-tich-cuc', '/giam-dinh-hinh-su', '/lien-he', '/chinh-sach-bao-mat', '/hang-dai-dien', '/dich-vu-ho-tro'].forEach((pathName) => add(pathName))
+  ;['/', '/gioi-thieu', '/tin-tuc', '/san-pham', '/giai-phau-benh', '/vat-tu-tieu-hao', '/hoa-chat', '/khang-the', '/kinh-hien-vi', '/hoi-suc-tich-cuc', '/giam-dinh-hinh-su', '/lien-he', '/chinh-sach', '/chinh-sach-bao-mat', '/hang-dai-dien', '/dich-vu-ho-tro'].forEach((pathName) => add(pathName))
+  for (const slug of Object.keys(publicPolicySeo)) add(`/chinh-sach/${slug}`)
   add('/khang-the/khang-the-vitro')
   for (const slug of Object.keys(vitroPanelNames)) add(`/khang-the/khang-the-vitro/${slug}`)
   for (const category of readCategories().filter((item) => item.status === 'active')) {
@@ -2076,6 +2088,8 @@ const staticSeo = {
   '/gioi-thieu': ['Giới thiệu Ecolink | Thiết bị và giải pháp khoa học', 'Tìm hiểu Ecolink và các lĩnh vực thiết bị giải phẫu bệnh, giám định, an ninh và nghiên cứu khoa học.'],
   '/lien-he': ['Liên hệ Ecolink | Tư vấn thiết bị', 'Liên hệ Ecolink để được tư vấn về thiết bị, vật tư và giải pháp khoa học, y tế. Gửi yêu cầu qua biểu mẫu liên hệ.'],
   '/chinh-sach-bao-mat': ['Chính sách bảo mật thông tin khách hàng | Ecolink', 'Tìm hiểu Ecolink thu thập, sử dụng, lưu giữ và bảo vệ thông tin khách hàng khi truy cập website, gửi yêu cầu tư vấn hoặc báo giá.'],
+  '/chinh-sach': ['Chính sách và điều khoản | Ecolink', 'Xem điều khoản sử dụng, chính sách giá, thanh toán, giao nhận, đổi trả, bảo mật và hỗ trợ khách hàng của Ecolink.'],
+  ...Object.fromEntries(Object.entries(publicPolicySeo).map(([slug, [title, description]]) => [`/chinh-sach/${slug}`, [`${title} | Ecolink`, description]])),
   '/dich-vu-ho-tro': ['Dịch vụ hỗ trợ | Ecolink', 'Tìm hiểu dịch vụ tư vấn, lắp đặt, vận hành và bảo trì thiết bị của Ecolink. Liên hệ để gửi yêu cầu hỗ trợ.'],
   '/giai-phau-benh': ['Giải phẫu bệnh | Ecolink', 'Xem các sản phẩm giải phẫu bệnh đang được giới thiệu tại Ecolink.'],
   '/giam-dinh-hinh-su': ['Giám định hình sự | Ecolink', 'Xem các sản phẩm giám định hình sự đang được giới thiệu tại Ecolink.'],

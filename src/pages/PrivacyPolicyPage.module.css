@@ -10,6 +10,7 @@
 .page section p, .page li { margin: 0 0 12px; font-size: 17px; line-height: 1.75; }
 .page ul { margin: 0 0 12px; padding-left: 26px; }
 .page a:focus-visible { outline: 3px solid #68c5e1; outline-offset: 3px; }
+.morePolicies { color: #187093; font-size: 16px; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
 @media (max-width: 700px) {
   .container { width: min(100% - 36px, 1040px); padding: 28px 0 56px; }
   .breadcrumb { margin-bottom: 24px; flex-wrap: wrap; font-size: 14px; }

@@ -49,6 +49,7 @@ import { LanguageProvider } from './i18n/LanguageProvider'
 import { DocumentTranslator } from './i18n/DocumentTranslator'
 import { SearchPage } from './pages/SearchPage'
 import { PrivacyPolicyPage } from './pages/PrivacyPolicyPage'
+import { SitePoliciesIndexPage, SitePolicyDetailPage } from './pages/SitePoliciesPage'
 
 const legacyCategoryPaths = [
   ['/EquipmentPage', '/giai-phau-benh'],
@@ -105,6 +106,8 @@ export default function App() {
           <Route path="/khang-the/:categorySlug" element={<AntibodiesPage />} />
           <Route path="/lien-he" element={<ContactPage />} />
           <Route path="/chinh-sach-bao-mat" element={<PrivacyPolicyPage />} />
+          <Route path="/chinh-sach" element={<SitePoliciesIndexPage />} />
+          <Route path="/chinh-sach/:slug" element={<SitePolicyDetailPage />} />
           <Route path="/kinh-hien-vi" element={<MicroscopePage />} />
           <Route path="/kinh-hien-vi/:categorySlug" element={<MicroscopePage />} />
           <Route path="/kinh-hien-vi/:categorySlug/:subcategorySlug" element={<MicroscopePage />} />

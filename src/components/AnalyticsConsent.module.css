@@ -1,42 +1,51 @@
-.banner {
+.backdrop {
   position: fixed;
-  z-index: 9998;
-  right: 24px;
-  bottom: 24px;
-  display: flex;
-  align-items: center;
-  gap: 24px;
-  width: min(760px, calc(100vw - 48px));
+  z-index: 10020;
+  inset: 0;
+  display: grid;
+  place-items: center;
   box-sizing: border-box;
-  padding: 18px 20px;
-  border: 1px solid #c6e2ec;
-  border-radius: 12px;
-  background: #fff;
-  box-shadow: 0 12px 36px rgb(9 58 78 / 19%);
-  color: #163a4d;
+  padding: 24px;
+  background: rgb(0 0 0 / 54%);
 }
 
-.banner p,
-.preference p { margin: 0; line-height: 1.55; }
-.banner p { flex: 1; font-size: 15px; }
-.banner a { color: #187093; font-weight: 700; }
-.actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.dialog {
+  width: min(100%, 880px);
+  max-height: calc(100vh - 48px);
+  overflow-y: auto;
+  box-sizing: border-box;
+  padding: 44px 48px 40px;
+  border-radius: 5px;
+  background: #fff;
+  box-shadow: 0 20px 70px rgb(0 0 0 / 22%);
+  color: #354a55;
+}
+
+.dialog:focus { outline: none; }
+.dialog h2 { margin: 0 0 20px; color: #123c59; font-size: 28px; line-height: 1.25; }
+.dialog p { margin: 0 0 16px; font-size: 17px; line-height: 1.65; }
+.policyLink { color: #187093; font-size: 16px; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 14px; margin-top: 34px; }
 .actions button {
-  min-height: 42px;
-  padding: 9px 14px;
+  min-height: 50px;
+  padding: 12px 24px;
   border: 1px solid #187093;
-  border-radius: 7px;
+  border-radius: 4px;
   font: inherit;
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 700;
   cursor: pointer;
 }
 .primary { background: #187093; color: #fff; }
 .secondary { background: #fff; color: #187093; }
-.actions button:focus-visible { outline: 3px solid #68c5e1; outline-offset: 2px; }
-.preference { display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap; padding: 16px 18px; border: 1px solid #d8e7ed; border-radius: 8px; background: #f8fcfe; }
+.actions button:hover { filter: brightness(.94); }
+.actions button:focus-visible, .policyLink:focus-visible { outline: 3px solid #68c5e1; outline-offset: 3px; }
 
 @media (max-width: 700px) {
-  .banner { right: 12px; bottom: 12px; width: calc(100vw - 24px); flex-direction: column; align-items: stretch; gap: 14px; }
-  .banner .actions { justify-content: flex-end; }
+  .backdrop { padding: 16px; }
+  .dialog { max-height: calc(100vh - 32px); padding: 28px 22px; }
+  .dialog h2 { font-size: 23px; }
+  .dialog p { font-size: 15px; }
+  .actions { margin-top: 26px; }
+  .actions button { width: 100%; }
 }

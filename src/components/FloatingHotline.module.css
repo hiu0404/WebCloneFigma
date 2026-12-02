@@ -10,7 +10,7 @@
   max-width: calc(100vw - 36px);
   padding: 4px 14px 4px 5px;
   border-radius: 999px;
-  background: #e92d2d;
+  background: #187093;
   box-shadow: 0 6px 18px rgb(0 0 0 / 18%);
   color: #fff;
   font-size: 14px;
@@ -22,7 +22,7 @@
   transition: background-color .2s ease, transform .2s ease;
 }
 
-.hotline:hover { background: #c91f25; transform: translateY(-2px); }
+.hotline:hover { background: #187093; transform: translateY(-2px); }
 .hotline:focus-visible { outline: 3px solid var(--c-primary); outline-offset: 4px; }
 
 .callGraphic {
@@ -47,7 +47,7 @@
   width: 62px;
   height: 62px;
   margin: -31px 0 0 -31px;
-  border: 2px solid #e60808;
+  border: 2px solid #187093;
   animation: outerPulse 1.2s ease-in-out infinite;
 }
 
@@ -55,7 +55,7 @@
   width: 46px;
   height: 46px;
   margin: -23px 0 0 -23px;
-  background: rgb(230 8 8 / 55%);
+  background: rgb(24 112 147 / 55%);
   animation: innerPulse 2.3s ease-in-out infinite;
 }
 
@@ -67,7 +67,7 @@
   width: 34px;
   height: 34px;
   border-radius: 50%;
-  background: #e60808;
+  background: #187093;
   font-size: 19px;
 }
 

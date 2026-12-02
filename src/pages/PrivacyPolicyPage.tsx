@@ -1,5 +1,4 @@
 import { Link } from 'react-router-dom'
-import { AnalyticsPreferenceControl } from '../components/AnalyticsConsent'
 import { SeoHead } from '../components/SeoHead'
 import styles from './PrivacyPolicyPage.module.css'
 
@@ -42,8 +41,7 @@ export function PrivacyPolicyPage() {
 
         <section>
           <h2>5. Cookie và lựa chọn của bạn</h2>
-          <p>Cookie phân tích chỉ được kích hoạt sau khi bạn chọn “Cho phép”. Bạn có thể thay đổi lựa chọn bất kỳ lúc nào tại đây; thay đổi có hiệu lực cho việc thu thập dữ liệu về sau. Bạn cũng có thể xóa hoặc chặn cookie trong cài đặt trình duyệt. Một số video nhúng từ YouTube có thể kết nối tới dịch vụ của Google khi bạn mở trang chứa video.</p>
-          <AnalyticsPreferenceControl />
+          <p>Cookie phân tích chỉ được kích hoạt sau khi bạn chọn “Cho phép”. Bạn có thể thay đổi lựa chọn bất kỳ lúc nào qua mục “Cài đặt cookie” ở footer; thay đổi có hiệu lực cho việc thu thập dữ liệu về sau. Bạn cũng có thể xóa hoặc chặn cookie trong cài đặt trình duyệt. Một số video nhúng từ YouTube có thể kết nối tới dịch vụ của Google khi bạn mở trang chứa video.</p>
         </section>
 
         <section>
@@ -60,6 +58,7 @@ export function PrivacyPolicyPage() {
           <h2>8. Cập nhật chính sách</h2>
           <p>Khi cách xử lý thông tin thay đổi, Ecolink sẽ cập nhật nội dung và ngày hiệu lực trên trang này. Bạn có thể xem lại chính sách trước khi gửi yêu cầu mới.</p>
         </section>
+        <Link className={styles.morePolicies} to="/chinh-sach">← Xem các chính sách và điều khoản khác</Link>
       </div>
     </main>
   )
