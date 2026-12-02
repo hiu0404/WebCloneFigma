@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from 'react'
+import { Link } from 'react-router-dom'
 import { FigmaImage } from '../components/FigmaImage'
 import { SeoHead } from '../components/SeoHead'
 import { sendContactMessage } from '../services/contactService'
@@ -156,6 +157,7 @@ export function ContactPage() {
             <input id="contact-website" name="website" tabIndex={-1} autoComplete="off" />
           </div>
           <button className={styles.submitBtn} type="submit" disabled={submitting}>{submitting ? 'Đang gửi...' : 'Gửi yêu cầu'}</button>
+          <p className={styles.privacyNote}>Thông tin bạn gửi được dùng để phản hồi yêu cầu tư vấn. Xem <Link to="/chinh-sach-bao-mat">Chính sách bảo mật</Link>.</p>
           {feedback && (
             <p className={`${styles.formFeedback} ${feedback.type === 'error' ? styles.formFeedbackError : ''}`} role={feedback.type === 'error' ? 'alert' : 'status'}>
               {feedback.text}

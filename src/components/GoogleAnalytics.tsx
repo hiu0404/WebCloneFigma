@@ -1,5 +1,6 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { useLocation } from 'react-router-dom'
+import { ANALYTICS_CONSENT_EVENT, ANALYTICS_CONSENT_KEY, readAnalyticsChoice } from '../lib/analyticsConsent'
 
 // A GA4 Measurement ID is public in the browser bundle. Allow deployments to override it.
 const measurementId = String(import.meta.env.VITE_GA_MEASUREMENT_ID || 'G-JF10P3GNXS').trim()
@@ -32,9 +33,29 @@ function initializeAnalytics() {
 
 export function GoogleAnalytics() {
   const { pathname, search } = useLocation()
+  const [choice, setChoice] = useState(readAnalyticsChoice)
+
+  useEffect(() => {
+    const update = () => setChoice(readAnalyticsChoice())
+    const onStorage = (event: StorageEvent) => { if (event.key === ANALYTICS_CONSENT_KEY) update() }
+    window.addEventListener(ANALYTICS_CONSENT_EVENT, update)
+    window.addEventListener('storage', onStorage)
+    return () => {
+      window.removeEventListener(ANALYTICS_CONSENT_EVENT, update)
+      window.removeEventListener('storage', onStorage)
+    }
+  }, [])
 
   useEffect(() => {
     if (!isConfigured) return
+    const analyticsWindow = window as unknown as Record<string, boolean>
+    analyticsWindow[`ga-disable-${measurementId}`] = choice !== 'accepted'
+    if (choice !== 'accepted') {
+      lastTrackedLocation = ''
+      if (initialized) gtag('consent', 'update', { analytics_storage: 'denied' })
+      return
+    }
+    if (initialized) gtag('consent', 'update', { analytics_storage: 'granted' })
 
     // Never collect admin/login pages.
     if (pathname.startsWith('/admin')) {
@@ -59,7 +80,7 @@ export function GoogleAnalytics() {
     }, 0)
 
     return () => window.clearTimeout(timeout)
-  }, [pathname, search])
+  }, [pathname, search, choice])
 
   return null
 }

@@ -178,7 +178,9 @@ export function ProductDetailPage() {
   }, [slug, id, requestKey])
 
   const product = useMemo(
-    () => slug ? catalog.find((item) => item.slug === slug) : (id ? catalog.find((item) => item.id === id) ?? homepageProducts.find((item) => item.id === id) : undefined),
+    () => slug
+      ? (catalog.find((item) => item.slug === slug || item.id === slug || productUrl(item).endsWith(`/${slug}`)) ?? catalog[0])
+      : (id ? catalog.find((item) => item.id === id) ?? homepageProducts.find((item) => item.id === id) : undefined),
     [catalog, id, slug],
   )
   const images = useMemo(() => galleryImages(product), [product])

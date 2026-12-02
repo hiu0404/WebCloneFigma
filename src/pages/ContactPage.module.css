@@ -227,6 +227,10 @@
   line-height: 1.4;
 }
 
+.privacyNote { margin: 10px 0 0; color: #fff; text-align: center; font-size: max(15px, calc(14px / var(--figma-scale, 1))); line-height: 1.5; }
+.privacyNote a { color: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.privacyNote a:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+
 .formFeedbackError {
   color: #ffe7e7;
 }

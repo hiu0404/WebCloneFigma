@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from 'react'
+import { Link } from 'react-router-dom'
 import { FiChevronDown } from 'react-icons/fi'
 import type { Product } from '../lib/adminStore'
 import { productUrl } from '../lib/seo'
@@ -106,6 +107,7 @@ export function ProductFaqSection({ product }: Props) {
         <label>Câu hỏi của bạn *<textarea name="question" required minLength={10} maxLength={4000} rows={4} placeholder={`Bạn muốn hỏi gì về ${product.title}?`} /></label>
         <div className={styles.honeypot} aria-hidden="true"><label>Website<input name="website" tabIndex={-1} autoComplete="off" /></label></div>
         <button type="submit" className={styles.submitButton} disabled={sending}>{sending ? 'Đang gửi...' : 'Gửi câu hỏi'}</button>
+        <p className={styles.privacyNote}>Ecolink dùng thông tin bạn gửi để trả lời câu hỏi. Xem <Link to="/chinh-sach-bao-mat">Chính sách bảo mật</Link>.</p>
       </form> : null}
       {feedback ? <p className={feedback.kind === 'error' ? styles.error : styles.success} role={feedback.kind === 'error' ? 'alert' : 'status'}>{feedback.message}</p> : null}
       {!formOpen && !feedback ? <p className={styles.empty}>Bạn có thể gửi câu hỏi để được Ecolink tư vấn về sản phẩm.</p> : null}

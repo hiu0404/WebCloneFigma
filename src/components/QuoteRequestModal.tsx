@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { createPortal } from 'react-dom'
+import { Link } from 'react-router-dom'
 import type { Product } from '../lib/adminStore'
 import { productUrl } from '../lib/seo'
 import { sendContactMessage } from '../services/contactService'
@@ -85,6 +86,7 @@ export function QuoteRequestModal({ product, catalogueItem, onClose }: Props) {
             <div className={styles.honeypot} aria-hidden="true"><label>Website<input name="website" tabIndex={-1} autoComplete="off" /></label></div>
             {feedback && <p className={feedback.kind === 'error' ? styles.error : styles.success} role={feedback.kind === 'error' ? 'alert' : 'status'}>{feedback.text}</p>}
             <button className={styles.submit} type="submit" disabled={submitting}>{submitting ? 'Đang gửi...' : 'Gửi yêu cầu báo giá'}</button>
+            <p className={styles.privacyNote}>Thông tin của bạn được dùng để tư vấn và gửi báo giá. Xem <Link to="/chinh-sach-bao-mat" onClick={onClose}>Chính sách bảo mật</Link>.</p>
           </form>
         </div>
       </section>

@@ -70,6 +70,7 @@ export function Footer({ top }: FooterProps) {
 
         <div className={styles.bottom}>
           <span>© 2026 Ecolink. All rights reserved.</span>
+          <NavLink to="/chinh-sach-bao-mat">Chính sách bảo mật</NavLink>
         </div>
       </div>
     </footer>

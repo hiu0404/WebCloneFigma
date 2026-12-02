@@ -12,7 +12,8 @@ import { CategorySeo } from '../components/CategorySeo'
 import { Breadcrumb } from '../components/Breadcrumb'
 import { ProductCategorySidebar } from '../components/ProductCategorySidebar'
 import { VitroAntibodyShowcase } from '../components/VitroAntibodyShowcase'
-import { VITRO_ANTIBODY_DESCRIPTION } from '../data/vitroAntibodyPanels'
+import { VITRO_ANTIBODY_DESCRIPTION, VITRO_ANTIBODY_PANELS, vitroPanelUrl } from '../data/vitroAntibodyPanels'
+import { normalizeSiteSearch } from '../lib/siteSearch'
 import {
   getChildCategoryLabel,
   getProductChildCategorySlug,
@@ -78,6 +79,14 @@ export function AntibodiesPage() {
     return [...list].sort(compareByDisplayOrder)
   }, [products, selectedGroup])
 
+  const antibodyDestination = (product: Product) => {
+    const name = normalizeSiteSearch(product.title)
+    const panel = VITRO_ANTIBODY_PANELS.find((item) =>
+      name.includes(normalizeSiteSearch(item.title)) || name.includes(normalizeSiteSearch(item.original)),
+    )
+    return panel ? vitroPanelUrl(panel.slug) : productUrl(product)
+  }
+
   const selectedTitle =
     selectedGroup === 'all' ? 'Kháng thể' : getChildCategoryLabel(categories, 'antibodies', selectedGroup)
   const selectedCategory = childCategories.find((item) => item.slug === selectedGroup)
@@ -142,6 +151,14 @@ export function AntibodiesPage() {
                 ))}
               </nav>
             )}
+            {selectedGroup === 'all' && <section className={styles.antibodyPanels} aria-labelledby="antibody-panels-title">
+              <h2 id="antibody-panels-title">Kháng thể Vitro theo nhóm bệnh lý</h2>
+              <div className={styles.antibodyPanelGrid}>
+                {VITRO_ANTIBODY_PANELS.map((panel) => <Link key={panel.slug} to={vitroPanelUrl(panel.slug)} className={styles.antibodyPanelLink}>
+                  <strong>{panel.title}</strong><span>Xem danh sách kháng thể <b aria-hidden="true">→</b></span>
+                </Link>)}
+              </div>
+            </section>}
             {isVitroCategory && <div className={styles.vitroShowcase}><VitroAntibodyShowcase /></div>}
             <div className={styles.groupHeader}>
               <h2>{isVitroCategory ? 'Sản phẩm Vitro hiện có tại Ecolink' : selectedTitle}</h2>
@@ -153,7 +170,7 @@ export function AntibodiesPage() {
                 {shownProducts.map((item) => {
                   const src = productMainImageUrl(item)
                   return (
-                    <Link className={`${styles.productcard} ${styles.equipmentCard}`} key={item.id} to={productUrl(item)}>
+                    <Link className={`${styles.productcard} ${styles.equipmentCard}`} key={item.id} to={antibodyDestination(item)}>
                       {src ? (
                         <img src={src} alt={item.title} loading="lazy" />
                       ) : (

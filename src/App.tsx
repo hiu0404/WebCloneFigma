@@ -48,6 +48,7 @@ import { FloatingHotline } from './components/FloatingHotline'
 import { LanguageProvider } from './i18n/LanguageProvider'
 import { DocumentTranslator } from './i18n/DocumentTranslator'
 import { SearchPage } from './pages/SearchPage'
+import { PrivacyPolicyPage } from './pages/PrivacyPolicyPage'
 
 const legacyCategoryPaths = [
   ['/EquipmentPage', '/giai-phau-benh'],
@@ -103,6 +104,7 @@ export default function App() {
           <Route path="/khang-the" element={<AntibodiesPage />} />
           <Route path="/khang-the/:categorySlug" element={<AntibodiesPage />} />
           <Route path="/lien-he" element={<ContactPage />} />
+          <Route path="/chinh-sach-bao-mat" element={<PrivacyPolicyPage />} />
           <Route path="/kinh-hien-vi" element={<MicroscopePage />} />
           <Route path="/kinh-hien-vi/:categorySlug" element={<MicroscopePage />} />
           <Route path="/kinh-hien-vi/:categorySlug/:subcategorySlug" element={<MicroscopePage />} />

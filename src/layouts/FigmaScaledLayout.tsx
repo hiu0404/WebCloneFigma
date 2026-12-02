@@ -2,6 +2,7 @@ import { type CSSProperties, useEffect, useState } from 'react'
 import { Outlet } from 'react-router-dom'
 import { Footer } from '../components/Footer/Footer'
 import { Header } from '../components/Header/Header'
+import { AnalyticsConsentBanner } from '../components/AnalyticsConsent'
 import styles from './FigmaScaledLayout.module.css'
 
 export const FIGMA_LAYOUT_WIDTH_PX = 1920
@@ -62,6 +63,7 @@ export function FigmaScaledLayout() {
           </div>
         </div>
         <Footer />
+        <AnalyticsConsentBanner />
        
       </div>
     )
@@ -74,6 +76,7 @@ export function FigmaScaledLayout() {
         <Outlet />
       </div>
       <Footer />
+      <AnalyticsConsentBanner />
     </div>
   )
 }

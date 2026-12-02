@@ -93,7 +93,6 @@ export function SearchPage() {
   const [params, setParams] = useSearchParams()
   const query = (params.get('q') || '').trim()
   const requestedTab = params.get('tab')
-  const activeTab = tabs.some((tab) => tab.key === requestedTab) ? requestedTab as SearchGroup : 'equipment'
   const [input, setInput] = useState(query)
   const [items, setItems] = useState<SearchResult[]>([])
   const [loading, setLoading] = useState(true)
@@ -115,6 +114,8 @@ export function SearchPage() {
 
   const filtered = useMemo(() => query ? items.filter((item) => matchesSiteSearch(query, ...item.searchFields)) : [], [items, query])
   const counts = useMemo(() => Object.fromEntries(tabs.map((tab) => [tab.key, filtered.filter((item) => item.group === tab.key).length])) as Record<SearchGroup, number>, [filtered])
+  const defaultTab = useMemo(() => tabs.find((tab) => counts[tab.key] > 0)?.key || 'equipment', [counts])
+  const activeTab = tabs.some((tab) => tab.key === requestedTab) ? requestedTab as SearchGroup : defaultTab
   const shown = filtered.filter((item) => item.group === activeTab)
 
   function updateQuery(value: string) {

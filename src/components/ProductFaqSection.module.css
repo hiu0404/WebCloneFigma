@@ -108,6 +108,8 @@
 .form input:focus,
 .form textarea:focus { outline: 2px solid var(--c-primary); outline-offset: 1px; }
 .submitButton { justify-self: start; border-radius: 7px; }
+.privacyNote { margin: -6px 0 0; color: #5b737c; font-size: max(14px, calc(14px / var(--figma-scale, 1))); line-height: 1.5; }
+.privacyNote a { color: #187093; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
 .honeypot { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .success { color: #146c4d; }
 .error { color: #b42318; }
