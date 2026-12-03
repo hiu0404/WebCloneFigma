@@ -34,11 +34,20 @@ function safeJsonParse<T>(raw: string | null, fallback: T): T {
 function readLocalCategories() {
   const saved = safeJsonParse<AdminCategory[]>(localStorage.getItem(LS_CATEGORIES_KEY), [])
   if (Array.isArray(saved) && saved.length > 0) {
-    const categories = cloneCategories(saved)
+    const categories: AdminCategory[] = cloneCategories(saved)
     let changed = false
     const vascular = categories.find((item) => item.slug === 'intensive-care')
     if (vascular?.label === 'Hồi sức tích cực') {
       vascular.label = 'Đường tiếp cận mạch máu'
+      changed = true
+    }
+    const forensic = categories.find((item) => item.slug === 'forensic-science')
+    const defaultForensic = DEFAULT_CATEGORIES.find((item) => item.slug === 'forensic-science')
+    if (forensic && defaultForensic && !forensic.forensicLeicaCategoriesInitialized) {
+      for (const child of defaultForensic.children.filter((item) => item.slug.startsWith('kinh-hien-vi-'))) {
+        if (!forensic.children.some((item) => item.slug === child.slug)) forensic.children.push({ ...child })
+      }
+      forensic.forensicLeicaCategoriesInitialized = true
       changed = true
     }
     for (const defaultCategory of DEFAULT_CATEGORIES) {

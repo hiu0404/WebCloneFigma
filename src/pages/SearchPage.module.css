@@ -37,5 +37,5 @@
 .suggestions button:hover { background: #e5f4f8; }
 .visuallyHidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; }
 @media (max-width: 1400px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-@media (max-width: 1024px) { .page { width: 100%; } .content { width: 100%; max-width: none; margin-top: 194px; padding: 30px 24px 80px; } .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .tabs button { padding-inline: 14px; } }
+@media (max-width: 1024px) { .page { width: 100%; } .content { width: 100%; max-width: none; margin-top: 156px; padding: 30px 24px 80px; } .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .tabs button { padding-inline: 14px; } }
 @media (max-width: 650px) { .content { padding-inline: 16px; } .content h1 { font-size: 28px; } .grid { grid-template-columns: 1fr; } .searchForm { gap: 9px; padding-left: 12px; } .searchForm button { padding-inline: 12px; font-size: 15px; } .searchForm input { font-size: 15px; } .tabs { display: grid; grid-template-columns: 1fr 1fr; } .tabs button { font-size: 15px; padding: 12px 8px; } }

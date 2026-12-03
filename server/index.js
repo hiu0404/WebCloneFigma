@@ -713,6 +713,8 @@ const defaultCategories = [
       },
       { id: 'giam-dinh-sinh-hoc', slug: 'giam-dinh-sinh-hoc', label: 'Sinh h\u1ecdc', sortOrder: 3, status: 'active' },
       { id: 'giam-dinh-adn', slug: 'giam-dinh-adn', label: 'ADN', sortOrder: 4, status: 'active' },
+      { id: 'kinh-hien-vi-so-sanh-leica', slug: 'kinh-hien-vi-so-sanh-leica', label: 'K\u00ednh so s\u00e1nh Leica', description: 'K\u00ednh hi\u1ec3n vi so s\u00e1nh Leica ph\u1ee5c v\u1ee5 \u0111\u1ed1i chi\u1ebfu d\u1ea5u v\u1ebft s\u00fang \u0111\u1ea1n v\u00e0 t\u00e0i li\u1ec7u trong gi\u00e1m \u0111\u1ecbnh h\u00ecnh s\u1ef1.', sortOrder: 5, status: 'active' },
+      { id: 'kinh-hien-vi-giam-dinh-vi-the-leica', slug: 'kinh-hien-vi-giam-dinh-vi-the-leica', label: 'K\u00ednh Leica gi\u00e1m \u0111\u1ecbnh vi th\u1ec3', description: 'K\u00ednh hi\u1ec3n vi Leica DM2000 h\u1ed7 tr\u1ee3 quan s\u00e1t m\u1eabu sinh h\u1ecdc, t\u00f3c, s\u1ee3i v\u00e0 d\u1ea5u v\u1ebft vi th\u1ec3.', sortOrder: 6, status: 'active' },
     ],
   },
   {
@@ -785,6 +787,15 @@ function readCategories() {
     const vascular = categories.find((item) => item.slug === 'intensive-care')
     if (vascular?.label === 'Hồi sức tích cực') {
       vascular.label = 'Đường tiếp cận mạch máu'
+      changed = true
+    }
+    const forensic = categories.find((item) => item.slug === 'forensic-science')
+    const defaultForensic = defaultCategories.find((item) => item.slug === 'forensic-science')
+    if (forensic && defaultForensic && !forensic.forensicLeicaCategoriesInitialized) {
+      for (const child of defaultForensic.children.filter((item) => item.slug.startsWith('kinh-hien-vi-'))) {
+        if (!forensic.children.some((item) => item.slug === child.slug)) forensic.children.push({ ...child })
+      }
+      forensic.forensicLeicaCategoriesInitialized = true
       changed = true
     }
     for (const defaultCategory of defaultCategories) {

@@ -1,4 +1,4 @@
-.page { width: 100%; min-height: 60vh; box-sizing: border-box; background: #fff; color: #1a3443; }
+.page { width: 100%; min-height: 60vh; box-sizing: border-box; padding-top: 194px; background: #fff; color: #1a3443; }
 .container { width: min(100% - 64px, 1040px); margin: 0 auto; padding: 48px 0 88px; }
 .breadcrumb { display: flex; align-items: center; gap: 10px; margin-bottom: 34px; color: #597382; font-size: 16px; }
 .breadcrumb a, .page section a { color: #187093; text-decoration: underline; text-underline-offset: 3px; }
@@ -11,6 +11,7 @@
 .page ul { margin: 0 0 12px; padding-left: 26px; }
 .page a:focus-visible { outline: 3px solid #68c5e1; outline-offset: 3px; }
 .morePolicies { color: #187093; font-size: 16px; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 1024px) { .page { padding-top: 156px; } }
 @media (max-width: 700px) {
   .container { width: min(100% - 36px, 1040px); padding: 28px 0 56px; }
   .breadcrumb { margin-bottom: 24px; flex-wrap: wrap; font-size: 14px; }

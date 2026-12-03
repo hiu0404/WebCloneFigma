@@ -82,9 +82,13 @@
   display: flex;
   gap: 12px;
   margin-top: 18px;
+  max-width: 100%;
+  overflow-x: auto;
+  padding-bottom: 4px;
 }
 
 .thumb {
+  flex: 0 0 64px;
   width: 64px;
   height: 64px;
   padding: 4px;

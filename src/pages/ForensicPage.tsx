@@ -4,7 +4,9 @@ import { FigmaImage } from '../components/FigmaImage'
 import styles from './ChemicalsPage.module.css'
 import { apiGetCategories } from '../services/categoryService'
 import { apiGetForensicProducts } from '../services/forensicProductService'
+import { apiGetMicroscopes } from '../services/microscopeService'
 import type { ForensicProduct } from '../data/forensicProducts'
+import type { Microscope } from '../data/microscopes'
 import { compareByDisplayOrder } from '../lib/adminStore'
 import { productUrl } from '../lib/seo'
 import { CategorySeo } from '../components/CategorySeo'
@@ -18,6 +20,15 @@ import {
 } from '../data/categories'
 
 const PARENT_SLUG = 'forensic-science'
+const COMPARISON_SLUG = 'kinh-hien-vi-so-sanh-leica'
+const MICROSCOPY_SLUG = 'kinh-hien-vi-giam-dinh-vi-the-leica'
+
+function leicaForensicGroup(item: Pick<ForensicProduct | Microscope, 'name' | 'model'>) {
+  const model = `${item.model} ${item.name}`.toUpperCase()
+  if (/\bFS[\s-]*(?:CB|C|M)\b/.test(model)) return COMPARISON_SLUG
+  if (/\bDM[\s-]*2000\b/.test(model)) return MICROSCOPY_SLUG
+  return undefined
+}
 
 const legacyCategorySlugs = {
   traditional: 'giam-dinh-truyen-thong-co-hoc-sung-dan',
@@ -37,6 +48,7 @@ function categoryPath(slug: string) {
 export default function ForensicPage({ categoryKey }: ForensicPageProps) {
   const { categorySlug } = useParams()
   const [products, setProducts] = useState<ForensicProduct[]>([])
+  const [microscopes, setMicroscopes] = useState<Microscope[]>([])
   const [categories, setCategories] = useState<AdminCategory[]>([])
 
   const childCategories = useMemo(() => visibleChildCategories(categories, PARENT_SLUG), [categories])
@@ -46,26 +58,34 @@ export default function ForensicPage({ categoryKey }: ForensicPageProps) {
 
   useEffect(() => {
     let alive = true
-    Promise.all([apiGetForensicProducts(), apiGetCategories()])
-      .then(([list, categoryList]) => {
+    Promise.all([apiGetForensicProducts(), apiGetMicroscopes(), apiGetCategories()])
+      .then(([list, microscopeList, categoryList]) => {
         if (!alive) return
         setCategories(categoryList)
         const visibleParent = categoryList.find(
           (category) => category.slug === PARENT_SLUG && isCategoryVisible(category),
         )
-        setProducts(
-          list
+        const visibleProducts = list
             .filter((product) => (product.status ?? 'active') === 'active')
             .filter((product) => {
               if (!visibleParent) return false
               const childSlug = product.categorySlug
               return !childSlug || visibleParent.children.some((child) => child.slug === childSlug && isCategoryVisible(child))
-            }),
-        )
+            })
+        setProducts(visibleProducts)
+        const existingModels = new Set(visibleProducts.map((item) => item.model.trim().toUpperCase()).filter(Boolean))
+        setMicroscopes(visibleParent
+          ? microscopeList.filter((item) =>
+              (item.status ?? 'active') === 'active'
+              && visibleParent.children.some((child) => child.slug === leicaForensicGroup(item) && isCategoryVisible(child))
+              && !existingModels.has(item.model.trim().toUpperCase()),
+            )
+          : [])
       })
       .catch(() => {
         if (!alive) return
         setProducts([])
+        setMicroscopes([])
         setCategories([])
       })
     return () => {
@@ -78,18 +98,29 @@ export default function ForensicPage({ categoryKey }: ForensicPageProps) {
     for (const product of products) {
       const key = product.categorySlug
       map.set(key, (map.get(key) ?? 0) + 1)
+      const leicaGroup = leicaForensicGroup(product)
+      if (leicaGroup === COMPARISON_SLUG) map.set(leicaGroup, (map.get(leicaGroup) ?? 0) + 1)
+    }
+    for (const microscope of microscopes) {
+      const leicaGroup = leicaForensicGroup(microscope)
+      if (leicaGroup) map.set(leicaGroup, (map.get(leicaGroup) ?? 0) + 1)
     }
     return map
-  }, [products])
+  }, [products, microscopes])
 
   const shownProducts = useMemo(() => {
-    const list = selectedGroup === 'all' ? products : products.filter((product) => product.categorySlug === selectedGroup)
-    return [...list].sort(compareByDisplayOrder)
-  }, [products, selectedGroup])
+    const forensic = products
+      .filter((product) => selectedGroup === 'all' || product.categorySlug === selectedGroup || leicaForensicGroup(product) === selectedGroup)
+      .map((item) => ({ item, kind: 'forensic' as const }))
+    const leica = microscopes
+      .filter((item) => selectedGroup === 'all' || leicaForensicGroup(item) === selectedGroup)
+      .map((item) => ({ item, kind: 'microscope' as const }))
+    return [...forensic, ...leica].sort((a, b) => compareByDisplayOrder(a.item, b.item))
+  }, [products, microscopes, selectedGroup])
 
   const pageTitle = 'Giám định, khoa học, kỹ thuật, hình sự'
   const selectedTitle =
-    selectedGroup === 'all' ? pageTitle : getChildCategoryLabel(categories, PARENT_SLUG, selectedGroup)
+    selectedGroup === 'all' ? pageTitle : childCategories.find((item) => item.slug === selectedGroup)?.label ?? pageTitle
   const selectedCategory = childCategories.find((item) => item.slug === selectedGroup)
   const canonical = selectedGroup === 'all' ? '/giam-dinh-hinh-su' : categoryPath(selectedGroup)
 
@@ -144,9 +175,9 @@ export default function ForensicPage({ categoryKey }: ForensicPageProps) {
 
             {shownProducts.length > 0 ? (
               <div className={styles.productgrid}>
-                {shownProducts.map((item) => {
+                {shownProducts.map(({ item, kind }) => {
                   return (
-                    <Link className={`${styles.productcard} ${styles.equipmentCard}`} key={item.id} to={productUrl(item, 'forensic')}>
+                    <Link className={`${styles.productcard} ${styles.equipmentCard}`} key={`${kind}-${item.id}`} to={productUrl(item, kind)}>
                       {item.imageUrl ? (
                         <img src={item.imageUrl} alt={item.name} loading="lazy" />
                       ) : (
@@ -156,7 +187,7 @@ export default function ForensicPage({ categoryKey }: ForensicPageProps) {
                         <h3>{item.name}</h3>
                         <dl className={styles.equipmentMeta}>
                           <div><dt>Model</dt><dd>{item.model || 'Đang cập nhật'}</dd></div>
-                          <div><dt>Danh mục</dt><dd>{getChildCategoryLabel(categories, PARENT_SLUG, item.categorySlug)}</dd></div>
+                          <div><dt>Danh mục</dt><dd>{kind === 'microscope' ? getChildCategoryLabel(categories, PARENT_SLUG, leicaForensicGroup(item)) : getChildCategoryLabel(categories, PARENT_SLUG, item.categorySlug)}</dd></div>
                         </dl>
                         <span className={styles.detailButton}>Xem chi tiết <b>→</b></span>
                       </div>

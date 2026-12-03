@@ -20,6 +20,7 @@ export type AdminCategory = {
   sortOrder?: number
   status?: 'active' | 'hidden'
   children: AdminCategoryChild[]
+  forensicLeicaCategoriesInitialized?: boolean
 }
 
 export type CategoryInput = {
@@ -117,6 +118,8 @@ export const DEFAULT_CATEGORIES: AdminCategory[] = [
       },
       { id: 'giam-dinh-sinh-hoc', slug: 'giam-dinh-sinh-hoc', label: 'Sinh học', sortOrder: 3, status: 'active' },
       { id: 'giam-dinh-adn', slug: 'giam-dinh-adn', label: 'ADN', sortOrder: 4, status: 'active' },
+      { id: 'kinh-hien-vi-so-sanh-leica', slug: 'kinh-hien-vi-so-sanh-leica', label: 'Kính so sánh Leica', description: 'Kính hiển vi so sánh Leica phục vụ đối chiếu dấu vết súng đạn và tài liệu trong giám định hình sự.', sortOrder: 5, status: 'active' },
+      { id: 'kinh-hien-vi-giam-dinh-vi-the-leica', slug: 'kinh-hien-vi-giam-dinh-vi-the-leica', label: 'Kính Leica giám định vi thể', description: 'Kính hiển vi Leica DM2000 hỗ trợ quan sát mẫu sinh học, tóc, sợi và dấu vết vi thể.', sortOrder: 6, status: 'active' },
     ],
   },
   {

@@ -424,4 +424,9 @@
     flex-direction: column;
     align-items: stretch;
   }
+
+  .categoryParentGrid { grid-template-columns: minmax(0, 1fr); }
+  .panelBody { padding: 12px; }
+  .toolbar > *, .formGrid > * { min-width: 0; }
+  .toast { left: 12px; right: 12px; bottom: 12px; max-width: none; }
 }

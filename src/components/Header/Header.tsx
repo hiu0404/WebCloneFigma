@@ -56,6 +56,7 @@ export function Header() {
   const routeKey = `${location.pathname}${location.search}`
   const [openForRoute, setOpenForRoute] = useState<string | null>(null)
   const [menuOpenForRoute, setMenuOpenForRoute] = useState<string | null>(null)
+  const [mobileSubmenu, setMobileSubmenu] = useState<'products' | 'brands' | null>(null)
   const open = openForRoute === routeKey
   const menuOpen = menuOpenForRoute === routeKey
 
@@ -213,9 +214,12 @@ export function Header() {
         <button
           className={styles.menuButton}
           type="button"
-          aria-label="Mở menu"
+          aria-label={menuOpen ? 'Đóng menu' : 'Mở menu'}
           aria-expanded={menuOpen}
-          onClick={() => setMenuOpenForRoute((value) => value === routeKey ? null : routeKey)}
+          onClick={() => {
+            setMenuOpenForRoute((value) => value === routeKey ? null : routeKey)
+            setMobileSubmenu(null)
+          }}
         >
           <span />
           <span />
@@ -227,23 +231,28 @@ export function Header() {
         className={`${styles.nav} ${menuOpen ? styles.navOpen : ''}`}
         aria-label="Điều hướng chính"
         onClick={(event) => {
-          if ((event.target as HTMLElement).closest('a')) setMenuOpenForRoute(null)
+          if ((event.target as HTMLElement).closest('a')) {
+            setMenuOpenForRoute(null)
+            setMobileSubmenu(null)
+          }
         }}
       >
         <NavLink to="/">Trang chủ</NavLink>
         <NavLink to="/gioi-thieu">Giới thiệu</NavLink>
         <div className={styles.dropdown}>
-          <NavLink to="/san-pham">Sản phẩm <FaChevronDown /></NavLink>
-          <div className={styles.dropdownMenu}>
+          <NavLink to="/san-pham">Sản phẩm <FaChevronDown aria-hidden /></NavLink>
+          <button className={styles.dropdownToggle} type="button" aria-label="Hiển thị danh mục sản phẩm" aria-controls="mobile-product-menu" aria-expanded={mobileSubmenu === 'products'} onClick={() => setMobileSubmenu((value) => value === 'products' ? null : 'products')}><FaChevronDown aria-hidden /></button>
+          <div id="mobile-product-menu" className={`${styles.dropdownMenu} ${mobileSubmenu === 'products' ? styles.dropdownMenuOpen : ''}`}>
             {productMenu.map((item) => (
               <NavLink key={item.to} to={item.to}>{item.label}</NavLink>
             ))}
           </div>
         </div>
         <div className={styles.dropdown}>
-          <NavLink to="/hang-dai-dien">Hãng đại diện <FaChevronDown /></NavLink>
+          <NavLink to="/hang-dai-dien">Hãng đại diện <FaChevronDown aria-hidden /></NavLink>
+          {brands.length > 0 && <button className={styles.dropdownToggle} type="button" aria-label="Hiển thị hãng đại diện" aria-controls="mobile-brand-menu" aria-expanded={mobileSubmenu === 'brands'} onClick={() => setMobileSubmenu((value) => value === 'brands' ? null : 'brands')}><FaChevronDown aria-hidden /></button>}
           {brands.length > 0 && (
-            <div className={`${styles.dropdownMenu} ${styles.brandDropdownMenu}`}>
+            <div id="mobile-brand-menu" className={`${styles.dropdownMenu} ${styles.brandDropdownMenu} ${mobileSubmenu === 'brands' ? styles.dropdownMenuOpen : ''}`}>
               {brands.map((brand) => (
                 <NavLink key={brand.id} to={`/hang-dai-dien#brand-${encodeURIComponent(brand.id)}`}>
                   {brand.name}
@@ -251,14 +260,6 @@ export function Header() {
               ))}
             </div>
           )}
-        </div>
-        <div className={styles.dropdown}>
-          <div className={styles.dropdownMenu}>
-            <NavLink to="/giai-phau-benh">Giải phẫu bệnh</NavLink>
-            <NavLink to="/GiamDinhADN">ADN</NavLink>
-            <NavLink to="/Immunohistochemistry">IHC & ISH</NavLink>
-            <NavLink to="/GiamDinhSinhHoc">Sinh học</NavLink>
-          </div>
         </div>
         <NavLink to="/dich-vu-ho-tro">Dịch vụ hỗ trợ</NavLink>
         <NavLink to="/tin-tuc">Tin tức</NavLink>

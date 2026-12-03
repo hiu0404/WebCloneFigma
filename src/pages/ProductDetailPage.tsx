@@ -187,7 +187,9 @@ export function ProductDetailPage() {
   const mainImage = (selectedImage?.productId === product?.id ? selectedImage?.url : '') || images[0] || productMainImageUrl(product) || ''
   const parentSlug = product ? getProductParentCategorySlug(product) : ''
   const childSlug = product ? getProductChildCategorySlug(product) : ''
-  const childLabel = product ? getChildCategoryLabel(categories, parentSlug, childSlug) : ''
+  const childLabel = product
+    ? (parentSlug === 'microscopes' ? product.categoryLabel || '' : getChildCategoryLabel(categories, parentSlug, childSlug))
+    : ''
   const nestedParent = parentSlug === 'intensive-care' ? findChildCategoryParent(categories, parentSlug, childSlug) : undefined
   const youtube = youtubeEmbedUrl(product?.youtubeUrl)
   const installationPhotos = normalizeInstallationPhotos(product?.installationPhotos)
