@@ -9,6 +9,7 @@ import { createContactMessageStore, validateContactMessage } from './contact-mes
 import { createNewsStore, NewsError } from './news.js'
 import { legacyPublicRedirect } from './public-route-redirects.js'
 import { createTranslationService } from './translation.js'
+import { buildProductSeoDescription, buildProductSeoSchema, buildProductSeoTitle } from '../src/lib/productSeoSchema.js'
 import {
   decryptString,
   encryptString,
@@ -958,6 +959,15 @@ function normalizeProductCategoryFields(p) {
 }
 
 const SITE_URL = String(process.env.SITE_URL || 'https://eco-link.vn').replace(/\/$/, '')
+const siteHostname = new URL(SITE_URL).hostname.toLowerCase()
+
+app.use((req, res, next) => {
+  if (process.env.NODE_ENV === 'production' && ['GET', 'HEAD'].includes(req.method)
+      && req.hostname.toLowerCase() === `www.${siteHostname}`) {
+    return res.redirect(301, `${SITE_URL}${req.originalUrl}`)
+  }
+  return next()
+})
 
 function makeSeoSlug(value) {
   return String(value || '')
@@ -975,9 +985,7 @@ function escapeHtml(value) {
 }
 
 function seoDescription(item) {
-  const text = String(item.seoDescription || item.description || item.shortDescription || `Thông tin sản phẩm ${item.title || item.name} tại Ecolink.`)
-    .replace(/\s+/g, ' ').trim()
-  return text.slice(0, 160)
+  return buildProductSeoDescription(item.title || item.name, item.shortDescription || item.description, item.seoDescription)
 }
 
 function fallbackSeoSlug(type, item) {
@@ -1003,7 +1011,7 @@ function seoProduct(type, item, categories = [], microscopeCategories = []) {
     name,
     parentCategorySlug: parentSlug,
     slug,
-    seoTitle: String(item.seoTitle || `${name} | Ecolink`).trim(),
+    seoTitle: buildProductSeoTitle(name, item.seoTitle, item.sku || item.model, item.brand),
     seoDescription: seoDescription(item),
     canonicalPath: `/san-pham/${encodeURIComponent(slug)}`,
     categoryLabel: microscopeCategory?.label || child?.label || parent?.label || (type === 'microscope' ? 'Kính hiển vi' : ''),
@@ -1445,6 +1453,7 @@ app.get('/san-pham-chi-tiet', (req, res, next) => {
 
 app.get('/san-pham/:slug', (req, res, next) => {
   const product = findSeoProductBySlug(req.params.slug)
+  if (product && product.status !== 'active') return res.sendStatus(404)
   if (product && req.params.slug !== product.slug) return res.redirect(301, product.canonicalPath)
   return next()
 })
@@ -1607,7 +1616,9 @@ app.post('/api/products', requireAdminApi, (req, res) => {
   const requestedSlug = String(slug || '').trim()
   const generatedSlug = makeSeoSlug(title) || String(id)
   const resolvedSlug = requestedSlug || (listSlugForId(readProducts(), id) || generatedSlug)
-  const slugConflict = allSeoProducts().some((item) => item.id !== id && item.slug === resolvedSlug)
+  const slugConflict = allSeoProducts().some((item) =>
+    !(item.type === 'product' && item.id === id) && (item.slug === resolvedSlug || item.legacySlugs?.includes(resolvedSlug)),
+  )
   if (slugConflict) return res.status(409).json({ error: 'Slug sản phẩm đã tồn tại' })
   const categoryPayload = normalizeProductCategoryFields({
     category: normalizedParentCategorySlug,
@@ -1621,6 +1632,9 @@ app.post('/api/products', requireAdminApi, (req, res) => {
   const list = readProducts()
   const idx = list.findIndex((p) => p.id === id)
   if (idx >= 0) {
+    const legacySlugs = list[idx].slug && list[idx].slug !== resolvedSlug
+      ? [...new Set([...(list[idx].legacySlugs || []), list[idx].slug])].filter((value) => value !== resolvedSlug)
+      : list[idx].legacySlugs?.filter((value) => value !== resolvedSlug)
     const updated = {
       ...list[idx],
       id,
@@ -1640,6 +1654,7 @@ app.post('/api/products', requireAdminApi, (req, res) => {
       pdfUrl,
       youtubeUrl,
       slug: resolvedSlug,
+      legacySlugs,
       seoTitle: String(seoTitle || '').trim() || undefined,
       seoDescription: String(seoDescription || '').trim() || undefined,
       status: normalizedStatus,
@@ -2134,14 +2149,8 @@ if (isProd && fs.existsSync(path.join(distDir, 'index.html'))) {
     if (product) {
       const canonical = `${SITE_URL}${product.canonicalPath}`
       const image = product.imageUrl ? new URL(product.imageUrl, SITE_URL).href : ''
-      const schema = {
-        '@context': 'https://schema.org', '@type': 'Product', name: product.name,
-        description: product.seoDescription, url: canonical,
-        ...(image ? { image } : {}),
-        ...(product.brand ? { brand: { '@type': 'Brand', name: product.brand } } : {}),
-        ...(product.sku ? { sku: product.sku } : {}),
-      }
-      const head = `<meta name="description" content="${escapeHtml(product.seoDescription)}"><link rel="canonical" href="${escapeHtml(canonical)}"><meta property="og:title" content="${escapeHtml(product.seoTitle)}"><meta property="og:description" content="${escapeHtml(product.seoDescription)}"><meta property="og:url" content="${escapeHtml(canonical)}">${image ? `<meta property="og:image" content="${escapeHtml(image)}">` : ''}<script type="application/ld+json">${JSON.stringify(schema).replace(/</g, '\\u003c')}</script>`
+      const schema = buildProductSeoSchema(product, SITE_URL)
+      const head = `<meta name="description" content="${escapeHtml(product.seoDescription)}"><link rel="canonical" href="${escapeHtml(canonical)}"><meta property="og:title" content="${escapeHtml(product.seoTitle)}"><meta property="og:description" content="${escapeHtml(product.seoDescription)}"><meta property="og:url" content="${escapeHtml(canonical)}">${image ? `<meta property="og:image" content="${escapeHtml(image)}">` : ''}<script type="application/ld+json" data-ecolink-seo="true">${JSON.stringify(schema).replace(/</g, '\\u003c')}</script>`
       html = html.replace('<title>Ecolink</title>', `<title>${escapeHtml(product.seoTitle)}</title>`)
       html = html.replace('</head>', `${head}</head>`)
     } else if (article) {

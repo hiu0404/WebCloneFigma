@@ -1,0 +1,35 @@
+import assert from 'node:assert/strict'
+import { test } from 'node:test'
+import {
+  buildProductSeoDescription,
+  buildProductSeoSchema,
+  buildProductSeoTitle,
+} from './productSeoSchema.js'
+
+const baseProduct = {
+  name: 'Máy xử lý mô',
+  slug: 'may-xu-ly-mo',
+  seoDescription: 'Máy xử lý mô cho phòng xét nghiệm giải phẫu bệnh.',
+  brand: 'Bio-Optica',
+  sku: 'B-PRO450',
+}
+
+test('quote-only equipment uses a page schema without an invented price or review', () => {
+  const schema = buildProductSeoSchema({ ...baseProduct, price: 'Liên hệ báo giá' }, 'https://eco-link.vn')
+  assert.equal(schema['@graph'][0]['@type'], 'WebPage')
+  assert.equal(schema['@graph'][0].url, 'https://eco-link.vn/san-pham/may-xu-ly-mo')
+  assert.equal(schema['@graph'][0].offers, undefined)
+  assert.equal(schema['@graph'][0].aggregateRating, undefined)
+})
+
+test('a stored price does not become an offer when the page does not show a price', () => {
+  const schema = buildProductSeoSchema({ ...baseProduct, price: '1.200.000 đ' }, 'https://eco-link.vn')
+  assert.equal(schema['@graph'][0]['@type'], 'WebPage')
+  assert.equal(schema['@graph'][0].offers, undefined)
+})
+
+test('fallback metadata names the product and preserves explicitly entered SEO copy', () => {
+  assert.equal(buildProductSeoTitle('Máy xử lý mô', '', 'B-PRO450', 'Bio-Optica'), 'Máy xử lý mô B-PRO450 Bio-Optica | Ecolink')
+  assert.equal(buildProductSeoDescription('Lam kính PCI', 'Ứng dụng trong nhuộm IHC.', ''), 'Lam kính PCI: Ứng dụng trong nhuộm IHC.')
+  assert.equal(buildProductSeoDescription('Lam kính PCI', 'Ứng dụng trong nhuộm IHC.', 'Mô tả SEO riêng'), 'Mô tả SEO riêng')
+})

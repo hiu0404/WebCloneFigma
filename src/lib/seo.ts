@@ -1,3 +1,5 @@
+import { buildProductSeoDescription, buildProductSeoTitle } from './productSeoSchema.js'
+
 export const SITE_NAME = 'Ecolink'
 
 export function makeSeoSlug(value: string): string {
@@ -11,13 +13,12 @@ export function makeSeoSlug(value: string): string {
     .replace(/^-+|-+$/g, '')
 }
 
-export function productSeoTitle(name: string, value?: string): string {
-  return value?.trim() || `${name} | ${SITE_NAME}`
+export function productSeoTitle(name: string, value?: string, sku?: string, brand?: string): string {
+  return buildProductSeoTitle(name, value, sku, brand)
 }
 
 export function productSeoDescription(name: string, description?: string, value?: string): string {
-  const raw = value?.trim() || description?.replace(/\s+/g, ' ').trim() || `Thông tin sản phẩm ${name} tại Ecolink.`
-  return raw.slice(0, 160)
+  return buildProductSeoDescription(name, description, value)
 }
 
 export type ProductKind = 'product' | 'microscope' | 'forensic' | 'picc'

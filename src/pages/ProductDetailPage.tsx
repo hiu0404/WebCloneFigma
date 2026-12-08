@@ -23,6 +23,7 @@ import { productSeoDescription, productSeoTitle, type ProductKind } from '../lib
 import { apiUrl } from '../lib/apiClient'
 import { Breadcrumb, type BreadcrumbItem } from '../components/Breadcrumb'
 import { productUrl } from '../lib/seo'
+import { buildProductSeoSchema } from '../lib/productSeoSchema.js'
 import { QuoteRequestModal } from '../components/QuoteRequestModal'
 import { ProductFaqSection } from '../components/ProductFaqSection'
 import { normalizeInstallationPhotos } from '../lib/installationPhotos'
@@ -245,16 +246,19 @@ export function ProductDetailPage() {
   return (
     <div className={styles.page}>
       {product ? <SeoHead
-        title={productSeoTitle(product.title, product.seoTitle)}
-        description={productSeoDescription(product.title, product.description || product.shortDescription, product.seoDescription)}
-        canonical={`/san-pham/${product.slug || slug || ''}`}
+        title={productSeoTitle(product.title, product.seoTitle, product.sku, product.brand)}
+        description={productSeoDescription(product.title, product.shortDescription || product.description, product.seoDescription)}
+        canonical={productUrl(product)}
         image={product.imageUrl}
-        jsonLd={{
-          '@context': 'https://schema.org', '@graph': [
-            { '@type': 'Product', name: product.title, description: productSeoDescription(product.title, product.description || product.shortDescription, product.seoDescription), url: `${window.location.origin}/san-pham/${product.slug || slug}`, ...(mainImage ? { image: new URL(mainImage, window.location.origin).href } : {}), ...(product.brand ? { brand: { '@type': 'Brand', name: product.brand } } : {}), ...(product.sku ? { sku: product.sku } : {}) },
-            { '@type': 'BreadcrumbList', itemListElement: breadcrumbs.map((item, index) => ({ '@type': 'ListItem', position: index + 1, name: item.label, item: `${window.location.origin}${item.to || `/san-pham/${product.slug || slug}`}` })) },
-          ],
-        }}
+        jsonLd={buildProductSeoSchema({
+          name: product.title,
+          slug: product.slug || slug || '',
+          canonicalPath: productUrl(product),
+          seoDescription: productSeoDescription(product.title, product.shortDescription || product.description, product.seoDescription),
+          imageUrl: product.imageUrl,
+          brand: product.brand,
+          sku: product.sku,
+        }, window.location.origin, breadcrumbs.map((item) => ({ name: item.label, path: item.to || productUrl(product) })))}
       /> : null}
 
       <main className={styles.container}>
