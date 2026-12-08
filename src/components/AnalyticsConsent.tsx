@@ -35,7 +35,7 @@ export function AnalyticsConsentBanner() {
     if (!visible) return
     const previousOverflow = document.body.style.overflow
     document.body.style.overflow = 'hidden'
-    dialogRef.current?.focus()
+    dialogRef.current?.focus({ preventScroll: true })
     return () => { document.body.style.overflow = previousOverflow }
   }, [visible])
 
