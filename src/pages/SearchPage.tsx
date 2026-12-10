@@ -4,7 +4,8 @@ import { FiArrowRight, FiSearch } from 'react-icons/fi'
 import { SeoHead } from '../components/SeoHead'
 import { productMainImageUrl } from '../lib/productImages'
 import { productUrl } from '../lib/seo'
-import { matchesSiteSearch } from '../lib/siteSearch'
+import { matchesSiteSearch, normalizeSiteSearch } from '../lib/siteSearch'
+import { matchesVitroAntibodySearch, vitroAntibodySearchItems } from '../lib/vitroAntibodySearch'
 import { apiGetProducts } from '../services/productService'
 import { apiGetMicroscopes } from '../services/microscopeService'
 import { apiGetForensicProducts } from '../services/forensicProductService'
@@ -27,13 +28,17 @@ type SearchResult = {
   imageUrl?: string
   href: string
   searchFields: string[]
+  identifiers?: string[]
+  brand?: string
+  kindLabel?: string
+  antibodyName?: string
 }
 
 const tabs: { key: SearchGroup; label: string }[] = [
   { key: 'equipment', label: 'Thiết bị' },
   { key: 'consumables', label: 'Vật tư tiêu hao' },
   { key: 'chemicals', label: 'Hóa chất & Kháng thể' },
-  { key: 'news', label: 'Bài viết giải pháp' },
+  { key: 'news', label: 'Bài viết & tin tức' },
 ]
 const popularSearches = ['Máy in lam kính', 'Máy xử lý mô', 'Bàn phẫu tích', 'Lam kính tích điện', 'Máy quét Huron', 'Kháng thể Ki-67']
 
@@ -49,21 +54,25 @@ function toResults(products: Product[], microscopes: Microscope[], forensic: For
     ...products.filter((item) => (item.status || 'active') === 'active').map((item) => ({
       id: `product:${item.id}`, group: productGroup(item), title: item.title,
       description: item.shortDescription || item.description || '', imageUrl: productMainImageUrl(item), href: productUrl(item),
+      identifiers: [item.sku || '', item.model || ''], brand: item.brand || '',
       searchFields: [item.title, item.sku || '', item.model || '', item.brand || '', item.origin || '', item.categoryLabel || '', item.shortDescription || '', item.description || ''],
     })),
     ...microscopes.filter((item) => item.status === 'active').map((item) => ({
       id: `microscope:${item.id}`, group: 'equipment' as const, title: item.name,
       description: item.shortDescription || '', imageUrl: item.imageUrl, href: productUrl(item, 'microscope'),
+      identifiers: [item.model], brand: item.brand || '',
       searchFields: [item.name, item.model, item.brand || '', item.shortDescription || ''],
     })),
     ...forensic.filter((item) => item.status === 'active').map((item) => ({
       id: `forensic:${item.id}`, group: 'equipment' as const, title: item.name,
       description: item.shortDescription || '', imageUrl: item.imageUrl, href: productUrl(item, 'forensic'),
+      identifiers: [item.model],
       searchFields: [item.name, item.model, item.shortDescription || ''],
     })),
     ...picc.filter((item) => item.status === 'active').map((item) => ({
       id: `picc:${item.id}`, group: 'equipment' as const, title: item.name,
       description: item.shortDescription || '', imageUrl: item.imageUrl, href: productUrl(item, 'picc'),
+      identifiers: [item.model],
       searchFields: [item.name, item.model, item.shortDescription || ''],
     })),
     ...news.filter((item) => item.status === 'published').map((item) => ({
@@ -71,14 +80,36 @@ function toResults(products: Product[], microscopes: Microscope[], forensic: For
       description: item.excerpt, imageUrl: item.imageUrl, href: newsHref(item),
       searchFields: [item.title, item.category, item.excerpt, item.content],
     })),
+    ...vitroAntibodySearchItems.map((item) => ({
+      id: `vitro-antibody:${item.fullName}`, group: 'chemicals' as const,
+      title: `Kháng thể ${item.fullName} – Vitro`,
+      description: `Có trong danh sách ${item.panel} của Vitro. Mã hàng, quy cách và khả năng cung cấp cần được xác nhận khi báo giá.`,
+      imageUrl: '/assetsFull/vitro-antibody-hero-original.webp', href: item.href, kindLabel: 'Kháng thể Vitro',
+      identifiers: [item.name, item.clone], brand: 'Vitro', antibodyName: item.fullName,
+      searchFields: [item.fullName],
+    })),
   ]
+}
+
+function searchRank(query: string, item: SearchResult): number {
+  const phrase = normalizeSiteSearch(query)
+  const compact = phrase.replace(/ /g, '')
+  const score = (value: string, weight: number) => {
+    const normalized = normalizeSiteSearch(value)
+    if (!normalized) return 0
+    const condensed = normalized.replace(/ /g, '')
+    if (normalized === phrase || condensed === compact) return weight + 100
+    if (normalized.includes(phrase) || condensed.includes(compact)) return weight + 60
+    return phrase.split(' ').every((term) => normalized.includes(term)) ? weight + 20 : 0
+  }
+  return Math.max(score(item.title, 400), ...((item.identifiers || []).map((value) => score(value, 350))), score(item.brand || '', 150), score(item.description, 20))
 }
 
 function ResultCard({ item }: { item: SearchResult }) {
   const content = <>
     <div className={styles.image}>{item.imageUrl ? <img src={item.imageUrl} alt="" loading="lazy" /> : <span aria-hidden="true">ECOLINK</span>}</div>
     <div className={styles.cardBody}>
-      <span className={styles.kind}>{tabs.find((tab) => tab.key === item.group)?.label}</span>
+      <span className={styles.kind}>{item.kindLabel || tabs.find((tab) => tab.key === item.group)?.label}</span>
       <h3>{item.title}</h3>
       {item.description && <p>{item.description}</p>}
       <span className={styles.view}>Xem chi tiết <FiArrowRight aria-hidden="true" /></span>
@@ -112,7 +143,7 @@ export function SearchPage() {
     return () => { alive = false }
   }, [])
 
-  const filtered = useMemo(() => query ? items.filter((item) => matchesSiteSearch(query, ...item.searchFields)) : [], [items, query])
+  const filtered = useMemo(() => query ? items.filter((item) => item.antibodyName ? matchesVitroAntibodySearch(query, item.antibodyName) : matchesSiteSearch(query, ...item.searchFields)).sort((a, b) => searchRank(query, b) - searchRank(query, a)) : [], [items, query])
   const counts = useMemo(() => Object.fromEntries(tabs.map((tab) => [tab.key, filtered.filter((item) => item.group === tab.key).length])) as Record<SearchGroup, number>, [filtered])
   const defaultTab = useMemo(() => tabs.find((tab) => counts[tab.key] > 0)?.key || 'equipment', [counts])
   const activeTab = tabs.some((tab) => tab.key === requestedTab) ? requestedTab as SearchGroup : defaultTab
@@ -141,11 +172,11 @@ export function SearchPage() {
         <button type="submit">Tìm kiếm</button>
       </form>
       {!query ? <section className={styles.suggestions} aria-label="Tìm kiếm phổ biến"><h2>Tìm kiếm phổ biến</h2><div>{popularSearches.map((term) => <button type="button" key={term} onClick={() => updateQuery(term)}>{term}</button>)}</div></section> : <>
-        <p className={styles.summary}>Kết quả cho <strong>“{query}”</strong>: {filtered.length} nội dung</p>
+        <p className={styles.summary}>Kết quả cho <strong>“{query}”</strong>: {loading ? 'đang tìm...' : `${filtered.length} nội dung`}</p>
         <div className={styles.tabs} role="tablist" aria-label="Loại kết quả">
           {tabs.map((tab) => <button type="button" key={tab.key} role="tab" aria-selected={activeTab === tab.key} className={activeTab === tab.key ? styles.activeTab : ''} onClick={() => setParams((previous) => { const next = new URLSearchParams(previous); if (tab.key === 'equipment') next.delete('tab'); else next.set('tab', tab.key); return next })}>{tab.label} <span>({counts[tab.key]})</span></button>)}
         </div>
-        {loading ? <p className={styles.state}>Đang tìm kiếm...</p> : error ? <p className={styles.state} role="alert">Không tải được dữ liệu. Vui lòng thử lại sau.</p> : shown.length ? <section className={styles.grid} aria-label={`Kết quả ${tabs.find((tab) => tab.key === activeTab)?.label}`}>{shown.map((item) => <ResultCard key={item.id} item={item} />)}</section> : <p className={styles.state}>Chưa có kết quả trong nhóm này. Hãy thử từ khóa khác hoặc chọn nhóm khác.</p>}
+        {loading ? <p className={styles.state}>Đang tìm kiếm...</p> : error && !shown.length ? <p className={styles.state} role="alert">Không tải được dữ liệu. Vui lòng thử lại sau.</p> : shown.length ? <section className={styles.grid} aria-label={`Kết quả ${tabs.find((tab) => tab.key === activeTab)?.label}`}>{shown.map((item) => <ResultCard key={item.id} item={item} />)}</section> : <p className={styles.state}>{filtered.length ? 'Chưa có kết quả trong nhóm này. Hãy chọn nhóm khác.' : 'Không tìm thấy nội dung phù hợp. Hãy thử tên hoặc mã model khác, hoặc liên hệ Ecolink để được tư vấn.'}</p>}
       </>}
     </main>
   </div>

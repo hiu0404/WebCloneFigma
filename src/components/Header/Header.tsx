@@ -18,7 +18,8 @@ import type { Brand } from '../../data/brands'
 import { productMainImageUrl } from '../../lib/productImages'
 import styles from './Header.module.css'
 import { useLanguage } from '../../i18n/language'
-import { matchesSiteSearch } from '../../lib/siteSearch'
+import { matchesSiteSearch, normalizeSiteSearch } from '../../lib/siteSearch'
+import { matchesVitroAntibodySearch, vitroAntibodySearchItems } from '../../lib/vitroAntibodySearch'
 
 type SearchForm = { query: string }
 
@@ -29,6 +30,7 @@ type SearchItem = {
   imageUrl?: string
   updatedAt: number
   target: string
+  antibodyName?: string
 }
 
 const productMenu = [
@@ -62,16 +64,20 @@ export function Header() {
 
   useEffect(() => {
     let alive = true
-    Promise.all([apiGetProducts(), apiGetMicroscopes(), apiGetForensicProducts(), apiGetPiccProducts()])
-      .then(([products, microscopes, forensicProducts, piccProducts]) => {
+    Promise.allSettled([apiGetProducts(), apiGetMicroscopes(), apiGetForensicProducts(), apiGetPiccProducts()])
+      .then(([productsResult, microscopesResult, forensicResult, piccResult]) => {
         if (!alive) return
+        const products = productsResult.status === 'fulfilled' ? productsResult.value : []
+        const microscopes = microscopesResult.status === 'fulfilled' ? microscopesResult.value : []
+        const forensicProducts = forensicResult.status === 'fulfilled' ? forensicResult.value : []
+        const piccProducts = piccResult.status === 'fulfilled' ? piccResult.value : []
         setAllProducts([
           ...products
             .filter((item) => (item.status ?? 'active') === 'active')
             .map((item) => ({
               id: `product:${item.id}`,
               title: item.title,
-              searchText: [item.title, item.brand, item.sku, item.categoryLabel].filter(Boolean).join(' ').toLowerCase(),
+              searchText: [item.title, item.brand, item.sku, item.model, item.categoryLabel, item.shortDescription].filter(Boolean).join(' '),
               imageUrl: productMainImageUrl(item),
               updatedAt: item.updatedAt,
               target: productUrl(item),
@@ -91,7 +97,7 @@ export function Header() {
             .map((item) => ({
               id: `forensic:${item.id}`,
               title: item.name,
-              searchText: item.name.toLowerCase(),
+              searchText: [item.name, item.model, item.shortDescription].filter(Boolean).join(' '),
               imageUrl: item.imageUrl,
               updatedAt: item.updatedAt,
               target: productUrl(item, 'forensic'),
@@ -101,15 +107,21 @@ export function Header() {
             .map((item) => ({
               id: `picc:${item.id}`,
               title: item.name,
-              searchText: item.name.toLowerCase(),
+              searchText: [item.name, item.model, item.shortDescription].filter(Boolean).join(' '),
               imageUrl: item.imageUrl,
               updatedAt: item.updatedAt,
               target: productUrl(item, 'picc'),
             })),
+          ...vitroAntibodySearchItems.map((item) => ({
+            id: `vitro-antibody:${item.fullName}`,
+            title: `Kháng thể ${item.fullName} – Vitro`,
+            searchText: item.fullName,
+            imageUrl: '/assetsFull/vitro-antibody-hero-original.webp',
+            antibodyName: item.fullName,
+            updatedAt: 0,
+            target: item.href,
+          })),
         ])
-      })
-      .catch(() => {
-        if (alive) setAllProducts([])
       })
     return () => {
       alive = false
@@ -127,9 +139,13 @@ export function Header() {
   const trimmed = query.trim()
   const matched = useMemo(() => {
     if (!trimmed) return []
+    const normalizedQuery = normalizeSiteSearch(trimmed).replace(/ /g, '')
     return allProducts
-      .filter((p) => matchesSiteSearch(trimmed, p.searchText))
-      .sort((a, b) => b.updatedAt - a.updatedAt)
+      .filter((p) => p.antibodyName ? matchesVitroAntibodySearch(trimmed, p.antibodyName) : matchesSiteSearch(trimmed, p.searchText))
+      .sort((a, b) => {
+        const rank = (item: SearchItem) => normalizeSiteSearch(item.title).replace(/ /g, '').includes(normalizedQuery) ? 1 : 0
+        return rank(b) - rank(a) || b.updatedAt - a.updatedAt
+      })
       .slice(0, 6)
   }, [allProducts, trimmed])
 
