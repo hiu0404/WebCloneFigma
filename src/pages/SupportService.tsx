@@ -103,10 +103,11 @@ export default function SupportService() {
             <span className={styles.eyebrow}>GIẢI PHÁP TOÀN DIỆN</span>
             <h2 id="intro-title">TẠI SAO CHỌN ECOLINK?</h2>
             <ul>
-              <li><strong>Sản phẩm chính hãng:</strong> Tư vấn thiết bị từ các thương hiệu Ecolink đang phân phối và xác nhận hồ sơ sản phẩm khi báo giá.</li>
-              <li><strong>Đội ngũ kỹ thuật:</strong> Hỗ trợ lựa chọn cấu hình, lắp đặt, hướng dẫn vận hành và tiếp nhận yêu cầu trong quá trình sử dụng.</li>
-              <li><strong>Dịch vụ theo nhu cầu:</strong> Trao đổi phương án hỗ trợ phù hợp với model, hiện trạng thiết bị và điều kiện của từng cơ sở.</li>
+              <li><strong>Sản phẩm chính hãng 100%:</strong> Cam kết cung cấp thiết bị từ các thương hiệu toàn cầu, đầy đủ chứng nhận xuất xứ (CO) và chất lượng (CQ).</li>
+              <li><strong>Đội ngũ chuyên gia kỹ thuật:</strong> Đội ngũ kỹ sư, chuyên viên được đào tạo chính hãng từ nhà sản xuất, am hiểu sâu sắc quy trình vận hành và sẵn sàng hỗ trợ kỹ thuật 24/7.</li>
+              <li><strong>Dịch vụ trọn gói:</strong> Tư vấn giải pháp tối ưu theo ngân sách, cung ứng thiết bị, lắp đặt, hiệu chuẩn và chuyển giao công nghệ bài bản.</li>
             </ul>
+            <p className={styles.commitment}>ECOLINK cam kết không ngừng đổi mới và đồng hành bền vững cùng sự phát triển khoa học, công nghệ và sức khỏe cộng đồng tại Việt Nam.</p>
             <Link className={styles.primaryLink} to="/lien-he#contact-form">Liên hệ tư vấn <FiArrowRight aria-hidden="true" /></Link>
           </div>
           <img className={styles.introImage} src="/assetsFull/GPB.jpg" alt="Nhân sự trao đổi giải pháp thiết bị y tế" loading="lazy" />
