@@ -105,6 +105,12 @@ function searchRank(query: string, item: SearchResult): number {
   return Math.max(score(item.title, 400), ...((item.identifiers || []).map((value) => score(value, 350))), score(item.brand || '', 150), score(item.description, 20))
 }
 
+function isSpecificModelQuery(query: string): boolean {
+  const parts = normalizeSiteSearch(query).split(' ')
+  const compact = parts.join('')
+  return parts.length <= 2 && compact.length >= 4 && /[a-z]/.test(compact) && /\d/.test(compact)
+}
+
 function ResultCard({ item }: { item: SearchResult }) {
   const content = <>
     <div className={styles.image}>{item.imageUrl ? <img src={item.imageUrl} alt="" loading="lazy" /> : <span aria-hidden="true">ECOLINK</span>}</div>
@@ -143,7 +149,11 @@ export function SearchPage() {
     return () => { alive = false }
   }, [])
 
-  const filtered = useMemo(() => query ? items.filter((item) => item.antibodyName ? matchesVitroAntibodySearch(query, item.antibodyName) : matchesSiteSearch(query, ...item.searchFields)).sort((a, b) => searchRank(query, b) - searchRank(query, a)) : [], [items, query])
+  const filtered = useMemo(() => query ? items.filter((item) => {
+    if (item.antibodyName) return matchesVitroAntibodySearch(query, item.antibodyName)
+    if (item.group === 'equipment' && isSpecificModelQuery(query)) return matchesSiteSearch(query, item.title, ...(item.identifiers || []))
+    return matchesSiteSearch(query, ...item.searchFields)
+  }).sort((a, b) => searchRank(query, b) - searchRank(query, a)) : [], [items, query])
   const counts = useMemo(() => Object.fromEntries(tabs.map((tab) => [tab.key, filtered.filter((item) => item.group === tab.key).length])) as Record<SearchGroup, number>, [filtered])
   const defaultTab = useMemo(() => tabs.find((tab) => counts[tab.key] > 0)?.key || 'equipment', [counts])
   const activeTab = tabs.some((tab) => tab.key === requestedTab) ? requestedTab as SearchGroup : defaultTab
