@@ -4,6 +4,7 @@ export type ContactInput = {
   name: string
   phone: string
   email?: string
+  company?: string
   subject: string
   message: string
   website?: string

@@ -25,6 +25,8 @@ test('validates required contact fields and phone number', () => {
   assert.ok(validateContactMessage({ ...validMessage, subject: 'a'.repeat(161) }).error)
   assert.equal(validateContactMessage({ ...validMessage, email: 'khach@example.com' }).value.email, 'khach@example.com')
   assert.ok(validateContactMessage({ ...validMessage, email: 'khong-hop-le' }).error)
+  assert.equal(validateContactMessage({ ...validMessage, company: 'Bệnh viện A' }).value.company, 'Bệnh viện A')
+  assert.ok(validateContactMessage({ ...validMessage, company: 'a'.repeat(161) }).error)
 })
 
 test('stores new requests and marks them read without changing other records', () => {

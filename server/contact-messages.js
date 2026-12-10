@@ -6,6 +6,7 @@ const MAX_PHONE = 24
 const MAX_SUBJECT = 160
 const MAX_MESSAGE = 5000
 const MAX_EMAIL = 254
+const MAX_COMPANY = 160
 
 export function validateContactMessage(body) {
   if (!body || typeof body !== 'object' || Array.isArray(body)) {
@@ -22,6 +23,7 @@ export function validateContactMessage(body) {
   const subject = body.subject.trim()
   const message = body.message.trim()
   const email = typeof body.email === 'string' ? body.email.trim() : ''
+  const company = typeof body.company === 'string' ? body.company.trim() : ''
 
   if (name.length < 2 || name.length > MAX_NAME) return { error: 'Họ và tên phải từ 2 đến 120 ký tự.' }
   if (subject.length < 2 || subject.length > MAX_SUBJECT) return { error: 'Tiêu đề phải từ 2 đến 160 ký tự.' }
@@ -32,8 +34,11 @@ export function validateContactMessage(body) {
   if (body.email !== undefined && (typeof body.email !== 'string' || email.length > MAX_EMAIL || (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)))) {
     return { error: 'Email không hợp lệ.' }
   }
+  if (body.company !== undefined && (typeof body.company !== 'string' || company.length > MAX_COMPANY)) {
+    return { error: 'Đơn vị công tác không hợp lệ.' }
+  }
 
-  return { value: { name, phone, subject, message, ...(email ? { email } : {}) } }
+  return { value: { name, phone, subject, message, ...(email ? { email } : {}), ...(company ? { company } : {}) } }
 }
 
 export function createContactMessageStore(filePath) {

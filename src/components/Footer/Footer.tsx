@@ -3,6 +3,7 @@ import { NavLink } from 'react-router-dom'
 import { FaEnvelope, FaMapMarkerAlt, FaPhoneAlt } from 'react-icons/fa'
 import { FiBox, FiChevronRight, FiHeadphones, FiShield } from 'react-icons/fi'
 import { openAnalyticsPreferences } from '../../lib/analyticsConsent'
+import { companyContact } from '../../data/companyContact'
 import styles from './Footer.module.css'
 
 type FooterProps = {
@@ -74,9 +75,9 @@ export function Footer({ top }: FooterProps) {
             </NavLink>
             <p>CUNG CẤP GIẢI PHÁP CÔNG NGHỆ TIÊN TIẾN CHO KHOA HỌC, Y TẾ VÀ AN NINH</p>
             <div className={styles.brandContacts}>
-              <div className={styles.taxCode}>Mã số thuế: 0109989039</div>
-              <a href="mailto:info.ecolinkvn@gmail.com"><FaEnvelope aria-hidden="true" />info.ecolinkvn@gmail.com</a>
-              <a href="tel:+84812119668"><FaPhoneAlt aria-hidden="true" /> +84 812 119 668</a>
+              <div className={styles.taxCode}>Mã số thuế: {companyContact.taxCode}</div>
+              <a href={'mailto:' + companyContact.email}><FaEnvelope aria-hidden="true" />{companyContact.email}</a>
+              <a href={companyContact.phoneHref}><FaPhoneAlt aria-hidden="true" /> {companyContact.phoneDisplay}</a>
             </div>
           </div>
 
@@ -92,13 +93,13 @@ export function Footer({ top }: FooterProps) {
 
           <div className={styles.office}>
             <h3>Hà Nội</h3>
-            <p><FaMapMarkerAlt aria-hidden="true" /><span>Trụ sở chính: Số 67, Ngõ 281, Phố Đội Cấn, P. Ngọc Hà, TP. Hà Nội.</span></p>
-            <p><FaMapMarkerAlt aria-hidden="true" /><span>Văn phòng: LK9-59, Khu liền kề Tổng cục V, P. Thanh Liệt, TP. Hà Nội.</span></p>
+            <p><FaMapMarkerAlt aria-hidden="true" /><span>Trụ sở chính: {companyContact.hanoiHeadquarters}.</span></p>
+            <p><FaMapMarkerAlt aria-hidden="true" /><span>Văn phòng: {companyContact.hanoiOffice}.</span></p>
           </div>
 
           <div className={styles.office}>
             <h3>Hồ Chí Minh</h3>
-            <p><FaMapMarkerAlt aria-hidden="true" /><span>Văn phòng TP. HCM: Số 48, đường S7, P. Tây Thạnh, TP. Hồ Chí Minh.</span></p>
+            <p><FaMapMarkerAlt aria-hidden="true" /><span>Văn phòng TP. HCM: {companyContact.hoChiMinhOffice}.</span></p>
           </div>
         </section>
 
