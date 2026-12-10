@@ -8,6 +8,7 @@ import multer from 'multer'
 import { createContactMessageStore, validateContactMessage } from './contact-messages.js'
 import { createNewsStore, NewsError } from './news.js'
 import { legacyPublicRedirect } from './public-route-redirects.js'
+import { renderNewsInitialHtml, resolvePublicCategorySeo } from './public-seo.js'
 import { createTranslationService } from './translation.js'
 import { buildProductSeoDescription, buildProductSeoSchema, buildProductSeoTitle } from '../src/lib/productSeoSchema.js'
 import {
@@ -1376,6 +1377,7 @@ const publicCategoryBases = {
   equipment: '/giai-phau-benh', consumables: '/vat-tu-tieu-hao', chemicals: '/hoa-chat',
   antibodies: '/khang-the', 'forensic-science': '/giam-dinh-hinh-su', 'intensive-care': '/hoi-suc-tich-cuc',
 }
+const publicCategorySubpagePattern = /^\/(?:giai-phau-benh|vat-tu-tieu-hao|hoa-chat|khang-the|giam-dinh-hinh-su|hoi-suc-tich-cuc|kinh-hien-vi)\//
 
 const vitroPanelNames = {
   'benh-ly-than-kinh': 'Bệnh lý thần kinh',
@@ -1412,7 +1414,6 @@ app.get('/sitemap.xml', (_req, res) => {
       const base = publicCategoryBases[category.slug]
       const pathName = base ? `${base}/${encodeURIComponent(child.slug)}` : null
       if (pathName) add(pathName)
-      if (base) for (const nested of (child.children ?? []).filter((item) => item.status === 'active')) add(`${base}/${encodeURIComponent(nested.slug)}`)
     }
   }
   const microscopeCategories = readMicroscopeCategories()
@@ -1435,6 +1436,10 @@ app.use((req, res, next) => {
   if (req.method !== 'GET' && req.method !== 'HEAD') return next()
   const target = legacyPublicRedirect(req.path)
   if (target) return res.redirect(301, target)
+  if (publicCategorySubpagePattern.test(req.path)) {
+    const category = resolvePublicCategorySeo(req.path, readCategories(), readMicroscopeCategories())
+    if (category?.redirect) return res.redirect(301, category.redirect)
+  }
   return next()
 })
 
@@ -2143,6 +2148,8 @@ if (isProd && fs.existsSync(path.join(distDir, 'index.html'))) {
     const product = match ? findSeoProductBySlug(decodeURIComponent(match[1])) : null
     const newsMatch = req.path.match(/^\/tin-tuc\/([^/]+)$/)
     const article = newsMatch ? newsStore.findPublished(decodeURIComponent(newsMatch[1])) : null
+    const categorySeo = publicCategorySubpagePattern.test(req.path)
+      ? resolvePublicCategorySeo(req.path, readCategories(), readMicroscopeCategories()) : null
     if (!product && match) return res.status(404).sendFile(path.join(distDir, 'index.html'))
     if (!article && newsMatch) return res.status(404).sendFile(path.join(distDir, 'index.html'))
     let html = fs.readFileSync(path.join(distDir, 'index.html'), 'utf-8')
@@ -2168,6 +2175,13 @@ if (isProd && fs.existsSync(path.join(distDir, 'index.html'))) {
         ...(article.sourceUrl ? { citation: article.sourceUrl } : {}),
       }
       const head = `<meta name="description" content="${escapeHtml(article.excerpt)}"><link rel="canonical" href="${escapeHtml(canonical)}"><meta property="og:type" content="article"><meta property="og:title" content="${escapeHtml(title)}"><meta property="og:description" content="${escapeHtml(article.excerpt)}"><meta property="og:url" content="${escapeHtml(canonical)}">${image ? `<meta property="og:image" content="${escapeHtml(image)}">` : ''}<script type="application/ld+json">${JSON.stringify(schema).replace(/</g, '\\u003c')}</script>`
+      html = html.replace('<title>Ecolink</title>', `<title>${escapeHtml(title)}</title>`)
+      html = html.replace('</head>', `${head}</head>`)
+      html = html.replace('<div id="root"></div>', `<div id="root">${renderNewsInitialHtml(article)}</div>`)
+    } else if (categorySeo && !categorySeo.redirect) {
+      const { title, description } = categorySeo
+      const canonical = `${SITE_URL}${req.path}`
+      const head = `<meta name="description" content="${escapeHtml(description)}"><link rel="canonical" href="${escapeHtml(canonical)}"><meta property="og:title" content="${escapeHtml(title)}"><meta property="og:description" content="${escapeHtml(description)}"><meta property="og:url" content="${escapeHtml(canonical)}">`
       html = html.replace('<title>Ecolink</title>', `<title>${escapeHtml(title)}</title>`)
       html = html.replace('</head>', `${head}</head>`)
     } else if (staticSeo[req.path]) {

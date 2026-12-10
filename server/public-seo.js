@@ -1,0 +1,65 @@
+const categoryBases = {
+  '/giai-phau-benh': 'equipment',
+  '/vat-tu-tieu-hao': 'consumables',
+  '/hoa-chat': 'chemicals',
+  '/khang-the': 'antibodies',
+  '/giam-dinh-hinh-su': 'forensic-science',
+  '/hoi-suc-tich-cuc': 'intensive-care',
+}
+
+export function escapeSeoHtml(value) {
+  return String(value ?? '').replace(/[&<>"']/g, (char) => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;',
+  })[char])
+}
+
+function categoryDescription(category) {
+  return (String(category.description || '').replace(/\s+/g, ' ').trim()
+    || `Danh mục ${category.label} tại Ecolink. Xem các sản phẩm đang được giới thiệu.`).slice(0, 160)
+}
+
+export function resolvePublicCategorySeo(pathname, categories, microscopeCategories) {
+  const parts = pathname.split('/').filter(Boolean)
+  if (parts.length < 2 || parts.length > 3) return null
+  const base = `/${parts[0]}`
+
+  if (base === '/kinh-hien-vi') {
+    const active = microscopeCategories.filter((item) => item.status === 'active')
+    const parent = active.find((item) => item.slug === parts[1] && !item.parentSlug)
+    if (parts.length === 3) {
+      const child = active.find((item) => item.slug === parts[2] && item.parentSlug === parts[1])
+      if (child && parent) return { title: `${child.label} | Ecolink`, description: categoryDescription(child) }
+      return { redirect: parent ? `${base}/${parent.slug}` : base }
+    }
+    if (parent) return { title: `${parent.label} | Ecolink`, description: categoryDescription(parent) }
+    return { redirect: base }
+  }
+
+  const parentSlug = categoryBases[base]
+  if (!parentSlug || parts.length !== 2) return null
+  // This route has its own product-specific content and metadata.
+  if (pathname === '/khang-the/khang-the-vitro') return null
+  const parent = categories.find((item) => item.slug === parentSlug && item.status === 'active')
+  const child = parent?.children?.find((item) => item.slug === parts[1] && item.status === 'active')
+  if (!child) return { redirect: base }
+  return { title: `${child.label} | Ecolink`, description: categoryDescription(child) }
+}
+
+function newsContentHtml(content) {
+  const blocks = String(content || '').split(/\n\s*\n/).map((block) => block.trim()).filter(Boolean)
+  return blocks.map((block) => {
+    if (/^!\[[^\]]*\]\([^)]+\)$/.test(block)) return ''
+    if (block.startsWith('## ')) return `<h2>${escapeSeoHtml(block.slice(3))}</h2>`
+    const lines = block.split('\n')
+    if (lines.every((line) => line.startsWith('- '))) {
+      return `<ul>${lines.map((line) => `<li>${escapeSeoHtml(line.slice(2))}</li>`).join('')}</ul>`
+    }
+    return `<p>${escapeSeoHtml(block)}</p>`
+  }).join('')
+}
+
+// Initial HTML contains the same public article text that React displays after loading.
+// React replaces this markup when the client application starts.
+export function renderNewsInitialHtml(article) {
+  return `<main class="seo-initial-article" style="max-width:960px;margin:32px auto;padding:0 24px;line-height:1.7"><nav><a href="/">Trang chủ</a> › <a href="/tin-tuc">Tin tức</a></nav><article><h1>${escapeSeoHtml(article.title)}</h1><p>${escapeSeoHtml(article.excerpt)}</p>${newsContentHtml(article.content)}</article></main>`
+}
