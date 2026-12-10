@@ -22,7 +22,7 @@ export function AdminNewsPage() {
   const [message, setMessage] = useState('')
   const [search, setSearch] = useState('')
   const [filter, setFilter] = useState<'all' | 'draft' | 'published'>('all')
-  const { register, handleSubmit, reset, setValue, watch, formState: { errors } } = useForm<NewsInput>({ defaultValues: blank() })
+  const { register, handleSubmit, reset, setValue, getValues, watch, formState: { errors } } = useForm<NewsInput>({ defaultValues: blank() })
   const imageUrl = watch('imageUrl')
   const title = watch('title')
 
@@ -85,6 +85,26 @@ export function AdminNewsPage() {
     }
   }
 
+  async function uploadArticlePhotos(files: FileList) {
+    setBusy(true)
+    setMessage('')
+    let content = getValues('content').trimEnd()
+    let uploaded = 0
+    try {
+      for (const file of Array.from(files)) {
+        const url = await apiUploadNewsImage(file)
+        content += `${content ? '\n\n' : ''}![Hình ảnh thực tế lắp đặt thiết bị](${url})`
+        setValue('content', content, { shouldDirty: true })
+        uploaded += 1
+      }
+      setMessage(`Đã thêm ${uploaded} ảnh vào nội dung bài viết. Có thể sửa chú thích trong dấu [ ].`)
+    } catch (error) {
+      setMessage(`${uploaded} ảnh đã thêm. ${error instanceof Error ? error.message : 'Không tải được ảnh tiếp theo'}`)
+    } finally {
+      setBusy(false)
+    }
+  }
+
   async function remove(article: NewsArticle) {
     if (!window.confirm(`Xóa bài viết “${article.title}”?`)) return
     setBusy(true)
@@ -141,6 +161,16 @@ export function AdminNewsPage() {
             <label className={`${styles.field} ${styles.full}`}>
               <span className={styles.label}>Nội dung bài viết</span>
               <textarea className={`${styles.textarea} ${newsStyles.contentInput}`} placeholder="Nhập nội dung bài viết…" {...register('content')} />
+              <span className={styles.muted}>Dùng “## ” cho tiêu đề, “- ” cho danh sách. Ảnh trong bài có dạng ![Chú thích ảnh](/uploads/anh.png).</span>
+            </label>
+            <label className={`${styles.field} ${styles.full}`}>
+              <span className={styles.label}>Ảnh trong bài viết</span>
+              <input className={styles.input} type="file" accept="image/*" multiple disabled={busy} onChange={(event) => {
+                const files = event.target.files
+                if (files?.length) void uploadArticlePhotos(files)
+                event.target.value = ''
+              }} />
+              <span className={styles.muted}><FiUpload /> Chọn nhiều ảnh; các ảnh sẽ được thêm vào cuối nội dung. Sửa chú thích ngay trong ô nội dung nếu cần.</span>
             </label>
             <label className={styles.field}>
               <span className={styles.label}>Ảnh đại diện</span>
