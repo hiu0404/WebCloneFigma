@@ -53,7 +53,7 @@ export function ContactPage() {
         subject: String(values.get('subject') ?? '').trim(),
         message: String(values.get('message') ?? '').trim(),
         website: String(values.get('website') ?? ''),
-      })
+      }, 'contact')
       form.reset()
       setFeedback({ type: 'success', text: 'Yêu cầu đã được gửi. Ecolink sẽ liên hệ lại qua thông tin anh/chị cung cấp.' })
     } catch (error) {

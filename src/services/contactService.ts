@@ -1,4 +1,5 @@
 import { apiUrl } from '../lib/apiClient'
+import { trackLeadSubmission, type LeadFormType } from '../lib/analyticsTracking'
 
 export type ContactInput = {
   name: string
@@ -26,13 +27,14 @@ async function apiError(response: Response, fallback: string): Promise<Error> {
   return new Error(fallback)
 }
 
-export async function sendContactMessage(input: ContactInput): Promise<void> {
+export async function sendContactMessage(input: ContactInput, formType: LeadFormType): Promise<void> {
   const response = await fetch(apiUrl('/api/contact-messages'), {
     method: 'POST',
     headers: { 'content-type': 'application/json' },
     body: JSON.stringify(input),
   })
   if (!response.ok) throw await apiError(response, 'Không thể gửi yêu cầu. Vui lòng thử lại.')
+  if (!input.website) trackLeadSubmission(formType)
 }
 
 export async function getUnreadContactCount(): Promise<number> {

@@ -61,7 +61,7 @@ export function ProductFaqSection({ product }: Props) {
         subject: `Câu hỏi sản phẩm: ${product.title}`.slice(0, 160),
         message: `Sản phẩm: ${product.title}\nLiên kết: ${itemLink}\n\nCâu hỏi:\n${question}`,
         website: String(fields.get('website') || ''),
-      })
+      }, 'product_question')
       form.reset()
       setFormOpen(false)
       setFeedback({ kind: 'success', message: 'Câu hỏi đã được gửi. Ecolink sẽ liên hệ để trả lời bạn.' })

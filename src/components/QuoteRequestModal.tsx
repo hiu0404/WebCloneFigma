@@ -58,7 +58,7 @@ export function QuoteRequestModal({ product, catalogueItem, onClose }: Props) {
         subject: `Yêu cầu báo giá: ${itemName}`.slice(0, 160),
         message: `${itemDetails}\nEmail: ${String(values.get('email') || '').trim()}\n\nNội dung yêu cầu:\n${customerMessage}`,
         website: String(values.get('website') || ''),
-      })
+      }, 'quote')
       form.reset()
       setFeedback({ kind: 'success', text: 'Yêu cầu báo giá đã được gửi. Ecolink sẽ liên hệ lại với bạn.' })
     } catch (error) {
