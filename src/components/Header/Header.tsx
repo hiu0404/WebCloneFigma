@@ -22,6 +22,7 @@ import { useLanguage } from '../../i18n/language'
 import { matchesSiteSearch, normalizeSiteSearch } from '../../lib/siteSearch'
 import { matchesVitroAntibodySearch, vitroAntibodySearchItems } from '../../lib/vitroAntibodySearch'
 import { addSearchHistory, clearSearchHistory, removeSearchHistory, useSearchHistory } from '../../lib/searchHistory'
+import { selectSearchRecommendations } from '../../lib/searchRecommendations'
 
 type SearchForm = { query: string }
 
@@ -29,6 +30,7 @@ type SearchItem = {
   id: string
   title: string
   searchText: string
+  subtitle?: string
   imageUrl?: string
   updatedAt: number
   target: string
@@ -104,6 +106,7 @@ export function Header() {
               id: `product:${item.id}`,
               title: item.title,
               searchText: [item.title, item.brand, item.sku, item.model, item.categoryLabel, item.shortDescription].filter(Boolean).join(' '),
+              subtitle: [item.model || item.sku, item.brand].filter(Boolean).join(' · '),
               imageUrl: productMainImageUrl(item),
               updatedAt: item.updatedAt,
               target: productUrl(item),
@@ -114,6 +117,7 @@ export function Header() {
               id: `microscope:${item.id}`,
               title: item.name,
               searchText: [item.name, item.model, item.brand].filter(Boolean).join(' ').toLowerCase(),
+              subtitle: [item.model, item.brand].filter(Boolean).join(' · '),
               imageUrl: item.imageUrl,
               updatedAt: item.updatedAt,
               target: productUrl(item, 'microscope'),
@@ -124,6 +128,7 @@ export function Header() {
               id: `forensic:${item.id}`,
               title: item.name,
               searchText: [item.name, item.model, item.shortDescription].filter(Boolean).join(' '),
+              subtitle: item.model,
               imageUrl: item.imageUrl,
               updatedAt: item.updatedAt,
               target: productUrl(item, 'forensic'),
@@ -134,6 +139,7 @@ export function Header() {
               id: `picc:${item.id}`,
               title: item.name,
               searchText: [item.name, item.model, item.shortDescription].filter(Boolean).join(' '),
+              subtitle: item.model,
               imageUrl: item.imageUrl,
               updatedAt: item.updatedAt,
               target: productUrl(item, 'picc'),
@@ -175,6 +181,11 @@ export function Header() {
       })
       .slice(0, 6)
   }, [allProducts, trimmed])
+  const recommended = useMemo(() => selectSearchRecommendations(
+    allProducts.filter((item) => !item.antibodyName),
+    searchHistory,
+    (item) => [item.title, item.searchText],
+  ), [allProducts, searchHistory])
 
   const goDetail = (target: string) => {
     if (trimmed) addSearchHistory(trimmed)
@@ -235,16 +246,23 @@ export function Header() {
             <div id="header-search-results" className={styles.searchResultBox}>
               {!trimmed ? <>
                 {searchHistory.length > 0 && <section className={styles.searchHistory} aria-label="Lịch sử tìm kiếm">
-                  <div className={styles.historyHeading}><strong>Lịch sử tìm kiếm</strong><button type="button" onClick={clearSearchHistory}>Xóa tất cả</button></div>
+                  <div className={styles.historyHeading}><strong>Lịch sử tìm kiếm</strong><button type="button" onClick={clearSearchHistory}>Xóa lịch sử</button></div>
                   <ul>{searchHistory.map((term) => <li key={term}>
                     <button className={styles.historyTerm} type="button" onClick={() => goSearch(term)}><FiClock aria-hidden="true" /><span>{term}</span></button>
                     <button className={styles.historyRemove} type="button" aria-label={`Xóa ${term} khỏi lịch sử`} onClick={() => removeSearchHistory(term)}><FiX aria-hidden="true" /></button>
                   </li>)}</ul>
                 </section>}
                 <div className={styles.popularSearches}>
-                  <strong>Tìm kiếm phổ biến</strong>
+                  <strong>Từ khóa đề xuất</strong>
                   {popularSearches.map((term) => <button key={term} type="button" onClick={() => goSearch(term)}>{term}</button>)}
                 </div>
+                {recommended.length > 0 && <section className={styles.recommendations} aria-label="Gợi ý sản phẩm">
+                  <strong>Gợi ý dành cho bạn</strong>
+                  {recommended.map((item) => <button className={styles.recommendationItem} key={item.id} type="button" onClick={() => goDetail(item.target)}>
+                    <img src={item.imageUrl} alt="" loading="lazy" />
+                    <span><b>{item.title}</b>{item.subtitle && <small>{item.subtitle}</small>}</span>
+                  </button>)}
+                </section>}
               </> : searchLoading ? (
                 <div className={styles.searchEmpty} role="status">Đang tải sản phẩm...</div>
               ) : matched.length ? (

@@ -7,6 +7,7 @@ import { productUrl } from '../lib/seo'
 import { matchesSiteSearch, normalizeSiteSearch } from '../lib/siteSearch'
 import { matchesVitroAntibodySearch, vitroAntibodySearchItems } from '../lib/vitroAntibodySearch'
 import { addSearchHistory, clearSearchHistory, removeSearchHistory, useSearchHistory } from '../lib/searchHistory'
+import { selectSearchRecommendations } from '../lib/searchRecommendations'
 import { apiGetProducts } from '../services/productService'
 import { apiGetMicroscopes } from '../services/microscopeService'
 import { apiGetForensicProducts } from '../services/forensicProductService'
@@ -157,6 +158,11 @@ export function SearchPage() {
     if (item.group === 'equipment' && isSpecificModelQuery(query)) return matchesSiteSearch(query, item.title, ...(item.identifiers || []))
     return matchesSiteSearch(query, ...item.searchFields)
   }).sort((a, b) => searchRank(query, b) - searchRank(query, a)) : [], [items, query])
+  const recommended = useMemo(() => selectSearchRecommendations(
+    items.filter((item) => item.group !== 'news' && !item.antibodyName),
+    searchHistory,
+    (item) => [item.title, ...(item.identifiers || []), item.brand || ''],
+  ), [items, searchHistory])
   const counts = useMemo(() => Object.fromEntries(tabs.map((tab) => [tab.key, filtered.filter((item) => item.group === tab.key).length])) as Record<SearchGroup, number>, [filtered])
   const defaultTab = useMemo(() => tabs.find((tab) => counts[tab.key] > 0)?.key || 'equipment', [counts])
   const activeTab = tabs.some((tab) => tab.key === requestedTab) ? requestedTab as SearchGroup : defaultTab
@@ -194,16 +200,24 @@ export function SearchPage() {
         {input && <button className={styles.clearButton} type="button" aria-label="Xóa nội dung tìm kiếm" onClick={clearQuery}><FiX aria-hidden="true" /></button>}
         <button className={styles.submitButton} type="submit">Tìm kiếm</button>
       </form>
-      {!query ? <>
+      {!query ? <div className={styles.discovery}>
         {searchHistory.length > 0 && <section className={styles.history} aria-label="Lịch sử tìm kiếm">
-          <div className={styles.historyHeading}><h2>Lịch sử tìm kiếm</h2><button type="button" onClick={clearSearchHistory}>Xóa tất cả</button></div>
+          <div className={styles.historyHeading}><h2>Lịch sử tìm kiếm</h2><button type="button" onClick={clearSearchHistory}>Xóa lịch sử</button></div>
           <ul>{searchHistory.map((term) => <li key={term}>
             <button className={styles.historyTerm} type="button" onClick={() => updateQuery(term)}><FiClock aria-hidden="true" /><span>{term}</span></button>
             <button className={styles.historyRemove} type="button" aria-label={`Xóa ${term} khỏi lịch sử`} onClick={() => removeSearchHistory(term)}><FiX aria-hidden="true" /></button>
           </li>)}</ul>
         </section>}
-        <section className={styles.suggestions} aria-label="Tìm kiếm phổ biến"><h2>Tìm kiếm phổ biến</h2><div>{popularSearches.map((term) => <button type="button" key={term} onClick={() => updateQuery(term)}>{term}</button>)}</div></section>
-      </> : <>
+        <section className={styles.suggestions} aria-label="Từ khóa đề xuất"><h2>Từ khóa đề xuất</h2><div>{popularSearches.map((term) => <button type="button" key={term} onClick={() => updateQuery(term)}>{term}</button>)}</div></section>
+        <section className={styles.recommendations} aria-label="Gợi ý sản phẩm">
+          <h2>Gợi ý dành cho bạn</h2>
+          {loading ? <p className={styles.state}>Đang tải sản phẩm gợi ý...</p> : recommended.length ? <div className={styles.recommendationList}>{recommended.map((item) => <Link key={item.id} to={item.href} className={styles.recommendationCard}>
+            <span className={styles.recommendationImage}><img src={item.imageUrl} alt="" loading="lazy" /></span>
+            <span className={styles.recommendationText}><strong>{item.title}</strong><span>{[item.identifiers?.find(Boolean), item.brand].filter(Boolean).join(' · ') || tabs.find((tab) => tab.key === item.group)?.label}</span></span>
+            <FiArrowRight className={styles.recommendationArrow} aria-hidden="true" />
+          </Link>)}</div> : <p className={styles.state}>Chưa có sản phẩm gợi ý lúc này.</p>}
+        </section>
+      </div> : <>
         <p className={styles.summary}>Kết quả cho <strong>“{query}”</strong>: {loading ? 'đang tìm...' : `${filtered.length} nội dung`}</p>
         <div className={styles.tabs} role="tablist" aria-label="Loại kết quả">
           {tabs.map((tab) => <button type="button" key={tab.key} role="tab" aria-selected={activeTab === tab.key} className={activeTab === tab.key ? styles.activeTab : ''} onClick={() => setParams((previous) => { const next = new URLSearchParams(previous); if (tab.key === 'equipment') next.delete('tab'); else next.set('tab', tab.key); return next })}>{tab.label} <span>({counts[tab.key]})</span></button>)}
