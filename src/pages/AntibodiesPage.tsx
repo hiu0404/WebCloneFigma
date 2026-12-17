@@ -12,7 +12,7 @@ import { CategorySeo } from '../components/CategorySeo'
 import { Breadcrumb } from '../components/Breadcrumb'
 import { ProductCategorySidebar } from '../components/ProductCategorySidebar'
 import { VitroAntibodyShowcase } from '../components/VitroAntibodyShowcase'
-import { VITRO_ANTIBODY_DESCRIPTION, VITRO_ANTIBODY_PANELS, vitroPanelUrl } from '../data/vitroAntibodyPanels'
+import { VITRO_ANTIBODY_DESCRIPTION, VITRO_ANTIBODY_PANELS } from '../data/vitroAntibodyPanels'
 import { normalizeSiteSearch } from '../lib/siteSearch'
 import {
   getChildCategoryLabel,
@@ -84,7 +84,9 @@ export function AntibodiesPage() {
     const panel = VITRO_ANTIBODY_PANELS.find((item) =>
       name.includes(normalizeSiteSearch(item.title)) || name.includes(normalizeSiteSearch(item.original)),
     )
-    return panel ? vitroPanelUrl(panel.slug) : productUrl(product)
+    return panel || name.includes('vitro') || normalizeSiteSearch(product.brand || '').includes('vitro')
+      ? '/khang-the/khang-the-vitro'
+      : productUrl(product)
   }
 
   const selectedTitle =
@@ -151,14 +153,6 @@ export function AntibodiesPage() {
                 ))}
               </nav>
             )}
-            {selectedGroup === 'all' && <section className={styles.antibodyPanels} aria-labelledby="antibody-panels-title">
-              <h2 id="antibody-panels-title">Kháng thể Vitro theo nhóm bệnh lý</h2>
-              <div className={styles.antibodyPanelGrid}>
-                {VITRO_ANTIBODY_PANELS.map((panel) => <Link key={panel.slug} to={vitroPanelUrl(panel.slug)} className={styles.antibodyPanelLink}>
-                  <strong>{panel.title}</strong><span>Xem danh sách kháng thể <b aria-hidden="true">→</b></span>
-                </Link>)}
-              </div>
-            </section>}
             {isVitroCategory && <div className={styles.vitroShowcase}><VitroAntibodyShowcase /></div>}
             <div className={styles.groupHeader}>
               <h2>{isVitroCategory ? 'Sản phẩm Vitro hiện có tại Ecolink' : selectedTitle}</h2>
