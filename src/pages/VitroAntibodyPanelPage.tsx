@@ -79,7 +79,7 @@ export function VitroAntibodyPanelPage() {
                   {filteredAntibodies.map((antibody) => (
                     <article className={styles.card} key={antibody.fullName}>
                       <div>
-                        <span className={styles.cardLabel}>KHÁNG THỂ VITRO</span>
+                        <span className={styles.cardLabel}>KHÁNG THỂ</span>
                         <h3>{antibody.name}</h3>
                         {(antibody.clone || antibody.type) && <dl className={styles.cardMeta}>
                           <div><dt>{antibody.clone ? 'Clone' : 'Loại'}</dt><dd>{antibody.clone || antibody.type}</dd></div>
