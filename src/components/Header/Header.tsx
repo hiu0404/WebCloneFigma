@@ -31,6 +31,7 @@ type SearchItem = {
   title: string
   searchText: string
   subtitle?: string
+  identifiers?: string[]
   imageUrl?: string
   updatedAt: number
   target: string
@@ -107,6 +108,7 @@ export function Header() {
               title: item.title,
               searchText: [item.title, item.brand, item.sku, item.model, item.categoryLabel, item.shortDescription].filter(Boolean).join(' '),
               subtitle: [item.model || item.sku, item.brand].filter(Boolean).join(' · '),
+              identifiers: [item.sku || '', item.model || ''],
               imageUrl: productMainImageUrl(item),
               updatedAt: item.updatedAt,
               target: productUrl(item),
@@ -118,6 +120,7 @@ export function Header() {
               title: item.name,
               searchText: [item.name, item.model, item.brand].filter(Boolean).join(' ').toLowerCase(),
               subtitle: [item.model, item.brand].filter(Boolean).join(' · '),
+              identifiers: [item.model],
               imageUrl: item.imageUrl,
               updatedAt: item.updatedAt,
               target: productUrl(item, 'microscope'),
@@ -129,6 +132,7 @@ export function Header() {
               title: item.name,
               searchText: [item.name, item.model, item.shortDescription].filter(Boolean).join(' '),
               subtitle: item.model,
+              identifiers: [item.model],
               imageUrl: item.imageUrl,
               updatedAt: item.updatedAt,
               target: productUrl(item, 'forensic'),
@@ -140,6 +144,7 @@ export function Header() {
               title: item.name,
               searchText: [item.name, item.model, item.shortDescription].filter(Boolean).join(' '),
               subtitle: item.model,
+              identifiers: [item.model],
               imageUrl: item.imageUrl,
               updatedAt: item.updatedAt,
               target: productUrl(item, 'picc'),
@@ -183,9 +188,8 @@ export function Header() {
   }, [allProducts, trimmed])
   const recommended = useMemo(() => selectSearchRecommendations(
     allProducts.filter((item) => !item.antibodyName),
-    searchHistory,
-    (item) => [item.title, item.searchText],
-  ), [allProducts, searchHistory])
+    (item) => [item.title, ...(item.identifiers || [])],
+  ), [allProducts])
 
   const goDetail = (target: string) => {
     if (trimmed) addSearchHistory(trimmed)
@@ -209,6 +213,13 @@ export function Header() {
     navigate(`/tim-kiem?q=${encodeURIComponent(term)}`)
     setOpenForRoute(null)
     reset({ query: term })
+  }
+
+  const viewAllResults = () => {
+    navigate('/san-pham')
+    setOpenForRoute(null)
+    setMenuOpenForRoute(null)
+    reset({ query: '' })
   }
 
   const clearSearch = () => {
@@ -263,6 +274,7 @@ export function Header() {
                     <span><b>{item.title}</b>{item.subtitle && <small>{item.subtitle}</small>}</span>
                   </button>)}
                 </section>}
+                <button className={styles.viewAllResults} type="button" onClick={viewAllResults}>Xem tất cả kết quả</button>
               </> : searchLoading ? (
                 <div className={styles.searchEmpty} role="status">Đang tải sản phẩm...</div>
               ) : matched.length ? (

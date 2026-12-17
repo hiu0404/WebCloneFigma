@@ -177,6 +177,8 @@
 .recommendationItem span { display: grid; min-width: 0; gap: 3px; }
 .recommendationItem b { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: max(16px, calc(16px / var(--figma-scale, 1))); }
 .recommendationItem small { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; color: #5c7886; font-size: max(14px, calc(14px / var(--figma-scale, 1))); }
+.viewAllResults { display: block; width: calc(100% - 40px); min-height: 46px; margin: 0 20px 20px; border: 0; border-radius: 7px; background: #187093; color: #fff; font: inherit; font-size: max(16px, calc(16px / var(--figma-scale, 1))); font-weight: 700; text-align: center; cursor: pointer; }
+.viewAllResults:hover, .viewAllResults:focus-visible { background: #0f5a78; }
 
 .contactItem {
   display: grid;

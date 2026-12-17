@@ -160,9 +160,8 @@ export function SearchPage() {
   }).sort((a, b) => searchRank(query, b) - searchRank(query, a)) : [], [items, query])
   const recommended = useMemo(() => selectSearchRecommendations(
     items.filter((item) => item.group !== 'news' && !item.antibodyName),
-    searchHistory,
     (item) => [item.title, ...(item.identifiers || []), item.brand || ''],
-  ), [items, searchHistory])
+  ), [items])
   const counts = useMemo(() => Object.fromEntries(tabs.map((tab) => [tab.key, filtered.filter((item) => item.group === tab.key).length])) as Record<SearchGroup, number>, [filtered])
   const defaultTab = useMemo(() => tabs.find((tab) => counts[tab.key] > 0)?.key || 'equipment', [counts])
   const activeTab = tabs.some((tab) => tab.key === requestedTab) ? requestedTab as SearchGroup : defaultTab
