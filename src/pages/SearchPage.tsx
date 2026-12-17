@@ -178,7 +178,7 @@ export function SearchPage() {
       <form className={styles.searchForm} onSubmit={submit} role="search">
         <label className={styles.visuallyHidden} htmlFor="site-search-page">Tên thiết bị, model, hãng hoặc chủ đề</label>
         <FiSearch aria-hidden="true" />
-        <input id="site-search-page" type="search" value={input} onChange={(event) => setInput(event.target.value)} placeholder="Nhập tên thiết bị, model, hãng hoặc chủ đề..." />
+        <input id="site-search-page" type="search" enterKeyHint="search" value={input} onChange={(event) => setInput(event.target.value)} placeholder="Nhập tên thiết bị, model, hãng hoặc chủ đề..." />
         <button type="submit">Tìm kiếm</button>
       </form>
       {!query ? <section className={styles.suggestions} aria-label="Tìm kiếm phổ biến"><h2>Tìm kiếm phổ biến</h2><div>{popularSearches.map((term) => <button type="button" key={term} onClick={() => updateQuery(term)}>{term}</button>)}</div></section> : <>

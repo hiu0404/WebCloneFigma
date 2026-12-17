@@ -344,7 +344,7 @@
   }
 
   .search:hover button,
-  .searchWrap:focus-within button {
+  .searchWrap:focus-within .search > button {
     color: var(--c-primary);
     transform: scale(1.06);
   }
@@ -388,6 +388,7 @@
     position: absolute;
     left: 0;
     right: auto;
+    z-index: 1000;
     width: 100%;
     max-width: 100%;
     height: calc(156px / var(--figma-scale, 1));
@@ -409,6 +410,7 @@
 
   .searchWrap {
     position: absolute;
+    z-index: 2;
     left: calc(16px / var(--figma-scale, 1));
     right: calc(16px / var(--figma-scale, 1));
     top: calc(84px / var(--figma-scale, 1));
@@ -416,12 +418,12 @@
 
   .search {
     grid-template-columns: 1fr calc(48px / var(--figma-scale, 1));
-    height: calc(44px / var(--figma-scale, 1));
+    height: calc(48px / var(--figma-scale, 1));
   }
 
   .search input {
     padding: 0 calc(18px / var(--figma-scale, 1));
-    font-size: calc(14px / var(--figma-scale, 1));
+    font-size: max(16px, calc(14px / var(--figma-scale, 1)));
   }
 
   .search button {
@@ -431,9 +433,11 @@
   .searchResultBox {
     left: 0;
     right: 0;
-    top: calc(52px / var(--figma-scale, 1));
-    max-height: calc(280px / var(--figma-scale, 1));
+    top: calc(56px / var(--figma-scale, 1));
+    max-height: min(calc(320px / var(--figma-scale, 1)), calc(100dvh - 160px));
     border-radius: calc(8px / var(--figma-scale, 1));
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
   }
 
   .searchResultItem {
@@ -492,6 +496,7 @@
 
   .nav {
     position: absolute;
+    z-index: 1;
     left: 0;
     right: 0;
     top: calc(156px / var(--figma-scale, 1));

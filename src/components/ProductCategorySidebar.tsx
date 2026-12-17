@@ -36,6 +36,7 @@ type Props = {
 }
 
 export function ProductCategorySidebar({ activeGroup, selectedSlug, subcategories, subcategoryUrl, counts, categories, microscopeCategories }: Props) {
+  const [mobileOpen, setMobileOpen] = useState(false)
   const [openGroup, setOpenGroup] = useState<ProductGroupKey | null>(null)
   const [openCategory, setOpenCategory] = useState<string | null>(null)
   const [loadedCategories, setLoadedCategories] = useState<AdminCategory[]>([])
@@ -78,7 +79,18 @@ export function ProductCategorySidebar({ activeGroup, selectedSlug, subcategorie
 
   return (
     <aside className={styles.sidebar}>
-      <nav aria-label="Danh mục sản phẩm">
+      <button
+        className={styles.mobileToggle}
+        type="button"
+        aria-expanded={mobileOpen}
+        aria-controls="product-category-navigation"
+        onClick={() => setMobileOpen((value) => !value)}
+      >
+        <span>Danh mục sản phẩm</span><span aria-hidden="true">▾</span>
+      </button>
+      <nav id="product-category-navigation" className={mobileOpen ? styles.mobileNavigationOpen : ''} aria-label="Danh mục sản phẩm" onClickCapture={(event) => {
+        if ((event.target as HTMLElement).closest('a')) setMobileOpen(false)
+      }}>
         <h2>DANH MỤC SẢN PHẨM</h2>
         <ul className={styles.groups}>
           {groups.map((group) => {

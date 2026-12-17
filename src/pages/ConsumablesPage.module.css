@@ -579,3 +579,15 @@
   }
 }
 
+@media (max-width: 600px) {
+  .container { display: flex; flex-direction: column; }
+  .heroWrapper { height: 220px; }
+  .heroTitle { top: 32px; }
+  .heroTitle h1,
+  .heroTitle > div:first-child { font-size: 30px; }
+  .title { order: 1; }
+  .categorypage { order: 2; }
+  .benefitBar { order: 3; margin: 30px 0 0; }
+  .benefitItem { min-height: 64px; padding-inline: 16px; }
+}
+

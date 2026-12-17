@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { NavLink, useLocation, useNavigate } from 'react-router-dom'
 import { useForm, useWatch } from 'react-hook-form'
 import {
@@ -54,6 +54,8 @@ export function Header() {
   })
   const query = useWatch({ control, name: 'query' }) ?? ''
   const [allProducts, setAllProducts] = useState<SearchItem[]>([])
+  const [searchLoading, setSearchLoading] = useState(true)
+  const searchWrapRef = useRef<HTMLDivElement>(null)
   const [brands, setBrands] = useState<Brand[]>([])
   const routeKey = `${location.pathname}${location.search}`
   const [openForRoute, setOpenForRoute] = useState<string | null>(null)
@@ -61,6 +63,27 @@ export function Header() {
   const [mobileSubmenu, setMobileSubmenu] = useState<'products' | 'brands' | null>(null)
   const open = openForRoute === routeKey
   const menuOpen = menuOpenForRoute === routeKey
+
+  useEffect(() => {
+    if (!open) return
+    const closeOutside = (event: PointerEvent) => {
+      if (!searchWrapRef.current?.contains(event.target as Node)) setOpenForRoute(null)
+    }
+    const closeOnFocusOutside = (event: FocusEvent) => {
+      if (!searchWrapRef.current?.contains(event.target as Node)) setOpenForRoute(null)
+    }
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setOpenForRoute(null)
+    }
+    document.addEventListener('pointerdown', closeOutside)
+    document.addEventListener('focusin', closeOnFocusOutside)
+    document.addEventListener('keydown', closeOnEscape)
+    return () => {
+      document.removeEventListener('pointerdown', closeOutside)
+      document.removeEventListener('focusin', closeOnFocusOutside)
+      document.removeEventListener('keydown', closeOnEscape)
+    }
+  }, [open])
 
   useEffect(() => {
     let alive = true
@@ -122,6 +145,7 @@ export function Header() {
             target: item.href,
           })),
         ])
+        setSearchLoading(false)
       })
     return () => {
       alive = false
@@ -156,10 +180,12 @@ export function Header() {
     reset({ query: '' })
   }
 
-  const onSearch = () => {
-    if (!trimmed) return
-    navigate(`/tim-kiem?q=${encodeURIComponent(trimmed)}`)
+  const onSearch = ({ query: submittedQuery }: SearchForm) => {
+    const term = submittedQuery.trim()
+    if (!term) return
+    navigate(`/tim-kiem?q=${encodeURIComponent(term)}`)
     setOpenForRoute(null)
+    setMenuOpenForRoute(null)
   }
 
   const goSearch = (term: string) => {
@@ -175,26 +201,31 @@ export function Header() {
           <FigmaImage src="/assetsFull/logo-trang 3.png" alt="Ecolink" />
         </NavLink>
 
-        <div className={styles.searchWrap} onBlur={(event) => {
-          if (!event.currentTarget.contains(event.relatedTarget)) setOpenForRoute(null)
-        }}>
-          <form className={styles.search} onSubmit={handleSubmit(onSearch)}>
+        <div className={styles.searchWrap} ref={searchWrapRef}>
+          <form className={styles.search} onSubmit={handleSubmit(onSearch)} role="search">
             <input
               {...register('query', { onChange: () => setOpenForRoute(routeKey) })}
               onFocus={() => setOpenForRoute(routeKey)}
+              type="search"
+              enterKeyHint="search"
+              autoComplete="off"
               placeholder="Tìm kiếm sản phẩm, model, hãng..."
               aria-label="Tìm kiếm sản phẩm"
+              aria-expanded={open}
+              aria-controls="header-search-results"
             />
             <button type="submit" aria-label="Tìm kiếm">
               <FaSearch />
             </button>
           </form>
           {open ? (
-            <div className={styles.searchResultBox}>
+            <div id="header-search-results" className={styles.searchResultBox}>
               {!trimmed ? <div className={styles.popularSearches}>
                 <strong>Tìm kiếm phổ biến</strong>
                 {popularSearches.map((term) => <button key={term} type="button" onClick={() => goSearch(term)}>{term}</button>)}
-              </div> : matched.length ? (
+              </div> : searchLoading ? (
+                <div className={styles.searchEmpty} role="status">Đang tải sản phẩm...</div>
+              ) : matched.length ? (
                 matched.map((p) => (
                   <button key={p.id} className={styles.searchResultItem} onClick={() => goDetail(p.target)} type="button">
                     {p.imageUrl ? <img src={p.imageUrl} alt="" /> : <span />}
