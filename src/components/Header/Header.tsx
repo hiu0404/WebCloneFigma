@@ -7,6 +7,7 @@ import {
   FaPhoneAlt,
   FaSearch,
 } from 'react-icons/fa'
+import { FiClock, FiX } from 'react-icons/fi'
 import { FigmaImage } from '../FigmaImage'
 import { apiGetProducts } from '../../services/productService'
 import { productUrl } from '../../lib/seo'
@@ -20,6 +21,7 @@ import styles from './Header.module.css'
 import { useLanguage } from '../../i18n/language'
 import { matchesSiteSearch, normalizeSiteSearch } from '../../lib/siteSearch'
 import { matchesVitroAntibodySearch, vitroAntibodySearchItems } from '../../lib/vitroAntibodySearch'
+import { addSearchHistory, clearSearchHistory, removeSearchHistory, useSearchHistory } from '../../lib/searchHistory'
 
 type SearchForm = { query: string }
 
@@ -49,10 +51,11 @@ export function Header() {
   const { language, setLanguage } = useLanguage()
   const navigate = useNavigate()
   const location = useLocation()
-  const { register, handleSubmit, control, reset } = useForm<SearchForm>({
+  const { register, handleSubmit, control, reset, setFocus, setValue } = useForm<SearchForm>({
     defaultValues: { query: '' },
   })
   const query = useWatch({ control, name: 'query' }) ?? ''
+  const searchHistory = useSearchHistory()
   const [allProducts, setAllProducts] = useState<SearchItem[]>([])
   const [searchLoading, setSearchLoading] = useState(true)
   const searchWrapRef = useRef<HTMLDivElement>(null)
@@ -174,6 +177,7 @@ export function Header() {
   }, [allProducts, trimmed])
 
   const goDetail = (target: string) => {
+    if (trimmed) addSearchHistory(trimmed)
     navigate(target)
     setOpenForRoute(null)
     setMenuOpenForRoute(null)
@@ -183,15 +187,23 @@ export function Header() {
   const onSearch = ({ query: submittedQuery }: SearchForm) => {
     const term = submittedQuery.trim()
     if (!term) return
+    addSearchHistory(term)
     navigate(`/tim-kiem?q=${encodeURIComponent(term)}`)
     setOpenForRoute(null)
     setMenuOpenForRoute(null)
   }
 
   const goSearch = (term: string) => {
+    addSearchHistory(term)
     navigate(`/tim-kiem?q=${encodeURIComponent(term)}`)
     setOpenForRoute(null)
     reset({ query: term })
+  }
+
+  const clearSearch = () => {
+    setValue('query', '')
+    setOpenForRoute(routeKey)
+    setFocus('query')
   }
 
   return (
@@ -214,16 +226,26 @@ export function Header() {
               aria-expanded={open}
               aria-controls="header-search-results"
             />
-            <button type="submit" aria-label="Tìm kiếm">
+            {query && <button className={styles.clearSearch} type="button" aria-label="Xóa nội dung tìm kiếm" onClick={clearSearch}><FiX aria-hidden="true" /></button>}
+            <button className={styles.submitSearch} type="submit" aria-label="Tìm kiếm">
               <FaSearch />
             </button>
           </form>
           {open ? (
             <div id="header-search-results" className={styles.searchResultBox}>
-              {!trimmed ? <div className={styles.popularSearches}>
-                <strong>Tìm kiếm phổ biến</strong>
-                {popularSearches.map((term) => <button key={term} type="button" onClick={() => goSearch(term)}>{term}</button>)}
-              </div> : searchLoading ? (
+              {!trimmed ? <>
+                {searchHistory.length > 0 && <section className={styles.searchHistory} aria-label="Lịch sử tìm kiếm">
+                  <div className={styles.historyHeading}><strong>Lịch sử tìm kiếm</strong><button type="button" onClick={clearSearchHistory}>Xóa tất cả</button></div>
+                  <ul>{searchHistory.map((term) => <li key={term}>
+                    <button className={styles.historyTerm} type="button" onClick={() => goSearch(term)}><FiClock aria-hidden="true" /><span>{term}</span></button>
+                    <button className={styles.historyRemove} type="button" aria-label={`Xóa ${term} khỏi lịch sử`} onClick={() => removeSearchHistory(term)}><FiX aria-hidden="true" /></button>
+                  </li>)}</ul>
+                </section>}
+                <div className={styles.popularSearches}>
+                  <strong>Tìm kiếm phổ biến</strong>
+                  {popularSearches.map((term) => <button key={term} type="button" onClick={() => goSearch(term)}>{term}</button>)}
+                </div>
+              </> : searchLoading ? (
                 <div className={styles.searchEmpty} role="status">Đang tải sản phẩm...</div>
               ) : matched.length ? (
                 matched.map((p) => (

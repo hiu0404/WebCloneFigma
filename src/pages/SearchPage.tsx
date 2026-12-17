@@ -1,11 +1,12 @@
-import { useEffect, useMemo, useState, type FormEvent } from 'react'
+import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
-import { FiArrowRight, FiSearch } from 'react-icons/fi'
+import { FiArrowRight, FiClock, FiSearch, FiX } from 'react-icons/fi'
 import { SeoHead } from '../components/SeoHead'
 import { productMainImageUrl } from '../lib/productImages'
 import { productUrl } from '../lib/seo'
 import { matchesSiteSearch, normalizeSiteSearch } from '../lib/siteSearch'
 import { matchesVitroAntibodySearch, vitroAntibodySearchItems } from '../lib/vitroAntibodySearch'
+import { addSearchHistory, clearSearchHistory, removeSearchHistory, useSearchHistory } from '../lib/searchHistory'
 import { apiGetProducts } from '../services/productService'
 import { apiGetMicroscopes } from '../services/microscopeService'
 import { apiGetForensicProducts } from '../services/forensicProductService'
@@ -131,6 +132,8 @@ export function SearchPage() {
   const query = (params.get('q') || '').trim()
   const requestedTab = params.get('tab')
   const [input, setInput] = useState(query)
+  const inputRef = useRef<HTMLInputElement>(null)
+  const searchHistory = useSearchHistory()
   const [items, setItems] = useState<SearchResult[]>([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(false)
@@ -161,8 +164,17 @@ export function SearchPage() {
 
   function updateQuery(value: string) {
     const next = new URLSearchParams()
-    if (value.trim()) next.set('q', value.trim())
+    if (value.trim()) {
+      next.set('q', value.trim())
+      addSearchHistory(value)
+    }
     setParams(next)
+  }
+
+  function clearQuery() {
+    setInput('')
+    setParams(new URLSearchParams())
+    inputRef.current?.focus()
   }
 
   function submit(event: FormEvent<HTMLFormElement>) {
@@ -178,10 +190,20 @@ export function SearchPage() {
       <form className={styles.searchForm} onSubmit={submit} role="search">
         <label className={styles.visuallyHidden} htmlFor="site-search-page">Tên thiết bị, model, hãng hoặc chủ đề</label>
         <FiSearch aria-hidden="true" />
-        <input id="site-search-page" type="search" enterKeyHint="search" value={input} onChange={(event) => setInput(event.target.value)} placeholder="Nhập tên thiết bị, model, hãng hoặc chủ đề..." />
-        <button type="submit">Tìm kiếm</button>
+        <input ref={inputRef} id="site-search-page" type="search" enterKeyHint="search" value={input} onChange={(event) => setInput(event.target.value)} placeholder="Nhập tên thiết bị, model, hãng hoặc chủ đề..." />
+        {input && <button className={styles.clearButton} type="button" aria-label="Xóa nội dung tìm kiếm" onClick={clearQuery}><FiX aria-hidden="true" /></button>}
+        <button className={styles.submitButton} type="submit">Tìm kiếm</button>
       </form>
-      {!query ? <section className={styles.suggestions} aria-label="Tìm kiếm phổ biến"><h2>Tìm kiếm phổ biến</h2><div>{popularSearches.map((term) => <button type="button" key={term} onClick={() => updateQuery(term)}>{term}</button>)}</div></section> : <>
+      {!query ? <>
+        {searchHistory.length > 0 && <section className={styles.history} aria-label="Lịch sử tìm kiếm">
+          <div className={styles.historyHeading}><h2>Lịch sử tìm kiếm</h2><button type="button" onClick={clearSearchHistory}>Xóa tất cả</button></div>
+          <ul>{searchHistory.map((term) => <li key={term}>
+            <button className={styles.historyTerm} type="button" onClick={() => updateQuery(term)}><FiClock aria-hidden="true" /><span>{term}</span></button>
+            <button className={styles.historyRemove} type="button" aria-label={`Xóa ${term} khỏi lịch sử`} onClick={() => removeSearchHistory(term)}><FiX aria-hidden="true" /></button>
+          </li>)}</ul>
+        </section>}
+        <section className={styles.suggestions} aria-label="Tìm kiếm phổ biến"><h2>Tìm kiếm phổ biến</h2><div>{popularSearches.map((term) => <button type="button" key={term} onClick={() => updateQuery(term)}>{term}</button>)}</div></section>
+      </> : <>
         <p className={styles.summary}>Kết quả cho <strong>“{query}”</strong>: {loading ? 'đang tìm...' : `${filtered.length} nội dung`}</p>
         <div className={styles.tabs} role="tablist" aria-label="Loại kết quả">
           {tabs.map((tab) => <button type="button" key={tab.key} role="tab" aria-selected={activeTab === tab.key} className={activeTab === tab.key ? styles.activeTab : ''} onClick={() => setParams((previous) => { const next = new URLSearchParams(previous); if (tab.key === 'equipment') next.delete('tab'); else next.set('tab', tab.key); return next })}>{tab.label} <span>({counts[tab.key]})</span></button>)}
