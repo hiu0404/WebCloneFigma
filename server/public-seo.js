@@ -42,6 +42,10 @@ export function resolvePublicCategorySeo(pathname, categories, microscopeCategor
   const parent = categories.find((item) => item.slug === parentSlug && item.status === 'active')
   const child = parent?.children?.find((item) => item.slug === parts[1] && item.status === 'active')
   if (!child) return { redirect: base }
+  if (pathname === '/giai-phau-benh/laminating-machine') return {
+    title: 'Máy dán lamen tự động cho giải phẫu bệnh, vi thể | Ecolink',
+    description: 'Tìm máy dán lamen, máy dán lam kính tự động cho giải phẫu bệnh và giám định vi thể. Xem model, cách chọn theo số lam mỗi ca và yêu cầu tư vấn.',
+  }
   return { title: `${child.label} | Ecolink`, description: categoryDescription(child) }
 }
 

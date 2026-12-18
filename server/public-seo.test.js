@@ -5,6 +5,7 @@ import { renderNewsInitialHtml, resolvePublicCategorySeo } from './public-seo.js
 const categories = [
   { slug: 'equipment', status: 'active', children: [
     { slug: 'tissue-processing', label: 'Máy xử lý mô bệnh phẩm', description: 'Thiết bị xử lý mô.', status: 'active' },
+    { slug: 'laminating-machine', label: 'Máy dán lamen tự động', status: 'active' },
   ] },
   { slug: 'antibodies', status: 'active', children: [
     { slug: 'khang-the-vitro', label: 'Kháng thể Vitro', status: 'active' },
@@ -18,6 +19,10 @@ const microscopes = [
 test('category pages have distinct server-side metadata; retired paths redirect', () => {
   assert.deepEqual(resolvePublicCategorySeo('/giai-phau-benh/tissue-processing', categories, microscopes), {
     title: 'Máy xử lý mô bệnh phẩm | Ecolink', description: 'Thiết bị xử lý mô.',
+  })
+  assert.deepEqual(resolvePublicCategorySeo('/giai-phau-benh/laminating-machine', categories, microscopes), {
+    title: 'Máy dán lamen tự động cho giải phẫu bệnh, vi thể | Ecolink',
+    description: 'Tìm máy dán lamen, máy dán lam kính tự động cho giải phẫu bệnh và giám định vi thể. Xem model, cách chọn theo số lam mỗi ca và yêu cầu tư vấn.',
   })
   assert.deepEqual(resolvePublicCategorySeo('/giai-phau-benh/may-in-lam-kinh', categories, microscopes), {
     redirect: '/giai-phau-benh',

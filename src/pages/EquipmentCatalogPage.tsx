@@ -97,7 +97,7 @@ export function EquipmentCatalogPage({ categorySlug }: Props) {
         <div className={styles.categorypage}>
           <ProductCategorySidebar activeGroup="equipment" selectedSlug={selectedSlug} subcategories={childCategories} subcategoryUrl={equipmentCategoryUrl} counts={counts} categories={categories} />
           <section className={styles.content}>
-            <div className={styles.groupHeader}><h2>{title}</h2><p>{shownProducts.length} sản phẩm</p></div>
+            <div className={styles.groupHeader} id="product-list"><h2>{title}</h2><p>{shownProducts.length} sản phẩm</p></div>
             {loading ? <div className={styles.emptyState}>Đang tải sản phẩm...</div> : shownProducts.length ? (
               <div className={styles.productgrid}>{shownProducts.map((item) => {
                 const image = productMainImageUrl(item)

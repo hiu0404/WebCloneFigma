@@ -2205,6 +2205,7 @@ if (isProd && fs.existsSync(path.join(distDir, 'index.html'))) {
       const head = `<meta name="description" content="${escapeHtml(description)}">${emptyCategory ? '<meta name="robots" content="noindex,follow">' : ''}<link rel="canonical" href="${escapeHtml(canonical)}"><meta property="og:title" content="${escapeHtml(title)}"><meta property="og:description" content="${escapeHtml(description)}"><meta property="og:url" content="${escapeHtml(canonical)}">`
       html = html.replace('<title>Ecolink</title>', `<title>${escapeHtml(title)}</title>`)
       html = html.replace('</head>', `${head}</head>`)
+      html = html.replace('<div id="root"></div>', `<div id="root">${renderCategoryInitialHtml(title.split(' | ')[0], description)}</div>`)
     } else if (staticSeo[req.path]) {
       const [title, description] = staticSeo[req.path]
       const canonical = `${SITE_URL}${req.path}`
