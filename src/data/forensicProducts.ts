@@ -17,6 +17,10 @@ export type ForensicProduct = {
   seoDescription?: string
   legacySlugs?: string[]
   specs?: string
+  description?: string
+  brand?: string
+  origin?: string
+  manufacturerUrl?: string
   status: ForensicProductStatus
   sortOrder?: number
   createdAt: number
@@ -37,6 +41,10 @@ export type ForensicProductInput = {
   seoDescription?: string
   legacySlugs?: string[]
   specs?: string
+  description?: string
+  brand?: string
+  origin?: string
+  manufacturerUrl?: string
   sortOrder?: number
   status?: ForensicProductStatus
 }

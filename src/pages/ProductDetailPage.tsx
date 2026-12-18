@@ -246,7 +246,7 @@ export function ProductDetailPage() {
   return (
     <div className={styles.page}>
       {product ? <SeoHead
-        title={productSeoTitle(product.title, product.seoTitle, product.sku, product.brand)}
+        title={productSeoTitle(product.title, product.seoTitle, product.sku || product.model, product.brand)}
         description={productSeoDescription(product.title, product.shortDescription || product.description, product.seoDescription)}
         canonical={productUrl(product)}
         image={product.imageUrl}
@@ -257,7 +257,7 @@ export function ProductDetailPage() {
           seoDescription: productSeoDescription(product.title, product.shortDescription || product.description, product.seoDescription),
           imageUrl: product.imageUrl,
           brand: product.brand,
-          sku: product.sku,
+          sku: product.sku || product.model,
         }, window.location.origin, breadcrumbs.map((item) => ({ name: item.label, path: item.to || productUrl(product) })))}
       /> : null}
 
@@ -320,6 +320,7 @@ export function ProductDetailPage() {
                           <FiDownload aria-hidden="true" /> Tải tài liệu kỹ thuật
                         </a>
                       ) : <Link className={styles.secondaryButton} to="/lien-he"><FiFileText aria-hidden="true" /> Yêu cầu tài liệu</Link>}
+                      {product.manufacturerUrl?.startsWith('https://') ? <a className={styles.secondaryButton} href={product.manufacturerUrl} target="_blank" rel="noopener noreferrer"><FiFileText aria-hidden="true" /> Thông tin từ nhà sản xuất</a> : null}
                     </div>
                   </div>
                 </section>

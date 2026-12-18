@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { renderNewsInitialHtml, resolvePublicCategorySeo } from './public-seo.js'
+import { renderNewsInitialHtml, renderProductInitialHtml, resolvePublicCategorySeo } from './public-seo.js'
+import { verifiedProductContent, withVerifiedProductContent } from './verified-product-content.js'
 
 const categories = [
   { slug: 'equipment', status: 'active', children: [
@@ -44,4 +45,29 @@ test('initial article HTML exposes unique content without rendering admin HTML',
   assert.match(html, /<p>Không chứa muối thủy ngân\.<\/p>/)
   assert.match(html, /<li>Tủy xương<\/li>/)
   assert.doesNotMatch(html, /<script>/)
+})
+
+test('product HTML exposes verified details and escapes untrusted text', () => {
+  const enriched = withVerifiedProductContent({ id: 'i7cozpddj7xf', name: 'HEALTHPORT MINIMAX', model: 'MINIMAX', shortDescription: '<script>bad</script>' })
+  const html = renderProductInitialHtml(enriched)
+  assert.match(html, /Plan 1 Health/)
+  assert.match(html, /21 × 16 mm/)
+  assert.match(html, /Thông tin từ nhà sản xuất/)
+  assert.match(html, /&lt;script&gt;bad&lt;\/script&gt;/)
+  assert.doesNotMatch(html, /<script>/)
+  const edited = withVerifiedProductContent({ id: 'i7cozpddj7xf', specs: 'Thông số do quản trị viên xác nhận' })
+  assert.equal(edited.specs, 'Thông số do quản trị viên xác nhận')
+})
+
+test('manufacturer fallbacks have usable source links and never replace catalog edits', () => {
+  assert.ok(Object.keys(verifiedProductContent).length >= 18)
+  for (const [id, entry] of Object.entries(verifiedProductContent)) {
+    assert.match(entry.manufacturerUrl, /^https:\/\//, id)
+    if (entry.specs) assert.ok(entry.specs.length > 30, id)
+    const original = { id, brand: 'Hãng đã xác nhận', specs: 'Thông số đã xác nhận', highlights: ['Điểm đã xác nhận'] }
+    const merged = withVerifiedProductContent(original)
+    assert.equal(merged.brand, original.brand)
+    assert.equal(merged.specs, original.specs)
+    assert.equal(merged.highlights, original.highlights)
+  }
 })

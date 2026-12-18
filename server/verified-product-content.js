@@ -1,0 +1,138 @@
+// Manufacturer facts for catalog records whose original entry only had a summary.
+// These are family-level specifications. Catheter, kit and ordering codes vary by configuration.
+// Existing admin-entered values take precedence over these fallbacks.
+export const verifiedProductContent = {
+  'ifrrmf8nzzx8': {
+    manufacturerUrl: 'https://www.leica-microsystems.com/en/products/microscopes/family/leica-dm-ilm',
+  },
+  '6pgnovr83cvu': {
+    manufacturerUrl: 'https://www.hurontechnologies.com/vx504/',
+  },
+  'c9lrs814ek2f': {
+    manufacturerUrl: 'https://www.hurontechnologies.com/ht540/',
+  },
+  'x5naegdv6pws': {
+    manufacturerUrl: 'https://www.citotest.com/Laser-Cassette-Printer-pd795833098.html',
+  },
+  '2i1pwglz90ka': {
+    manufacturerUrl: 'https://www.citotest.com/Laser-Cassette-Printer-pd756833098.html',
+  },
+  '167ag83tli52': {
+    manufacturerUrl: 'https://www.citotest.com/Laser-Slide-Printer-pd767833098.html',
+  },
+  '9n3eil6kr1hd': {
+    manufacturerUrl: 'https://www.citotest.com/PCI-Microscope-Slides-NEWLY-UPGRADED-SLIDE-pd526927768.html',
+    highlights: ['Lam kính PCI cho quy trình IHC', 'Bề mặt tăng khả năng bám dính mẫu', 'Kiểm tra tương thích máy nhuộm theo cấu hình'],
+    specs: 'Dòng sản phẩm tham chiếu: Citotest Color-PLUS PCI\nVật liệu: Kính siêu trắng\nKích thước theo hãng: 25 × 75 mm\nĐộ dày theo hãng: 1,0–1,2 mm\nMã hàng và tương thích máy: Xác nhận trước khi đặt',
+  },
+  'u4apz8mzvuqd': {
+    manufacturerUrl: 'https://www.citotest.com/EM-102-Tissue-Processing-Embedding-Cassettes-pd42170927.html',
+    highlights: ['Cassette có nắp khóa gài', 'Vật liệu POM', 'Lỗ hình chữ nhật'],
+    specs: 'Dòng sản phẩm tham chiếu: Citotest EM 102\nVật liệu: POM\nKiểu lỗ: Hình chữ nhật\nMặt ghi thông tin: Mặt trước nghiêng\nMã hàng và cách đóng gói: Xác nhận theo cấu hình đặt mua',
+  },
+  'ptgc9syjril7': {
+    manufacturerUrl: 'https://www.citotest.com/EstaGlas-Microscope-Cover-Glass-pd48926927.html',
+    highlights: ['Kính phủ tiêu bản dòng EstaGlas', 'Nhiều lựa chọn kích thước và độ dày', 'Cần xác nhận mã hàng trước khi đặt'],
+    specs: 'Loại vật tư: Lamen kính phủ tiêu bản\nVật liệu: Kính siêu trắng Citotest CSW\nKích thước và độ dày: Có nhiều mã cấu hình; xác nhận theo mã hàng',
+  },
+  '5wbg1qw73wml': {
+    manufacturerUrl: 'https://www.citotest.com/EM-109-Tissue-Processing-Embedding-Cassettes-pd46409927.html',
+    highlights: ['Cassette EM 109 bằng POM', 'Lỗ hình vuông', 'Nhiều màu và cách đóng gói theo mã hàng'],
+    specs: 'Dòng sản phẩm tham chiếu: Citotest EM 109\nVật liệu: POM\nKiểu lỗ: Hình vuông\nMàu sắc, cách đóng gói và mã hàng: Xác nhận theo cấu hình đặt mua',
+  },
+  'ghcqeiar20qw': {
+    manufacturerUrl: 'https://www.citotest.com/Paraffin-Wax-pd49535817.html',
+    highlights: ['Paraffin dạng hạt', 'Dùng cho thấm và đúc mô', 'Nhiều mức nhiệt độ nóng chảy theo mã hàng'],
+    specs: 'Loại vật tư: Sáp paraffin mô học dạng hạt\nThành phần theo hãng: Paraffin tinh chế và polymer nhựa\nNhiệt độ nóng chảy: Tùy mã hàng; đối chiếu trước khi đặt',
+  },
+  'bl9oudmlze4w': {
+    manufacturerUrl: 'https://www.citotest.com/Reusable-Base-Molds-pd43945817.html',
+    highlights: ['Khuôn đúc nền tái sử dụng', 'Nhiều kích thước theo mã hàng', 'Dùng cùng cassette và trạm đúc tương thích'],
+    specs: 'Loại vật tư: Khuôn đúc nền tái sử dụng\nVật liệu: Inox\nKích thước lòng khuôn: Phụ thuộc mã hàng; đối chiếu cassette tương ứng',
+  },
+  'hb7dhxb3cotn': {
+    manufacturerUrl: 'https://bio-optica.it/en/products/137/161/1',
+    highlights: ['Dung dịch nhuộm nhân mô học', 'Dùng trong quy trình H&E', 'Đối chiếu quy cách theo mã hàng'],
+    specs: 'Loại hóa chất: Dung dịch Mayer Hematoxylin\nỨng dụng: Nhuộm nhân trong quy trình H&E\nQuy cách: Phụ thuộc mã hàng Bio-Optica',
+  },
+  't03d173qc7so': {
+    manufacturerUrl: 'https://bio-optica.it/en/products/137/162/1',
+    highlights: ['Dung dịch Eosin Y trong cồn 0,5%', 'Dùng trong quy trình H&E', 'Đối chiếu quy cách theo mã hàng'],
+    specs: 'Loại hóa chất: Dung dịch Eosin Y trong cồn 0,5%\nỨng dụng: Nhuộm bào tương trong quy trình H&E\nQuy cách: Phụ thuộc mã hàng Bio-Optica',
+  },
+  'sn5f1w9dscvm': {
+    manufacturerUrl: 'https://bio-optica.it/ftp/Sito/technical_datasheet/12011_en.pdf',
+    highlights: ['Thuốc nhuộm nhân trong bộ Papanicolaou', 'Phối hợp với OG6 và EA50', 'Đối chiếu mã và quy cách trước khi đặt'],
+    specs: 'Loại hóa chất: Dung dịch Harris Hematoxylin\nỨng dụng: Nhuộm nhân trong quy trình Papanicolaou\nQuy cách: Phụ thuộc mã hàng Bio-Optica',
+  },
+  'vsgqfr2txkb5': {
+    manufacturerUrl: 'https://bio-optica.it/ftp/Sito/technical_datasheet/12019_en.pdf',
+    highlights: ['Dung dịch nhuộm bào tương Pap', 'Dùng cùng Harris Hematoxylin và OG6', 'Đối chiếu quy cách theo mã hàng'],
+    specs: 'Loại hóa chất: Dung dịch Papanicolaou EA50\nỨng dụng: Nhuộm bào tương trong quy trình Pap\nQuy cách: Phụ thuộc mã hàng Bio-Optica',
+  },
+  '7x7nztsispg8': {
+    manufacturerUrl: 'https://bio-optica.it/ftp/Sito/technical_datasheet/12013_en.pdf',
+    highlights: ['Dung dịch nhuộm thành phần sừng hóa', 'Dùng cùng Harris Hematoxylin và EA50', 'Đối chiếu quy cách theo mã hàng'],
+    specs: 'Loại hóa chất: Dung dịch Papanicolaou OG6\nỨng dụng: Nhuộm tế bào sừng hóa trong quy trình Pap\nQuy cách: Phụ thuộc mã hàng Bio-Optica',
+  },
+  '10ht9nuddidr': {
+    manufacturerUrl: 'https://bio-optica.it/ftp/Sito/technical_datasheet/05030_en.pdf',
+    highlights: ['Thuốc thử oxy hóa cho PAS', 'Nồng độ acid periodic 1%', 'Dùng cùng thuốc thử Schiff theo quy trình'],
+    specs: 'Loại hóa chất: Dung dịch Periodic Acid 1%\nỨng dụng: Bước oxy hóa trong quy trình PAS\nQuy cách: Phụ thuộc mã hàng Bio-Optica',
+  },
+  'qe9eeg59vmor': {
+    manufacturerUrl: 'https://bio-optica.it/ftp/Sito/technical_datasheet/20001_en.pdf',
+    highlights: ['Thuốc thử tạo màu trong PAS', 'Dùng sau bước oxy hóa bằng acid periodic', 'Đối chiếu quy cách theo mã hàng'],
+    specs: 'Loại hóa chất: Thuốc thử Schiff Hotchkiss McManus\nỨng dụng: Phản ứng màu trong quy trình PAS\nQuy cách: Phụ thuộc mã hàng Bio-Optica',
+  },
+  '7yje5e70ep7d': {
+    brand: 'Leica Microsystems',
+    manufacturerUrl: 'https://www.leica-microsystems.com/products/light-microscopes/p/leica-fs-c/',
+    description: 'Leica FS C và FS M là hai cấu hình kính hiển vi so sánh phục vụ đối chiếu hai vật chứng. FS C hỗ trợ điều khiển cơ giới cho công việc cần thay đổi cấu hình quan sát thường xuyên; FS M dùng thao tác thủ công. Có thể sử dụng trong giám định dấu trên đầu đạn, vỏ đạn, dấu công cụ và tài liệu khi cấu hình quang học phù hợp. Cần xác nhận cấu hình bàn mẫu, chiếu sáng, camera và phần mềm theo yêu cầu phòng giám định. Kết luận do giám định viên đưa ra từ vật chứng và quy trình chuyên môn.',
+    specs: 'Dòng sản phẩm: Leica FS C / FS M\nKiểu thiết bị: Kính hiển vi so sánh hai mẫu\nĐiều khiển: FS C cơ giới; FS M thủ công\nCấu hình quang học, camera và phụ kiện: Đối chiếu báo giá theo model',
+  },
+  'i7cozpddj7xf': {
+    brand: 'Plan 1 Health', origin: 'Ý',
+    manufacturerUrl: 'https://www.p1h.it/en/2022/05/20/healthport-minimax-2/',
+    highlights: ['Buồng cấy dưới da kích thước nhỏ', 'Buồng bằng titan, vách ngăn silicone', 'Nhiều cấu hình catheter theo mã đặt hàng'],
+    description: 'HEALTHPORT miniMAX của Plan 1 Health là buồng tiếp cận tĩnh mạch cấy dưới da có kích thước nhỏ. Theo nhà sản xuất, thiết kế dạng nêm hỗ trợ đặt vào túi dưới da; hãng giới thiệu sản phẩm cho trường hợp cần buồng nhỏ, gồm bệnh nhi khi được bác sĩ chỉ định. Cấu hình catheter và thành phần bộ dụng cụ thay đổi theo mã hàng. Cần xác nhận mã, tài liệu sử dụng, kim Huber tương thích và điều kiện lâm sàng trước khi đặt hàng hoặc sử dụng.',
+    specs: 'Vật liệu buồng: Titan\nDạng buồng: Hình nêm\nKích thước đáy buồng: 21 × 16 mm\nChiều cao buồng: 8,6 mm\nKhối lượng buồng: 6 g\nThể tích trong: 0,2 ml\nVách ngăn: Silicone\nCatheter và bộ dụng cụ: Phụ thuộc mã cấu hình của hãng',
+  },
+  'yulpuptwkc3g': {
+    brand: 'Plan 1 Health', origin: 'Ý',
+    manufacturerUrl: 'https://www.p1h.it/en/2022/05/23/healthport-lp/',
+    highlights: ['Buồng titan dạng thấp', 'Vách ngăn silicone tự kín', 'Có nhiều lựa chọn catheter'],
+    description: 'HEALTHPORT LP của Plan 1 Health là buồng tiếp cận tĩnh mạch cấy dưới da dạng thấp. Buồng titan hình tròn và vách ngăn silicone được hãng thiết kế để hỗ trợ định vị khi chọc kim phù hợp. Các bộ All-in-One có lựa chọn catheter silicone hoặc PUR tùy mã đặt hàng. Cần đối chiếu mã sản phẩm, thành phần bộ dụng cụ và hướng dẫn sử dụng cho chỉ định cụ thể.',
+    specs: 'Vật liệu buồng: Titan\nDạng buồng: Tròn, dạng thấp\nĐường kính đáy: 26 mm\nChiều cao buồng: 10,2 mm\nKhối lượng buồng: 8,5 g\nThể tích trong: 0,53 ml\nVách ngăn: Silicone\nCatheter và bộ dụng cụ: Phụ thuộc mã cấu hình của hãng',
+  },
+  'sasxwg5q4mls': {
+    brand: 'Plan 1 Health', origin: 'Ý',
+    manufacturerUrl: 'https://www.p1h.it/en/2022/06/14/healthport-plp/',
+    highlights: ['Buồng dạng thấp bằng polysulfone và titan', 'Khoang trong bằng titan', 'Nhiều lựa chọn catheter theo mã hàng'],
+    description: 'HEALTHPORT PLP của Plan 1 Health là buồng tiếp cận tĩnh mạch cấy dưới da dạng thấp. Nhà sản xuất công bố cấu trúc gồm polysulfone và titan, khoang trong bằng titan và vách ngăn silicone. Dòng này có nhiều cấu hình catheter và bộ dụng cụ. Cần xác nhận mã hàng, thành phần bộ, kim tương thích và hướng dẫn sử dụng theo chỉ định của cơ sở y tế.',
+    specs: 'Vật liệu buồng: Titan và polysulfone\nDạng buồng: Tròn, dạng thấp\nĐường kính đáy: 27 mm\nChiều cao buồng: 10,6 mm\nKhối lượng buồng: 5,9 g\nThể tích trong: 0,36 ml\nVách ngăn: Silicone\nCatheter và bộ dụng cụ: Phụ thuộc mã cấu hình của hãng',
+  },
+  '3qse96487cxq': {
+    brand: 'Plan 1 Health', origin: 'Ý',
+    manufacturerUrl: 'https://www.p1h.it/en/2022/05/23/healthport-power-ti-2/',
+    highlights: ['Buồng titan cho dòng tiêm cản quang áp lực', 'Vách ngăn silicone', 'Giới hạn tiêm phụ thuộc cấu hình tương thích'],
+    description: 'HEALTHPORT POWER TI của Plan 1 Health thuộc dòng buồng cấy dưới da được hãng thiết kế cho tiêm thuốc cản quang bằng bơm áp lực khi dùng đúng cấu hình. Buồng bằng titan, dạng nêm và có vách ngăn silicone. Trước mỗi lần tiêm phải xác nhận đúng mã buồng, catheter, kim, chất cản quang và giới hạn áp suất, lưu lượng trong tài liệu sử dụng hiện hành. Việc chỉ định và thao tác thuộc nhân viên y tế được đào tạo.',
+    specs: 'Vật liệu buồng: Titan\nDạng buồng: Hình nêm\nKích thước đáy: 22 × 26 mm\nChiều cao buồng: 13 mm\nKhối lượng buồng: 12 g\nThể tích trong: 0,82 ml\nVách ngăn: Silicone\nGiới hạn tiêm áp lực: Xác nhận theo mã bộ và hướng dẫn hãng trước khi sử dụng',
+  },
+  'i67szgdtbsqj': {
+    brand: 'Plan 1 Health', origin: 'Ý',
+    manufacturerUrl: 'https://www.p1h.it/en/2022/05/23/healthport-power-lpt-2/',
+    highlights: ['Buồng titan dạng thấp cho dòng tiêm cản quang áp lực', 'Vách ngăn silicone dạng vòm', 'Cấu hình catheter theo mã đặt hàng'],
+    description: 'HEALTHPORT POWER LPT của Plan 1 Health là buồng cấy dưới da dạng thấp thuộc dòng được hãng thiết kế cho tiêm thuốc cản quang bằng bơm áp lực khi dùng đúng cấu hình. Vách ngăn silicone dạng vòm hỗ trợ định vị. Cần xác nhận mã buồng, catheter, kim chuyên dụng và điều kiện tiêm theo tài liệu sử dụng hiện hành; các thông số của một mã không áp dụng mặc định cho mọi bộ.',
+    specs: 'Vật liệu buồng: Titan\nDạng buồng: Tròn, dạng thấp\nĐường kính đáy: 25 mm\nChiều cao buồng: 10 mm\nKhối lượng buồng: 10,3 g\nThể tích trong: 0,6 ml\nVách ngăn: Silicone\nGiới hạn tiêm áp lực: Xác nhận theo mã bộ và hướng dẫn hãng trước khi sử dụng',
+  },
+}
+
+export function withVerifiedProductContent(item) {
+  const verified = verifiedProductContent[item?.id]
+  if (!verified) return item
+  return Object.fromEntries([
+    ...Object.entries(item),
+    ...Object.entries(verified).filter(([key]) => !item[key]),
+  ])
+}

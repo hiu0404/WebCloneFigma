@@ -23,6 +23,7 @@ export type Product = {
   description?: string
   specs?: string
   pdfUrl?: string
+  manufacturerUrl?: string
   youtubeUrl?: string
   slug?: string
   seoTitle?: string

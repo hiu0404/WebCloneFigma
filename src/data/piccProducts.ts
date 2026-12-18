@@ -17,6 +17,10 @@ export type PiccProduct = {
   seoDescription?: string
   legacySlugs?: string[]
   specs?: string
+  description?: string
+  brand?: string
+  origin?: string
+  manufacturerUrl?: string
   status: PiccProductStatus
   sortOrder?: number
   createdAt: number
@@ -37,6 +41,10 @@ export type PiccProductInput = {
   seoDescription?: string
   legacySlugs?: string[]
   specs?: string
+  description?: string
+  brand?: string
+  origin?: string
+  manufacturerUrl?: string
   sortOrder?: number
   status?: PiccProductStatus
 }

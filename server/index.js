@@ -9,6 +9,7 @@ import { createContactMessageStore, validateContactMessage } from './contact-mes
 import { createNewsStore, NewsError } from './news.js'
 import { legacyPublicRedirect } from './public-route-redirects.js'
 import { renderCategoryInitialHtml, renderNewsInitialHtml, renderProductInitialHtml, resolvePublicCategorySeo } from './public-seo.js'
+import { withVerifiedProductContent } from './verified-product-content.js'
 import { createTranslationService } from './translation.js'
 import { buildProductSeoDescription, buildProductSeoSchema, buildProductSeoTitle } from '../src/lib/productSeoSchema.js'
 import {
@@ -457,7 +458,7 @@ function readProducts() {
   try {
     const raw = fs.readFileSync(productsFile, 'utf-8')
     const parsed = JSON.parse(raw)
-    return Array.isArray(parsed) ? parsed : []
+    return Array.isArray(parsed) ? parsed.map(withVerifiedProductContent) : []
   } catch {
     return []
   }
@@ -535,6 +536,7 @@ function readMicroscopes() {
     .filter((item) => item && typeof item === 'object')
     .map(normalizeMicroscope)
     .filter((item) => item.id && item.name)
+    .map(withVerifiedProductContent)
     .sort(compareDisplayOrder)
 }
 
@@ -576,6 +578,7 @@ function readForensicProducts() {
     .filter((item) => item && typeof item === 'object')
     .map(normalizeForensicProduct)
     .filter((item) => item.id && item.name)
+    .map(withVerifiedProductContent)
     .sort(compareDisplayOrder)
 }
 
@@ -611,6 +614,7 @@ function readPiccProducts() {
     .filter((item) => item && typeof item === 'object')
     .map(normalizePiccProduct)
     .filter((item) => item.id && item.name)
+    .map(withVerifiedProductContent)
     .sort(compareDisplayOrder)
 }
 
@@ -1038,6 +1042,15 @@ function allSeoProducts({ activeOnly = false } = {}) {
   return activeOnly ? records.filter((item) => item.status === 'active') : records
 }
 
+function antibodyPanelPath(product) {
+  if (product?.parentCategorySlug !== 'antibodies' || product.categorySlug !== 'khang-the-vitro') return ''
+  const panelSlug = {
+    'benh-ly-lympho': 'benh-ly-mo-lympho',
+    'benh-ly-phoi-va-mang-phoi': 'benh-ly-phoi-mang-phoi',
+  }[product.slug] || product.slug
+  return Object.hasOwn(vitroPanelNames, panelSlug) ? `/khang-the/khang-the-vitro/${panelSlug}` : ''
+}
+
 function findSeoProductBySlug(slug) {
   const products = allSeoProducts()
   const exact = products.find((item) => item.slug === slug || item.legacySlugs?.includes(slug))
@@ -1442,7 +1455,10 @@ app.get('/sitemap.xml', (_req, res) => {
       : `/kinh-hien-vi/${encodeURIComponent(category.slug)}`
     if (hasPublicCategoryProducts(pathName, activeProducts)) add(pathName)
   }
-  for (const product of activeProducts) add(product.canonicalPath, product.updatedAt)
+  for (const product of activeProducts) {
+    // Group cards have dedicated panel pages, listed above in this sitemap.
+    if (!antibodyPanelPath(product)) add(product.canonicalPath, product.updatedAt)
+  }
   for (const article of newsStore.published()) {
     add(`/tin-tuc/${encodeURIComponent(article.slug)}`, article.updatedAt || article.createdAt || article.publishedAt)
   }
@@ -1470,13 +1486,15 @@ app.get('/api/public/products/:slug', (req, res) => {
 app.get('/san-pham-chi-tiet', (req, res, next) => {
   const id = String(req.query.id || '').trim()
   const product = id ? findSeoProductByLegacyId(id) : null
-  if (product) return res.redirect(301, product.canonicalPath)
+  if (product) return res.redirect(301, antibodyPanelPath(product) || product.canonicalPath)
   return next()
 })
 
 app.get('/san-pham/:slug', (req, res, next) => {
   const product = findSeoProductBySlug(req.params.slug)
   if (product && product.status !== 'active') return res.sendStatus(404)
+  const panelPath = antibodyPanelPath(product)
+  if (panelPath) return res.redirect(301, panelPath)
   if (product && req.params.slug !== product.slug) return res.redirect(301, product.canonicalPath)
   return next()
 })

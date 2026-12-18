@@ -75,7 +75,14 @@ export function renderProductInitialHtml(product) {
   const summary = escapeSeoHtml(product.shortDescription || product.seoDescription || '')
   const description = newsContentHtml(product.description || '')
   const model = product.sku || product.model
-  return `<main class="seo-initial-product" style="max-width:960px;margin:32px auto;padding:0 24px;line-height:1.7"><nav><a href="/">Trang chủ</a> › <a href="/san-pham">Sản phẩm</a></nav><article><h1>${title}</h1>${model ? `<p>Model: ${escapeSeoHtml(model)}</p>` : ''}${summary ? `<p>${summary}</p>` : ''}${description}</article><p><a href="/lien-he">Liên hệ tư vấn và yêu cầu báo giá</a></p></main>`
+  const image = String(product.imageUrl || '').trim()
+  const safeImage = (image.startsWith('/') && !image.startsWith('//')) || /^https:\/\//i.test(image) ? image : ''
+  const manufacturerUrl = String(product.manufacturerUrl || '').trim()
+  const safeManufacturerUrl = /^https:\/\//i.test(manufacturerUrl) ? manufacturerUrl : ''
+  const highlights = Array.isArray(product.highlights) ? product.highlights.filter(Boolean) : []
+  const specs = String(product.specs || '').split('\n').map((line) => line.trim()).filter(Boolean)
+  const identity = [product.brand, product.origin].filter(Boolean).map(escapeSeoHtml).join(' · ')
+  return `<main class="seo-initial-product" style="max-width:960px;margin:32px auto;padding:0 24px;line-height:1.7"><nav><a href="/">Trang chủ</a> › <a href="/san-pham">Sản phẩm</a></nav><article><h1>${title}</h1>${model ? `<p>Model: ${escapeSeoHtml(model)}</p>` : ''}${identity ? `<p>${identity}</p>` : ''}${safeImage ? `<img src="${escapeSeoHtml(safeImage)}" alt="${title}" style="display:block;max-width:360px;max-height:280px;object-fit:contain" loading="lazy">` : ''}${summary ? `<p>${summary}</p>` : ''}${highlights.length ? `<h2>Điểm nổi bật</h2><ul>${highlights.map((item) => `<li>${escapeSeoHtml(item)}</li>`).join('')}</ul>` : ''}${description ? `<h2>Mô tả sản phẩm</h2>${description}` : ''}${specs.length ? `<h2>Thông số kỹ thuật</h2><ul>${specs.map((line) => `<li>${escapeSeoHtml(line)}</li>`).join('')}</ul>` : ''}${safeManufacturerUrl ? `<p><a href="${escapeSeoHtml(safeManufacturerUrl)}" rel="noopener noreferrer">Thông tin từ nhà sản xuất</a></p>` : ''}</article><p><a href="/lien-he">Liên hệ tư vấn và yêu cầu báo giá</a></p></main>`
 }
 
 export function renderCategoryInitialHtml(title, description) {
