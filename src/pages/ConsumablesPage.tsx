@@ -9,6 +9,7 @@ import { productMainImageUrl } from '../lib/productImages'
 import { compareByDisplayOrder } from '../lib/adminStore'
 import { productUrl } from '../lib/seo'
 import { CategorySeo } from '../components/CategorySeo'
+import { CategoryLandingIntro } from '../components/CategoryLandingIntro'
 import { Breadcrumb } from '../components/Breadcrumb'
 import { ProductCategorySidebar } from '../components/ProductCategorySidebar'
 import {
@@ -85,7 +86,7 @@ export function ConsumablesPage() {
 
   return (
     <div className={styles.page}>
-      <CategorySeo title={selectedTitle} description={selectedCategory?.description} canonical={canonical} breadcrumbs={[{ label: 'Trang chủ', to: '/' }, { label: 'Vật tư tiêu hao', to: '/vat-tu-tieu-hao' }, ...(selectedGroup === 'all' ? [] : [{ label: selectedTitle }])]} />
+      <CategorySeo title={selectedTitle} description={selectedCategory?.description} canonical={canonical} noindex={selectedGroup !== 'all' && !shownProducts.length} breadcrumbs={[{ label: 'Trang chủ', to: '/' }, { label: 'Vật tư tiêu hao', to: '/vat-tu-tieu-hao' }, ...(selectedGroup === 'all' ? [] : [{ label: selectedTitle }])]} />
 
       <FigmaImage
         className={styles.hero}
@@ -122,6 +123,7 @@ export function ConsumablesPage() {
                     </div>
                 </section>
         <h1 className={styles.title}>{selectedTitle}</h1>
+        <CategoryLandingIntro canonical={canonical} />
 
         <div className={styles.categorypage}>
           <ProductCategorySidebar activeGroup="consumables" selectedSlug={selectedGroup} subcategories={childCategories} subcategoryUrl={(slug) => `/vat-tu-tieu-hao/${slug}`} counts={groupCounts} categories={categories} />

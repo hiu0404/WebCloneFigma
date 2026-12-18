@@ -6,6 +6,7 @@ type Props = {
   canonical?: string
   image?: string
   jsonLd?: Record<string, unknown>
+  robots?: string
 }
 
 function setMeta(attribute: 'name' | 'property', key: string, content: string) {
@@ -18,11 +19,13 @@ function setMeta(attribute: 'name' | 'property', key: string, content: string) {
   node.content = content
 }
 
-export function SeoHead({ title, description, canonical, image, jsonLd }: Props) {
+export function SeoHead({ title, description, canonical, image, jsonLd, robots }: Props) {
   useEffect(() => {
     const absoluteCanonical = canonical ? new URL(canonical, window.location.origin).href : window.location.href.split('?')[0]
     document.title = title
     setMeta('name', 'description', description)
+    if (robots) setMeta('name', 'robots', robots)
+    else document.head.querySelector('meta[name="robots"]')?.remove()
     setMeta('property', 'og:title', title)
     setMeta('property', 'og:description', description)
     setMeta('property', 'og:url', absoluteCanonical)
@@ -48,7 +51,10 @@ export function SeoHead({ title, description, canonical, image, jsonLd }: Props)
       }
       jsonLdNode.text = JSON.stringify(jsonLd)
     }
-    return () => { jsonLdNode?.remove() }
-  }, [title, description, canonical, image, jsonLd])
+    return () => {
+      jsonLdNode?.remove()
+      if (robots) document.head.querySelector('meta[name="robots"]')?.remove()
+    }
+  }, [title, description, canonical, image, jsonLd, robots])
   return null
 }

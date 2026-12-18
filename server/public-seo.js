@@ -63,3 +63,17 @@ function newsContentHtml(content) {
 export function renderNewsInitialHtml(article) {
   return `<main class="seo-initial-article" style="max-width:960px;margin:32px auto;padding:0 24px;line-height:1.7"><nav><a href="/">Trang chủ</a> › <a href="/tin-tuc">Tin tức</a></nav><article><h1>${escapeSeoHtml(article.title)}</h1><p>${escapeSeoHtml(article.excerpt)}</p>${newsContentHtml(article.content)}</article></main>`
 }
+
+// The client replaces this public content after loading. It keeps the model and
+// description available to crawlers before JavaScript or API requests complete.
+export function renderProductInitialHtml(product) {
+  const title = escapeSeoHtml(product.name)
+  const summary = escapeSeoHtml(product.shortDescription || product.seoDescription || '')
+  const description = newsContentHtml(product.description || '')
+  const model = product.sku || product.model
+  return `<main class="seo-initial-product" style="max-width:960px;margin:32px auto;padding:0 24px;line-height:1.7"><nav><a href="/">Trang chủ</a> › <a href="/san-pham">Sản phẩm</a></nav><article><h1>${title}</h1>${model ? `<p>Model: ${escapeSeoHtml(model)}</p>` : ''}${summary ? `<p>${summary}</p>` : ''}${description}</article><p><a href="/lien-he">Liên hệ tư vấn và yêu cầu báo giá</a></p></main>`
+}
+
+export function renderCategoryInitialHtml(title, description) {
+  return `<main class="seo-initial-category" style="max-width:960px;margin:32px auto;padding:0 24px;line-height:1.7"><nav><a href="/">Trang chủ</a> › <a href="/san-pham">Sản phẩm</a></nav><h1>${escapeSeoHtml(title)}</h1><p>${escapeSeoHtml(description)}</p></main>`
+}

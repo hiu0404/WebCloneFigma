@@ -14,6 +14,7 @@ import { apiGetMicroscopeCategories } from '../services/microscopeCategoryServic
 import { apiGetMicroscopes } from '../services/microscopeService'
 import { compareByDisplayOrder } from '../lib/adminStore'
 import { CategorySeo } from '../components/CategorySeo'
+import { CategoryLandingIntro } from '../components/CategoryLandingIntro'
 import { Breadcrumb } from '../components/Breadcrumb'
 import styles from './ConsumablesPage.module.css'
 
@@ -96,7 +97,7 @@ const MicroscopePage = () => {
 
   return (
     <div className={styles.page}>
-      <CategorySeo title={selectedTitle} canonical={canonical} breadcrumbs={breadcrumbs} />
+      <CategorySeo title={selectedTitle} canonical={canonical} noindex={!loading && selectedSlug !== 'all' && shownMicroscopes.length === 0} breadcrumbs={breadcrumbs} />
 
       <div className={styles.heroWrapper}>
         <FigmaImage className={styles.hero} src="/assetsFull/page-banner-dna.png" alt="" ariaHidden width={1920} height={461} />
@@ -125,6 +126,7 @@ const MicroscopePage = () => {
                     </div>
                 </section>
         <h1 className={styles.title}>{selectedTitle}</h1>
+        <CategoryLandingIntro canonical={canonical} />
 
         <div className={styles.categorypage}>
           <ProductCategorySidebar

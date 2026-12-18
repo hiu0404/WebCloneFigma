@@ -9,6 +9,7 @@ import { productMainImageUrl } from '../lib/productImages'
 import { compareByDisplayOrder } from '../lib/adminStore'
 import { productUrl } from '../lib/seo'
 import { CategorySeo } from '../components/CategorySeo'
+import { CategoryLandingIntro } from '../components/CategoryLandingIntro'
 import { Breadcrumb } from '../components/Breadcrumb'
 import { ProductCategorySidebar } from '../components/ProductCategorySidebar'
 import { VitroAntibodyShowcase } from '../components/VitroAntibodyShowcase'
@@ -102,7 +103,7 @@ export function AntibodiesPage() {
 
   return (
     <div className={styles.page}>
-      <CategorySeo title={selectedTitle} description={selectedCategory?.description || (isVitroCategory ? VITRO_ANTIBODY_DESCRIPTION : undefined)} canonical={canonical} image={isVitroCategory ? '/assetsFull/vitro.png' : undefined} breadcrumbs={breadcrumbs} />
+      <CategorySeo title={selectedTitle} description={selectedCategory?.description || (isVitroCategory ? VITRO_ANTIBODY_DESCRIPTION : undefined)} canonical={canonical} image={isVitroCategory ? '/assetsFull/vitro.png' : undefined} noindex={selectedGroup !== 'all' && !isVitroCategory && !shownProducts.length} breadcrumbs={breadcrumbs} />
 
       <FigmaImage
         className={styles.hero}
@@ -139,6 +140,7 @@ export function AntibodiesPage() {
                     </div>
                 </section>}
         <h1 className={styles.title}>{selectedTitle}</h1>
+        <CategoryLandingIntro canonical={canonical} />
 
         <div className={styles.categorypage}>
           <ProductCategorySidebar activeGroup="antibodies" selectedSlug={selectedGroup} subcategories={childCategories} subcategoryUrl={(slug) => `/khang-the/${slug}`} counts={groupCounts} categories={categories} />

@@ -8,7 +8,7 @@ import multer from 'multer'
 import { createContactMessageStore, validateContactMessage } from './contact-messages.js'
 import { createNewsStore, NewsError } from './news.js'
 import { legacyPublicRedirect } from './public-route-redirects.js'
-import { renderNewsInitialHtml, resolvePublicCategorySeo } from './public-seo.js'
+import { renderCategoryInitialHtml, renderNewsInitialHtml, renderProductInitialHtml, resolvePublicCategorySeo } from './public-seo.js'
 import { createTranslationService } from './translation.js'
 import { buildProductSeoDescription, buildProductSeoSchema, buildProductSeoTitle } from '../src/lib/productSeoSchema.js'
 import {
@@ -106,6 +106,10 @@ const app = express()
 app.set('trust proxy', 1)
 app.use(cors({ origin: corsOrigin, credentials: true }))
 app.use(express.json({ limit: '2mb' }))
+app.use('/api', (_req, res, next) => {
+  res.set('X-Robots-Tag', 'noindex')
+  next()
+})
 
 fs.mkdirSync(dataDir, { recursive: true })
 fs.mkdirSync(uploadsDir, { recursive: true })
@@ -1370,7 +1374,7 @@ app.patch('/api/admin/contact-messages/:id/read', requireAdminApi, (req, res) =>
 })
 
 app.get('/robots.txt', (_req, res) => {
-  res.type('text/plain').send(`User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /api\nSitemap: ${SITE_URL}/sitemap.xml\n`)
+  res.type('text/plain').send(`User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /api/admin\nDisallow: /api/contact-messages\nDisallow: /api/translate\nSitemap: ${SITE_URL}/sitemap.xml\n`)
 })
 
 const publicCategoryBases = {
@@ -1378,6 +1382,18 @@ const publicCategoryBases = {
   antibodies: '/khang-the', 'forensic-science': '/giam-dinh-hinh-su', 'intensive-care': '/hoi-suc-tich-cuc',
 }
 const publicCategorySubpagePattern = /^\/(?:giai-phau-benh|vat-tu-tieu-hao|hoa-chat|khang-the|giam-dinh-hinh-su|hoi-suc-tich-cuc|kinh-hien-vi)\//
+
+function hasPublicCategoryProducts(pathName, activeProducts) {
+  const parts = pathName.split('/').filter(Boolean)
+  const categorySlug = parts.at(-1)
+  if (parts[0] === 'kinh-hien-vi') {
+    return activeProducts.some((product) => product.type === 'microscope' &&
+      (product.categorySlug === categorySlug || product.categoryParentSlug === categorySlug))
+  }
+  const parentSlug = Object.entries(publicCategoryBases).find(([, base]) => base === `/${parts[0]}`)?.[0]
+  return activeProducts.some((product) => product.parentCategorySlug === parentSlug &&
+    (product.categorySlug === categorySlug || product.categoryParentSlug === categorySlug))
+}
 
 const vitroPanelNames = {
   'benh-ly-than-kinh': 'Bệnh lý thần kinh',
@@ -1409,22 +1425,24 @@ app.get('/sitemap.xml', (_req, res) => {
   for (const slug of Object.keys(publicPolicySeo)) add(`/chinh-sach/${slug}`)
   add('/khang-the/khang-the-vitro')
   for (const slug of Object.keys(vitroPanelNames)) add(`/khang-the/khang-the-vitro/${slug}`)
+  const activeProducts = allSeoProducts({ activeOnly: true })
   for (const category of readCategories().filter((item) => item.status === 'active')) {
     for (const child of category.children.filter((item) => item.status === 'active')) {
       const base = publicCategoryBases[category.slug]
       const pathName = base ? `${base}/${encodeURIComponent(child.slug)}` : null
-      if (pathName) add(pathName)
+      if (pathName && hasPublicCategoryProducts(pathName, activeProducts)) add(pathName)
     }
   }
   const microscopeCategories = readMicroscopeCategories()
   for (const category of microscopeCategories.filter((item) => item.status === 'active')) {
     const parent = category.parentSlug ? microscopeCategories.find((item) => item.slug === category.parentSlug && item.status === 'active') : null
     if (category.parentSlug && !parent) continue
-    add(parent
+    const pathName = parent
       ? `/kinh-hien-vi/${encodeURIComponent(parent.slug)}/${encodeURIComponent(category.slug)}`
-      : `/kinh-hien-vi/${encodeURIComponent(category.slug)}`)
+      : `/kinh-hien-vi/${encodeURIComponent(category.slug)}`
+    if (hasPublicCategoryProducts(pathName, activeProducts)) add(pathName)
   }
-  for (const product of allSeoProducts({ activeOnly: true })) add(product.canonicalPath, product.updatedAt)
+  for (const product of activeProducts) add(product.canonicalPath, product.updatedAt)
   for (const article of newsStore.published()) {
     add(`/tin-tuc/${encodeURIComponent(article.slug)}`, article.updatedAt || article.createdAt || article.publishedAt)
   }
@@ -2122,12 +2140,12 @@ const staticSeo = {
   '/chinh-sach': ['Chính sách và điều khoản | Ecolink', 'Xem điều khoản sử dụng, chính sách giá, thanh toán, giao nhận, đổi trả, bảo mật và hỗ trợ khách hàng của Ecolink.'],
   ...Object.fromEntries(Object.entries(publicPolicySeo).map(([slug, [title, description]]) => [`/chinh-sach/${slug}`, [`${title} | Ecolink`, description]])),
   '/dich-vu-ho-tro': ['Dịch vụ hỗ trợ | Ecolink', 'Tìm hiểu dịch vụ tư vấn, lắp đặt, vận hành và bảo trì thiết bị của Ecolink. Liên hệ để gửi yêu cầu hỗ trợ.'],
-  '/giai-phau-benh': ['Giải phẫu bệnh | Ecolink', 'Xem các sản phẩm giải phẫu bệnh đang được giới thiệu tại Ecolink.'],
+  '/giai-phau-benh': ['Thiết bị giải phẫu bệnh: xử lý mô, nhuộm và quét tiêu bản | Ecolink', 'Khám phá thiết bị giải phẫu bệnh tại Ecolink: máy xử lý mô, nhuộm hóa mô miễn dịch, in mã vạch lam kính và quét tiêu bản. Xem model và yêu cầu báo giá.'],
   '/giam-dinh-hinh-su': ['Giám định hình sự | Ecolink', 'Xem các sản phẩm giám định hình sự đang được giới thiệu tại Ecolink.'],
-  '/kinh-hien-vi': ['Kính hiển vi | Ecolink', 'Xem các sản phẩm kính hiển vi đang được giới thiệu tại Ecolink.'],
-  '/vat-tu-tieu-hao': ['Vật tư tiêu hao | Ecolink', 'Xem các sản phẩm vật tư tiêu hao đang được giới thiệu tại Ecolink.'],
-  '/hoa-chat': ['Hóa chất | Ecolink', 'Xem các sản phẩm hóa chất đang được giới thiệu tại Ecolink.'],
-  '/khang-the': ['Kháng thể | Ecolink', 'Xem các sản phẩm kháng thể đang được giới thiệu tại Ecolink.'],
+  '/kinh-hien-vi': ['Kính hiển vi quang học, kỹ thuật số và soi nổi | Ecolink', 'Xem các dòng kính hiển vi quang học, kỹ thuật số và soi nổi tại Ecolink. So sánh model, ứng dụng và cấu hình trước khi gửi yêu cầu tư vấn.'],
+  '/vat-tu-tieu-hao': ['Vật tư tiêu hao mô học: lam kính, cassette, lamen | Ecolink', 'Xem lam kính, cassette mô, lamen và vật tư tiêu hao phục vụ giải phẫu bệnh tại Ecolink. Kiểm tra model, tính tương thích và gửi yêu cầu báo giá.'],
+  '/hoa-chat': ['Hóa chất mô học và tế bào học: H&E, PAP, PAS | Ecolink', 'Tìm hóa chất cho mô học và tế bào học tại Ecolink, gồm Hematoxylin, Eosin, PAP và thuốc thử PAS. Đối chiếu quy cách, tài liệu hãng và yêu cầu báo giá.'],
+  '/khang-the': ['Kháng thể hóa mô miễn dịch Vitro theo nhóm bệnh lý | Ecolink', 'Tra cứu nhóm kháng thể hóa mô miễn dịch Vitro theo marker, clone và nhóm bệnh lý tại Ecolink. Đối chiếu tài liệu hãng và yêu cầu tư vấn từng kháng thể.'],
   '/khang-the/khang-the-vitro': ['Kháng thể Vitro | Ecolink', 'Tìm hiểu tám nhóm kháng thể hóa mô miễn dịch được Vitro giới thiệu, xem tài liệu nhà sản xuất và các sản phẩm hiện có tại Ecolink.'],
   ...Object.fromEntries(Object.entries(vitroPanelNames).map(([slug, name]) => [
     `/khang-the/khang-the-vitro/${slug}`,
@@ -2160,6 +2178,7 @@ if (isProd && fs.existsSync(path.join(distDir, 'index.html'))) {
       const head = `<meta name="description" content="${escapeHtml(product.seoDescription)}"><link rel="canonical" href="${escapeHtml(canonical)}"><meta property="og:title" content="${escapeHtml(product.seoTitle)}"><meta property="og:description" content="${escapeHtml(product.seoDescription)}"><meta property="og:url" content="${escapeHtml(canonical)}">${image ? `<meta property="og:image" content="${escapeHtml(image)}">` : ''}<script type="application/ld+json" data-ecolink-seo="true">${JSON.stringify(schema).replace(/</g, '\\u003c')}</script>`
       html = html.replace('<title>Ecolink</title>', `<title>${escapeHtml(product.seoTitle)}</title>`)
       html = html.replace('</head>', `${head}</head>`)
+      html = html.replace('<div id="root"></div>', `<div id="root">${renderProductInitialHtml(product)}</div>`)
     } else if (article) {
       const title = `${article.title} | Ecolink`
       const canonical = `${SITE_URL}/tin-tuc/${article.slug}`
@@ -2181,7 +2200,9 @@ if (isProd && fs.existsSync(path.join(distDir, 'index.html'))) {
     } else if (categorySeo && !categorySeo.redirect) {
       const { title, description } = categorySeo
       const canonical = `${SITE_URL}${req.path}`
-      const head = `<meta name="description" content="${escapeHtml(description)}"><link rel="canonical" href="${escapeHtml(canonical)}"><meta property="og:title" content="${escapeHtml(title)}"><meta property="og:description" content="${escapeHtml(description)}"><meta property="og:url" content="${escapeHtml(canonical)}">`
+      const emptyCategory = !hasPublicCategoryProducts(req.path, allSeoProducts({ activeOnly: true }))
+      if (emptyCategory) res.set('X-Robots-Tag', 'noindex, follow')
+      const head = `<meta name="description" content="${escapeHtml(description)}">${emptyCategory ? '<meta name="robots" content="noindex,follow">' : ''}<link rel="canonical" href="${escapeHtml(canonical)}"><meta property="og:title" content="${escapeHtml(title)}"><meta property="og:description" content="${escapeHtml(description)}"><meta property="og:url" content="${escapeHtml(canonical)}">`
       html = html.replace('<title>Ecolink</title>', `<title>${escapeHtml(title)}</title>`)
       html = html.replace('</head>', `${head}</head>`)
     } else if (staticSeo[req.path]) {
@@ -2190,6 +2211,9 @@ if (isProd && fs.existsSync(path.join(distDir, 'index.html'))) {
       const head = `<meta name="description" content="${escapeHtml(description)}"><link rel="canonical" href="${escapeHtml(canonical)}"><meta property="og:title" content="${escapeHtml(title)}"><meta property="og:description" content="${escapeHtml(description)}"><meta property="og:url" content="${escapeHtml(canonical)}">`
       html = html.replace('<title>Ecolink</title>', `<title>${escapeHtml(title)}</title>`)
       html = html.replace('</head>', `${head}</head>`)
+      if (Object.values(publicCategoryBases).includes(req.path) || req.path === '/kinh-hien-vi') {
+        html = html.replace('<div id="root"></div>', `<div id="root">${renderCategoryInitialHtml(title.split(' | ')[0], description)}</div>`)
+      }
     }
     res.type('html').send(html)
   })

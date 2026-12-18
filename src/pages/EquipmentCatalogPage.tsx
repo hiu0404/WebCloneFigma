@@ -16,6 +16,7 @@ import { apiGetCategories } from '../services/categoryService'
 import { apiGetProducts } from '../services/productService'
 import { productUrl } from '../lib/seo'
 import { CategorySeo } from '../components/CategorySeo'
+import { CategoryLandingIntro } from '../components/CategoryLandingIntro'
 import { Breadcrumb } from '../components/Breadcrumb'
 import { ProductCategorySidebar } from '../components/ProductCategorySidebar'
 import styles from './ConsumablesPage.module.css'
@@ -77,7 +78,7 @@ export function EquipmentCatalogPage({ categorySlug }: Props) {
 
   return (
     <div className={styles.page}>
-      <CategorySeo title={title} description={selectedCategory?.description} canonical={canonical} breadcrumbs={[{ label: 'Trang chủ', to: '/' }, { label: 'Sản phẩm thiết bị', to: '/giai-phau-benh' }, ...(selectedSlug === 'all' ? [] : [{ label: title }])]} />
+      <CategorySeo title={title} description={selectedCategory?.description} canonical={canonical} noindex={!loading && selectedSlug !== 'all' && shownProducts.length === 0} breadcrumbs={[{ label: 'Trang chủ', to: '/' }, { label: 'Sản phẩm thiết bị', to: '/giai-phau-benh' }, ...(selectedSlug === 'all' ? [] : [{ label: title }])]} />
       <div className={styles.heroWrapper}>
         <FigmaImage className={styles.hero} src="/assetsFull/page-banner-dna.png" alt="" ariaHidden width={1920} height={461} />
         <div className={styles.heroOverlay} />
@@ -92,6 +93,7 @@ export function EquipmentCatalogPage({ categorySlug }: Props) {
           <div className={styles.benefitItem}><span>☎</span><div><strong>Hỗ trợ kỹ thuật 24/7</strong><small>Đồng hành cùng bạn</small></div></div>
         </section>
         <h1 className={styles.title}>{title}</h1>
+        <CategoryLandingIntro canonical={canonical} />
         <div className={styles.categorypage}>
           <ProductCategorySidebar activeGroup="equipment" selectedSlug={selectedSlug} subcategories={childCategories} subcategoryUrl={equipmentCategoryUrl} counts={counts} categories={categories} />
           <section className={styles.content}>
