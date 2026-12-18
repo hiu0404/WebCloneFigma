@@ -14,4 +14,8 @@ test('old public category links keep their matching destination', () => {
   assert.equal(legacyPublicRedirect('/GiamDinhADN'), '/giam-dinh-hinh-su/giam-dinh-adn')
   assert.equal(legacyPublicRedirect('/admin/products'), null)
   assert.equal(legacyPublicRedirect('/san-pham/example'), null)
+  assert.equal(
+    legacyPublicRedirect('/san-pham/may-dan-lamen-tu-dong-product-qz22b9zwuw5h'),
+    '/san-pham/may-dan-lamen-tung-lam-ipi-pathoslide',
+  )
 })

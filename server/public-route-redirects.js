@@ -17,7 +17,15 @@ const legacyCategoryPages = {
   giamdinhsinhhoc: '/giam-dinh-hinh-su/giam-dinh-sinh-hoc', giamdinhadn: '/giam-dinh-hinh-su/giam-dinh-adn',
 }
 
+// Google still shows this former product URL. Its indexed description names
+// IPI Pathoslide, which now has a dedicated canonical product page.
+const legacyProductPages = {
+  '/san-pham/may-dan-lamen-tu-dong-product-qz22b9zwuw5h': '/san-pham/may-dan-lamen-tung-lam-ipi-pathoslide',
+}
+
 export function legacyPublicRedirect(pathname) {
+  const legacyProduct = legacyProductPages[pathname.toLowerCase()]
+  if (legacyProduct) return legacyProduct
   const segments = pathname.split('/').filter(Boolean)
   const base = legacyPublicBases[segments[0]?.toLowerCase()]
   if (base) return `${base}${segments.length > 1 ? `/${segments.slice(1).join('/')}` : ''}`
