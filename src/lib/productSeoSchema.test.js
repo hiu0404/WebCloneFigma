@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import {
   buildProductSeoDescription,
+  productSeoImageUrls,
   buildProductSeoSchema,
   buildProductSeoTitle,
 } from './productSeoSchema.js'
@@ -28,6 +29,27 @@ test('quote-only equipment identifies its main product image without an invented
   assert.equal(schema['@graph'][1].offers, undefined)
   assert.equal(schema['@graph'][0].aggregateRating, undefined)
   assert.equal(schema['@graph'][1].aggregateRating, undefined)
+})
+
+test('installation photos are preferred while the original product image remains discoverable', () => {
+  const product = {
+    ...baseProduct,
+    imageUrl: '/uploads/products/bpro450-small.jpg',
+    imageUrls: ['/uploads/products/bpro450-side.jpg'],
+    installationPhotos: [
+      { url: '/uploads/products/bpro450-installed.png', caption: 'B-PRO450 tại phòng xét nghiệm' },
+      { url: '/uploads/products/bpro450-installed.png' },
+    ],
+  }
+  const images = productSeoImageUrls(product, 'https://eco-link.vn')
+  assert.deepEqual(images, [
+    'https://eco-link.vn/uploads/products/bpro450-installed.png',
+    'https://eco-link.vn/uploads/products/bpro450-small.jpg',
+    'https://eco-link.vn/uploads/products/bpro450-side.jpg',
+  ])
+  const schema = buildProductSeoSchema(product, 'https://eco-link.vn')
+  assert.equal(schema['@graph'][0].primaryImageOfPage.url, images[0])
+  assert.deepEqual(schema['@graph'][1].image, images)
 })
 
 test('a stored price does not become an offer when the page does not show a price', () => {

@@ -11,7 +11,7 @@ import { legacyPublicRedirect } from './public-route-redirects.js'
 import { renderCategoryInitialHtml, renderNewsInitialHtml, renderProductInitialHtml, resolvePublicCategorySeo } from './public-seo.js'
 import { withVerifiedProductContent } from './verified-product-content.js'
 import { createTranslationService } from './translation.js'
-import { buildProductSeoDescription, buildProductSeoSchema, buildProductSeoTitle } from '../src/lib/productSeoSchema.js'
+import { buildProductSeoDescription, buildProductSeoSchema, buildProductSeoTitle, productSeoImageUrls } from '../src/lib/productSeoSchema.js'
 import {
   decryptString,
   encryptString,
@@ -1460,20 +1460,16 @@ app.get('/sitemap.xml', (_req, res) => {
     // Group cards have dedicated panel pages, listed above in this sitemap.
     if (!antibodyPanelPath(product)) {
       add(product.canonicalPath, product.updatedAt)
-      if (product.imageUrl) {
-        try {
-          const imageUrl = new URL(product.imageUrl, SITE_URL)
-          if (imageUrl.protocol === 'https:' || imageUrl.protocol === 'http:') images.set(product.canonicalPath, imageUrl.href)
-        } catch { /* Invalid image URLs are omitted from the sitemap. */ }
-      }
+      const productImages = productSeoImageUrls(product, SITE_URL)
+      if (productImages.length) images.set(product.canonicalPath, productImages)
     }
   }
   for (const article of newsStore.published()) {
     add(`/tin-tuc/${encodeURIComponent(article.slug)}`, article.updatedAt || article.createdAt || article.publishedAt)
   }
   const body = [...urls.entries()].map(([pathName, lastmod]) => {
-    const image = images.get(pathName)
-    return `  <url><loc>${escapeHtml(`${SITE_URL}${pathName}`)}</loc>${lastmod ? `<lastmod>${lastmod}</lastmod>` : ''}${image ? `<image:image><image:loc>${escapeHtml(image)}</image:loc></image:image>` : ''}</url>`
+    const pageImages = images.get(pathName) || []
+    return `  <url><loc>${escapeHtml(`${SITE_URL}${pathName}`)}</loc>${lastmod ? `<lastmod>${lastmod}</lastmod>` : ''}${pageImages.map((image) => `<image:image><image:loc>${escapeHtml(image)}</image:loc></image:image>`).join('')}</url>`
   }).join('\n')
   res.type('application/xml').send(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${body}\n</urlset>`)
 })
@@ -2203,12 +2199,12 @@ if (isProd && fs.existsSync(path.join(distDir, 'index.html'))) {
     let html = fs.readFileSync(path.join(distDir, 'index.html'), 'utf-8')
     if (product) {
       const canonical = `${SITE_URL}${product.canonicalPath}`
-      const image = product.imageUrl ? new URL(product.imageUrl, SITE_URL).href : ''
+      const image = productSeoImageUrls(product, SITE_URL)[0] || ''
       const schema = buildProductSeoSchema(product, SITE_URL)
       const head = `<meta name="description" content="${escapeHtml(product.seoDescription)}"><link rel="canonical" href="${escapeHtml(canonical)}"><meta property="og:title" content="${escapeHtml(product.seoTitle)}"><meta property="og:description" content="${escapeHtml(product.seoDescription)}"><meta property="og:url" content="${escapeHtml(canonical)}">${image ? `<meta property="og:image" content="${escapeHtml(image)}">` : ''}<script type="application/ld+json" data-ecolink-seo="true">${JSON.stringify(schema).replace(/</g, '\\u003c')}</script>`
       html = html.replace('<title>Ecolink</title>', `<title>${escapeHtml(product.seoTitle)}</title>`)
       html = html.replace('</head>', `${head}</head>`)
-      html = html.replace('<div id="root"></div>', `<div id="root">${renderProductInitialHtml(product)}</div>`)
+      html = html.replace('<div id="root"></div>', `<div id="root">${renderProductInitialHtml(product, SITE_URL)}</div>`)
     } else if (article) {
       const title = `${article.title} | Ecolink`
       const canonical = `${SITE_URL}/tin-tuc/${article.slug}`

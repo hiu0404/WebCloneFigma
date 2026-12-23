@@ -23,7 +23,7 @@ import { productSeoDescription, productSeoTitle, type ProductKind } from '../lib
 import { apiUrl } from '../lib/apiClient'
 import { Breadcrumb, type BreadcrumbItem } from '../components/Breadcrumb'
 import { productUrl } from '../lib/seo'
-import { buildProductSeoSchema } from '../lib/productSeoSchema.js'
+import { buildProductSeoSchema, productSeoImageUrls } from '../lib/productSeoSchema.js'
 import { QuoteRequestModal } from '../components/QuoteRequestModal'
 import { ProductFaqSection } from '../components/ProductFaqSection'
 import { normalizeInstallationPhotos } from '../lib/installationPhotos'
@@ -249,13 +249,15 @@ export function ProductDetailPage() {
         title={productSeoTitle(product.title, product.seoTitle, product.sku || product.model, product.brand)}
         description={productSeoDescription(product.title, product.shortDescription || product.description, product.seoDescription)}
         canonical={productUrl(product)}
-        image={product.imageUrl}
+        image={productSeoImageUrls(product, window.location.origin)[0]}
         jsonLd={buildProductSeoSchema({
           name: product.title,
           slug: product.slug || slug || '',
           canonicalPath: productUrl(product),
           seoDescription: productSeoDescription(product.title, product.shortDescription || product.description, product.seoDescription),
           imageUrl: product.imageUrl,
+          imageUrls: product.imageUrls,
+          installationPhotos: product.installationPhotos,
           brand: product.brand,
           sku: product.sku || product.model,
         }, window.location.origin, breadcrumbs.map((item) => ({ name: item.label, path: item.to || productUrl(product) })))}

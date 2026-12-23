@@ -22,9 +22,28 @@ export function buildProductSeoDescription(name, description, customDescription)
   return `${prefix}${detail}`.slice(0, 160)
 }
 
+export function productSeoImageUrls(product, siteUrl) {
+  const installationPhotos = Array.isArray(product.installationPhotos)
+    ? product.installationPhotos.map((photo) => photo?.url)
+    : []
+  const candidates = [
+    ...installationPhotos,
+    product.imageUrl,
+    ...(Array.isArray(product.imageUrls) ? product.imageUrls : []),
+  ]
+  return [...new Set(candidates.flatMap((value) => {
+    if (typeof value !== 'string' || !value.trim()) return []
+    try {
+      const url = new URL(value.trim(), siteUrl)
+      return ['https:', 'http:'].includes(url.protocol) ? [url.href] : []
+    } catch { return [] }
+  }))]
+}
+
 export function buildProductSeoSchema(product, siteUrl, breadcrumbs = []) {
   const canonical = new URL(product.canonicalPath || `/san-pham/${encodeURIComponent(product.slug)}`, siteUrl).href
-  const image = product.imageUrl ? new URL(product.imageUrl, siteUrl).href : undefined
+  const images = productSeoImageUrls(product, siteUrl)
+  const image = images[0]
   const page = {
     '@type': 'WebPage',
     '@id': canonical,
@@ -41,7 +60,7 @@ export function buildProductSeoSchema(product, siteUrl, breadcrumbs = []) {
     description: product.seoDescription,
     url: canonical,
     mainEntityOfPage: { '@id': canonical },
-    ...(image ? { image: [image] } : {}),
+    ...(image ? { image: images } : {}),
     ...(product.sku ? { sku: product.sku } : {}),
     ...(product.brand ? { brand: { '@type': 'Brand', name: product.brand } } : {}),
   }

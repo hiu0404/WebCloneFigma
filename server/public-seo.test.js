@@ -59,6 +59,18 @@ test('product HTML exposes verified details and escapes untrusted text', () => {
   assert.equal(edited.specs, 'Thông số do quản trị viên xác nhận')
 })
 
+test('initial product HTML exposes the installed product photo selected for search', () => {
+  const html = renderProductInitialHtml({
+    name: 'Bàn phẫu tích bệnh phẩm',
+    imageUrl: '/uploads/products/trimming-small.jpg',
+    installationPhotos: [{ url: '/uploads/products/trimming-installed.png' }],
+  })
+  assert.match(html, /src="\/uploads\/products\/trimming-small\.jpg"/)
+  assert.match(html, /src="https:\/\/eco-link\.vn\/uploads\/products\/trimming-installed\.png"/)
+  assert.match(html, /fetchpriority="high"/)
+  assert.match(html, /loading="lazy"/)
+})
+
 test('manufacturer fallbacks have usable source links and never replace catalog edits', () => {
   assert.ok(Object.keys(verifiedProductContent).length >= 18)
   for (const [id, entry] of Object.entries(verifiedProductContent)) {

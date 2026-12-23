@@ -88,6 +88,7 @@ export function ProductCategorySidebar({ activeGroup, selectedSlug, subcategorie
       >
         <span>Danh mục sản phẩm</span><span aria-hidden="true">▾</span>
       </button>
+      <div data-nosnippet>
       <nav id="product-category-navigation" className={mobileOpen ? styles.mobileNavigationOpen : ''} aria-label="Danh mục sản phẩm" onClickCapture={(event) => {
         if ((event.target as HTMLElement).closest('a')) setMobileOpen(false)
       }}>
@@ -199,6 +200,7 @@ export function ProductCategorySidebar({ activeGroup, selectedSlug, subcategorie
           })}
         </ul>
       </nav>
+      </div>
     </aside>
   )
 }

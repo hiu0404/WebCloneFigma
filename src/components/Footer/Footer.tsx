@@ -67,7 +67,7 @@ export function Footer({ top }: FooterProps) {
 
   return (
     <footer className={styles.footer} style={footerStyle}>
-      <div className={styles.inner}>
+      <div className={styles.inner} data-nosnippet>
         <section className={styles.grid}>
           <div className={styles.brand}>
             <NavLink to="/" className={styles.logoLink}>

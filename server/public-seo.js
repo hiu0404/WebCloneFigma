@@ -1,3 +1,5 @@
+import { productSeoImageUrls } from '../src/lib/productSeoSchema.js'
+
 const categoryBases = {
   '/giai-phau-benh': 'equipment',
   '/vat-tu-tieu-hao': 'consumables',
@@ -70,19 +72,21 @@ export function renderNewsInitialHtml(article) {
 
 // The client replaces this public content after loading. It keeps the model and
 // description available to crawlers before JavaScript or API requests complete.
-export function renderProductInitialHtml(product) {
+export function renderProductInitialHtml(product, siteUrl = 'https://eco-link.vn') {
   const title = escapeSeoHtml(product.name)
   const summary = escapeSeoHtml(product.shortDescription || product.seoDescription || '')
   const description = newsContentHtml(product.description || '')
   const model = product.sku || product.model
   const image = String(product.imageUrl || '').trim()
   const safeImage = (image.startsWith('/') && !image.startsWith('//')) || /^https:\/\//i.test(image) ? image : ''
+  const preferredImage = productSeoImageUrls(product, siteUrl)[0] || ''
+  const additionalImage = preferredImage && preferredImage !== new URL(safeImage || '/', siteUrl).href ? preferredImage : ''
   const manufacturerUrl = String(product.manufacturerUrl || '').trim()
   const safeManufacturerUrl = /^https:\/\//i.test(manufacturerUrl) ? manufacturerUrl : ''
   const highlights = Array.isArray(product.highlights) ? product.highlights.filter(Boolean) : []
   const specs = String(product.specs || '').split('\n').map((line) => line.trim()).filter(Boolean)
   const identity = [product.brand, product.origin].filter(Boolean).map(escapeSeoHtml).join(' · ')
-  return `<main class="seo-initial-product" style="max-width:960px;margin:32px auto;padding:0 24px;line-height:1.7"><nav><a href="/">Trang chủ</a> › <a href="/san-pham">Sản phẩm</a></nav><article><h1>${title}</h1>${model ? `<p>Model: ${escapeSeoHtml(model)}</p>` : ''}${identity ? `<p>${identity}</p>` : ''}${safeImage ? `<img src="${escapeSeoHtml(safeImage)}" alt="${title}" style="display:block;max-width:360px;max-height:280px;object-fit:contain" fetchpriority="high">` : ''}${summary ? `<p>${summary}</p>` : ''}${highlights.length ? `<h2>Điểm nổi bật</h2><ul>${highlights.map((item) => `<li>${escapeSeoHtml(item)}</li>`).join('')}</ul>` : ''}${description ? `<h2>Mô tả sản phẩm</h2>${description}` : ''}${specs.length ? `<h2>Thông số kỹ thuật</h2><ul>${specs.map((line) => `<li>${escapeSeoHtml(line)}</li>`).join('')}</ul>` : ''}${safeManufacturerUrl ? `<p><a href="${escapeSeoHtml(safeManufacturerUrl)}" rel="noopener noreferrer">Thông tin từ nhà sản xuất</a></p>` : ''}</article><p><a href="/lien-he">Liên hệ tư vấn và yêu cầu báo giá</a></p></main>`
+  return `<main class="seo-initial-product" style="max-width:960px;margin:32px auto;padding:0 24px;line-height:1.7"><nav><a href="/">Trang chủ</a> › <a href="/san-pham">Sản phẩm</a></nav><article><h1>${title}</h1>${model ? `<p>Model: ${escapeSeoHtml(model)}</p>` : ''}${identity ? `<p>${identity}</p>` : ''}${safeImage ? `<img src="${escapeSeoHtml(safeImage)}" alt="${title}" style="display:block;max-width:360px;max-height:280px;object-fit:contain" fetchpriority="high">` : ''}${summary ? `<p>${summary}</p>` : ''}${highlights.length ? `<h2>Điểm nổi bật</h2><ul>${highlights.map((item) => `<li>${escapeSeoHtml(item)}</li>`).join('')}</ul>` : ''}${description ? `<h2>Mô tả sản phẩm</h2>${description}` : ''}${specs.length ? `<h2>Thông số kỹ thuật</h2><ul>${specs.map((line) => `<li>${escapeSeoHtml(line)}</li>`).join('')}</ul>` : ''}${additionalImage ? `<h2>Hình ảnh lắp đặt thực tế</h2><img src="${escapeSeoHtml(additionalImage)}" alt="${title} tại vị trí lắp đặt" style="display:block;max-width:360px;max-height:280px;object-fit:contain" loading="lazy">` : ''}${safeManufacturerUrl ? `<p><a href="${escapeSeoHtml(safeManufacturerUrl)}" rel="noopener noreferrer">Thông tin từ nhà sản xuất</a></p>` : ''}</article><p><a href="/lien-he">Liên hệ tư vấn và yêu cầu báo giá</a></p></main>`
 }
 
 export function renderCategoryInitialHtml(title, description) {
