@@ -14,12 +14,20 @@ const baseProduct = {
   sku: 'B-PRO450',
 }
 
-test('quote-only equipment uses a page schema without an invented price or review', () => {
-  const schema = buildProductSeoSchema({ ...baseProduct, price: 'Liên hệ báo giá' }, 'https://eco-link.vn')
+test('quote-only equipment identifies its main product image without an invented offer or review', () => {
+  const schema = buildProductSeoSchema({ ...baseProduct, imageUrl: '/uploads/products/bpro450.jpg', price: 'Liên hệ báo giá' }, 'https://eco-link.vn')
   assert.equal(schema['@graph'][0]['@type'], 'WebPage')
   assert.equal(schema['@graph'][0].url, 'https://eco-link.vn/san-pham/may-xu-ly-mo')
+  assert.deepEqual(schema['@graph'][0].primaryImageOfPage, { '@type': 'ImageObject', url: 'https://eco-link.vn/uploads/products/bpro450.jpg' })
+  assert.deepEqual(schema['@graph'][0].mainEntity, { '@id': 'https://eco-link.vn/san-pham/may-xu-ly-mo#product' })
+  assert.equal(schema['@graph'][1]['@type'], 'Product')
+  assert.deepEqual(schema['@graph'][1].image, ['https://eco-link.vn/uploads/products/bpro450.jpg'])
+  assert.equal(schema['@graph'][1].sku, 'B-PRO450')
+  assert.deepEqual(schema['@graph'][1].brand, { '@type': 'Brand', name: 'Bio-Optica' })
   assert.equal(schema['@graph'][0].offers, undefined)
+  assert.equal(schema['@graph'][1].offers, undefined)
   assert.equal(schema['@graph'][0].aggregateRating, undefined)
+  assert.equal(schema['@graph'][1].aggregateRating, undefined)
 })
 
 test('a stored price does not become an offer when the page does not show a price', () => {

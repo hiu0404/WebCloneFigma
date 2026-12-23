@@ -27,15 +27,29 @@ export function buildProductSeoSchema(product, siteUrl, breadcrumbs = []) {
   const image = product.imageUrl ? new URL(product.imageUrl, siteUrl).href : undefined
   const page = {
     '@type': 'WebPage',
+    '@id': canonical,
     name: product.name,
     description: product.seoDescription,
     url: canonical,
+    mainEntity: { '@id': `${canonical}#product` },
     ...(image ? { primaryImageOfPage: { '@type': 'ImageObject', url: image } } : {}),
+  }
+  const productEntity = {
+    '@type': 'Product',
+    '@id': `${canonical}#product`,
+    name: product.name,
+    description: product.seoDescription,
+    url: canonical,
+    mainEntityOfPage: { '@id': canonical },
+    ...(image ? { image: [image] } : {}),
+    ...(product.sku ? { sku: product.sku } : {}),
+    ...(product.brand ? { brand: { '@type': 'Brand', name: product.brand } } : {}),
   }
   return {
     '@context': 'https://schema.org',
     '@graph': [
       page,
+      productEntity,
       ...(breadcrumbs.length ? [{
         '@type': 'BreadcrumbList',
         itemListElement: breadcrumbs.map((item, index) => ({

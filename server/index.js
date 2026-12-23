@@ -1433,6 +1433,7 @@ const publicPolicySeo = {
 app.get('/sitemap.xml', (_req, res) => {
   res.set('Cache-Control', 'no-store')
   const urls = new Map()
+  const images = new Map()
   const add = (pathName, lastmod) => urls.set(pathName, lastmod ? new Date(lastmod).toISOString().slice(0, 10) : null)
   ;['/', '/gioi-thieu', '/tin-tuc', '/san-pham', '/giai-phau-benh', '/vat-tu-tieu-hao', '/hoa-chat', '/khang-the', '/kinh-hien-vi', '/hoi-suc-tich-cuc', '/giam-dinh-hinh-su', '/lien-he', '/chinh-sach', '/chinh-sach-bao-mat', '/hang-dai-dien', '/dich-vu-ho-tro'].forEach((pathName) => add(pathName))
   for (const slug of Object.keys(publicPolicySeo)) add(`/chinh-sach/${slug}`)
@@ -1457,13 +1458,24 @@ app.get('/sitemap.xml', (_req, res) => {
   }
   for (const product of activeProducts) {
     // Group cards have dedicated panel pages, listed above in this sitemap.
-    if (!antibodyPanelPath(product)) add(product.canonicalPath, product.updatedAt)
+    if (!antibodyPanelPath(product)) {
+      add(product.canonicalPath, product.updatedAt)
+      if (product.imageUrl) {
+        try {
+          const imageUrl = new URL(product.imageUrl, SITE_URL)
+          if (imageUrl.protocol === 'https:' || imageUrl.protocol === 'http:') images.set(product.canonicalPath, imageUrl.href)
+        } catch { /* Invalid image URLs are omitted from the sitemap. */ }
+      }
+    }
   }
   for (const article of newsStore.published()) {
     add(`/tin-tuc/${encodeURIComponent(article.slug)}`, article.updatedAt || article.createdAt || article.publishedAt)
   }
-  const body = [...urls.entries()].map(([pathName, lastmod]) => `  <url><loc>${SITE_URL}${pathName}</loc>${lastmod ? `<lastmod>${lastmod}</lastmod>` : ''}</url>`).join('\n')
-  res.type('application/xml').send(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${body}\n</urlset>`)
+  const body = [...urls.entries()].map(([pathName, lastmod]) => {
+    const image = images.get(pathName)
+    return `  <url><loc>${escapeHtml(`${SITE_URL}${pathName}`)}</loc>${lastmod ? `<lastmod>${lastmod}</lastmod>` : ''}${image ? `<image:image><image:loc>${escapeHtml(image)}</image:loc></image:image>` : ''}</url>`
+  }).join('\n')
+  res.type('application/xml').send(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${body}\n</urlset>`)
 })
 
 app.use((req, res, next) => {
