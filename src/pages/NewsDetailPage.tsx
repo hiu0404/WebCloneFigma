@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { FiArrowLeft, FiArrowRight, FiExternalLink } from 'react-icons/fi'
+import { FiArrowLeft, FiArrowRight, FiDownload, FiExternalLink } from 'react-icons/fi'
 import { SeoHead } from '../components/SeoHead'
 import { newsDate, type NewsArticle } from '../data/news'
 import { apiGetNewsArticle } from '../services/newsService'
@@ -15,6 +15,7 @@ function NewsArticleView({ slug }: { slug: string }) {
   const [article, setArticle] = useState<NewsArticle | null>(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
+  const [showPdf, setShowPdf] = useState(false)
 
   const blocks = article?.content.split(/\n\s*\n/).filter(Boolean) || []
   const content = []
@@ -55,15 +56,29 @@ function NewsArticleView({ slug }: { slug: string }) {
 
   return <div className={styles.page}>
     <SeoHead title={article ? `${article.title} | Ecolink` : 'Tin tức | Ecolink'} description={article?.excerpt || 'Tin tức và cập nhật từ Ecolink.'} canonical={`/tin-tuc/${slug}`} image={article?.imageUrl || undefined} />
-    <main className={styles.content}>
+    <main className={`${styles.content} ${article?.attachmentUrl ? styles.noticeContent : ''}`}>
       <nav className={styles.breadcrumb} aria-label="Đường dẫn trang"><Link to="/">Trang chủ</Link><span>›</span><Link to="/tin-tuc">Tin tức</Link><span>›</span><span aria-current="page">{article?.title || 'Bài viết'}</span></nav>
       {loading ? <p>Đang tải bài viết...</p> : error || !article ? <div className={styles.empty}><h1>Không tìm thấy bài viết</h1><Link to="/tin-tuc"><FiArrowLeft /> Quay lại tin tức</Link></div> :
-        <article className={styles.article}>
-          <div className={styles.head}><span className={styles.category}>{article.category}</span><time dateTime={article.publishedAt}>{newsDate(article.publishedAt)}</time><span>Biên soạn bởi Ecolink</span></div>
+        <article className={`${styles.article} ${article.attachmentUrl ? styles.notice : ''}`}>
+          {article.attachmentUrl ? <>
+            <div className={styles.noticeCategory}>{article.category}</div>
+            <div className={styles.noticeMeta}><time dateTime={article.publishedAt}>Cập nhật: {newsDate(article.publishedAt)}</time></div>
+          </> : <div className={styles.head}><span className={styles.category}>{article.category}</span><time dateTime={article.publishedAt}>{newsDate(article.publishedAt)}</time><span>Biên soạn bởi Ecolink</span></div>}
           <h1>{article.title}</h1>
-          <p className={styles.lead}>{article.excerpt}</p>
+          {!article.attachmentUrl && <p className={styles.lead}>{article.excerpt}</p>}
           {article.imageUrl && <img className={styles.hero} src={article.imageUrl} alt={article.title} />}
           <div className={styles.body}>{content}</div>
+          {article.attachmentUrl && <div className={styles.noticeAttachment}>
+            <p className={styles.noticeSource}>Nguồn tin: Công ty Cổ phần Đầu tư và Phát triển Ecolink</p>
+            <a className={styles.pdfDownload} href={article.attachmentUrl} download><FiDownload aria-hidden="true" /> Tải thông báo đính kèm (PDF)</a>
+            <button className={styles.pdfToggle} type="button" aria-expanded={showPdf} aria-controls="news-pdf-preview" onClick={() => setShowPdf((value) => !value)}>
+              {showPdf ? 'Ẩn xem trước nội dung file đính kèm' : 'Xem trước nội dung file đính kèm'}
+            </button>
+            {showPdf && <div id="news-pdf-preview" className={styles.pdfPreview}>
+              <iframe src={article.attachmentUrl} title={`Xem trước PDF: ${article.title}`} loading="lazy" />
+              <p>Nếu không xem được PDF trên thiết bị này, <a href={article.attachmentUrl} target="_blank" rel="noopener noreferrer">mở file trong tab mới</a>.</p>
+            </div>}
+          </div>}
           <div className={styles.links}>
             {article.relatedProductUrl && <Link className={styles.primary} to={article.relatedProductUrl}>Xem sản phẩm liên quan <FiArrowRight /></Link>}
             {article.sourceUrl && <a href={article.sourceUrl} target="_blank" rel="noopener noreferrer">Nguồn tham khảo <FiExternalLink /></a>}

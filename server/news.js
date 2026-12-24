@@ -83,6 +83,7 @@ export function createNewsStore(filePath) {
       slug, title, category, excerpt, content,
       imageUrl: safeUrl(raw?.imageUrl),
       sourceUrl: safeUrl(raw?.sourceUrl),
+      attachmentUrl: safeUrl(raw?.attachmentUrl),
       relatedProductUrl: safeUrl(raw?.relatedProductUrl),
       linkUrl, status, publishedAt,
       featured: Boolean(raw?.featured),

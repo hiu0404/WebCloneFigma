@@ -46,6 +46,14 @@ test('slugs stay unique and reject unsafe or incomplete publications', () => {
   assert.equal(newsSlug('Đường tiếp cận mạch máu'), 'duong-tiep-can-mach-mau')
 })
 
+test('notice PDF link is stored and unsafe attachments are rejected', () => {
+  const news = store()
+  const saved = news.save({ ...article, attachmentUrl: '/notices/2412-2026-tb-ecolink.pdf' })
+  assert.equal(news.list()[0].attachmentUrl, '/notices/2412-2026-tb-ecolink.pdf')
+  assert.equal(saved.attachmentUrl, '/notices/2412-2026-tb-ecolink.pdf')
+  assert.throws(() => news.save({ ...article, title: 'Thông báo khác', attachmentUrl: 'javascript:alert(1)' }), /Liên kết/)
+})
+
 test('seeded articles have unique links and the three new posts', () => {
   const items = JSON.parse(fs.readFileSync(new URL('./data-example/news.json', import.meta.url), 'utf-8'))
   assert.equal(items.length, 9)

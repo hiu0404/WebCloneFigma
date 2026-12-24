@@ -67,7 +67,10 @@ function newsContentHtml(content) {
 // Initial HTML contains the same public article text that React displays after loading.
 // React replaces this markup when the client application starts.
 export function renderNewsInitialHtml(article) {
-  return `<main class="seo-initial-article" style="max-width:960px;margin:32px auto;padding:0 24px;line-height:1.7"><nav><a href="/">Trang chủ</a> › <a href="/tin-tuc">Tin tức</a></nav><article><h1>${escapeSeoHtml(article.title)}</h1><p>${escapeSeoHtml(article.excerpt)}</p>${newsContentHtml(article.content)}</article></main>`
+  const pdf = String(article.attachmentUrl || '')
+  const attachment = (pdf.startsWith('/') && !pdf.startsWith('//')) || /^https:\/\//i.test(pdf)
+    ? `<p><a href="${escapeSeoHtml(pdf)}">Tải thông báo đính kèm (PDF)</a></p>` : ''
+  return `<main class="seo-initial-article" style="max-width:960px;margin:32px auto;padding:0 24px;line-height:1.7"><nav><a href="/">Trang chủ</a> › <a href="/tin-tuc">Tin tức</a></nav><article><h1>${escapeSeoHtml(article.title)}</h1><p>${escapeSeoHtml(article.excerpt)}</p>${newsContentHtml(article.content)}${attachment}</article></main>`
 }
 
 // The client replaces this public content after loading. It keeps the model and

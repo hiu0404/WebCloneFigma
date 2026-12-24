@@ -1,10 +1,27 @@
 .page { display: flow-root; width: 1920px; min-height: 100vh; margin: 0 auto; background: #fff; color: #173f50; }
 .content { box-sizing: border-box; width: 1260px; max-width: calc(100% - 80px); margin: 194px auto 0; padding: 38px 0 110px; }
+.noticeContent { width: 1760px; }
 .breadcrumb { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 36px; color: #647d8a; font-size: max(16px, calc(16px / var(--figma-scale, 1))); }
 .breadcrumb a { color: inherit; text-decoration: none; }
 .breadcrumb a:hover { color: #187093; }
 .breadcrumb span[aria-current='page'] { color: #187093; }
 .article { max-width: 1060px; }
+.article.notice { max-width: none; color: #222; }
+.noticeCategory { padding: 13px 18px; background: #ededed; color: #07529a; font-size: 19px; font-weight: 750; text-transform: uppercase; }
+.noticeMeta { display: flex; flex-wrap: wrap; gap: 12px 36px; padding: 16px 0 8px; border-bottom: 1px solid #e5e5e5; color: #9299a1; font-size: 16px; font-style: italic; }
+.notice h1 { margin: 14px 0 18px; color: #222; font-size: clamp(28px, 2.5vw, 38px); line-height: 1.3; }
+.notice .body { color: #252525; font-size: 19px; line-height: 1.7; }
+.notice .body p { margin-bottom: 18px; }
+.notice .body h2 { color: #222; font-size: 23px; }
+.noticeSource { margin: 30px 0; font-size: 18px; }
+.pdfDownload { display: inline-flex; align-items: center; gap: 8px; margin-bottom: 14px; color: #0756ab; font-size: 18px; text-decoration: none; }
+.pdfDownload:hover { text-decoration: underline; }
+.pdfDownload svg { color: #ed6244; }
+.pdfToggle { display: block; width: 100%; min-height: 48px; padding: 10px 14px; border: 1px solid #b8c8a8; background: #e6efcc; color: #263029; font: inherit; font-size: 17px; font-weight: 750; cursor: pointer; }
+.pdfToggle:hover, .pdfToggle:focus-visible { background: #dce9b7; }
+.pdfPreview { padding: 12px; border: 1px solid #ccd5c3; border-top: 0; }
+.pdfPreview iframe { display: block; width: 100%; height: min(85vh, 900px); border: 0; }
+.pdfPreview p { margin: 10px 0 0; }
 .head { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; color: #6c7d86; font-size: 16px; }
 .category { padding: 7px 12px; background: #e5f3f8; color: #187093; font-weight: 750; text-transform: uppercase; }
 .article h1 { margin: 18px 0; color: #123e58; font-size: clamp(30px, 3vw, 46px); line-height: 1.18; }
@@ -27,5 +44,5 @@
 .back { padding-top: 24px; border-top: 1px solid #dbe7ed; }
 .empty { padding: 60px 0; }
 @media (max-width: 1024px) { .page { width: 100%; } .content { width: 100%; max-width: 100%; margin-top: calc(156px / var(--figma-scale, 1)); padding: 26px 20px 76px; } }
-@media (max-width: 680px) { .article h1 { font-size: 30px; } .lead { font-size: 18px; } .body { font-size: 17px; } .body h2 { font-size: 23px; } .photoGrid a { height: 420px; } }
+@media (max-width: 680px) { .article h1 { font-size: 30px; } .lead { font-size: 18px; } .body { font-size: 17px; } .body h2 { font-size: 23px; } .photoGrid a { height: 420px; } .notice h1 { font-size: 26px; } .notice .body { font-size: 17px; } .noticeCategory { font-size: 17px; } .noticeMeta { font-size: 14px; } .pdfPreview { padding: 4px; } .pdfPreview iframe { height: 70vh; } }
 @media (prefers-reduced-motion: reduce) { .photoGrid img { transition: none; } }

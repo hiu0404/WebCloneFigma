@@ -47,6 +47,19 @@ test('initial article HTML exposes unique content without rendering admin HTML',
   assert.doesNotMatch(html, /<script>/)
 })
 
+test('notice HTML exposes the original PDF link safely', () => {
+  const html = renderNewsInitialHtml({
+    title: 'Thông báo thu hồi',
+    excerpt: 'Thông tin hành chính',
+    content: 'Không phải thu hồi sản phẩm vì lý do chất lượng.',
+    attachmentUrl: '/notices/2412-2026-tb-ecolink.pdf',
+  })
+  assert.match(html, /href="\/notices\/2412-2026-tb-ecolink\.pdf"/)
+  assert.match(html, /Không phải thu hồi sản phẩm/)
+  const unsafe = renderNewsInitialHtml({ title: 'Tin', content: '', attachmentUrl: 'javascript:alert(1)' })
+  assert.doesNotMatch(unsafe, /javascript:/)
+})
+
 test('product HTML exposes verified details and escapes untrusted text', () => {
   const enriched = withVerifiedProductContent({ id: 'i7cozpddj7xf', name: 'HEALTHPORT MINIMAX', model: 'MINIMAX', shortDescription: '<script>bad</script>' })
   const html = renderProductInitialHtml(enriched)
