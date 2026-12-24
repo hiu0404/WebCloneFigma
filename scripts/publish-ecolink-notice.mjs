@@ -5,15 +5,22 @@ import { createNewsStore } from '../server/news.js'
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const pdfPath = path.join(root, 'public', 'notices', '2412-2026-tb-ecolink.pdf')
+const previewPath = path.join(root, 'public', 'notices', '2412-2026-tb-ecolink-preview.png')
 const newsPath = path.join(root, 'server', 'data', 'news.json')
 const slug = 'thong-bao-thu-hoi-ban-cong-bo-tieu-chuan-ap-dung-thiet-bi-y-te-loai-a'
 
 if (!fs.existsSync(pdfPath)) throw new Error(`Không tìm thấy PDF: ${pdfPath}`)
+if (!fs.existsSync(previewPath)) throw new Error(`Không tìm thấy ảnh xem trước: ${previewPath}`)
 if (!fs.existsSync(newsPath)) throw new Error(`Không tìm thấy dữ liệu tin tức: ${newsPath}`)
 
 const news = createNewsStore(newsPath)
 const existing = news.list().find((item) => item.slug === slug)
 if (existing) {
+  if (existing.attachmentUrl === '/notices/2412-2026-tb-ecolink.pdf' && !existing.attachmentPreviewUrl) {
+    news.save({ ...existing, attachmentPreviewUrl: '/notices/2412-2026-tb-ecolink-preview.png' }, existing.id)
+    console.log(`Đã bổ sung ảnh xem trước PDF: /tin-tuc/${slug}`)
+    process.exit(0)
+  }
   console.log(`Bài viết đã tồn tại (${existing.status}): /tin-tuc/${slug}`)
   process.exit(0)
 }
@@ -40,6 +47,7 @@ Nội dung đầy đủ, chữ ký và dấu của công ty có trong file PDF �
   imageUrl: '',
   sourceUrl: '',
   attachmentUrl: '/notices/2412-2026-tb-ecolink.pdf',
+  attachmentPreviewUrl: '/notices/2412-2026-tb-ecolink-preview.png',
   relatedProductUrl: '',
   linkUrl: '',
   status: 'published',

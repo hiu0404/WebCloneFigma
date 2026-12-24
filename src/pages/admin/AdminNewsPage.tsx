@@ -9,7 +9,7 @@ import newsStyles from './AdminNewsPage.module.css'
 function blank(): NewsInput {
   return {
     slug: '', title: '', category: 'Tin tức', excerpt: '', content: '',
-    imageUrl: '', sourceUrl: '', attachmentUrl: '', relatedProductUrl: '', linkUrl: '',
+    imageUrl: '', sourceUrl: '', attachmentUrl: '', attachmentPreviewUrl: '', relatedProductUrl: '', linkUrl: '',
     status: 'draft', publishedAt: new Date().toISOString().slice(0, 10), featured: false,
   }
 }
@@ -50,7 +50,7 @@ export function AdminNewsPage() {
     reset({
       slug: article.slug, title: article.title, category: article.category,
       excerpt: article.excerpt, content: article.content,
-      imageUrl: article.imageUrl, sourceUrl: article.sourceUrl, attachmentUrl: article.attachmentUrl || '',
+      imageUrl: article.imageUrl, sourceUrl: article.sourceUrl, attachmentUrl: article.attachmentUrl || '', attachmentPreviewUrl: article.attachmentPreviewUrl || '',
       relatedProductUrl: article.relatedProductUrl, linkUrl: article.linkUrl,
       status: article.status, publishedAt: article.publishedAt,
       featured: article.featured,
@@ -187,6 +187,7 @@ export function AdminNewsPage() {
               <label className={styles.field}><span className={styles.label}>Đường dẫn bài viết</span><input className={styles.input} placeholder="Tự tạo từ tiêu đề nếu để trống" {...register('slug')} /></label>
               <label className={styles.field}><span className={styles.label}>Nguồn tham khảo</span><input className={styles.input} type="url" placeholder="https://..." {...register('sourceUrl')} /></label>
               <label className={styles.field}><span className={styles.label}>PDF đính kèm cho mẫu thông báo</span><input className={styles.input} placeholder="/notices/thong-bao.pdf" {...register('attachmentUrl')} /><span className={styles.muted}>Bài có PDF sẽ hiển thị theo bố cục thông báo, kèm nút tải và xem trước.</span></label>
+              <label className={styles.field}><span className={styles.label}>Ảnh xem trước PDF (nếu có)</span><input className={styles.input} placeholder="/notices/thong-bao-preview.png" {...register('attachmentPreviewUrl')} /></label>
               <label className={styles.field}><span className={styles.label}>Sản phẩm liên quan</span><input className={styles.input} placeholder="/san-pham/..." {...register('relatedProductUrl')} /></label>
               <label className={styles.field}><span className={styles.label}>Liên kết ngoài thay bài chi tiết</span><input className={styles.input} placeholder="https://..." {...register('linkUrl')} /></label>
             </div>

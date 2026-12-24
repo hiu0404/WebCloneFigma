@@ -75,7 +75,9 @@ function NewsArticleView({ slug }: { slug: string }) {
               {showPdf ? 'Ẩn xem trước nội dung file đính kèm' : 'Xem trước nội dung file đính kèm'}
             </button>
             {showPdf && <div id="news-pdf-preview" className={styles.pdfPreview}>
-              <iframe src={article.attachmentUrl} title={`Xem trước PDF: ${article.title}`} loading="lazy" />
+              {article.attachmentPreviewUrl ?
+                <a href={article.attachmentUrl} target="_blank" rel="noopener noreferrer" aria-label="Mở PDF gốc trong tab mới"><img src={article.attachmentPreviewUrl} alt={`Bản xem trước thông báo: ${article.title}`} loading="lazy" /></a> :
+                <iframe src={article.attachmentUrl} title={`Xem trước PDF: ${article.title}`} loading="lazy" />}
               <p>Nếu không xem được PDF trên thiết bị này, <a href={article.attachmentUrl} target="_blank" rel="noopener noreferrer">mở file trong tab mới</a>.</p>
             </div>}
           </div>}

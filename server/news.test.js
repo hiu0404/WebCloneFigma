@@ -48,10 +48,12 @@ test('slugs stay unique and reject unsafe or incomplete publications', () => {
 
 test('notice PDF link is stored and unsafe attachments are rejected', () => {
   const news = store()
-  const saved = news.save({ ...article, attachmentUrl: '/notices/2412-2026-tb-ecolink.pdf' })
+  const saved = news.save({ ...article, attachmentUrl: '/notices/2412-2026-tb-ecolink.pdf', attachmentPreviewUrl: '/notices/2412-2026-tb-ecolink-preview.png' })
   assert.equal(news.list()[0].attachmentUrl, '/notices/2412-2026-tb-ecolink.pdf')
   assert.equal(saved.attachmentUrl, '/notices/2412-2026-tb-ecolink.pdf')
+  assert.equal(news.list()[0].attachmentPreviewUrl, '/notices/2412-2026-tb-ecolink-preview.png')
   assert.throws(() => news.save({ ...article, title: 'Thông báo khác', attachmentUrl: 'javascript:alert(1)' }), /Liên kết/)
+  assert.throws(() => news.save({ ...article, title: 'Thông báo khác', attachmentPreviewUrl: 'javascript:alert(1)' }), /Liên kết/)
 })
 
 test('seeded articles have unique links and the three new posts', () => {

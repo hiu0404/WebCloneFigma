@@ -21,6 +21,7 @@
 .pdfToggle:hover, .pdfToggle:focus-visible { background: #dce9b7; }
 .pdfPreview { padding: 12px; border: 1px solid #ccd5c3; border-top: 0; }
 .pdfPreview iframe { display: block; width: 100%; height: min(85vh, 900px); border: 0; }
+.pdfPreview img { display: block; width: min(100%, 1000px); height: auto; margin: 0 auto; border: 1px solid #e3e3e3; }
 .pdfPreview p { margin: 10px 0 0; }
 .head { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; color: #6c7d86; font-size: 16px; }
 .category { padding: 7px 12px; background: #e5f3f8; color: #187093; font-weight: 750; text-transform: uppercase; }

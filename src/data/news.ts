@@ -10,6 +10,7 @@ export type NewsArticle = {
   imageUrl: string
   sourceUrl: string
   attachmentUrl?: string
+  attachmentPreviewUrl?: string
   relatedProductUrl: string
   linkUrl: string
   status: NewsStatus
@@ -21,7 +22,7 @@ export type NewsArticle = {
 
 export type NewsInput = Pick<NewsArticle,
   'slug' | 'title' | 'category' | 'excerpt' | 'content' | 'imageUrl' |
-  'sourceUrl' | 'attachmentUrl' | 'relatedProductUrl' | 'linkUrl' | 'status' | 'publishedAt' | 'featured'
+  'sourceUrl' | 'attachmentUrl' | 'attachmentPreviewUrl' | 'relatedProductUrl' | 'linkUrl' | 'status' | 'publishedAt' | 'featured'
 >
 
 export function newsHref(article: NewsArticle): string {
