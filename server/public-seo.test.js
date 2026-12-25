@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { renderNewsIndexInitialHtml, renderNewsInitialHtml, renderProductInitialHtml, resolvePublicCategorySeo } from './public-seo.js'
+import { renderCategoryInitialHtml, renderNewsIndexInitialHtml, renderNewsInitialHtml, renderProductInitialHtml, resolvePublicCategorySeo } from './public-seo.js'
 import { verifiedProductContent, withVerifiedProductContent } from './verified-product-content.js'
 
 const categories = [
@@ -33,6 +33,16 @@ test('category pages have distinct server-side metadata; retired paths redirect'
   })
   assert.equal(resolvePublicCategorySeo('/khang-the/khang-the-vitro', categories, microscopes), null)
   assert.equal(resolvePublicCategorySeo('/khang-the/khang-the-vitro/benh-ly-than-kinh', categories, microscopes), null)
+})
+
+test('category initial HTML links to active product pages and escapes catalog text', () => {
+  const html = renderCategoryInitialHtml('Kính hiển vi', 'Xem model', [
+    { href: '/san-pham/kinh-hien-vi-dao-nguoc-dm-ilm', name: 'Kính <DM ILM>' },
+    { href: 'https://example.com/outside', name: 'Không thuộc danh mục' },
+  ])
+  assert.match(html, /href="\/san-pham\/kinh-hien-vi-dao-nguoc-dm-ilm"/)
+  assert.match(html, /Kính &lt;DM ILM&gt;/)
+  assert.doesNotMatch(html, /example\.com/)
 })
 
 test('initial article HTML exposes unique content without rendering admin HTML', () => {

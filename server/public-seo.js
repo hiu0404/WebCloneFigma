@@ -106,6 +106,10 @@ export function renderProductInitialHtml(product, siteUrl = 'https://eco-link.vn
   return `<main class="seo-initial-product" style="max-width:960px;margin:32px auto;padding:0 24px;line-height:1.7"><nav><a href="/">Trang chủ</a> › <a href="/san-pham">Sản phẩm</a></nav><article><h1>${title}</h1>${model ? `<p>Model: ${escapeSeoHtml(model)}</p>` : ''}${identity ? `<p>${identity}</p>` : ''}${safeImage ? `<img src="${escapeSeoHtml(safeImage)}" alt="${title}" style="display:block;max-width:360px;max-height:280px;object-fit:contain" fetchpriority="high">` : ''}${summary ? `<p>${summary}</p>` : ''}${highlights.length ? `<h2>Điểm nổi bật</h2><ul>${highlights.map((item) => `<li>${escapeSeoHtml(item)}</li>`).join('')}</ul>` : ''}${description ? `<h2>Mô tả sản phẩm</h2>${description}` : ''}${specs.length ? `<h2>Thông số kỹ thuật</h2><ul>${specs.map((line) => `<li>${escapeSeoHtml(line)}</li>`).join('')}</ul>` : ''}${additionalImage ? `<h2>Hình ảnh lắp đặt thực tế</h2><img src="${escapeSeoHtml(additionalImage)}" alt="${title} tại vị trí lắp đặt" style="display:block;max-width:360px;max-height:280px;object-fit:contain" loading="lazy">` : ''}${safeManufacturerUrl ? `<p><a href="${escapeSeoHtml(safeManufacturerUrl)}" rel="noopener noreferrer">Thông tin từ nhà sản xuất</a></p>` : ''}</article><p><a href="/lien-he">Liên hệ tư vấn và yêu cầu báo giá</a></p></main>`
 }
 
-export function renderCategoryInitialHtml(title, description) {
-  return `<main class="seo-initial-category" style="max-width:960px;margin:32px auto;padding:0 24px;line-height:1.7"><nav><a href="/">Trang chủ</a> › <a href="/san-pham">Sản phẩm</a></nav><h1>${escapeSeoHtml(title)}</h1><p>${escapeSeoHtml(description)}</p></main>`
+export function renderCategoryInitialHtml(title, description, products = []) {
+  const links = (Array.isArray(products) ? products : [])
+    .filter((product) => product?.name && /^\/(?:san-pham|khang-the)\/[^/]/.test(product.href || ''))
+    .map((product) => `<li><a href="${escapeSeoHtml(product.href)}">${escapeSeoHtml(product.name)}</a></li>`)
+    .join('')
+  return `<main class="seo-initial-category" style="max-width:960px;margin:32px auto;padding:0 24px;line-height:1.7"><nav><a href="/">Trang chủ</a> › <a href="/san-pham">Sản phẩm</a></nav><h1>${escapeSeoHtml(title)}</h1><p>${escapeSeoHtml(description)}</p>${links ? `<section aria-label="Sản phẩm trong danh mục"><h2>Sản phẩm</h2><ul>${links}</ul></section>` : ''}</main>`
 }

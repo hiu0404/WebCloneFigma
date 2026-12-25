@@ -1408,6 +1408,28 @@ function hasPublicCategoryProducts(pathName, activeProducts) {
     (product.categorySlug === categorySlug || product.categoryParentSlug === categorySlug))
 }
 
+function publicProductLinksForPath(pathName) {
+  const parts = pathName.split('/').filter(Boolean)
+  const parentSlug = Object.entries(publicCategoryBases).find(([, base]) => base === `/${parts[0]}`)?.[0]
+  const products = allSeoProducts({ activeOnly: true }).filter((product) => {
+    if (parts[0] === 'san-pham') return true
+    if (parts[0] === 'kinh-hien-vi') {
+      if (product.type !== 'microscope') return false
+      return parts.length === 1 || product.categorySlug === parts.at(-1) ||
+        (parts.length === 2 && product.categoryParentSlug === parts[1])
+    }
+    if (!parentSlug || product.parentCategorySlug !== parentSlug) return false
+    return parts.length === 1 || product.categorySlug === parts.at(-1) ||
+      (parts.length === 2 && product.categoryParentSlug === parts[1])
+  })
+  const links = new Map()
+  for (const product of products) {
+    const href = antibodyPanelPath(product) || product.canonicalPath
+    if (!links.has(href)) links.set(href, { href, name: product.name })
+  }
+  return [...links.values()]
+}
+
 const vitroPanelNames = {
   'benh-ly-than-kinh': 'Bệnh lý thần kinh',
   'benh-truyen-nhiem': 'Bệnh truyền nhiễm',
@@ -2232,7 +2254,7 @@ if (isProd && fs.existsSync(path.join(distDir, 'index.html'))) {
       const head = `<meta name="description" content="${escapeHtml(description)}">${emptyCategory ? '<meta name="robots" content="noindex,follow">' : ''}<link rel="canonical" href="${escapeHtml(canonical)}"><meta property="og:title" content="${escapeHtml(title)}"><meta property="og:description" content="${escapeHtml(description)}"><meta property="og:url" content="${escapeHtml(canonical)}">`
       html = html.replace('<title>Ecolink</title>', `<title>${escapeHtml(title)}</title>`)
       html = html.replace('</head>', `${head}</head>`)
-      html = html.replace('<div id="root"></div>', `<div id="root">${renderCategoryInitialHtml(title.split(' | ')[0], description)}</div>`)
+      html = html.replace('<div id="root"></div>', `<div id="root">${renderCategoryInitialHtml(title.split(' | ')[0], description, publicProductLinksForPath(req.path))}</div>`)
     } else if (staticSeo[req.path]) {
       const [baseTitle, baseDescription] = staticSeo[req.path]
       const requestedNewsPage = Number(req.query.page)
@@ -2247,8 +2269,8 @@ if (isProd && fs.existsSync(path.join(distDir, 'index.html'))) {
       html = html.replace('</head>', `${head}</head>`)
       if (req.path === '/tin-tuc') {
         html = html.replace('<div id="root"></div>', `<div id="root">${renderNewsIndexInitialHtml(newsStore.published(), newsPage)}</div>`)
-      } else if (Object.values(publicCategoryBases).includes(req.path) || req.path === '/kinh-hien-vi') {
-        html = html.replace('<div id="root"></div>', `<div id="root">${renderCategoryInitialHtml(title.split(' | ')[0], description)}</div>`)
+      } else if (req.path === '/san-pham' || Object.values(publicCategoryBases).includes(req.path) || req.path === '/kinh-hien-vi' || req.path === '/khang-the/khang-the-vitro') {
+        html = html.replace('<div id="root"></div>', `<div id="root">${renderCategoryInitialHtml(title.split(' | ')[0], description, publicProductLinksForPath(req.path))}</div>`)
       }
     }
     res.type('html').send(html)
