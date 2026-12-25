@@ -73,6 +73,15 @@ export function renderNewsInitialHtml(article) {
   return `<main class="seo-initial-article" style="max-width:960px;margin:32px auto;padding:0 24px;line-height:1.7"><nav><a href="/">Trang chủ</a> › <a href="/tin-tuc">Tin tức</a></nav><article><h1>${escapeSeoHtml(article.title)}</h1><p>${escapeSeoHtml(article.excerpt)}</p>${newsContentHtml(article.content)}${attachment}</article></main>`
 }
 
+export function renderNewsIndexInitialHtml(articles) {
+  const cards = (Array.isArray(articles) ? articles : [])
+    .filter((article) => article?.status === 'published' && article?.slug && article?.title)
+    .slice(0, 6)
+    .map((article) => `<article style="padding:20px 0;border-bottom:1px solid #dbe7ed"><p>${escapeSeoHtml(article.category || 'Tin tức')} · ${escapeSeoHtml(article.publishedAt || '')}</p><h2><a href="/tin-tuc/${encodeURIComponent(article.slug)}">${escapeSeoHtml(article.title)}</a></h2><p>${escapeSeoHtml(article.excerpt || '')}</p></article>`)
+    .join('')
+  return `<main class="seo-initial-news" style="max-width:1100px;margin:32px auto;padding:0 24px;line-height:1.7"><nav><a href="/">Trang chủ</a> › Tin tức</nav><h1>Tin tức và cập nhật từ Ecolink</h1><p>Thông tin về thiết bị, sản phẩm và giải pháp do Ecolink giới thiệu.</p><section aria-label="Bài viết mới nhất">${cards}</section></main>`
+}
+
 // The client replaces this public content after loading. It keeps the model and
 // description available to crawlers before JavaScript or API requests complete.
 export function renderProductInitialHtml(product, siteUrl = 'https://eco-link.vn') {

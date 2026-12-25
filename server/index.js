@@ -8,7 +8,7 @@ import multer from 'multer'
 import { createContactMessageStore, validateContactMessage } from './contact-messages.js'
 import { createNewsStore, NewsError } from './news.js'
 import { legacyPublicRedirect } from './public-route-redirects.js'
-import { renderCategoryInitialHtml, renderNewsInitialHtml, renderProductInitialHtml, resolvePublicCategorySeo } from './public-seo.js'
+import { renderCategoryInitialHtml, renderNewsIndexInitialHtml, renderNewsInitialHtml, renderProductInitialHtml, resolvePublicCategorySeo } from './public-seo.js'
 import { withVerifiedProductContent } from './verified-product-content.js'
 import { createTranslationService } from './translation.js'
 import { buildProductSeoDescription, buildProductSeoSchema, buildProductSeoTitle, productSeoImageUrls } from '../src/lib/productSeoSchema.js'
@@ -2238,7 +2238,9 @@ if (isProd && fs.existsSync(path.join(distDir, 'index.html'))) {
       const head = `<meta name="description" content="${escapeHtml(description)}"><link rel="canonical" href="${escapeHtml(canonical)}"><meta property="og:title" content="${escapeHtml(title)}"><meta property="og:description" content="${escapeHtml(description)}"><meta property="og:url" content="${escapeHtml(canonical)}">`
       html = html.replace('<title>Ecolink</title>', `<title>${escapeHtml(title)}</title>`)
       html = html.replace('</head>', `${head}</head>`)
-      if (Object.values(publicCategoryBases).includes(req.path) || req.path === '/kinh-hien-vi') {
+      if (req.path === '/tin-tuc') {
+        html = html.replace('<div id="root"></div>', `<div id="root">${renderNewsIndexInitialHtml(newsStore.published())}</div>`)
+      } else if (Object.values(publicCategoryBases).includes(req.path) || req.path === '/kinh-hien-vi') {
         html = html.replace('<div id="root"></div>', `<div id="root">${renderCategoryInitialHtml(title.split(' | ')[0], description)}</div>`)
       }
     }

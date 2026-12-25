@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { renderNewsInitialHtml, renderProductInitialHtml, resolvePublicCategorySeo } from './public-seo.js'
+import { renderNewsIndexInitialHtml, renderNewsInitialHtml, renderProductInitialHtml, resolvePublicCategorySeo } from './public-seo.js'
 import { verifiedProductContent, withVerifiedProductContent } from './verified-product-content.js'
 
 const categories = [
@@ -45,6 +45,17 @@ test('initial article HTML exposes unique content without rendering admin HTML',
   assert.match(html, /<p>Không chứa muối thủy ngân\.<\/p>/)
   assert.match(html, /<li>Tủy xương<\/li>/)
   assert.doesNotMatch(html, /<script>/)
+})
+
+test('news index HTML exposes published article links and escapes titles', () => {
+  const html = renderNewsIndexInitialHtml([
+    { status: 'published', slug: 'thong-bao-y-te', title: 'Thông báo <Ecolink>', category: 'Thiết bị y tế', excerpt: 'Nội dung công khai', publishedAt: '2026-12-24' },
+    { status: 'draft', slug: 'nhap', title: 'Bản nháp', excerpt: 'Chưa đăng' },
+  ])
+  assert.match(html, /<h1>Tin tức và cập nhật từ Ecolink<\/h1>/)
+  assert.match(html, /href="\/tin-tuc\/thong-bao-y-te"/)
+  assert.match(html, /Thông báo &lt;Ecolink&gt;/)
+  assert.doesNotMatch(html, /Bản nháp/)
 })
 
 test('notice HTML exposes the original PDF link safely', () => {
