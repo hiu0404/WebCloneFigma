@@ -29,7 +29,8 @@ host = u.urlsplit(base).hostname
 external_hosts = set("""eco-link.vn www.eco-link.vn bio-optica.it www.bio-optica.it landing.bio-optica.it
 www.leica-microsystems.com downloads.leica-microsystems.com danaherls.scene7.com
 www.citotest.com www.p1h.it www.hurontechnologies.com vitro.bio www.vitro.bio
-www.islandpolymer.com casaalvarez.com bazar.lifem.cz www.lifem.eu 5irorwxhppnirik.leadongcdn.com""".split())
+www.islandpolymer.com casaalvarez.com bazar.lifem.cz www.lifem.eu 5irorwxhppnirik.leadongcdn.com
+www.vitomedical.no biohiggins.com www.lapmaster-wolters.com cdnc.heyzine.com""".split())
 agent = 'EcolinkPhase4Audit/1.0'
 
 def allowed(url):

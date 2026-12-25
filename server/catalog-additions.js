@@ -1,6 +1,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { createHash } from 'node:crypto'
+import { matchesReviewedIdentifier } from './catalog-document-defaults.js'
 
 const additions = JSON.parse(fs.readFileSync(new URL('./catalog-additions.json', import.meta.url)))
 const sources = JSON.parse(fs.readFileSync(new URL('./media-sources.json', import.meta.url)))
@@ -10,8 +11,9 @@ export function withCatalogAdditions(item, { publicView = false } = {}) {
   const entry = additions[item.id]
   // Accept the corrected editorial spellings when an administrator saves the record.
   const identity = value => String(value || '').toLocaleLowerCase('vi').replace(/^casette có nắp$/, 'cassette có nắp')
-  if (!entry || identity(entry.name) !== identity(item.title || item.name) || identity(entry.brand) !== identity(item.brand) ||
-      identity(entry.model) !== identity(item.model || item.sku)) return item
+  if (!entry || identity(entry.name) !== identity(item.title || item.name) || identity(entry.brand) !== identity(item.brand)) return item
+  const identifier = item.model || item.sku
+  if (identity(entry.model) !== identity(identifier) && (entry.model || !matchesReviewedIdentifier(item, identifier))) return item
   const useAnswers = !item.faqs?.length && !item.editorial?.suppressFaq
   // Only substitute a previously verified broken URL on the public surface.
   const useDocument = entry.documentUrl && (!item.pdfUrl || (publicView && item.pdfUrl === entry.replacesUrl))

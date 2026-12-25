@@ -1,3 +1,4 @@
+import { withDocumentDefaults } from './catalog-document-defaults.js'
 import { resolveBuyingGuide, buyingGuides } from '../src/data/category-buying-guides.js'
 import { correctPublicCatalog } from './phase4-catalog.js'
 import { createPublicImages, withCatalogAdditions } from './catalog-additions.js'
@@ -1039,7 +1040,7 @@ function fallbackSeoSlug(type, item) {
 }
 
 function publicCatalogRecord(record) {
-  return correctPublicCatalog(publicImages(withCatalogAdditions(record, { publicView: true })),
+  return correctPublicCatalog(publicImages(withDocumentDefaults(withCatalogAdditions(record, { publicView: true }))),
     url => fs.existsSync(path.join(root, 'public', url)))
 }
 

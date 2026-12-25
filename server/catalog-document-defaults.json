@@ -1,0 +1,93 @@
+{
+  "u4apz8mzvuqd": {
+    "slug": "casette-co-nap",
+    "manufacturerUrl": "https://www.citotest.com/EM-102-Tissue-Processing-Embedding-Cassettes-pd42170927.html",
+    "pdfUrl": "https://www.vitomedical.no/wp-content/uploads/2023/01/Citotest-Histopathology-catalogue.pdf#page=24",
+    "model": "EM 102"
+  },
+  "5wbg1qw73wml": {
+    "slug": "cassette-khong-co-nap",
+    "manufacturerUrl": "https://www.citotest.com/EM-109-Tissue-Processing-Embedding-Cassettes-pd46409927.html",
+    "pdfUrl": "https://www.vitomedical.no/wp-content/uploads/2023/01/Citotest-Histopathology-catalogue.pdf#page=30",
+    "model": "EM 109"
+  },
+  "10ht9nuddidr": {
+    "slug": "dung-dich-periodic-acid-1",
+    "manufacturerUrl": "https://bio-optica.it/ftp/Sito/technical_datasheet/05030_en.pdf",
+    "sku": "05-05030/L"
+  },
+  "yulpuptwkc3g": {
+    "slug": "healthport-lp",
+    "manufacturerUrl": "https://www.p1h.it/en/2022/05/23/healthport-lp/",
+    "expectedModel": "LP",
+    "pdfUrl": "https://cdnc.heyzine.com/flip-book/pdf/2be085e3e86a49dfa81949fb7b6a7e52b87166b1.pdf#page=40"
+  },
+  "i7cozpddj7xf": {
+    "slug": "healthport-minimax",
+    "manufacturerUrl": "https://www.p1h.it/en/2022/05/20/healthport-minimax-2/",
+    "expectedModel": "MINIMAX",
+    "pdfUrl": "https://cdnc.heyzine.com/flip-book/pdf/2be085e3e86a49dfa81949fb7b6a7e52b87166b1.pdf#page=43"
+  },
+  "sasxwg5q4mls": {
+    "slug": "healthport-plp",
+    "manufacturerUrl": "https://www.p1h.it/en/2022/06/14/healthport-plp/",
+    "expectedModel": "PLP",
+    "pdfUrl": "https://cdnc.heyzine.com/flip-book/pdf/2be085e3e86a49dfa81949fb7b6a7e52b87166b1.pdf#page=44"
+  },
+  "i67szgdtbsqj": {
+    "slug": "healthport-power-lpt",
+    "manufacturerUrl": "https://www.p1h.it/en/2022/05/23/healthport-power-lpt-2/",
+    "expectedModel": "POWER LPT",
+    "pdfUrl": "https://cdnc.heyzine.com/flip-book/pdf/2be085e3e86a49dfa81949fb7b6a7e52b87166b1.pdf#page=42"
+  },
+  "3qse96487cxq": {
+    "slug": "healthport-power-ti",
+    "manufacturerUrl": "https://www.p1h.it/en/2022/05/23/healthport-power-ti-2/",
+    "expectedModel": "POWER TI",
+    "pdfUrl": "https://cdnc.heyzine.com/flip-book/pdf/2be085e3e86a49dfa81949fb7b6a7e52b87166b1.pdf#page=41"
+  },
+  "bl9oudmlze4w": {
+    "slug": "khuon-duc-inox-co-the-tai-su-dung",
+    "manufacturerUrl": "https://www.citotest.com/Reusable-Base-Molds-pd43945817.html",
+    "pdfUrl": "https://www.vitomedical.no/wp-content/uploads/2023/01/Citotest-Histopathology-catalogue.pdf#page=31"
+  },
+  "ifrrmf8nzzx8": {
+    "slug": "kinh-hien-vi-dao-nguoc-dm-ilm",
+    "manufacturerUrl": "https://www.leica-microsystems.com/en/products/microscopes/family/leica-dm-ilm",
+    "expectedModel": "DM ILM",
+    "pdfUrl": "https://www.lapmaster-wolters.com/assets/catalog/files/Leica_DM_ILM-Brochure_en.pdf"
+  },
+  "ptgc9syjril7": {
+    "slug": "lamen-phu-lam-kinh",
+    "manufacturerUrl": "https://www.citotest.com/EstaGlas-Microscope-Cover-Glass-pd48926927.html",
+    "pdfUrl": "https://www.vitomedical.no/wp-content/uploads/2023/01/Citotest-Histopathology-catalogue.pdf#page=21"
+  },
+  "2i1pwglz90ka": {
+    "slug": "may-in-ma-vach-cassette-uc-160",
+    "manufacturerUrl": "https://www.citotest.com/Laser-Cassette-Printer-pd756833098.html",
+    "expectedModel": "UC-160",
+    "pdfUrl": "https://biohiggins.com/wp-content/uploads/2024/01/catalogo-parte1.pdf#page=46"
+  },
+  "x5naegdv6pws": {
+    "slug": "may-in-ma-vach-cassette-uc-600",
+    "manufacturerUrl": "https://www.citotest.com/Laser-Cassette-Printer-pd795833098.html",
+    "expectedModel": "UC-600",
+    "pdfUrl": "https://biohiggins.com/wp-content/uploads/2024/01/catalogo-parte1.pdf#page=46"
+  },
+  "167ag83tli52": {
+    "slug": "may-in-ma-vach-lam-kinh-us-100",
+    "manufacturerUrl": "https://www.citotest.com/Laser-Slide-Printer-pd767833098.html",
+    "expectedModel": "US-100",
+    "pdfUrl": "https://biohiggins.com/wp-content/uploads/2024/01/catalogo-parte1.pdf#page=45"
+  },
+  "ghcqeiar20qw": {
+    "slug": "sap-parafin",
+    "manufacturerUrl": "https://www.citotest.com/Paraffin-Wax-pd49535817.html",
+    "pdfUrl": "https://www.vitomedical.no/wp-content/uploads/2023/01/Citotest-Histopathology-catalogue.pdf#page=33"
+  },
+  "qe9eeg59vmor": {
+    "slug": "thuoc-thu-schiff-reagent-hotchkiss-mcmanus",
+    "manufacturerUrl": "https://bio-optica.it/ftp/Sito/technical_datasheet/20001_en.pdf",
+    "sku": "05-20001/250"
+  }
+}
