@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { FiEdit2, FiExternalLink, FiPlus, FiRefreshCw, FiTrash2, FiUpload } from 'react-icons/fi'
 import { newsDate, newsHref, type NewsArticle, type NewsInput } from '../../data/news'
-import { apiDeleteNews, apiGetAdminNews, apiSaveNews, apiUploadNewsImage } from '../../services/newsService'
+import { apiDeleteNews, apiGetAdminNews, apiSaveNews, apiUploadNewsImage, apiUploadNewsPdf } from '../../services/newsService'
 import styles from './AdminPages.module.css'
 import newsStyles from './AdminNewsPage.module.css'
 
@@ -24,6 +24,7 @@ export function AdminNewsPage() {
   const [filter, setFilter] = useState<'all' | 'draft' | 'published'>('all')
   const { register, handleSubmit, reset, setValue, getValues, watch, formState: { errors } } = useForm<NewsInput>({ defaultValues: blank() })
   const imageUrl = watch('imageUrl')
+  const pdfUrl = watch('attachmentUrl')?.trim()
   const title = watch('title')
 
   const reload = useCallback(async () => {
@@ -59,6 +60,7 @@ export function AdminNewsPage() {
   }
 
   const submit = (status: 'draft' | 'published') => handleSubmit(async (values) => {
+    if (busy) return
     setBusy(true)
     setMessage('')
     try {
@@ -73,13 +75,17 @@ export function AdminNewsPage() {
     }
   })
 
-  async function upload(file: File) {
+  async function upload(file: File, field: 'imageUrl' | 'attachmentUrl' | 'attachmentPreviewUrl' = 'imageUrl') {
     setBusy(true)
+    const isPdf = field === 'attachmentUrl'
+    setMessage(isPdf ? 'Đang tải PDF…' : 'Đang tải ảnh…')
     try {
-      setValue('imageUrl', await apiUploadNewsImage(file), { shouldDirty: true })
-      setMessage('Đã tải ảnh lên')
+      const url = isPdf ? await apiUploadNewsPdf(file) : await apiUploadNewsImage(file)
+      setValue(field, url, { shouldDirty: true })
+      if (isPdf) setValue('attachmentPreviewUrl', '', { shouldDirty: true })
+      setMessage(isPdf ? 'Đã tải PDF. Hãy lưu bài để cập nhật tệp đính kèm.' : 'Đã tải ảnh lên')
     } catch (error) {
-      setMessage(error instanceof Error ? error.message : 'Không tải được ảnh')
+      setMessage(error instanceof Error ? error.message : 'Không tải được tệp')
     } finally {
       setBusy(false)
     }
@@ -133,7 +139,7 @@ export function AdminNewsPage() {
           <h2 className={styles.panelTitle}>{editingId ? 'Chỉnh sửa bài viết' : 'Thêm bài viết'}</h2>
           <p className={styles.panelSub}>Viết nội dung bằng tiếng Việt. Cách đoạn bằng một dòng trống; dùng “## ” cho tiêu đề mục và “- ” cho danh sách.</p>
         </div>
-        <button type="button" className={styles.secondaryButton} onClick={clear}><FiRefreshCw /> Làm mới</button>
+        <button type="button" className={styles.secondaryButton} disabled={busy} onClick={clear}><FiRefreshCw /> Làm mới</button>
       </div>
       <div className={styles.panelBody}>
         <form onSubmit={submit('published')}>
@@ -186,8 +192,29 @@ export function AdminNewsPage() {
             <div className={newsStyles.optionalFields}>
               <label className={styles.field}><span className={styles.label}>Đường dẫn bài viết</span><input className={styles.input} placeholder="Tự tạo từ tiêu đề nếu để trống" {...register('slug')} /></label>
               <label className={styles.field}><span className={styles.label}>Nguồn tham khảo</span><input className={styles.input} type="url" placeholder="https://..." {...register('sourceUrl')} /></label>
-              <label className={styles.field}><span className={styles.label}>PDF đính kèm cho mẫu thông báo</span><input className={styles.input} placeholder="/notices/thong-bao.pdf" {...register('attachmentUrl')} /><span className={styles.muted}>Bài có PDF sẽ hiển thị theo bố cục thông báo, kèm nút tải và xem trước.</span></label>
-              <label className={styles.field}><span className={styles.label}>Ảnh xem trước PDF (nếu có)</span><input className={styles.input} placeholder="/notices/thong-bao-preview.png" {...register('attachmentPreviewUrl')} /></label>
+              <div className={styles.field}>
+                <label className={styles.label} htmlFor="notice-pdf">PDF đính kèm cho mẫu thông báo</label>
+                <input id="notice-pdf" className={styles.input} type="file" accept=".pdf,application/pdf" disabled={busy} onChange={(event) => {
+                  const file = event.currentTarget.files?.[0]
+                  event.currentTarget.value = ''
+                  if (file) void upload(file, 'attachmentUrl')
+                }} />
+                <input className={styles.input} aria-label="Đường dẫn PDF" readOnly={busy} placeholder="Hoặc nhập đường dẫn PDF" {...register('attachmentUrl', {
+                  onChange: () => setValue('attachmentPreviewUrl', '', { shouldDirty: true }),
+                })} />
+                {pdfUrl && /^(?:\/(?![/\\])|https:\/\/)/i.test(pdfUrl) && <a href={pdfUrl} target="_blank" rel="noopener noreferrer">Mở PDF để kiểm tra <FiExternalLink /></a>}
+                <span className={styles.muted}>Chọn tệp PDF từ máy rồi lưu bài. Khi đổi PDF, ảnh xem trước cũ sẽ được bỏ khỏi bài.</span>
+              </div>
+              {pdfUrl && <div className={styles.field}>
+                <label className={styles.label} htmlFor="notice-preview">Ảnh xem trước PDF (tùy chọn)</label>
+                <input id="notice-preview" className={styles.input} type="file" accept="image/*" disabled={busy} onChange={(event) => {
+                  const file = event.currentTarget.files?.[0]
+                  event.currentTarget.value = ''
+                  if (file) void upload(file, 'attachmentPreviewUrl')
+                }} />
+                <input className={styles.input} aria-label="Đường dẫn ảnh xem trước PDF" readOnly={busy} placeholder="Hoặc nhập đường dẫn ảnh xem trước" {...register('attachmentPreviewUrl')} />
+                <span className={styles.muted}>Để trống để xem trực tiếp tệp PDF trong bài.</span>
+              </div>}
               <label className={styles.field}><span className={styles.label}>Sản phẩm liên quan</span><input className={styles.input} placeholder="/san-pham/..." {...register('relatedProductUrl')} /></label>
               <label className={styles.field}><span className={styles.label}>Liên kết ngoài thay bài chi tiết</span><input className={styles.input} placeholder="https://..." {...register('linkUrl')} /></label>
             </div>
@@ -226,7 +253,7 @@ export function AdminNewsPage() {
             <td>{article.featured ? 'Có' : 'Không'}</td>
             <td><div className={styles.rowActions}>
               {article.status === 'published' && <a className={styles.iconButton} href={newsHref(article)} target="_blank" rel="noreferrer" title="Xem bài viết" aria-label={`Xem ${article.title}`}><FiExternalLink /></a>}
-              <button className={styles.iconButton} type="button" title="Sửa" aria-label={`Sửa ${article.title}`} onClick={() => edit(article)}><FiEdit2 /></button>
+              <button className={styles.iconButton} type="button" title="Sửa" disabled={busy} aria-label={`Sửa ${article.title}`} onClick={() => edit(article)}><FiEdit2 /></button>
               <button className={styles.dangerButton} type="button" title="Xóa" aria-label={`Xóa ${article.title}`} disabled={busy} onClick={() => void remove(article)}><FiTrash2 /></button>
             </div></td>
           </tr>)}</tbody>

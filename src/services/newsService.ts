@@ -36,12 +36,23 @@ export async function apiDeleteNews(id: string): Promise<void> {
   }), 'Không xóa được bài viết')
 }
 
-export async function apiUploadNewsImage(file: File): Promise<string> {
+async function uploadNewsFile(file: File, label: string): Promise<string> {
   const body = new FormData()
   body.append('file', file)
   const result = await json<{ url: string }>(await fetch(apiUrl('/api/upload'), {
     method: 'POST', credentials: 'include', body,
-  }), 'Không tải được ảnh')
-  if (!result.url) throw new Error('Máy chủ không trả về đường dẫn ảnh')
+  }), `Không tải được ${label}`)
+  if (!result.url) throw new Error(`Máy chủ không trả về đường dẫn ${label}`)
   return result.url
+}
+
+export function apiUploadNewsImage(file: File) {
+  return uploadNewsFile(file, 'ảnh')
+}
+
+export async function apiUploadNewsPdf(file: File) {
+  if (!/\.pdf$/i.test(file.name) || await file.slice(0, 5).text() !== '%PDF-') {
+    throw new Error('Vui lòng chọn tệp PDF hợp lệ.')
+  }
+  return uploadNewsFile(file, 'PDF')
 }
