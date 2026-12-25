@@ -63,3 +63,15 @@ test('seeded articles have unique links and the three new posts', () => {
   assert.equal(items.filter((item) => item.featured && item.status === 'published').length, 3)
   assert.ok(items.every((item) => item.title && item.excerpt && item.publishedAt))
 })
+
+test('article SEO fields survive edits and a retired URL still resolves to the published article', () => {
+  const news = store()
+  const first = news.save({...article, status:'published', editorial:{heading:'H1',reviewer:'ABC',productIds:['p']}})
+  const edit = news.save({...article, status:'published', slug:'moi'}, first.id)
+  assert.equal(news.findPublished(first.slug).slug, 'moi')
+  assert.equal(news.findPublished(edit.slug).editorial.reviewer, 'ABC')
+  assert.deepEqual(news.findPublished(edit.slug).editorial.productIds, ['p'])
+  assert.throws(()=>news.save({...article,slug:first.slug}), NewsError)
+  news.save({...edit, status:'draft'}, edit.id)
+  assert.equal(news.findPublished(first.slug), null)
+})

@@ -15,8 +15,10 @@ export function CategorySeo({ title, description, canonical, image, breadcrumbs,
   const text = landing?.description || categorySeoDescription(title, description)
   const site = typeof window === 'undefined' ? 'https://eco-link.vn' : window.location.origin
   return <SeoHead title={fullTitle} description={text} canonical={canonical} image={image} robots={noindex ? 'noindex,follow' : undefined} jsonLd={{
-    '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: breadcrumbs.map((item, index) => ({
+    '@context': 'https://schema.org', '@graph': [{
+      '@type':'CollectionPage', '@id':site + canonical, name:title, url:site+canonical, isPartOf:{'@id':site+'/#website'},
+    }, { '@type': 'BreadcrumbList', itemListElement: breadcrumbs.map((item, index) => ({
       '@type': 'ListItem', position: index + 1, name: item.label, item: `${site}${item.to || canonical}`,
-    })),
+    })), }],
   }} />
 }

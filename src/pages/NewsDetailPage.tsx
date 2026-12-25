@@ -1,3 +1,4 @@
+import { initialDetail } from '../lib/initialDetail'
 import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { FiArrowLeft, FiArrowRight, FiDownload, FiExternalLink } from 'react-icons/fi'
@@ -13,11 +14,14 @@ export default function NewsDetailPage() {
 }
 
 function NewsArticleView({ slug }: { slug: string }) {
-  const [article, setArticle] = useState<NewsArticle | null>(null)
-  const [loading, setLoading] = useState(true)
+  const [initial] = useState(()=>initialDetail<NewsArticle>('article',slug))
+  const [article, setArticle] = useState<NewsArticle | null>(initial)
+  const [loading, setLoading] = useState(!initial)
   const [error, setError] = useState('')
   const [showPdf, setShowPdf] = useState(false)
 
+  const fields = article?.editorial
+  const heading = fields?.heading || article?.title
   const blocks = article?.content.split(/\n\s*\n/).filter(Boolean) || []
   const content = []
   for (let index = 0; index < blocks.length; index += 1) {
@@ -48,26 +52,29 @@ function NewsArticleView({ slug }: { slug: string }) {
   }
 
   useEffect(() => {
+    if (initial) { document.getElementById('ecolink-detail')?.remove(); return }
     let alive = true
     apiGetNewsArticle(slug).then((item) => { if (alive) setArticle(item) })
       .catch((cause) => { if (alive) setError(cause instanceof Error ? cause.message : 'Không tìm thấy bài viết') })
       .finally(() => { if (alive) setLoading(false) })
     return () => { alive = false }
-  }, [slug])
+  }, [slug,initial])
 
   return <div className={styles.page}>
-    <SeoHead title={article ? `${article.title} | Ecolink` : 'Tin tức | Ecolink'} description={article?.excerpt || 'Tin tức và cập nhật từ Ecolink.'} canonical={`/tin-tuc/${slug}`} image={article?.imageUrl || undefined} jsonLd={article ? buildArticleSeoSchema(article, window.location.origin) : undefined} />
+    <SeoHead robots={fields?.noindex ? 'noindex,follow' : undefined} title={article ? fields?.seoTitle || `${heading} | Ecolink` : 'Tin tức | Ecolink'} description={fields?.seoDescription || article?.excerpt || 'Tin tức và cập nhật từ Ecolink.'} canonical={`/tin-tuc/${article?.slug || slug}`} image={fields?.ogImage || article?.imageUrl || undefined} jsonLd={article ? buildArticleSeoSchema(article, window.location.origin) : undefined} />
     <main className={`${styles.content} ${article?.attachmentUrl ? styles.noticeContent : ''}`}>
-      <nav className={styles.breadcrumb} aria-label="Đường dẫn trang"><Link to="/">Trang chủ</Link><span>›</span><Link to="/tin-tuc">Tin tức</Link><span>›</span><span aria-current="page">{article?.title || 'Bài viết'}</span></nav>
+      <nav className={styles.breadcrumb} aria-label="Đường dẫn trang"><Link to="/">Trang chủ</Link><span>›</span><Link to="/tin-tuc">Tin tức</Link><span>›</span><span aria-current="page">{heading || 'Bài viết'}</span></nav>
       {loading ? <p>Đang tải bài viết...</p> : error || !article ? <div className={styles.empty}><h1>Không tìm thấy bài viết</h1><Link to="/tin-tuc"><FiArrowLeft /> Quay lại tin tức</Link></div> :
         <article className={`${styles.article} ${article.attachmentUrl ? styles.notice : ''}`}>
           {article.attachmentUrl ? <>
             <div className={styles.noticeCategory}>{article.category}</div>
             <div className={styles.noticeMeta}><time dateTime={article.publishedAt}>Cập nhật: {newsDate(article.publishedAt)}</time></div>
-          </> : <div className={styles.head}><span className={styles.category}>{article.category}</span><time dateTime={article.publishedAt}>{newsDate(article.publishedAt)}</time><span>Biên soạn bởi Ecolink</span></div>}
-          <h1>{article.title}</h1>
+          </> : <div className={styles.head}><span className={styles.category}>{article.category}</span><time dateTime={article.publishedAt}>{newsDate(article.publishedAt)}</time><span>Biên soạn bởi {fields?.author || 'Ecolink'}{fields?.author && fields.authorRole ? ' · ' + fields.authorRole : ''}</span></div>}
+          <h1>{heading}</h1>
+          {article.attachmentUrl && fields?.author && <p>Biên soạn bởi {fields.author} {fields.authorRole}</p>}
+          {fields?.reviewer && <p>Kiểm duyệt kỹ thuật · {fields.reviewer}{fields.reviewerRole ? ' · ' + fields.reviewerRole : ''}</p>}
           {!article.attachmentUrl && <p className={styles.lead}>{article.excerpt}</p>}
-          {article.imageUrl && <img className={styles.hero} src={article.imageUrl} alt={article.title} />}
+          {article.imageUrl && <img className={styles.hero} src={article.imageUrl} alt={fields?.imageAlt || article.title} fetchPriority="high" />}
           <div className={styles.body}>{content}</div>
           {article.attachmentUrl && <div className={styles.noticeAttachment}>
             <p className={styles.noticeSource}>Nguồn tin: Công ty Cổ phần Đầu tư và Phát triển Ecolink</p>
@@ -86,6 +93,11 @@ function NewsArticleView({ slug }: { slug: string }) {
             {article.relatedProductUrl && <Link className={styles.primary} to={article.relatedProductUrl}>Xem sản phẩm liên quan <FiArrowRight /></Link>}
             {article.sourceUrl && <a href={article.sourceUrl} target="_blank" rel="noopener noreferrer">Nguồn tham khảo <FiExternalLink /></a>}
           </div>
+          {article.related?.categories?.map(c=><p key={c.id}><Link to={c.href}>{c.name} <FiArrowRight /></Link></p>)}
+          {article.related?.products.map(p=><p key={p.id}><Link to={p.href}>{p.name} <FiArrowRight /></Link></p>)}
+          {!!article.related?.articles.length && <section><h2>Bài viết liên quan</h2>
+            {article.related.articles.map(a=><p key={a.id}><Link to={a.href}>{a.name}</Link></p>)}
+          </section>}
           <Link className={styles.back} to="/tin-tuc"><FiArrowLeft /> Xem các tin khác</Link>
         </article>}
     </main>

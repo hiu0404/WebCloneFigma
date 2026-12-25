@@ -30,3 +30,9 @@ test('FAQ source URLs are kept for editorial review but unsafe URLs are dropped'
   assert.equal(items[0].sourceUrl, 'https://example.com/catalog.pdf')
   assert.equal(items[1].sourceUrl, undefined)
 })
+
+test('catalog answers quote only existing labelled facts and respect a manual opt-out', () => {
+  const item = { name:'Thiết bị', model:'X20', specs:'Dung tích: 3 L\nChưa rõ: 45\nNhiệt độ: ' }
+  assert.deepEqual(productFaqs(item).map(f=>f.answer), ['Dung tích: 3 L'])
+  assert.deepEqual(productFaqs({...item, editorial:{suppressFaq:true}}), [])
+})

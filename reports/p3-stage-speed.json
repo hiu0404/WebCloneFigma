@@ -1,0 +1,226 @@
+[
+  {
+    "path": "/",
+    "mobile": false,
+    "http": 200,
+    "compression": "none",
+    "lcpMs": 2036,
+    "cls": 0.0234,
+    "ttfbMs": 28,
+    "jsKiB": 395,
+    "cssKiB": 56,
+    "imagesKiB": 3773,
+    "h1": [
+      "ECOLINK - Giải pháp công nghệ tiên tiến cho khoa học, y tế và an ninh"
+    ],
+    "canonical": "http://127.0.0.1:8294/",
+    "title": "Ecolink | Thiết bị khoa học, y tế và an ninh",
+    "faq": [],
+    "overflow": false,
+    "schema": [
+      "Organization",
+      "WebSite"
+    ],
+    "differences": []
+  },
+  {
+    "path": "/giai-phau-benh",
+    "mobile": false,
+    "http": 200,
+    "compression": "none",
+    "lcpMs": 820,
+    "cls": 0.0234,
+    "ttfbMs": 24,
+    "jsKiB": 423,
+    "cssKiB": 71,
+    "imagesKiB": 2506,
+    "h1": [
+      "Thiết bị giải phẫu bệnh"
+    ],
+    "canonical": "http://127.0.0.1:8294/giai-phau-benh",
+    "title": "Thiết bị giải phẫu bệnh: xử lý mô, nhuộm và quét tiêu bản | Ecolink",
+    "faq": [],
+    "overflow": false,
+    "schema": [
+      "Organization",
+      "WebSite",
+      "CollectionPage",
+      "BreadcrumbList"
+    ],
+    "differences": []
+  },
+  {
+    "path": "/san-pham/may-xu-ly-mo",
+    "mobile": false,
+    "http": 200,
+    "compression": "none",
+    "lcpMs": 784,
+    "cls": 0.0234,
+    "ttfbMs": 33,
+    "jsKiB": 434,
+    "cssKiB": 77,
+    "imagesKiB": 7556,
+    "h1": [
+      "Máy xử lý mô B-PRO450 – Bio-Optica"
+    ],
+    "canonical": "http://127.0.0.1:8294/san-pham/may-xu-ly-mo",
+    "title": "Máy xử lý mô tự động B-PRO450 Bio-Optica | Ecolink",
+    "faq": [
+      "Máy xử lý mô B-PRO450 dùng trong công đoạn nào?",
+      "B-PRO450 có theo dõi thuốc thử không?",
+      "B-PRO450 có chế độ xử lý mẫu nhanh không?",
+      "B-PRO450 có hỗ trợ kỹ thuật từ xa không?",
+      "B-PRO450 xử lý thuốc thử và khí thải như thế nào?"
+    ],
+    "overflow": false,
+    "schema": [
+      "WebPage",
+      "Product",
+      "BreadcrumbList",
+      "Organization",
+      "WebSite"
+    ],
+    "differences": [],
+    "missingLinks": []
+  },
+  {
+    "path": "/tin-tuc/ecolink-hoan-thien-lap-dat-may-xu-ly-mo-b-pro450-bio-optica",
+    "mobile": false,
+    "http": 200,
+    "compression": "none",
+    "lcpMs": 708,
+    "cls": 0.0234,
+    "ttfbMs": 22,
+    "jsKiB": 404,
+    "cssKiB": 60,
+    "imagesKiB": 5739,
+    "h1": [
+      "Ecolink hoàn thiện lắp đặt máy xử lý mô tự động Bio-Optica B-PRO450"
+    ],
+    "canonical": "http://127.0.0.1:8294/tin-tuc/ecolink-hoan-thien-lap-dat-may-xu-ly-mo-b-pro450-bio-optica",
+    "title": "Ecolink hoàn thiện lắp đặt máy xử lý mô tự động Bio-Optica B-PRO450 | Ecolink",
+    "faq": [],
+    "overflow": false,
+    "schema": [
+      "Article",
+      "BreadcrumbList",
+      "WebPage",
+      "Organization",
+      "WebSite"
+    ],
+    "differences": [],
+    "missingLinks": []
+  },
+  {
+    "path": "/",
+    "mobile": true,
+    "http": 200,
+    "compression": "none",
+    "lcpMs": 392,
+    "cls": 0,
+    "ttfbMs": 22,
+    "jsKiB": 395,
+    "cssKiB": 56,
+    "imagesKiB": 278,
+    "h1": [
+      "ECOLINK - Giải pháp công nghệ tiên tiến cho khoa học, y tế và an ninh"
+    ],
+    "canonical": "http://127.0.0.1:8294/",
+    "title": "Ecolink | Thiết bị khoa học, y tế và an ninh",
+    "faq": [],
+    "overflow": false,
+    "schema": [
+      "Organization",
+      "WebSite"
+    ],
+    "differences": []
+  },
+  {
+    "path": "/giai-phau-benh",
+    "mobile": true,
+    "http": 200,
+    "compression": "none",
+    "lcpMs": 816,
+    "cls": 0,
+    "ttfbMs": 25,
+    "jsKiB": 423,
+    "cssKiB": 71,
+    "imagesKiB": 145,
+    "h1": [
+      "Thiết bị giải phẫu bệnh"
+    ],
+    "canonical": "http://127.0.0.1:8294/giai-phau-benh",
+    "title": "Thiết bị giải phẫu bệnh: xử lý mô, nhuộm và quét tiêu bản | Ecolink",
+    "faq": [],
+    "overflow": false,
+    "schema": [
+      "Organization",
+      "WebSite",
+      "CollectionPage",
+      "BreadcrumbList"
+    ],
+    "differences": []
+  },
+  {
+    "path": "/san-pham/may-xu-ly-mo",
+    "mobile": true,
+    "http": 200,
+    "compression": "none",
+    "lcpMs": 1064,
+    "cls": 0,
+    "ttfbMs": 102,
+    "jsKiB": 434,
+    "cssKiB": 77,
+    "imagesKiB": 78,
+    "h1": [
+      "Máy xử lý mô B-PRO450 – Bio-Optica"
+    ],
+    "canonical": "http://127.0.0.1:8294/san-pham/may-xu-ly-mo",
+    "title": "Máy xử lý mô tự động B-PRO450 Bio-Optica | Ecolink",
+    "faq": [
+      "Máy xử lý mô B-PRO450 dùng trong công đoạn nào?",
+      "B-PRO450 có theo dõi thuốc thử không?",
+      "B-PRO450 có chế độ xử lý mẫu nhanh không?",
+      "B-PRO450 có hỗ trợ kỹ thuật từ xa không?",
+      "B-PRO450 xử lý thuốc thử và khí thải như thế nào?"
+    ],
+    "overflow": false,
+    "schema": [
+      "WebPage",
+      "Product",
+      "BreadcrumbList",
+      "Organization",
+      "WebSite"
+    ],
+    "differences": [],
+    "missingLinks": []
+  },
+  {
+    "path": "/tin-tuc/ecolink-hoan-thien-lap-dat-may-xu-ly-mo-b-pro450-bio-optica",
+    "mobile": true,
+    "http": 200,
+    "compression": "none",
+    "lcpMs": 668,
+    "cls": 0,
+    "ttfbMs": 21,
+    "jsKiB": 404,
+    "cssKiB": 60,
+    "imagesKiB": 2478,
+    "h1": [
+      "Ecolink hoàn thiện lắp đặt máy xử lý mô tự động Bio-Optica B-PRO450"
+    ],
+    "canonical": "http://127.0.0.1:8294/tin-tuc/ecolink-hoan-thien-lap-dat-may-xu-ly-mo-b-pro450-bio-optica",
+    "title": "Ecolink hoàn thiện lắp đặt máy xử lý mô tự động Bio-Optica B-PRO450 | Ecolink",
+    "faq": [],
+    "overflow": false,
+    "schema": [
+      "Article",
+      "BreadcrumbList",
+      "WebPage",
+      "Organization",
+      "WebSite"
+    ],
+    "differences": [],
+    "missingLinks": []
+  }
+]

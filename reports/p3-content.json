@@ -1,0 +1,1146 @@
+{
+  "base": "https://eco-link.vn",
+  "generatedAt": "2026-12-25T07:04:46.512Z",
+  "summary": {
+    "products": 52,
+    "gaps": 85,
+    "byField": {
+      "brand": 0,
+      "model": 13,
+      "description": 0,
+      "specs": 0,
+      "image": 0,
+      "pdfUrl": 25,
+      "manufacturerUrl": 0,
+      "faqs": 47
+    }
+  },
+  "gaps": [
+    {
+      "url": "https://eco-link.vn/san-pham/ban-phau-tich-benh-pham",
+      "product": "Bàn phẫu tích bệnh phẩm",
+      "type": "product",
+      "field": "faqs",
+      "recommendation": "Đối chiếu và bổ sung faq riêng cho model đã xác minh nếu phù hợp.",
+      "details": ""
+    },
+    {
+      "url": "https://eco-link.vn/san-pham/ban-say-tieu-ban",
+      "product": "Bàn sấy tiêu bản",
+      "type": "product",
+      "field": "faqs",
+      "recommendation": "Đối chiếu và bổ sung faq riêng cho model đã xác minh nếu phù hợp.",
+      "details": ""
+    },
+    {
+      "url": "https://eco-link.vn/san-pham/be-cang-mo",
+      "product": "Bể căng mô",
+      "type": "product",
+      "field": "faqs",
+      "recommendation": "Đối chiếu và bổ sung faq riêng cho model đã xác minh nếu phù hợp.",
+      "details": ""
+    },
+    {
+      "url": "https://eco-link.vn/san-pham/be-nhuom-tieu-ban-300ml-bio-optica-10-30",
+      "product": "Bể nhuộm tiêu bản 300 ml Bio-Optica 10-30",
+      "type": "product",
+      "field": "faqs",
+      "recommendation": "Đối chiếu và bổ sung faq riêng cho model đã xác minh nếu phù hợp.",
+      "details": ""
+    },
+    {
+      "url": "https://eco-link.vn/san-pham/bo-be-nhuom-lien-hoan-12-be-bio-optica-10-10",
+      "product": "Bộ bể nhuộm liên hoàn 12 bể Bio-Optica 10-10",
+      "type": "product",
+      "field": "faqs",
+      "recommendation": "Đối chiếu và bổ sung faq riêng cho model đã xác minh nếu phù hợp.",
+      "details": ""
+    },
+    {
+      "url": "https://eco-link.vn/san-pham/casette-co-nap",
+      "product": "Casette có nắp",
+      "type": "product",
+      "field": "faqs",
+      "recommendation": "Đối chiếu và bổ sung faq riêng cho model đã xác minh nếu phù hợp.",
+      "details": ""
+    },
+    {
+      "url": "https://eco-link.vn/san-pham/casette-co-nap",
+      "product": "Casette có nắp",
+      "type": "product",
+      "field": "model",
+      "recommendation": "Đối chiếu và bổ sung model hoặc sku nếu phù hợp.",
+      "details": ""
+    },
+    {
+      "url": "https://eco-link.vn/san-pham/casette-co-nap",
+      "product": "Casette có nắp",
+      "type": "product",
+      "field": "pdfUrl",
+      "recommendation": "Đối chiếu và bổ sung tài liệu kỹ thuật chính hãng nếu phù hợp.",
+      "details": ""
+    },
+    {
+      "url": "https://eco-link.vn/san-pham/cassette-khong-co-nap",
+      "product": "Cassette không có nắp",
+      "type": "product",
+      "field": "faqs",
+      "recommendation": "Đối chiếu và bổ sung faq riêng cho model đã xác minh nếu phù hợp.",
+      "details": ""
+    },
+    {
+      "url": "https://eco-link.vn/san-pham/cassette-khong-co-nap",
+      "product": "Cassette không có nắp",
+      "type": "product",
+      "field": "model",
+      "recommendation": "Đối chiếu và bổ sung model hoặc sku nếu phù hợp.",
+      "details": ""
+    },
+    {
+      "url": "https://eco-link.vn/san-pham/cassette-khong-co-nap",
+      "product": "Cassette không có nắp",
+      "type": "product",
+      "field": "pdfUrl",
+      "recommendation": "Đối chiếu và bổ sung tài liệu kỹ thuật chính hãng nếu phù hợp.",
+      "details": ""
+    },
+    {
+      "url": "https://eco-link.vn/san-pham/dung-dich-periodic-acid-1",
+      "product": "Dung dịch Periodic Acid 1%",
+      "type": "product",
+      "field": "faqs",
+      "recommendation": "Đối chiếu và bổ sung faq riêng cho model đã xác minh nếu phù hợp.",
+      "details": ""
+    },
+    {
+      "url": "https://eco-link.vn/san-pham/dung-dich-periodic-acid-1",
+      "product": "Dung dịch Periodic Acid 1%",
+      "type": "product",
+      "field": "model",
+      "recommendation": "Đối chiếu và bổ sung model hoặc sku nếu phù hợp.",
+      "details": ""
+    },
+    {
+      "url": "https://eco-link.vn/san-pham/dung-dich-periodic-acid-1",
+      "product": "Dung dịch Periodic Acid 1%",
+      "type": "product",
+      "field": "pdfUrl",
+      "recommendation": "Đối chiếu và bổ sung tài liệu kỹ thuật chính hãng nếu phù hợp.",
+      "details": ""
+    },
+    {
+      "url": "https://eco-link.vn/san-pham/eosin-y-alcoholic-solution-0-5",
+      "product": "Eosin Y Alcoholic Solution 0,5%",
+      "type": "product",
+      "field": "faqs",
+      "recommendation": "Đối chiếu và bổ sung faq riêng cho model đã xác minh nếu phù hợp.",
+      "details": ""
+    },
+    {
+      "url": "https://eco-link.vn/san-pham/eosin-y-alcoholic-solution-0-5",
+      "product": "Eosin Y Alcoholic Solution 0,5%",
+      "type": "product",
+      "field": "model",
+      "recommendation": "Đối chiếu và bổ sung model hoặc sku nếu phù hợp.",
+      "details": ""
+    },
+    {
+      "url": "https://eco-link.vn/san-pham/eosin-y-alcoholic-solution-0-5",
+      "product": "Eosin Y Alcoholic Solution 0,5%",
+      "type": "product",
+      "field": "pdfUrl",
+      "recommendation": "Đối chiếu và bổ sung tài liệu kỹ thuật chính hãng nếu phù hợp.",
+      "details": ""
+    },
+    {
+      "url": "https://eco-link.vn/san-pham/gia-nhuom-tieu-ban-25-lam-bio-optica-10-42",
+      "product": "Giá nhuộm tiêu bản 25 lam Bio-Optica 10-42",
+      "type": "product",
+      "field": "faqs",
+      "recommendation": "Đối chiếu và bổ sung faq riêng cho model đã xác minh nếu phù hợp.",
+      "details": ""
+    },
+    {
+      "url": "https://eco-link.vn/san-pham/harris-hematoxylin",
+      "product": "Harris Hematoxylin",
+      "type": "product",
+      "field": "faqs",
+      "recommendation": "Đối chiếu và bổ sung faq riêng cho model đã xác minh nếu phù hợp.",
+      "details": ""
+    },
+    {
+      "url": "https://eco-link.vn/san-pham/harris-hematoxylin",
+      "product": "Harris Hematoxylin",
+      "type": "product",
+      "field": "model",
+      "recommendation": "Đối chiếu và bổ sung model hoặc sku nếu phù hợp.",
+      "details": ""
+    },
+    {
+      "url": "https://eco-link.vn/san-pham/harris-hematoxylin",
+      "product": "Harris Hematoxylin",
+      "type": "product",
+      "field": "pdfUrl",
+      "recommendation": "Đối chiếu và bổ sung tài liệu kỹ thuật chính hãng nếu phù hợp.",
+      "details": ""
+    },
+    {
+      "url": "https://eco-link.vn/san-pham/healthport-lp",
+      "product": "HEALTHPORT LP",
+      "type": "picc",
+      "field": "faqs",
+      "recommendation": "Đối chiếu và bổ sung faq riêng cho model đã xác minh nếu phù hợp.",
+      "details": ""
+    },
+    {
+      "url": "https://eco-link.vn/san-pham/healthport-lp",
+      "product": "HEALTHPORT LP",
+      "type": "picc",
+      "field": "pdfUrl",
+      "recommendation": "Đối chiếu và bổ sung tài liệu kỹ thuật chính hãng nếu phù hợp.",
+      "details": ""
+    },
+    {
+      "url": "https://eco-link.vn/san-pham/healthport-minimax",
+      "product": "HEALTHPORT MINIMAX",
+      "type": "picc",
+      "field": "faqs",
+      "recommendation": "Đối chiếu và bổ sung faq riêng cho model đã xác minh nếu phù hợp.",
+      "details": ""
+    },
+    {
+      "url": "https://eco-link.vn/san-pham/healthport-minimax",
+      "product": "HEALTHPORT MINIMAX",
+      "type": "picc",
+      "field": "pdfUrl",
+      "recommendation": "Đối chiếu và bổ sung tài liệu kỹ thuật chính hãng nếu phù hợp.",
+      "details": ""
+    },
+    {
+      "url": "https://eco-link.vn/san-pham/healthport-plp",
+      "product": "HEALTHPORT PLP",
+      "type": "picc",
+      "field": "faqs",
+      "recommendation": "Đối chiếu và bổ sung faq riêng cho model đã xác minh nếu phù hợp.",
+      "details": ""
+    },
+    {
+      "url": "https://eco-link.vn/san-pham/healthport-plp",
+      "product": "HEALTHPORT PLP",
+      "type": "picc",
+      "field": "pdfUrl",
+      "recommendation": "Đối chiếu và bổ sung tài liệu kỹ thuật chính hãng nếu phù hợp.",
+      "details": ""
+    },
+    {
+      "url": "https://eco-link.vn/san-pham/healthport-power-lpt",
+      "product": "HEALTHPORT – POWER LPT",
+      "type": "picc",
+      "field": "faqs",
+      "recommendation": "Đối chiếu và bổ sung faq riêng cho model đã xác minh nếu phù hợp.",
+      "details": ""
+    },
+    {
+      "url": "https://eco-link.vn/san-pham/healthport-power-lpt",
+      "product": "HEALTHPORT – POWER LPT",
+      "type": "picc",
+      "field": "pdfUrl",
+      "recommendation": "Đối chiếu và bổ sung tài liệu kỹ thuật chính hãng nếu phù hợp.",
+      "details": ""
+    },
+    {
+      "url": "https://eco-link.vn/san-pham/healthport-power-ti",
+      "product": "HEALTHPORT POWER TI",
+      "type": "picc",
+      "field": "faqs",
+      "recommendation": "Đối chiếu và bổ sung faq riêng cho model đã xác minh nếu phù hợp.",
+      "details": ""
+    },
+    {
+      "url": "https://eco-link.vn/san-pham/healthport-power-ti",
+      "product": "HEALTHPORT POWER TI",
+      "type": "picc",
+      "field": "pdfUrl",
+      "recommendation": "Đối chiếu và bổ sung tài liệu kỹ thuật chính hãng nếu phù hợp.",
+      "details": ""
+    },
+    {
+      "url": "https://eco-link.vn/san-pham/khuon-duc-inox-co-the-tai-su-dung",
+      "product": "Khuôn đúc Inox có thể tái sử dụng",
+      "type": "product",
+      "field": "faqs",
+      "recommendation": "Đối chiếu và bổ sung faq riêng cho model đã xác minh nếu phù hợp.",
+      "details": ""
+    },
+    {
+      "url": "https://eco-link.vn/san-pham/khuon-duc-inox-co-the-tai-su-dung",
+      "product": "Khuôn đúc Inox có thể tái sử dụng",
+      "type": "product",
+      "field": "model",
+      "recommendation": "Đối chiếu và bổ sung model hoặc sku nếu phù hợp.",
+      "details": ""
+    },
+    {
+      "url": "https://eco-link.vn/san-pham/khuon-duc-inox-co-the-tai-su-dung",
+      "product": "Khuôn đúc Inox có thể tái sử dụng",
+      "type": "product",
+      "field": "pdfUrl",
+      "recommendation": "Đối chiếu và bổ sung tài liệu kỹ thuật chính hãng nếu phù hợp.",
+      "details": ""
+    },
+    {
+      "url": "https://eco-link.vn/san-pham/kinh-hien-vi-dao-nguoc-dm-il-led",
+      "product": "Kính hiển vi đảo ngược DM IL LED",
+      "type": "microscope",
+      "field": "faqs",
+      "recommendation": "Đối chiếu và bổ sung faq riêng cho model đã xác minh nếu phù hợp.",
+      "details": ""
+    },
+    {
+      "url": "https://eco-link.vn/san-pham/kinh-hien-vi-dao-nguoc-dm-ilm",
+      "product": "Kính hiển vi đảo ngược DM ILM",
+      "type": "microscope",
+      "field": "faqs",
+      "recommendation": "Đối chiếu và bổ sung faq riêng cho model đã xác minh nếu phù hợp.",
+      "details": ""
+    },
+    {
+      "url": "https://eco-link.vn/san-pham/kinh-hien-vi-dao-nguoc-dm-ilm",
+      "product": "Kính hiển vi đảo ngược DM ILM",
+      "type": "microscope",
+      "field": "pdfUrl",
+      "recommendation": "Đối chiếu và bổ sung tài liệu kỹ thuật chính hãng nếu phù hợp.",
+      "details": ""
+    },
+    {
+      "url": "https://eco-link.vn/san-pham/kinh-hien-vi-dao-nguoc-dmi1",
+      "product": "Kính hiển vi đảo ngược DMi1",
+      "type": "microscope",
+      "field": "faqs",
+      "recommendation": "Đối chiếu và bổ sung faq riêng cho model đã xác minh nếu phù hợp.",
+      "details": ""
+    },
+    {
+      "url": "https://eco-link.vn/san-pham/kinh-hien-vi-dao-nguoc-dmi8-m-c-a",
+      "product": "Kính hiển vi đảo ngược DMi8 M/C/A",
+      "type": "microscope",
+      "field": "faqs",
+      "recommendation": "Đối chiếu và bổ sung faq riêng cho model đã xác minh nếu phù hợp.",
+      "details": ""
+    },
+    {
+      "url": "https://eco-link.vn/san-pham/kinh-hien-vi-dao-nguoc-mateo",
+      "product": "Kính hiển vi đảo ngược MaTeo",
+      "type": "microscope",
+      "field": "faqs",
+      "recommendation": "Đối chiếu và bổ sung faq riêng cho model đã xác minh nếu phù hợp.",
+      "details": ""
+    },
+    {
+      "url": "https://eco-link.vn/san-pham/kinh-hien-vi-dao-nguoc-thunder",
+      "product": "Kính hiển vi đảo ngược THUNDER",
+      "type": "microscope",
+      "field": "faqs",
+      "recommendation": "Đối chiếu và bổ sung faq riêng cho model đã xác minh nếu phù hợp.",
+      "details": ""
+    },
+    {
+      "url": "https://eco-link.vn/san-pham/kinh-hien-vi-ky-thuat-so-dvm6-a",
+      "product": "Kính hiển vi kỹ thuật số DVM6 A",
+      "type": "microscope",
+      "field": "faqs",
+      "recommendation": "Đối chiếu và bổ sung faq riêng cho model đã xác minh nếu phù hợp.",
+      "details": ""
+    },
+    {
+      "url": "https://eco-link.vn/san-pham/kinh-hien-vi-so-sanh-fs-c-fs-m",
+      "product": "Kính hiển vi so sánh FS C & FS M",
+      "type": "forensic",
+      "field": "faqs",
+      "recommendation": "Đối chiếu và bổ sung faq riêng cho model đã xác minh nếu phù hợp.",
+      "details": ""
+    },
+    {
+      "url": "https://eco-link.vn/san-pham/kinh-hien-vi-so-sanh-fs-c-fs-m",
+      "product": "Kính hiển vi so sánh FS C & FS M",
+      "type": "forensic",
+      "field": "pdfUrl",
+      "recommendation": "Đối chiếu và bổ sung tài liệu kỹ thuật chính hãng nếu phù hợp.",
+      "details": ""
+    },
+    {
+      "url": "https://eco-link.vn/san-pham/kinh-hien-vi-soi-noi-leica-ivesta-3",
+      "product": "Kính hiển vi soi nổi Leica Ivesta 3",
+      "type": "microscope",
+      "field": "faqs",
+      "recommendation": "Đối chiếu và bổ sung faq riêng cho model đã xác minh nếu phù hợp.",
+      "details": ""
+    },
+    {
+      "url": "https://eco-link.vn/san-pham/kinh-hien-vi-thang-dung-dm4-b-dm6-b",
+      "product": "Kính hiển vi thẳng đứng DM4 B & DM6 B",
+      "type": "microscope",
+      "field": "faqs",
+      "recommendation": "Đối chiếu và bổ sung faq riêng cho model đã xác minh nếu phù hợp.",
+      "details": ""
+    },
+    {
+      "url": "https://eco-link.vn/san-pham/kinh-hien-vi-thang-dung-dm500",
+      "product": "Kính hiển vi thẳng đứng DM500",
+      "type": "microscope",
+      "field": "faqs",
+      "recommendation": "Đối chiếu và bổ sung faq riêng cho model đã xác minh nếu phù hợp.",
+      "details": ""
+    },
+    {
+      "url": "https://eco-link.vn/san-pham/kinh-hien-vi-thang-dung-dm750",
+      "product": "Kính hiển vi thẳng đứng DM750",
+      "type": "microscope",
+      "field": "faqs",
+      "recommendation": "Đối chiếu và bổ sung faq riêng cho model đã xác minh nếu phù hợp.",
+      "details": ""
+    },
+    {
+      "url": "https://eco-link.vn/san-pham/kinh-hien-vi-thang-dung-visoria-b",
+      "product": "Kính hiển vi thẳng đứng Visoria B",
+      "type": "microscope",
+      "field": "faqs",
+      "recommendation": "Đối chiếu và bổ sung faq riêng cho model đã xác minh nếu phù hợp.",
+      "details": ""
+    },
+    {
+      "url": "https://eco-link.vn/san-pham/kinh-hien-vi-vi-phau-laser-leica-lmd6",
+      "product": "Kính hiển vi vi phẫu cắt laser Leica LMD6",
+      "type": "microscope",
+      "field": "faqs",
+      "recommendation": "Đối chiếu và bổ sung faq riêng cho model đã xác minh nếu phù hợp.",
+      "details": ""
+    },
+    {
+      "url": "https://eco-link.vn/san-pham/kinh-hien-vi-vi-phau-laser-leica-lmd7",
+      "product": "Kính hiển vi vi phẫu cắt laser Leica LMD7",
+      "type": "microscope",
+      "field": "faqs",
+      "recommendation": "Đối chiếu và bổ sung faq riêng cho model đã xác minh nếu phù hợp.",
+      "details": ""
+    },
+    {
+      "url": "https://eco-link.vn/san-pham/lam-kinh-tich-dien-duong-pci",
+      "product": "Lam kính tích điện dương PCI",
+      "type": "product",
+      "field": "faqs",
+      "recommendation": "Đối chiếu và bổ sung faq riêng cho model đã xác minh nếu phù hợp.",
+      "details": ""
+    },
+    {
+      "url": "https://eco-link.vn/san-pham/lam-kinh-tich-dien-duong-pci",
+      "product": "Lam kính tích điện dương PCI",
+      "type": "product",
+      "field": "model",
+      "recommendation": "Đối chiếu và bổ sung model hoặc sku nếu phù hợp.",
+      "details": ""
+    },
+    {
+      "url": "https://eco-link.vn/san-pham/lam-kinh-tich-dien-duong-pci",
+      "product": "Lam kính tích điện dương PCI",
+      "type": "product",
+      "field": "pdfUrl",
+      "recommendation": "Đối chiếu và bổ sung tài liệu kỹ thuật chính hãng nếu phù hợp.",
+      "details": ""
+    },
+    {
+      "url": "https://eco-link.vn/san-pham/lamen-phu-lam-kinh",
+      "product": "Lamen phủ lam kính",
+      "type": "product",
+      "field": "faqs",
+      "recommendation": "Đối chiếu và bổ sung faq riêng cho model đã xác minh nếu phù hợp.",
+      "details": ""
+    },
+    {
+      "url": "https://eco-link.vn/san-pham/lamen-phu-lam-kinh",
+      "product": "Lamen phủ lam kính",
+      "type": "product",
+      "field": "model",
+      "recommendation": "Đối chiếu và bổ sung model hoặc sku nếu phù hợp.",
+      "details": ""
+    },
+    {
+      "url": "https://eco-link.vn/san-pham/lamen-phu-lam-kinh",
+      "product": "Lamen phủ lam kính",
+      "type": "product",
+      "field": "pdfUrl",
+      "recommendation": "Đối chiếu và bổ sung tài liệu kỹ thuật chính hãng nếu phù hợp.",
+      "details": ""
+    },
+    {
+      "url": "https://eco-link.vn/san-pham/may-duc-benh-pham",
+      "product": "Máy đúc bệnh phẩm",
+      "type": "product",
+      "field": "faqs",
+      "recommendation": "Đối chiếu và bổ sung faq riêng cho model đã xác minh nếu phù hợp.",
+      "details": ""
+    },
+    {
+      "url": "https://eco-link.vn/san-pham/may-in-ma-vach-cassette-uc-160",
+      "product": "Máy in mã vạch cassette UC-160",
+      "type": "product",
+      "field": "faqs",
+      "recommendation": "Đối chiếu và bổ sung faq riêng cho model đã xác minh nếu phù hợp.",
+      "details": ""
+    },
+    {
+      "url": "https://eco-link.vn/san-pham/may-in-ma-vach-cassette-uc-160",
+      "product": "Máy in mã vạch cassette UC-160",
+      "type": "product",
+      "field": "pdfUrl",
+      "recommendation": "Đối chiếu và bổ sung tài liệu kỹ thuật chính hãng nếu phù hợp.",
+      "details": ""
+    },
+    {
+      "url": "https://eco-link.vn/san-pham/may-in-ma-vach-cassette-uc-600",
+      "product": "Máy in mã vạch cassette UC-600",
+      "type": "product",
+      "field": "faqs",
+      "recommendation": "Đối chiếu và bổ sung faq riêng cho model đã xác minh nếu phù hợp.",
+      "details": ""
+    },
+    {
+      "url": "https://eco-link.vn/san-pham/may-in-ma-vach-cassette-uc-600",
+      "product": "Máy in mã vạch cassette UC-600",
+      "type": "product",
+      "field": "pdfUrl",
+      "recommendation": "Đối chiếu và bổ sung tài liệu kỹ thuật chính hãng nếu phù hợp.",
+      "details": ""
+    },
+    {
+      "url": "https://eco-link.vn/san-pham/may-in-ma-vach-lam-kinh-us-100",
+      "product": "Máy in mã vạch lam kính US-100",
+      "type": "product",
+      "field": "faqs",
+      "recommendation": "Đối chiếu và bổ sung faq riêng cho model đã xác minh nếu phù hợp.",
+      "details": ""
+    },
+    {
+      "url": "https://eco-link.vn/san-pham/may-in-ma-vach-lam-kinh-us-100",
+      "product": "Máy in mã vạch lam kính US-100",
+      "type": "product",
+      "field": "pdfUrl",
+      "recommendation": "Đối chiếu và bổ sung tài liệu kỹ thuật chính hãng nếu phù hợp.",
+      "details": ""
+    },
+    {
+      "url": "https://eco-link.vn/san-pham/may-nhuom-hoa-mo-mien-dich-tu-dong-vitrostainer",
+      "product": "Máy nhuộm hóa mô miễn dịch tự động VitroStainer",
+      "type": "product",
+      "field": "faqs",
+      "recommendation": "Đối chiếu và bổ sung faq riêng cho model đã xác minh nếu phù hợp.",
+      "details": ""
+    },
+    {
+      "url": "https://eco-link.vn/san-pham/may-quet-tieu-ban-tu-dong-ht540",
+      "product": "Máy quét tiêu bản tự động HT540",
+      "type": "product",
+      "field": "faqs",
+      "recommendation": "Đối chiếu và bổ sung faq riêng cho model đã xác minh nếu phù hợp.",
+      "details": ""
+    },
+    {
+      "url": "https://eco-link.vn/san-pham/may-quet-tieu-ban-tu-dong-ht540",
+      "product": "Máy quét tiêu bản tự động HT540",
+      "type": "product",
+      "field": "pdfUrl",
+      "recommendation": "Đối chiếu và bổ sung tài liệu kỹ thuật chính hãng nếu phù hợp.",
+      "details": ""
+    },
+    {
+      "url": "https://eco-link.vn/san-pham/may-quet-tieu-ban-tu-dong-tissuescope-le",
+      "product": "Máy quét tiêu bản tự động TissueScope LE",
+      "type": "product",
+      "field": "faqs",
+      "recommendation": "Đối chiếu và bổ sung faq riêng cho model đã xác minh nếu phù hợp.",
+      "details": ""
+    },
+    {
+      "url": "https://eco-link.vn/san-pham/may-quet-tieu-ban-tu-dong-vx504",
+      "product": "Máy quét tiêu bản tự động VX504",
+      "type": "product",
+      "field": "faqs",
+      "recommendation": "Đối chiếu và bổ sung faq riêng cho model đã xác minh nếu phù hợp.",
+      "details": ""
+    },
+    {
+      "url": "https://eco-link.vn/san-pham/may-quet-tieu-ban-tu-dong-vx504",
+      "product": "Máy quét tiêu bản tự động VX504",
+      "type": "product",
+      "field": "pdfUrl",
+      "recommendation": "Đối chiếu và bổ sung tài liệu kỹ thuật chính hãng nếu phù hợp.",
+      "details": ""
+    },
+    {
+      "url": "https://eco-link.vn/san-pham/mayer-hematoxylin",
+      "product": "Mayer hematoxylin",
+      "type": "product",
+      "field": "faqs",
+      "recommendation": "Đối chiếu và bổ sung faq riêng cho model đã xác minh nếu phù hợp.",
+      "details": ""
+    },
+    {
+      "url": "https://eco-link.vn/san-pham/mayer-hematoxylin",
+      "product": "Mayer hematoxylin",
+      "type": "product",
+      "field": "model",
+      "recommendation": "Đối chiếu và bổ sung model hoặc sku nếu phù hợp.",
+      "details": ""
+    },
+    {
+      "url": "https://eco-link.vn/san-pham/mayer-hematoxylin",
+      "product": "Mayer hematoxylin",
+      "type": "product",
+      "field": "pdfUrl",
+      "recommendation": "Đối chiếu và bổ sung tài liệu kỹ thuật chính hãng nếu phù hợp.",
+      "details": ""
+    },
+    {
+      "url": "https://eco-link.vn/san-pham/papanicolaou-ea50",
+      "product": "Papanicolaou EA50",
+      "type": "product",
+      "field": "faqs",
+      "recommendation": "Đối chiếu và bổ sung faq riêng cho model đã xác minh nếu phù hợp.",
+      "details": ""
+    },
+    {
+      "url": "https://eco-link.vn/san-pham/papanicolaou-ea50",
+      "product": "Papanicolaou EA50",
+      "type": "product",
+      "field": "model",
+      "recommendation": "Đối chiếu và bổ sung model hoặc sku nếu phù hợp.",
+      "details": ""
+    },
+    {
+      "url": "https://eco-link.vn/san-pham/papanicolaou-ea50",
+      "product": "Papanicolaou EA50",
+      "type": "product",
+      "field": "pdfUrl",
+      "recommendation": "Đối chiếu và bổ sung tài liệu kỹ thuật chính hãng nếu phù hợp.",
+      "details": ""
+    },
+    {
+      "url": "https://eco-link.vn/san-pham/papanicolaou-og6",
+      "product": "Papanicolaou OG6",
+      "type": "product",
+      "field": "faqs",
+      "recommendation": "Đối chiếu và bổ sung faq riêng cho model đã xác minh nếu phù hợp.",
+      "details": ""
+    },
+    {
+      "url": "https://eco-link.vn/san-pham/papanicolaou-og6",
+      "product": "Papanicolaou OG6",
+      "type": "product",
+      "field": "model",
+      "recommendation": "Đối chiếu và bổ sung model hoặc sku nếu phù hợp.",
+      "details": ""
+    },
+    {
+      "url": "https://eco-link.vn/san-pham/papanicolaou-og6",
+      "product": "Papanicolaou OG6",
+      "type": "product",
+      "field": "pdfUrl",
+      "recommendation": "Đối chiếu và bổ sung tài liệu kỹ thuật chính hãng nếu phù hợp.",
+      "details": ""
+    },
+    {
+      "url": "https://eco-link.vn/san-pham/sap-parafin",
+      "product": "Sáp parafin",
+      "type": "product",
+      "field": "faqs",
+      "recommendation": "Đối chiếu và bổ sung faq riêng cho model đã xác minh nếu phù hợp.",
+      "details": ""
+    },
+    {
+      "url": "https://eco-link.vn/san-pham/sap-parafin",
+      "product": "Sáp parafin",
+      "type": "product",
+      "field": "model",
+      "recommendation": "Đối chiếu và bổ sung model hoặc sku nếu phù hợp.",
+      "details": ""
+    },
+    {
+      "url": "https://eco-link.vn/san-pham/sap-parafin",
+      "product": "Sáp parafin",
+      "type": "product",
+      "field": "pdfUrl",
+      "recommendation": "Đối chiếu và bổ sung tài liệu kỹ thuật chính hãng nếu phù hợp.",
+      "details": ""
+    },
+    {
+      "url": "https://eco-link.vn/san-pham/thuoc-thu-schiff-reagent-hotchkiss-mcmanus",
+      "product": "Thuốc thử Schiff Reagent Hotchkiss McManus",
+      "type": "product",
+      "field": "faqs",
+      "recommendation": "Đối chiếu và bổ sung faq riêng cho model đã xác minh nếu phù hợp.",
+      "details": ""
+    },
+    {
+      "url": "https://eco-link.vn/san-pham/thuoc-thu-schiff-reagent-hotchkiss-mcmanus",
+      "product": "Thuốc thử Schiff Reagent Hotchkiss McManus",
+      "type": "product",
+      "field": "model",
+      "recommendation": "Đối chiếu và bổ sung model hoặc sku nếu phù hợp.",
+      "details": ""
+    },
+    {
+      "url": "https://eco-link.vn/san-pham/thuoc-thu-schiff-reagent-hotchkiss-mcmanus",
+      "product": "Thuốc thử Schiff Reagent Hotchkiss McManus",
+      "type": "product",
+      "field": "pdfUrl",
+      "recommendation": "Đối chiếu và bổ sung tài liệu kỹ thuật chính hãng nếu phù hợp.",
+      "details": ""
+    }
+  ],
+  "products": [
+    {
+      "url": "https://eco-link.vn/san-pham/ban-phau-tich-benh-pham",
+      "name": "Bàn phẫu tích bệnh phẩm",
+      "type": "product",
+      "missing": [
+        "faqs"
+      ]
+    },
+    {
+      "url": "https://eco-link.vn/san-pham/ban-say-tieu-ban",
+      "name": "Bàn sấy tiêu bản",
+      "type": "product",
+      "missing": [
+        "faqs"
+      ]
+    },
+    {
+      "url": "https://eco-link.vn/san-pham/be-cang-mo",
+      "name": "Bể căng mô",
+      "type": "product",
+      "missing": [
+        "faqs"
+      ]
+    },
+    {
+      "url": "https://eco-link.vn/san-pham/be-nhuom-tieu-ban-300ml-bio-optica-10-30",
+      "name": "Bể nhuộm tiêu bản 300 ml Bio-Optica 10-30",
+      "type": "product",
+      "missing": [
+        "faqs"
+      ]
+    },
+    {
+      "url": "https://eco-link.vn/san-pham/bo-be-nhuom-lien-hoan-12-be-bio-optica-10-10",
+      "name": "Bộ bể nhuộm liên hoàn 12 bể Bio-Optica 10-10",
+      "type": "product",
+      "missing": [
+        "faqs"
+      ]
+    },
+    {
+      "url": "https://eco-link.vn/san-pham/casette-co-nap",
+      "name": "Casette có nắp",
+      "type": "product",
+      "missing": [
+        "model",
+        "pdfUrl",
+        "faqs"
+      ]
+    },
+    {
+      "url": "https://eco-link.vn/san-pham/cassette-khong-co-nap",
+      "name": "Cassette không có nắp",
+      "type": "product",
+      "missing": [
+        "model",
+        "pdfUrl",
+        "faqs"
+      ]
+    },
+    {
+      "url": "https://eco-link.vn/san-pham/dung-dich-periodic-acid-1",
+      "name": "Dung dịch Periodic Acid 1%",
+      "type": "product",
+      "missing": [
+        "model",
+        "pdfUrl",
+        "faqs"
+      ]
+    },
+    {
+      "url": "https://eco-link.vn/san-pham/eosin-y-alcoholic-solution-0-5",
+      "name": "Eosin Y Alcoholic Solution 0,5%",
+      "type": "product",
+      "missing": [
+        "model",
+        "pdfUrl",
+        "faqs"
+      ]
+    },
+    {
+      "url": "https://eco-link.vn/san-pham/gia-nhuom-tieu-ban-25-lam-bio-optica-10-42",
+      "name": "Giá nhuộm tiêu bản 25 lam Bio-Optica 10-42",
+      "type": "product",
+      "missing": [
+        "faqs"
+      ]
+    },
+    {
+      "url": "https://eco-link.vn/san-pham/harris-hematoxylin",
+      "name": "Harris Hematoxylin",
+      "type": "product",
+      "missing": [
+        "model",
+        "pdfUrl",
+        "faqs"
+      ]
+    },
+    {
+      "url": "https://eco-link.vn/san-pham/healthport-lp",
+      "name": "HEALTHPORT LP",
+      "type": "picc",
+      "missing": [
+        "pdfUrl",
+        "faqs"
+      ]
+    },
+    {
+      "url": "https://eco-link.vn/san-pham/healthport-minimax",
+      "name": "HEALTHPORT MINIMAX",
+      "type": "picc",
+      "missing": [
+        "pdfUrl",
+        "faqs"
+      ]
+    },
+    {
+      "url": "https://eco-link.vn/san-pham/healthport-plp",
+      "name": "HEALTHPORT PLP",
+      "type": "picc",
+      "missing": [
+        "pdfUrl",
+        "faqs"
+      ]
+    },
+    {
+      "url": "https://eco-link.vn/san-pham/healthport-power-lpt",
+      "name": "HEALTHPORT – POWER LPT",
+      "type": "picc",
+      "missing": [
+        "pdfUrl",
+        "faqs"
+      ]
+    },
+    {
+      "url": "https://eco-link.vn/san-pham/healthport-power-ti",
+      "name": "HEALTHPORT POWER TI",
+      "type": "picc",
+      "missing": [
+        "pdfUrl",
+        "faqs"
+      ]
+    },
+    {
+      "url": "https://eco-link.vn/san-pham/khuon-duc-inox-co-the-tai-su-dung",
+      "name": "Khuôn đúc Inox có thể tái sử dụng",
+      "type": "product",
+      "missing": [
+        "model",
+        "pdfUrl",
+        "faqs"
+      ]
+    },
+    {
+      "url": "https://eco-link.vn/san-pham/kinh-hien-vi-dao-nguoc-dm-il-led",
+      "name": "Kính hiển vi đảo ngược DM IL LED",
+      "type": "microscope",
+      "missing": [
+        "faqs"
+      ]
+    },
+    {
+      "url": "https://eco-link.vn/san-pham/kinh-hien-vi-dao-nguoc-dm-ilm",
+      "name": "Kính hiển vi đảo ngược DM ILM",
+      "type": "microscope",
+      "missing": [
+        "pdfUrl",
+        "faqs"
+      ]
+    },
+    {
+      "url": "https://eco-link.vn/san-pham/kinh-hien-vi-dao-nguoc-dmi1",
+      "name": "Kính hiển vi đảo ngược DMi1",
+      "type": "microscope",
+      "missing": [
+        "faqs"
+      ]
+    },
+    {
+      "url": "https://eco-link.vn/san-pham/kinh-hien-vi-dao-nguoc-dmi8-m-c-a",
+      "name": "Kính hiển vi đảo ngược DMi8 M/C/A",
+      "type": "microscope",
+      "missing": [
+        "faqs"
+      ]
+    },
+    {
+      "url": "https://eco-link.vn/san-pham/kinh-hien-vi-dao-nguoc-mateo",
+      "name": "Kính hiển vi đảo ngược MaTeo",
+      "type": "microscope",
+      "missing": [
+        "faqs"
+      ]
+    },
+    {
+      "url": "https://eco-link.vn/san-pham/kinh-hien-vi-dao-nguoc-thunder",
+      "name": "Kính hiển vi đảo ngược THUNDER",
+      "type": "microscope",
+      "missing": [
+        "faqs"
+      ]
+    },
+    {
+      "url": "https://eco-link.vn/san-pham/kinh-hien-vi-ky-thuat-so-dvm6-a",
+      "name": "Kính hiển vi kỹ thuật số DVM6 A",
+      "type": "microscope",
+      "missing": [
+        "faqs"
+      ]
+    },
+    {
+      "url": "https://eco-link.vn/san-pham/kinh-hien-vi-so-sanh-fs-c-fs-m",
+      "name": "Kính hiển vi so sánh FS C & FS M",
+      "type": "forensic",
+      "missing": [
+        "pdfUrl",
+        "faqs"
+      ]
+    },
+    {
+      "url": "https://eco-link.vn/san-pham/kinh-hien-vi-soi-noi-leica-ivesta-3",
+      "name": "Kính hiển vi soi nổi Leica Ivesta 3",
+      "type": "microscope",
+      "missing": [
+        "faqs"
+      ]
+    },
+    {
+      "url": "https://eco-link.vn/san-pham/kinh-hien-vi-thang-dung-dm4-b-dm6-b",
+      "name": "Kính hiển vi thẳng đứng DM4 B & DM6 B",
+      "type": "microscope",
+      "missing": [
+        "faqs"
+      ]
+    },
+    {
+      "url": "https://eco-link.vn/san-pham/kinh-hien-vi-thang-dung-dm500",
+      "name": "Kính hiển vi thẳng đứng DM500",
+      "type": "microscope",
+      "missing": [
+        "faqs"
+      ]
+    },
+    {
+      "url": "https://eco-link.vn/san-pham/kinh-hien-vi-thang-dung-dm750",
+      "name": "Kính hiển vi thẳng đứng DM750",
+      "type": "microscope",
+      "missing": [
+        "faqs"
+      ]
+    },
+    {
+      "url": "https://eco-link.vn/san-pham/kinh-hien-vi-thang-dung-visoria-b",
+      "name": "Kính hiển vi thẳng đứng Visoria B",
+      "type": "microscope",
+      "missing": [
+        "faqs"
+      ]
+    },
+    {
+      "url": "https://eco-link.vn/san-pham/kinh-hien-vi-vi-phau-laser-leica-lmd6",
+      "name": "Kính hiển vi vi phẫu cắt laser Leica LMD6",
+      "type": "microscope",
+      "missing": [
+        "faqs"
+      ]
+    },
+    {
+      "url": "https://eco-link.vn/san-pham/kinh-hien-vi-vi-phau-laser-leica-lmd7",
+      "name": "Kính hiển vi vi phẫu cắt laser Leica LMD7",
+      "type": "microscope",
+      "missing": [
+        "faqs"
+      ]
+    },
+    {
+      "url": "https://eco-link.vn/san-pham/lam-kinh-tich-dien-duong-pci",
+      "name": "Lam kính tích điện dương PCI",
+      "type": "product",
+      "missing": [
+        "model",
+        "pdfUrl",
+        "faqs"
+      ]
+    },
+    {
+      "url": "https://eco-link.vn/san-pham/lamen-phu-lam-kinh",
+      "name": "Lamen phủ lam kính",
+      "type": "product",
+      "missing": [
+        "model",
+        "pdfUrl",
+        "faqs"
+      ]
+    },
+    {
+      "url": "https://eco-link.vn/san-pham/may-dan-lamen-tu-dong-ipi-pathomat",
+      "name": "Máy dán lamen tự động IPI Pathomat",
+      "type": "product",
+      "missing": []
+    },
+    {
+      "url": "https://eco-link.vn/san-pham/may-dan-lamen-tung-lam-ipi-pathoslide",
+      "name": "Máy dán lamen từng lam IPI Pathoslide",
+      "type": "product",
+      "missing": []
+    },
+    {
+      "url": "https://eco-link.vn/san-pham/may-duc-benh-pham",
+      "name": "Máy đúc bệnh phẩm",
+      "type": "product",
+      "missing": [
+        "faqs"
+      ]
+    },
+    {
+      "url": "https://eco-link.vn/san-pham/may-in-ma-vach-cassette-uc-160",
+      "name": "Máy in mã vạch cassette UC-160",
+      "type": "product",
+      "missing": [
+        "pdfUrl",
+        "faqs"
+      ]
+    },
+    {
+      "url": "https://eco-link.vn/san-pham/may-in-ma-vach-cassette-uc-600",
+      "name": "Máy in mã vạch cassette UC-600",
+      "type": "product",
+      "missing": [
+        "pdfUrl",
+        "faqs"
+      ]
+    },
+    {
+      "url": "https://eco-link.vn/san-pham/may-in-ma-vach-lam-kinh-us-100",
+      "name": "Máy in mã vạch lam kính US-100",
+      "type": "product",
+      "missing": [
+        "pdfUrl",
+        "faqs"
+      ]
+    },
+    {
+      "url": "https://eco-link.vn/san-pham/may-nhuom-hoa-mo-mien-dich-tu-dong-vitrostainer",
+      "name": "Máy nhuộm hóa mô miễn dịch tự động VitroStainer",
+      "type": "product",
+      "missing": [
+        "faqs"
+      ]
+    },
+    {
+      "url": "https://eco-link.vn/san-pham/may-quet-tieu-ban-tissuescope-iq-huron",
+      "name": "Máy quét tiêu bản TissueScope iQ",
+      "type": "product",
+      "missing": []
+    },
+    {
+      "url": "https://eco-link.vn/san-pham/may-quet-tieu-ban-tu-dong-ht540",
+      "name": "Máy quét tiêu bản tự động HT540",
+      "type": "product",
+      "missing": [
+        "pdfUrl",
+        "faqs"
+      ]
+    },
+    {
+      "url": "https://eco-link.vn/san-pham/may-quet-tieu-ban-tu-dong-tissuescope-le",
+      "name": "Máy quét tiêu bản tự động TissueScope LE",
+      "type": "product",
+      "missing": [
+        "faqs"
+      ]
+    },
+    {
+      "url": "https://eco-link.vn/san-pham/may-quet-tieu-ban-tu-dong-tissuescope-le120",
+      "name": "Máy quét tiêu bản tự động TissueScope™ LE120",
+      "type": "product",
+      "missing": []
+    },
+    {
+      "url": "https://eco-link.vn/san-pham/may-quet-tieu-ban-tu-dong-vx504",
+      "name": "Máy quét tiêu bản tự động VX504",
+      "type": "product",
+      "missing": [
+        "pdfUrl",
+        "faqs"
+      ]
+    },
+    {
+      "url": "https://eco-link.vn/san-pham/may-xu-ly-mo",
+      "name": "Máy xử lý mô",
+      "type": "product",
+      "missing": []
+    },
+    {
+      "url": "https://eco-link.vn/san-pham/mayer-hematoxylin",
+      "name": "Mayer hematoxylin",
+      "type": "product",
+      "missing": [
+        "model",
+        "pdfUrl",
+        "faqs"
+      ]
+    },
+    {
+      "url": "https://eco-link.vn/san-pham/papanicolaou-ea50",
+      "name": "Papanicolaou EA50",
+      "type": "product",
+      "missing": [
+        "model",
+        "pdfUrl",
+        "faqs"
+      ]
+    },
+    {
+      "url": "https://eco-link.vn/san-pham/papanicolaou-og6",
+      "name": "Papanicolaou OG6",
+      "type": "product",
+      "missing": [
+        "model",
+        "pdfUrl",
+        "faqs"
+      ]
+    },
+    {
+      "url": "https://eco-link.vn/san-pham/sap-parafin",
+      "name": "Sáp parafin",
+      "type": "product",
+      "missing": [
+        "model",
+        "pdfUrl",
+        "faqs"
+      ]
+    },
+    {
+      "url": "https://eco-link.vn/san-pham/thuoc-thu-schiff-reagent-hotchkiss-mcmanus",
+      "name": "Thuốc thử Schiff Reagent Hotchkiss McManus",
+      "type": "product",
+      "missing": [
+        "model",
+        "pdfUrl",
+        "faqs"
+      ]
+    }
+  ]
+}

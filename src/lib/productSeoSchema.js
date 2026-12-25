@@ -7,13 +7,22 @@ export function buildProductSeoTitle(name, customTitle, sku, brand, customName) 
 }
 
 function tokens(value) {
-  return [...String(value || '').replace(/[®™]/g, '').normalize('NFKC').toLocaleLowerCase('vi').matchAll(/[\p{L}\p{N}]+/gu)]
-    .map((match) => ({ text: match[0], start: match.index }))
+  return [...String(value || '').matchAll(/[\p{L}\p{N}]+/gu)]
+    .map((match) => ({ text: match[0].normalize('NFKC').toLocaleLowerCase('vi'), start: match.index }))
 }
 
 function containsTokens(haystack, needle) {
   if (!needle.length) return false
-  return haystack.some((_, index) => needle.every((part, offset) => haystack[index + offset]?.text === part.text))
+  const target = needle.map(part => part.text).join('')
+  return haystack.some((_, index) => {
+    let value = ''
+    for (const token of haystack.slice(index)) {
+      value += token.text
+      if (value === target) return true
+      if (!target.startsWith(value)) break
+    }
+    return false
+  })
 }
 
 export function buildProductHeading(name, model, brand, customName) {
@@ -32,8 +41,16 @@ export function buildProductHeading(name, model, brand, customName) {
         break
       }
     }
-    const suffix = shared ? identifier.slice(modelTokens[shared].start) : identifier
-    withModel = `${heading} ${suffix}`.trim()
+    const partial = nameTokens.at(-1)?.text
+    const compact = modelTokens.map(t=>t.text).join('')
+    if (shared) {
+      const suffix = identifier.slice(modelTokens[shared].start)
+      const separator = identifier.slice(0, modelTokens[shared].start).match(/[-–—/]+$/)?.[0] || ' '
+      withModel = heading + separator + suffix
+    }
+    else if (partial?.length >= 4 && compact.startsWith(partial) && /^\d/.test(compact.slice(partial.length)))
+      withModel = heading.slice(0, nameTokens.at(-1).start) + identifier
+    else withModel = (heading + ' ' + identifier).trim()
   }
   const headingTokens = tokens(withModel)
   const makerTokens = tokens(maker)

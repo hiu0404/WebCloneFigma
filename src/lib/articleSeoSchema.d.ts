@@ -1,4 +1,5 @@
 export type SeoArticleInput = {
+  editorial?: import('./editorial').Editorial
   slug: string
   title: string
   excerpt: string

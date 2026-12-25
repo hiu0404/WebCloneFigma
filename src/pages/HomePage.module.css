@@ -15,7 +15,7 @@
   overflow: hidden;
   background:
     linear-gradient(90deg, rgba(255,255,255,0.96) 0 30%, rgba(255,255,255,0.76) 44%, rgba(219,242,250,0.22) 100%),
-    url('/assetsFull/home-dna-banner.png') center / cover no-repeat;
+    var(--dna-banner) center / cover no-repeat;
 }
 
 .hero::before {

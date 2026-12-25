@@ -15,7 +15,7 @@
   padding-top: 194px;
   background-color: #eaf7ff;
   background-image: linear-gradient(90deg, rgb(245 251 255 / 88%), rgb(222 243 252 / 48%) 64%, rgb(224 245 255 / 20%)),
-    url('/assetsFull/page-banner-dna.png');
+    var(--dna-banner);
   background-position: center;
   background-size: cover;
   background-repeat: no-repeat;
@@ -172,7 +172,7 @@
 }
 
 @media (max-width: 680px) {
-  .hero { min-height: 355px; background-image: linear-gradient(90deg, rgb(245 251 255 / 90%), rgb(224 245 255 / 45%)), url('/assetsFull/page-banner-dna.png'); }
+  .hero { min-height: 355px; background-image: linear-gradient(90deg, rgb(245 251 255 / 90%), rgb(224 245 255 / 45%)), var(--dna-banner); }
   .hero::after { display: none; }
   .heroContent, .main { width: calc(100% - 32px); }
   .heroContent { padding-top: 35px; }

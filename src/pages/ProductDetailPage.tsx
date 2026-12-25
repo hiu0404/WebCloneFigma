@@ -1,14 +1,11 @@
+import { initialDetail } from '../lib/initialDetail'
 import { useEffect, useMemo, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { Link, Navigate, useParams, useSearchParams } from 'react-router-dom'
 import { FiArrowRight, FiChevronLeft, FiChevronRight, FiDatabase, FiDownload, FiDroplet, FiFileText, FiImage, FiMonitor, FiPlayCircle, FiRadio, FiStar, FiX, FiZoomIn } from 'react-icons/fi'
 import styles from './ProductDetailPage.module.css'
 import type { Product } from '../lib/adminStore'
-import type { NewsArticle } from '../data/news'
 import { apiGetProducts } from '../services/productService'
-import { apiGetMicroscopes } from '../services/microscopeService'
-import { apiGetForensicProducts } from '../services/forensicProductService'
-import { apiGetPiccProducts } from '../services/piccProductService'
 import { apiGetCategories } from '../services/categoryService'
 import { productMainImageUrl } from '../lib/productImages'
 import {
@@ -20,7 +17,7 @@ import {
   type AdminCategory,
 } from '../data/categories'
 import { SeoHead } from '../components/SeoHead'
-import { productSeoDescription, productSeoTitle, type ProductKind } from '../lib/seo'
+import { productSeoDescription, productSeoTitle } from '../lib/seo'
 import { apiUrl } from '../lib/apiClient'
 import { Breadcrumb, type BreadcrumbItem } from '../components/Breadcrumb'
 import { productUrl } from '../lib/seo'
@@ -111,28 +108,15 @@ function youtubeEmbedUrl(url?: string) {
   }
 }
 
-async function productsInGroup(kind: ProductKind): Promise<Product[]> {
-  if (kind === 'microscope') {
-    return (await apiGetMicroscopes()).map((item) => ({ ...item, title: item.name, type: kind, parentCategorySlug: 'microscopes' }))
-  }
-  if (kind === 'forensic') {
-    return (await apiGetForensicProducts()).map((item) => ({ ...item, title: item.name, type: kind, parentCategorySlug: 'forensic-science' }))
-  }
-  if (kind === 'picc') {
-    return (await apiGetPiccProducts()).map((item) => ({ ...item, title: item.name, type: kind, parentCategorySlug: 'intensive-care' }))
-  }
-  return (await apiGetProducts()).map((item) => ({ ...normalizeProductCategoryFields(item), type: kind }))
-}
-
 export function ProductDetailPage() {
   const [search] = useSearchParams()
   const { slug } = useParams()
   const id = useMemo(() => search.get('id'), [search])
-  const [catalog, setCatalog] = useState<Product[]>([])
+  const [initial] = useState(()=>initialDetail<Product & {name:string}>('product',slug))
+  const [catalog, setCatalog] = useState<Product[]>(initial ? [{...initial,title:initial.name}] : [])
   const [categories, setCategories] = useState<AdminCategory[]>([])
-  const [newsArticles, setNewsArticles] = useState<NewsArticle[]>([])
   const [selectedImage, setSelectedImage] = useState<{ productId: string; url: string } | null>(null)
-  const [resolvedKey, setResolvedKey] = useState<string | null>(null)
+  const [resolvedKey, setResolvedKey] = useState<string | null>(initial ? 'slug:' + slug : null)
   const [tabSelection, setTabSelection] = useState<{ key: string; tab: 'description' | 'specs' }>({ key: '', tab: 'description' })
   const [quoteFor, setQuoteFor] = useState<string | null>(null)
   const [installationPreview, setInstallationPreview] = useState<{ productId: string; index: number } | null>(null)
@@ -143,26 +127,21 @@ export function ProductDetailPage() {
 
   useEffect(() => {
     let alive = true
-    fetch(apiUrl('/api/news')).then((response) => response.ok ? response.json() : [])
-      .then((items: NewsArticle[]) => { if (alive) setNewsArticles(Array.isArray(items) ? items : []) })
-      .catch(() => { if (alive) setNewsArticles([]) })
-    return () => { alive = false }
-  }, [])
-
-  useEffect(() => {
-    let alive = true
     if (slug) {
+      if (initial && initial.slug === slug && document.getElementById('ecolink-detail')) {
+        document.getElementById('ecolink-detail')?.remove()
+        return
+      }
       Promise.all([fetch(apiUrl(`/api/public/products/${encodeURIComponent(slug)}`), { credentials: 'include' }), apiGetCategories()])
         .then(async ([response, categoryList]) => {
           if (!response.ok) throw new Error('Not found')
           const item = await response.json() as Product & { name: string }
           const current = { ...item, title: item.name }
-          const relatedCatalog = await productsInGroup(current.type || 'product').catch(() => [] as Product[])
-          return { current, categoryList, relatedCatalog }
+          return { current, categoryList }
         })
-        .then(({ current, categoryList, relatedCatalog }) => {
+        .then(({ current, categoryList }) => {
           if (!alive) return
-          setCatalog([current, ...relatedCatalog.filter((item) => item.id !== current.id)])
+          setCatalog([current])
           setCategories(categoryList)
         })
         .catch(() => alive && (setCatalog([]), setCategories([])))
@@ -186,7 +165,7 @@ export function ProductDetailPage() {
     return () => {
       alive = false
     }
-  }, [slug, id, requestKey])
+  }, [slug, id, requestKey, initial])
 
   const product = useMemo(
     () => slug
@@ -222,6 +201,9 @@ export function ProductDetailPage() {
   }, [previewOpen, installationPhotos.length])
   const breadcrumbs = useMemo<BreadcrumbItem[]>(() => {
     if (!product) return []
+    if (product.breadcrumbs?.length) return product.breadcrumbs.map(c=>({
+      label:c.name, to:c.path === productUrl(product) ? undefined : c.path,
+    }))
     const parentLabel = categories.find((item) => item.slug === parentSlug)?.label || product.parentCategoryLabel || (parentSlug === 'microscopes' ? 'Kính hiển vi' : 'Sản phẩm')
     const parentUrl = categoryPageUrl(parentSlug)
     const resolvedChildLabel = childLabel || product.categoryLabel || ''
@@ -239,21 +221,8 @@ export function ProductDetailPage() {
     ]
   }, [product, categories, parentSlug, childSlug, childLabel, nestedParent])
 
-  const relatedProducts = useMemo(() => {
-    if (!product) return []
-    const brand = product.brand?.toLocaleLowerCase('vi')
-    return catalog
-      .filter((item) => item.id !== product.id && (item.status ?? 'active') === 'active')
-      .filter((item) => getProductParentCategorySlug(item) === parentSlug)
-      .filter((item) => (Boolean(childSlug) && getProductChildCategorySlug(item) === childSlug)
-        || (Boolean(brand) && item.brand?.toLocaleLowerCase('vi') === brand))
-      .sort((a, b) => Number(getProductChildCategorySlug(b) === childSlug) - Number(getProductChildCategorySlug(a) === childSlug))
-      .slice(0, 5)
-  }, [catalog, parentSlug, childSlug, product])
-  const relatedArticles = product ? newsArticles
-    .filter((item) => item.relatedProductUrl === productUrl(product)
-      || item.relatedProductUrl === `${window.location.origin}${productUrl(product)}`)
-    .slice(0, 5) : []
+  const relatedProducts = product?.related?.products || []
+  const relatedArticles = product?.related?.articles || []
 
   // The server redirects full page requests. Client-side visits to old links
   // need the same redirect because React Router does not request the server.
@@ -263,10 +232,11 @@ export function ProductDetailPage() {
   return (
     <div className={styles.page}>
       {product ? <SeoHead
-        title={productSeoTitle(product.title, product.seoTitle, product.sku || product.model, product.brand, product.seoName)}
+        title={productSeoTitle(product.title, product.seoTitle, product.model || product.sku, product.brand, product.seoName)}
         description={productSeoDescription(product.title, product.shortDescription || product.description, product.seoDescription)}
         canonical={productUrl(product)}
-        image={productSeoImageUrls(product, window.location.origin)[0]}
+        robots={product.editorial?.noindex ? 'noindex,follow' : undefined}
+        image={product.editorial?.ogImage || productSeoImageUrls(product, window.location.origin)[0]}
         jsonLd={buildProductSeoSchema({
           name: product.title,
           slug: product.slug || slug || '',
@@ -297,7 +267,7 @@ export function ProductDetailPage() {
                 <section className={styles.productHero}>
                   <div className={styles.gallery}>
                     <div className={styles.imageFrame}>
-                      {mainImage ? <img src={mainImage} alt={product.title} fetchPriority="high" decoding="async" /> : <div className={styles.imagePlaceholder} />}
+                      {mainImage ? <img src={mainImage} alt={(mainImage === product.imageUrl && product.editorial?.imageAlt) || product.title} fetchPriority="high" decoding="async" /> : <div className={styles.imagePlaceholder} />}
                     </div>
                     {images.length > 0 ? (
                       <div className={styles.thumbs}>
@@ -388,7 +358,7 @@ export function ProductDetailPage() {
                   <div className={styles.videoLayout}>
                     <div className={styles.videoWrap}><iframe src={youtube} title={`Video ${product.title}`} loading="lazy" allowFullScreen /></div>
                     <div className={styles.videoCopy}>
-                      <h3>{product.sku || product.model || product.title} – {product.title}</h3>
+                      <h3>{buildProductHeading(product.title, product.model || product.sku, product.brand, product.seoName)}</h3>
                       <p>{product.shortDescription || product.description || 'Tìm hiểu thêm về sản phẩm qua video.'}</p>
                       <a href={product.youtubeUrl} target="_blank" rel="noopener noreferrer">Xem video trên YouTube <FiArrowRight aria-hidden="true" /></a>
                     </div>
@@ -406,10 +376,10 @@ export function ProductDetailPage() {
                         <Link
                           className={styles.relatedCard}
                           key={item.id}
-                          to={productUrl(item)}
+                          to={item.href}
                         >
-                          {src ? <img src={src} alt={item.title} loading="lazy" /> : <div className={styles.relatedPlaceholder} />}
-                          <span>{item.title}</span>
+                          {src ? <img src={src} alt={item.name} loading="lazy" /> : <div className={styles.relatedPlaceholder} />}
+                          <span>{item.name}</span>
                         </Link>
                       )
                     })}
@@ -420,7 +390,7 @@ export function ProductDetailPage() {
               </section>
               {relatedArticles.length > 0 ? <section className={styles.relatedSection} aria-labelledby="related-articles-title">
                 <h2 id="related-articles-title"><FiFileText aria-hidden="true" /> BÀI VIẾT LIÊN QUAN</h2>
-                <div className={styles.relatedList}>{relatedArticles.map((item) => <Link className={styles.relatedArticleCard} key={item.id} to={`/tin-tuc/${encodeURIComponent(item.slug)}`}>{item.title}</Link>)}</div>
+                <div className={styles.relatedList}>{relatedArticles.map((item) => <Link className={styles.relatedArticleCard} key={item.id} to={item.href}>{item.name}</Link>)}</div>
               </section> : null}
             </div>
 

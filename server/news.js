@@ -1,3 +1,4 @@
+import { editorialFields } from './editorial.js'
 import crypto from 'node:crypto'
 import fs from 'node:fs'
 import path from 'node:path'
@@ -76,11 +77,13 @@ export function createNewsStore(filePath) {
     if (!validDate(publishedAt)) throw new NewsError('Ngày đăng không hợp lệ')
     const linkUrl = safeUrl(raw?.linkUrl)
     if (status === 'published' && !content && !linkUrl) throw new NewsError('Bài đăng cần nội dung hoặc liên kết ngoài')
-    if (items.some((item) => item.slug === slug && item.id !== id)) throw new NewsError('Đường dẫn bài viết đã tồn tại', 409)
+    if (items.some((item) => (item.slug === slug || item.legacySlugs?.includes(slug)) && item.id !== id)) throw new NewsError('Đường dẫn bài viết đã tồn tại', 409)
     const now = Date.now()
     const saved = {
       id: previous?.id || crypto.randomUUID(),
       slug, title, category, excerpt, content,
+      legacySlugs: [...new Set([...(previous?.legacySlugs || []),previous?.slug])].filter(old=>old && old !== slug),
+      editorial: editorialFields(raw?.editorial, previous?.editorial),
       imageUrl: safeUrl(raw?.imageUrl),
       sourceUrl: safeUrl(raw?.sourceUrl),
       attachmentUrl: safeUrl(raw?.attachmentUrl),
@@ -106,7 +109,10 @@ export function createNewsStore(filePath) {
   return {
     list: read,
     published: () => read().filter((item) => item.status === 'published'),
-    findPublished: (slug) => read().find((item) => item.slug === slug && item.status === 'published') || null,
+    findPublished: (slug) => {
+      const published = read().filter(item=>item.status === 'published')
+      return published.find(item=>item.slug === slug) || published.find(item=>item.legacySlugs?.includes(slug)) || null
+    },
     save,
     remove,
   }

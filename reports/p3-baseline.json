@@ -1,0 +1,3314 @@
+{
+  "base": "http://127.0.0.1:8293",
+  "generatedAt": "2026-12-25T07:16:59.604Z",
+  "summary": {
+    "sitemapUrls": 157,
+    "pagesChecked": 157,
+    "findings": 59,
+    "bySeverity": {
+      "Critical": 0,
+      "High": 0,
+      "Medium": 8,
+      "Low": 51
+    }
+  },
+  "findings": [
+    {
+      "url": "http://127.0.0.1:8293/san-pham/ban-phau-tich-benh-pham",
+      "type": "product",
+      "issue": "breadcrumb_name_h1_mismatch",
+      "severity": "Low",
+      "recommendation": "Đồng nhất tên sản phẩm trong breadcrumb.",
+      "details": "Bàn phẫu tích bệnh phẩm <> Bàn phẫu tích bệnh phẩm TrimmingTech130 – Bio-Optica",
+      "status": "open"
+    },
+    {
+      "url": "http://127.0.0.1:8293/san-pham/lam-kinh-tich-dien-duong-pci",
+      "type": "product",
+      "issue": "breadcrumb_name_h1_mismatch",
+      "severity": "Low",
+      "recommendation": "Đồng nhất tên sản phẩm trong breadcrumb.",
+      "details": "Lam kính tích điện dương PCI <> Lam kính tích điện dương PCI – Citotest",
+      "status": "open"
+    },
+    {
+      "url": "http://127.0.0.1:8293/san-pham/may-xu-ly-mo",
+      "type": "product",
+      "issue": "breadcrumb_name_h1_mismatch",
+      "severity": "Low",
+      "recommendation": "Đồng nhất tên sản phẩm trong breadcrumb.",
+      "details": "Máy xử lý mô <> Máy xử lý mô B-PRO450 – Bio-Optica",
+      "status": "open"
+    },
+    {
+      "url": "http://127.0.0.1:8293/san-pham/lamen-phu-lam-kinh",
+      "type": "product",
+      "issue": "breadcrumb_name_h1_mismatch",
+      "severity": "Low",
+      "recommendation": "Đồng nhất tên sản phẩm trong breadcrumb.",
+      "details": "Lamen phủ lam kính <> Lamen phủ lam kính – Citotest",
+      "status": "open"
+    },
+    {
+      "url": "http://127.0.0.1:8293/san-pham/may-duc-benh-pham",
+      "type": "product",
+      "issue": "breadcrumb_name_h1_mismatch",
+      "severity": "Low",
+      "recommendation": "Đồng nhất tên sản phẩm trong breadcrumb.",
+      "details": "Máy đúc bệnh phẩm <> Máy đúc bệnh phẩm BEC150-170 – Bio-Optica",
+      "status": "open"
+    },
+    {
+      "url": "http://127.0.0.1:8293/san-pham/casette-co-nap",
+      "type": "product",
+      "issue": "breadcrumb_name_h1_mismatch",
+      "severity": "Low",
+      "recommendation": "Đồng nhất tên sản phẩm trong breadcrumb.",
+      "details": "Casette có nắp <> Casette có nắp – Citotest",
+      "status": "open"
+    },
+    {
+      "url": "http://127.0.0.1:8293/san-pham/cassette-khong-co-nap",
+      "type": "product",
+      "issue": "breadcrumb_name_h1_mismatch",
+      "severity": "Low",
+      "recommendation": "Đồng nhất tên sản phẩm trong breadcrumb.",
+      "details": "Cassette không có nắp <> Cassette không có nắp – Citotest",
+      "status": "open"
+    },
+    {
+      "url": "http://127.0.0.1:8293/san-pham/be-cang-mo",
+      "type": "product",
+      "issue": "breadcrumb_name_h1_mismatch",
+      "severity": "Low",
+      "recommendation": "Đồng nhất tên sản phẩm trong breadcrumb.",
+      "details": "Bể căng mô <> Bể căng mô WB1770 – Bio-Optica",
+      "status": "open"
+    },
+    {
+      "url": "http://127.0.0.1:8293/san-pham/sap-parafin",
+      "type": "product",
+      "issue": "breadcrumb_name_h1_mismatch",
+      "severity": "Low",
+      "recommendation": "Đồng nhất tên sản phẩm trong breadcrumb.",
+      "details": "Sáp parafin <> Sáp parafin – Citotest",
+      "status": "open"
+    },
+    {
+      "url": "http://127.0.0.1:8293/san-pham/mayer-hematoxylin",
+      "type": "product",
+      "issue": "breadcrumb_name_h1_mismatch",
+      "severity": "Low",
+      "recommendation": "Đồng nhất tên sản phẩm trong breadcrumb.",
+      "details": "Mayer hematoxylin <> Mayer hematoxylin – Bio-optica",
+      "status": "open"
+    },
+    {
+      "url": "http://127.0.0.1:8293/san-pham/eosin-y-alcoholic-solution-0-5",
+      "type": "product",
+      "issue": "breadcrumb_name_h1_mismatch",
+      "severity": "Low",
+      "recommendation": "Đồng nhất tên sản phẩm trong breadcrumb.",
+      "details": "Eosin Y Alcoholic Solution 0,5% <> Eosin Y Alcoholic Solution 0,5% – Bio-optica",
+      "status": "open"
+    },
+    {
+      "url": "http://127.0.0.1:8293/san-pham/harris-hematoxylin",
+      "type": "product",
+      "issue": "breadcrumb_name_h1_mismatch",
+      "severity": "Low",
+      "recommendation": "Đồng nhất tên sản phẩm trong breadcrumb.",
+      "details": "Harris Hematoxylin <> Harris Hematoxylin – Bio-optica",
+      "status": "open"
+    },
+    {
+      "url": "http://127.0.0.1:8293/san-pham/papanicolaou-ea50",
+      "type": "product",
+      "issue": "breadcrumb_name_h1_mismatch",
+      "severity": "Low",
+      "recommendation": "Đồng nhất tên sản phẩm trong breadcrumb.",
+      "details": "Papanicolaou EA50 <> Papanicolaou EA50 – Bio-optica",
+      "status": "open"
+    },
+    {
+      "url": "http://127.0.0.1:8293/san-pham/papanicolaou-og6",
+      "type": "product",
+      "issue": "breadcrumb_name_h1_mismatch",
+      "severity": "Low",
+      "recommendation": "Đồng nhất tên sản phẩm trong breadcrumb.",
+      "details": "Papanicolaou OG6 <> Papanicolaou OG6 – Bio-optica",
+      "status": "open"
+    },
+    {
+      "url": "http://127.0.0.1:8293/san-pham/dung-dich-periodic-acid-1",
+      "type": "product",
+      "issue": "breadcrumb_name_h1_mismatch",
+      "severity": "Low",
+      "recommendation": "Đồng nhất tên sản phẩm trong breadcrumb.",
+      "details": "Dung dịch Periodic Acid 1% <> Dung dịch Periodic Acid 1% – Bio-optica",
+      "status": "open"
+    },
+    {
+      "url": "http://127.0.0.1:8293/san-pham/thuoc-thu-schiff-reagent-hotchkiss-mcmanus",
+      "type": "product",
+      "issue": "breadcrumb_name_h1_mismatch",
+      "severity": "Low",
+      "recommendation": "Đồng nhất tên sản phẩm trong breadcrumb.",
+      "details": "Thuốc thử Schiff Reagent Hotchkiss McManus <> Thuốc thử Schiff Reagent Hotchkiss McManus – Bio-optica",
+      "status": "open"
+    },
+    {
+      "url": "http://127.0.0.1:8293/san-pham/ban-say-tieu-ban",
+      "type": "product",
+      "issue": "breadcrumb_name_h1_mismatch",
+      "severity": "Low",
+      "recommendation": "Đồng nhất tên sản phẩm trong breadcrumb.",
+      "details": "Bàn sấy tiêu bản <> Bàn sấy tiêu bản PC800 – Bio-Optica",
+      "status": "open"
+    },
+    {
+      "url": "http://127.0.0.1:8293/san-pham/khuon-duc-inox-co-the-tai-su-dung",
+      "type": "product",
+      "issue": "breadcrumb_name_h1_mismatch",
+      "severity": "Low",
+      "recommendation": "Đồng nhất tên sản phẩm trong breadcrumb.",
+      "details": "Khuôn đúc Inox có thể tái sử dụng <> Khuôn đúc Inox có thể tái sử dụng – Citotest",
+      "status": "open"
+    },
+    {
+      "url": "http://127.0.0.1:8293/san-pham/may-nhuom-hoa-mo-mien-dich-tu-dong-vitrostainer",
+      "type": "product",
+      "issue": "breadcrumb_name_h1_mismatch",
+      "severity": "Low",
+      "recommendation": "Đồng nhất tên sản phẩm trong breadcrumb.",
+      "details": "Máy nhuộm hóa mô miễn dịch tự động VitroStainer <> Máy nhuộm hóa mô miễn dịch tự động VitroStainer VitroStainer 42 – Vitro Master Diagnóstica",
+      "status": "open"
+    },
+    {
+      "url": "http://127.0.0.1:8293/san-pham/may-dan-lamen-tu-dong-ipi-pathomat",
+      "type": "product",
+      "issue": "breadcrumb_name_h1_mismatch",
+      "severity": "Low",
+      "recommendation": "Đồng nhất tên sản phẩm trong breadcrumb.",
+      "details": "Máy dán lamen tự động IPI Pathomat <> Máy dán lamen tự động IPI Pathomat – IPI – Island Polymer Industries",
+      "status": "open"
+    },
+    {
+      "url": "http://127.0.0.1:8293/san-pham/may-nhuom-hoa-mo-mien-dich-tu-dong-vitrostainer",
+      "type": "product",
+      "issue": "product_heading_inconsistent",
+      "severity": "Medium",
+      "recommendation": "Kiểm tra tên, model, hãng và H1 phía server.",
+      "details": "Máy nhuộm hóa mô miễn dịch tự động VitroStainer 42 – Vitro Master Diagnóstica <> Máy nhuộm hóa mô miễn dịch tự động VitroStainer VitroStainer 42 – Vitro Master Diagnóstica",
+      "status": "open"
+    },
+    {
+      "url": "http://127.0.0.1:8293/san-pham/may-dan-lamen-tu-dong-ipi-pathomat",
+      "type": "product",
+      "issue": "product_heading_inconsistent",
+      "severity": "Medium",
+      "recommendation": "Kiểm tra tên, model, hãng và H1 phía server.",
+      "details": "Máy dán lamen tự động IPI Pathomat <> Máy dán lamen tự động IPI Pathomat – IPI – Island Polymer Industries",
+      "status": "open"
+    },
+    {
+      "url": "http://127.0.0.1:8293/san-pham/may-dan-lamen-tung-lam-ipi-pathoslide",
+      "type": "product",
+      "issue": "breadcrumb_name_h1_mismatch",
+      "severity": "Low",
+      "recommendation": "Đồng nhất tên sản phẩm trong breadcrumb.",
+      "details": "Máy dán lamen từng lam IPI Pathoslide <> Máy dán lamen từng lam IPI Pathoslide – IPI – Island Polymer Industries",
+      "status": "open"
+    },
+    {
+      "url": "http://127.0.0.1:8293/san-pham/may-quet-tieu-ban-tu-dong-tissuescope-le",
+      "type": "product",
+      "issue": "breadcrumb_name_h1_mismatch",
+      "severity": "Low",
+      "recommendation": "Đồng nhất tên sản phẩm trong breadcrumb.",
+      "details": "Máy quét tiêu bản tự động TissueScope LE <> Máy quét tiêu bản tự động TissueScope LE – Huron Technologies",
+      "status": "open"
+    },
+    {
+      "url": "http://127.0.0.1:8293/san-pham/may-quet-tieu-ban-tu-dong-tissuescope-le120",
+      "type": "product",
+      "issue": "breadcrumb_name_h1_mismatch",
+      "severity": "Low",
+      "recommendation": "Đồng nhất tên sản phẩm trong breadcrumb.",
+      "details": "Máy quét tiêu bản tự động TissueScope™ LE120 <> Máy quét tiêu bản tự động TissueScope™ LE120 TissueScope LE120 – Huron Technologies",
+      "status": "open"
+    },
+    {
+      "url": "http://127.0.0.1:8293/san-pham/may-quet-tieu-ban-tu-dong-vx504",
+      "type": "product",
+      "issue": "breadcrumb_name_h1_mismatch",
+      "severity": "Low",
+      "recommendation": "Đồng nhất tên sản phẩm trong breadcrumb.",
+      "details": "Máy quét tiêu bản tự động VX504 <> Máy quét tiêu bản tự động VX504 – Huron Technologies",
+      "status": "open"
+    },
+    {
+      "url": "http://127.0.0.1:8293/san-pham/may-quet-tieu-ban-tu-dong-ht540",
+      "type": "product",
+      "issue": "breadcrumb_name_h1_mismatch",
+      "severity": "Low",
+      "recommendation": "Đồng nhất tên sản phẩm trong breadcrumb.",
+      "details": "Máy quét tiêu bản tự động HT540 <> Máy quét tiêu bản tự động HT540 – Huron Technologies",
+      "status": "open"
+    },
+    {
+      "url": "http://127.0.0.1:8293/san-pham/may-in-ma-vach-cassette-uc-600",
+      "type": "product",
+      "issue": "breadcrumb_name_h1_mismatch",
+      "severity": "Low",
+      "recommendation": "Đồng nhất tên sản phẩm trong breadcrumb.",
+      "details": "Máy in mã vạch cassette UC-600 <> Máy in mã vạch cassette UC-600 – Citotest",
+      "status": "open"
+    },
+    {
+      "url": "http://127.0.0.1:8293/san-pham/may-in-ma-vach-cassette-uc-160",
+      "type": "product",
+      "issue": "breadcrumb_name_h1_mismatch",
+      "severity": "Low",
+      "recommendation": "Đồng nhất tên sản phẩm trong breadcrumb.",
+      "details": "Máy in mã vạch cassette UC-160 <> Máy in mã vạch cassette UC-160 – Citotest",
+      "status": "open"
+    },
+    {
+      "url": "http://127.0.0.1:8293/san-pham/may-in-ma-vach-lam-kinh-us-100",
+      "type": "product",
+      "issue": "breadcrumb_name_h1_mismatch",
+      "severity": "Low",
+      "recommendation": "Đồng nhất tên sản phẩm trong breadcrumb.",
+      "details": "Máy in mã vạch lam kính US-100 <> Máy in mã vạch lam kính US-100 – Citotest",
+      "status": "open"
+    },
+    {
+      "url": "http://127.0.0.1:8293/san-pham/may-dan-lamen-tung-lam-ipi-pathoslide",
+      "type": "product",
+      "issue": "product_heading_inconsistent",
+      "severity": "Medium",
+      "recommendation": "Kiểm tra tên, model, hãng và H1 phía server.",
+      "details": "Máy dán lamen từng lam IPI Pathoslide <> Máy dán lamen từng lam IPI Pathoslide – IPI – Island Polymer Industries",
+      "status": "open"
+    },
+    {
+      "url": "http://127.0.0.1:8293/san-pham/may-quet-tieu-ban-tu-dong-tissuescope-le120",
+      "type": "product",
+      "issue": "product_heading_inconsistent",
+      "severity": "Medium",
+      "recommendation": "Kiểm tra tên, model, hãng và H1 phía server.",
+      "details": "Máy quét tiêu bản tự động TissueScope™ LE120 – Huron Technologies <> Máy quét tiêu bản tự động TissueScope™ LE120 TissueScope LE120 – Huron Technologies",
+      "status": "open"
+    },
+    {
+      "url": "http://127.0.0.1:8293/san-pham/may-quet-tieu-ban-tissuescope-iq-huron",
+      "type": "product",
+      "issue": "breadcrumb_name_h1_mismatch",
+      "severity": "Low",
+      "recommendation": "Đồng nhất tên sản phẩm trong breadcrumb.",
+      "details": "Máy quét tiêu bản TissueScope iQ <> Máy quét tiêu bản TissueScope iQ – Huron Technologies",
+      "status": "open"
+    },
+    {
+      "url": "http://127.0.0.1:8293/san-pham/kinh-hien-vi-ky-thuat-so-dvm6-a",
+      "type": "product",
+      "issue": "breadcrumb_name_h1_mismatch",
+      "severity": "Low",
+      "recommendation": "Đồng nhất tên sản phẩm trong breadcrumb.",
+      "details": "Kính hiển vi kỹ thuật số DVM6 A <> Kính hiển vi kỹ thuật số DVM6 A – Leica Microsystems",
+      "status": "open"
+    },
+    {
+      "url": "http://127.0.0.1:8293/san-pham/kinh-hien-vi-thang-dung-dm4-b-dm6-b",
+      "type": "product",
+      "issue": "breadcrumb_name_h1_mismatch",
+      "severity": "Low",
+      "recommendation": "Đồng nhất tên sản phẩm trong breadcrumb.",
+      "details": "Kính hiển vi thẳng đứng DM4 B & DM6 B <> Kính hiển vi thẳng đứng DM4 B & DM6 B – Leica Microsystems",
+      "status": "open"
+    },
+    {
+      "url": "http://127.0.0.1:8293/san-pham/kinh-hien-vi-thang-dung-visoria-b",
+      "type": "product",
+      "issue": "breadcrumb_name_h1_mismatch",
+      "severity": "Low",
+      "recommendation": "Đồng nhất tên sản phẩm trong breadcrumb.",
+      "details": "Kính hiển vi thẳng đứng Visoria B <> Kính hiển vi thẳng đứng Visoria B – Leica Microsystems",
+      "status": "open"
+    },
+    {
+      "url": "http://127.0.0.1:8293/san-pham/kinh-hien-vi-thang-dung-dm500",
+      "type": "product",
+      "issue": "breadcrumb_name_h1_mismatch",
+      "severity": "Low",
+      "recommendation": "Đồng nhất tên sản phẩm trong breadcrumb.",
+      "details": "Kính hiển vi thẳng đứng DM500 <> Kính hiển vi thẳng đứng DM500 – Leica Microsystems",
+      "status": "open"
+    },
+    {
+      "url": "http://127.0.0.1:8293/san-pham/kinh-hien-vi-thang-dung-dm750",
+      "type": "product",
+      "issue": "breadcrumb_name_h1_mismatch",
+      "severity": "Low",
+      "recommendation": "Đồng nhất tên sản phẩm trong breadcrumb.",
+      "details": "Kính hiển vi thẳng đứng DM750 <> Kính hiển vi thẳng đứng DM750 – Leica Microsystems",
+      "status": "open"
+    },
+    {
+      "url": "http://127.0.0.1:8293/san-pham/kinh-hien-vi-dao-nguoc-mateo",
+      "type": "product",
+      "issue": "breadcrumb_name_h1_mismatch",
+      "severity": "Low",
+      "recommendation": "Đồng nhất tên sản phẩm trong breadcrumb.",
+      "details": "Kính hiển vi đảo ngược MaTeo <> Kính hiển vi đảo ngược MaTeo Mateo Fl, Mateo TL – Leica Microsystems",
+      "status": "open"
+    },
+    {
+      "url": "http://127.0.0.1:8293/san-pham/kinh-hien-vi-dao-nguoc-thunder",
+      "type": "product",
+      "issue": "breadcrumb_name_h1_mismatch",
+      "severity": "Low",
+      "recommendation": "Đồng nhất tên sản phẩm trong breadcrumb.",
+      "details": "Kính hiển vi đảo ngược THUNDER <> Kính hiển vi đảo ngược THUNDER – Leica Microsystems",
+      "status": "open"
+    },
+    {
+      "url": "http://127.0.0.1:8293/san-pham/kinh-hien-vi-dao-nguoc-mateo",
+      "type": "product",
+      "issue": "product_heading_inconsistent",
+      "severity": "Medium",
+      "recommendation": "Kiểm tra tên, model, hãng và H1 phía server.",
+      "details": "Kính hiển vi đảo ngược MaTeo Fl, Mateo TL – Leica Microsystems <> Kính hiển vi đảo ngược MaTeo Mateo Fl, Mateo TL – Leica Microsystems",
+      "status": "open"
+    },
+    {
+      "url": "http://127.0.0.1:8293/san-pham/kinh-hien-vi-dao-nguoc-dm-il-led",
+      "type": "product",
+      "issue": "breadcrumb_name_h1_mismatch",
+      "severity": "Low",
+      "recommendation": "Đồng nhất tên sản phẩm trong breadcrumb.",
+      "details": "Kính hiển vi đảo ngược DM IL LED <> Kính hiển vi đảo ngược DM IL LED – Leica Microsystems",
+      "status": "open"
+    },
+    {
+      "url": "http://127.0.0.1:8293/san-pham/kinh-hien-vi-dao-nguoc-dmi8-m-c-a",
+      "type": "product",
+      "issue": "breadcrumb_name_h1_mismatch",
+      "severity": "Low",
+      "recommendation": "Đồng nhất tên sản phẩm trong breadcrumb.",
+      "details": "Kính hiển vi đảo ngược DMi8 M/C/A <> Kính hiển vi đảo ngược DMi8 M/C/A – Leica Microsystems",
+      "status": "open"
+    },
+    {
+      "url": "http://127.0.0.1:8293/san-pham/kinh-hien-vi-dao-nguoc-dm-ilm",
+      "type": "product",
+      "issue": "breadcrumb_name_h1_mismatch",
+      "severity": "Low",
+      "recommendation": "Đồng nhất tên sản phẩm trong breadcrumb.",
+      "details": "Kính hiển vi đảo ngược DM ILM <> Kính hiển vi đảo ngược DM ILM – Leica Microsystems",
+      "status": "open"
+    },
+    {
+      "url": "http://127.0.0.1:8293/san-pham/kinh-hien-vi-dao-nguoc-dmi1",
+      "type": "product",
+      "issue": "breadcrumb_name_h1_mismatch",
+      "severity": "Low",
+      "recommendation": "Đồng nhất tên sản phẩm trong breadcrumb.",
+      "details": "Kính hiển vi đảo ngược DMi1 <> Kính hiển vi đảo ngược DMi1 – Leica Microsystems",
+      "status": "open"
+    },
+    {
+      "url": "http://127.0.0.1:8293/san-pham/kinh-hien-vi-soi-noi-leica-ivesta-3",
+      "type": "product",
+      "issue": "breadcrumb_name_h1_mismatch",
+      "severity": "Low",
+      "recommendation": "Đồng nhất tên sản phẩm trong breadcrumb.",
+      "details": "Kính hiển vi soi nổi Leica Ivesta 3 <> Kính hiển vi soi nổi Leica Ivesta 3 – Leica Microsystems",
+      "status": "open"
+    },
+    {
+      "url": "http://127.0.0.1:8293/san-pham/kinh-hien-vi-vi-phau-laser-leica-lmd6",
+      "type": "product",
+      "issue": "breadcrumb_name_h1_mismatch",
+      "severity": "Low",
+      "recommendation": "Đồng nhất tên sản phẩm trong breadcrumb.",
+      "details": "Kính hiển vi vi phẫu cắt laser Leica LMD6 <> Kính hiển vi vi phẫu cắt laser Leica LMD6 – Leica Microsystems",
+      "status": "open"
+    },
+    {
+      "url": "http://127.0.0.1:8293/san-pham/kinh-hien-vi-vi-phau-laser-leica-lmd7",
+      "type": "product",
+      "issue": "breadcrumb_name_h1_mismatch",
+      "severity": "Low",
+      "recommendation": "Đồng nhất tên sản phẩm trong breadcrumb.",
+      "details": "Kính hiển vi vi phẫu cắt laser Leica LMD7 <> Kính hiển vi vi phẫu cắt laser Leica LMD7 – Leica Microsystems",
+      "status": "open"
+    },
+    {
+      "url": "http://127.0.0.1:8293/san-pham/kinh-hien-vi-so-sanh-fs-c-fs-m",
+      "type": "product",
+      "issue": "breadcrumb_name_h1_mismatch",
+      "severity": "Low",
+      "recommendation": "Đồng nhất tên sản phẩm trong breadcrumb.",
+      "details": "Kính hiển vi so sánh FS C & FS M <> Kính hiển vi so sánh FS C & FS M – Leica Microsystems",
+      "status": "open"
+    },
+    {
+      "url": "http://127.0.0.1:8293/san-pham/kinh-hien-vi-soi-noi-leica-ivesta-3",
+      "type": "product",
+      "issue": "product_heading_inconsistent",
+      "severity": "Medium",
+      "recommendation": "Kiểm tra tên, model, hãng và H1 phía server.",
+      "details": "Kính hiển vi soi nổi Leica Ivesta 3 <> Kính hiển vi soi nổi Leica Ivesta 3 – Leica Microsystems",
+      "status": "open"
+    },
+    {
+      "url": "http://127.0.0.1:8293/san-pham/kinh-hien-vi-vi-phau-laser-leica-lmd6",
+      "type": "product",
+      "issue": "product_heading_inconsistent",
+      "severity": "Medium",
+      "recommendation": "Kiểm tra tên, model, hãng và H1 phía server.",
+      "details": "Kính hiển vi vi phẫu cắt laser Leica LMD6 <> Kính hiển vi vi phẫu cắt laser Leica LMD6 – Leica Microsystems",
+      "status": "open"
+    },
+    {
+      "url": "http://127.0.0.1:8293/san-pham/kinh-hien-vi-vi-phau-laser-leica-lmd7",
+      "type": "product",
+      "issue": "product_heading_inconsistent",
+      "severity": "Medium",
+      "recommendation": "Kiểm tra tên, model, hãng và H1 phía server.",
+      "details": "Kính hiển vi vi phẫu cắt laser Leica LMD7 <> Kính hiển vi vi phẫu cắt laser Leica LMD7 – Leica Microsystems",
+      "status": "open"
+    },
+    {
+      "url": "http://127.0.0.1:8293/san-pham/healthport-minimax",
+      "type": "product",
+      "issue": "breadcrumb_name_h1_mismatch",
+      "severity": "Low",
+      "recommendation": "Đồng nhất tên sản phẩm trong breadcrumb.",
+      "details": "HEALTHPORT MINIMAX <> HEALTHPORT MINIMAX – Plan 1 Health",
+      "status": "open"
+    },
+    {
+      "url": "http://127.0.0.1:8293/san-pham/healthport-lp",
+      "type": "product",
+      "issue": "breadcrumb_name_h1_mismatch",
+      "severity": "Low",
+      "recommendation": "Đồng nhất tên sản phẩm trong breadcrumb.",
+      "details": "HEALTHPORT LP <> HEALTHPORT LP – Plan 1 Health",
+      "status": "open"
+    },
+    {
+      "url": "http://127.0.0.1:8293/san-pham/healthport-plp",
+      "type": "product",
+      "issue": "breadcrumb_name_h1_mismatch",
+      "severity": "Low",
+      "recommendation": "Đồng nhất tên sản phẩm trong breadcrumb.",
+      "details": "HEALTHPORT PLP <> HEALTHPORT PLP – Plan 1 Health",
+      "status": "open"
+    },
+    {
+      "url": "http://127.0.0.1:8293/san-pham/healthport-power-ti",
+      "type": "product",
+      "issue": "breadcrumb_name_h1_mismatch",
+      "severity": "Low",
+      "recommendation": "Đồng nhất tên sản phẩm trong breadcrumb.",
+      "details": "HEALTHPORT POWER TI <> HEALTHPORT POWER TI – Plan 1 Health",
+      "status": "open"
+    },
+    {
+      "url": "http://127.0.0.1:8293/san-pham/healthport-power-lpt",
+      "type": "product",
+      "issue": "breadcrumb_name_h1_mismatch",
+      "severity": "Low",
+      "recommendation": "Đồng nhất tên sản phẩm trong breadcrumb.",
+      "details": "HEALTHPORT – POWER LPT <> HEALTHPORT – POWER LPT – Plan 1 Health",
+      "status": "open"
+    },
+    {
+      "url": "http://127.0.0.1:8293/san-pham/may-quet-tieu-ban-tu-dong-tissuescope-le120-product-ia7ccxoa03z3",
+      "type": "internal-link",
+      "issue": "redirecting_internal_link",
+      "severity": "Low",
+      "recommendation": "Trỏ trực tiếp đến URL đích khi phù hợp.",
+      "details": "HTTP 301",
+      "status": "open"
+    },
+    {
+      "url": "http://127.0.0.1:8293/san-pham/may-quet-tieu-ban-tu-dong-tissuescope-le-product-kbog7oe1kd5r",
+      "type": "internal-link",
+      "issue": "redirecting_internal_link",
+      "severity": "Low",
+      "recommendation": "Trỏ trực tiếp đến URL đích khi phù hợp.",
+      "details": "HTTP 301",
+      "status": "open"
+    }
+  ],
+  "pages": [
+    {
+      "url": "http://127.0.0.1:8293/",
+      "path": "/",
+      "type": "core",
+      "title": "Ecolink | Thiết bị khoa học, y tế và an ninh",
+      "description": "Ecolink cung cấp thiết bị và giải pháp cho khoa học, y tế và an ninh. Xem danh mục sản phẩm và liên hệ tư vấn.",
+      "h1": "ECOLINK - Giải pháp công nghệ cho khoa học, y tế và an ninh",
+      "links": [
+        "http://127.0.0.1:8293/",
+        "http://127.0.0.1:8293/giai-phau-benh",
+        "http://127.0.0.1:8293/kinh-hien-vi",
+        "http://127.0.0.1:8293/giam-dinh-hinh-su",
+        "http://127.0.0.1:8293/vat-tu-tieu-hao",
+        "http://127.0.0.1:8293/hoa-chat",
+        "http://127.0.0.1:8293/khang-the",
+        "http://127.0.0.1:8293/hoi-suc-tich-cuc",
+        "http://127.0.0.1:8293/gioi-thieu",
+        "http://127.0.0.1:8293/hang-dai-dien",
+        "http://127.0.0.1:8293/dich-vu-ho-tro",
+        "http://127.0.0.1:8293/tin-tuc",
+        "http://127.0.0.1:8293/chinh-sach",
+        "http://127.0.0.1:8293/chinh-sach-bao-mat",
+        "http://127.0.0.1:8293/san-pham/ban-phau-tich-benh-pham",
+        "http://127.0.0.1:8293/san-pham/lam-kinh-tich-dien-duong-pci",
+        "http://127.0.0.1:8293/san-pham/may-xu-ly-mo",
+        "http://127.0.0.1:8293/san-pham/lamen-phu-lam-kinh",
+        "http://127.0.0.1:8293/san-pham/may-duc-benh-pham",
+        "http://127.0.0.1:8293/san-pham/casette-co-nap",
+        "http://127.0.0.1:8293/san-pham/cassette-khong-co-nap",
+        "http://127.0.0.1:8293/san-pham/be-cang-mo",
+        "http://127.0.0.1:8293/san-pham/sap-parafin",
+        "http://127.0.0.1:8293/san-pham/mayer-hematoxylin",
+        "http://127.0.0.1:8293/san-pham/eosin-y-alcoholic-solution-0-5",
+        "http://127.0.0.1:8293/san-pham/harris-hematoxylin",
+        "http://127.0.0.1:8293/tin-tuc/thong-bao-thu-hoi-ban-cong-bo-tieu-chuan-ap-dung-thiet-bi-y-te-loai-a",
+        "http://127.0.0.1:8293/tin-tuc/ecolink-hoan-thien-lap-dat-may-xu-ly-mo-b-pro450-bio-optica",
+        "http://127.0.0.1:8293/tin-tuc/ecolink-ban-giao-lap-dat-kinh-hien-vi-so-sanh-leica-fs-c",
+        "http://127.0.0.1:8293/tin-tuc/leica-mateo-fl-kinh-hien-vi-huynh-quang-nuoi-cay-te-bao",
+        "http://127.0.0.1:8293/tin-tuc/leica-mateo-tl-kinh-hien-vi-dao-nguoc-nuoi-cay-te-bao",
+        "http://127.0.0.1:8293/tin-tuc/leica-visoria-b-kinh-hien-vi-dung-mo-benh-hoc",
+        "http://127.0.0.1:8293/lien-he"
+      ],
+      "images": []
+    },
+    {
+      "url": "http://127.0.0.1:8293/gioi-thieu",
+      "path": "/gioi-thieu",
+      "type": "core",
+      "title": "Giới thiệu Ecolink | Thiết bị và giải pháp khoa học",
+      "description": "Tìm hiểu Ecolink và các lĩnh vực thiết bị giải phẫu bệnh, giám định, an ninh và nghiên cứu khoa học.",
+      "h1": "Giới thiệu Ecolink | Thiết bị và giải pháp khoa học",
+      "links": [
+        "http://127.0.0.1:8293/",
+        "http://127.0.0.1:8293/lien-he"
+      ],
+      "images": []
+    },
+    {
+      "url": "http://127.0.0.1:8293/tin-tuc",
+      "path": "/tin-tuc",
+      "type": "news-index",
+      "title": "Tin tức và cập nhật | Ecolink",
+      "description": "Tin tức về sản phẩm, thiết bị và giải pháp được Ecolink giới thiệu trong lĩnh vực khoa học và y tế.",
+      "h1": "Tin tức và cập nhật từ Ecolink",
+      "links": [
+        "http://127.0.0.1:8293/",
+        "http://127.0.0.1:8293/tin-tuc/thong-bao-thu-hoi-ban-cong-bo-tieu-chuan-ap-dung-thiet-bi-y-te-loai-a",
+        "http://127.0.0.1:8293/tin-tuc/ecolink-hoan-thien-lap-dat-may-xu-ly-mo-b-pro450-bio-optica",
+        "http://127.0.0.1:8293/tin-tuc/ecolink-ban-giao-lap-dat-kinh-hien-vi-so-sanh-leica-fs-c",
+        "http://127.0.0.1:8293/tin-tuc/leica-mateo-fl-kinh-hien-vi-huynh-quang-nuoi-cay-te-bao",
+        "http://127.0.0.1:8293/tin-tuc/leica-mateo-tl-kinh-hien-vi-dao-nguoc-nuoi-cay-te-bao",
+        "http://127.0.0.1:8293/tin-tuc/leica-visoria-b-kinh-hien-vi-dung-mo-benh-hoc",
+        "http://127.0.0.1:8293/tin-tuc?page=2"
+      ],
+      "images": []
+    },
+    {
+      "url": "http://127.0.0.1:8293/san-pham",
+      "path": "/san-pham",
+      "type": "category-or-static",
+      "title": "Sản phẩm | Ecolink",
+      "description": "Sản phẩm Ecolink theo nhóm: giải phẫu bệnh, giám định hình sự, kính hiển vi, vật tư tiêu hao, hóa chất, kháng thể và đường tiếp cận mạch máu.",
+      "h1": "Sản phẩm",
+      "links": [
+        "http://127.0.0.1:8293/",
+        "http://127.0.0.1:8293/san-pham",
+        "http://127.0.0.1:8293/giai-phau-benh",
+        "http://127.0.0.1:8293/vat-tu-tieu-hao",
+        "http://127.0.0.1:8293/hoa-chat",
+        "http://127.0.0.1:8293/khang-the",
+        "http://127.0.0.1:8293/giam-dinh-hinh-su",
+        "http://127.0.0.1:8293/hoi-suc-tich-cuc",
+        "http://127.0.0.1:8293/kinh-hien-vi",
+        "http://127.0.0.1:8293/san-pham/ban-phau-tich-benh-pham",
+        "http://127.0.0.1:8293/san-pham/lam-kinh-tich-dien-duong-pci",
+        "http://127.0.0.1:8293/san-pham/may-xu-ly-mo",
+        "http://127.0.0.1:8293/san-pham/lamen-phu-lam-kinh",
+        "http://127.0.0.1:8293/san-pham/may-duc-benh-pham",
+        "http://127.0.0.1:8293/san-pham/casette-co-nap",
+        "http://127.0.0.1:8293/san-pham/cassette-khong-co-nap",
+        "http://127.0.0.1:8293/san-pham/be-cang-mo",
+        "http://127.0.0.1:8293/san-pham/sap-parafin",
+        "http://127.0.0.1:8293/san-pham/mayer-hematoxylin",
+        "http://127.0.0.1:8293/san-pham/eosin-y-alcoholic-solution-0-5",
+        "http://127.0.0.1:8293/san-pham/harris-hematoxylin",
+        "http://127.0.0.1:8293/san-pham/papanicolaou-ea50",
+        "http://127.0.0.1:8293/san-pham/papanicolaou-og6",
+        "http://127.0.0.1:8293/san-pham/dung-dich-periodic-acid-1",
+        "http://127.0.0.1:8293/san-pham/thuoc-thu-schiff-reagent-hotchkiss-mcmanus",
+        "http://127.0.0.1:8293/san-pham/bo-be-nhuom-lien-hoan-12-be-bio-optica-10-10",
+        "http://127.0.0.1:8293/san-pham/ban-say-tieu-ban",
+        "http://127.0.0.1:8293/san-pham/khuon-duc-inox-co-the-tai-su-dung",
+        "http://127.0.0.1:8293/san-pham/be-nhuom-tieu-ban-300ml-bio-optica-10-30",
+        "http://127.0.0.1:8293/san-pham/may-nhuom-hoa-mo-mien-dich-tu-dong-vitrostainer",
+        "http://127.0.0.1:8293/khang-the/khang-the-vitro/benh-ly-mo-lympho",
+        "http://127.0.0.1:8293/khang-the/khang-the-vitro/benh-ly-phoi-mang-phoi",
+        "http://127.0.0.1:8293/khang-the/khang-the-vitro/benh-ly-mo-mem",
+        "http://127.0.0.1:8293/khang-the/khang-the-vitro/benh-ly-than-kinh",
+        "http://127.0.0.1:8293/khang-the/khang-the-vitro/benh-ly-tiet-nieu",
+        "http://127.0.0.1:8293/khang-the/khang-the-vitro/benh-ly-tuyen-giap",
+        "http://127.0.0.1:8293/khang-the/khang-the-vitro/benh-ly-tuyen-yen",
+        "http://127.0.0.1:8293/khang-the/khang-the-vitro/benh-truyen-nhiem",
+        "http://127.0.0.1:8293/san-pham/gia-nhuom-tieu-ban-25-lam-bio-optica-10-42",
+        "http://127.0.0.1:8293/san-pham/may-dan-lamen-tu-dong-ipi-pathomat",
+        "http://127.0.0.1:8293/san-pham/may-dan-lamen-tung-lam-ipi-pathoslide",
+        "http://127.0.0.1:8293/san-pham/may-quet-tieu-ban-tu-dong-tissuescope-le",
+        "http://127.0.0.1:8293/san-pham/may-quet-tieu-ban-tu-dong-tissuescope-le120",
+        "http://127.0.0.1:8293/san-pham/may-quet-tieu-ban-tu-dong-vx504",
+        "http://127.0.0.1:8293/san-pham/may-quet-tieu-ban-tu-dong-ht540",
+        "http://127.0.0.1:8293/san-pham/may-in-ma-vach-cassette-uc-600",
+        "http://127.0.0.1:8293/san-pham/may-in-ma-vach-cassette-uc-160",
+        "http://127.0.0.1:8293/san-pham/may-in-ma-vach-lam-kinh-us-100",
+        "http://127.0.0.1:8293/san-pham/may-quet-tieu-ban-tissuescope-iq-huron",
+        "http://127.0.0.1:8293/san-pham/kinh-hien-vi-ky-thuat-so-dvm6-a",
+        "http://127.0.0.1:8293/san-pham/kinh-hien-vi-thang-dung-dm4-b-dm6-b",
+        "http://127.0.0.1:8293/san-pham/kinh-hien-vi-thang-dung-visoria-b",
+        "http://127.0.0.1:8293/san-pham/kinh-hien-vi-thang-dung-dm500",
+        "http://127.0.0.1:8293/san-pham/kinh-hien-vi-thang-dung-dm750",
+        "http://127.0.0.1:8293/san-pham/kinh-hien-vi-dao-nguoc-mateo",
+        "http://127.0.0.1:8293/san-pham/kinh-hien-vi-dao-nguoc-thunder",
+        "http://127.0.0.1:8293/san-pham/kinh-hien-vi-dao-nguoc-dm-il-led",
+        "http://127.0.0.1:8293/san-pham/kinh-hien-vi-dao-nguoc-dmi8-m-c-a",
+        "http://127.0.0.1:8293/san-pham/kinh-hien-vi-dao-nguoc-dm-ilm",
+        "http://127.0.0.1:8293/san-pham/kinh-hien-vi-dao-nguoc-dmi1",
+        "http://127.0.0.1:8293/san-pham/kinh-hien-vi-soi-noi-leica-ivesta-3",
+        "http://127.0.0.1:8293/san-pham/kinh-hien-vi-vi-phau-laser-leica-lmd6",
+        "http://127.0.0.1:8293/san-pham/kinh-hien-vi-vi-phau-laser-leica-lmd7",
+        "http://127.0.0.1:8293/san-pham/kinh-hien-vi-so-sanh-fs-c-fs-m",
+        "http://127.0.0.1:8293/san-pham/healthport-minimax",
+        "http://127.0.0.1:8293/san-pham/healthport-lp",
+        "http://127.0.0.1:8293/san-pham/healthport-plp",
+        "http://127.0.0.1:8293/san-pham/healthport-power-ti",
+        "http://127.0.0.1:8293/san-pham/healthport-power-lpt"
+      ],
+      "images": []
+    },
+    {
+      "url": "http://127.0.0.1:8293/giai-phau-benh",
+      "path": "/giai-phau-benh",
+      "type": "category-or-static",
+      "title": "Thiết bị giải phẫu bệnh: xử lý mô, nhuộm và quét tiêu bản | Ecolink",
+      "description": "Khám phá thiết bị giải phẫu bệnh tại Ecolink: máy xử lý mô, nhuộm hóa mô miễn dịch, in mã vạch lam kính và quét tiêu bản. Xem model và yêu cầu báo giá.",
+      "h1": "Thiết bị giải phẫu bệnh",
+      "links": [
+        "http://127.0.0.1:8293/",
+        "http://127.0.0.1:8293/san-pham",
+        "http://127.0.0.1:8293/giai-phau-benh/trimmingtech",
+        "http://127.0.0.1:8293/giai-phau-benh/tissue-processing",
+        "http://127.0.0.1:8293/giai-phau-benh/casting",
+        "http://127.0.0.1:8293/giai-phau-benh/tissue-tension",
+        "http://127.0.0.1:8293/giai-phau-benh/drying-table",
+        "http://127.0.0.1:8293/giai-phau-benh/immunohistochemistry",
+        "http://127.0.0.1:8293/giai-phau-benh/laminating-machine",
+        "http://127.0.0.1:8293/giai-phau-benh/scaning",
+        "http://127.0.0.1:8293/giai-phau-benh/laser-cassette",
+        "http://127.0.0.1:8293/giai-phau-benh/may-in-lam-kinh",
+        "http://127.0.0.1:8293/san-pham/ban-phau-tich-benh-pham",
+        "http://127.0.0.1:8293/san-pham/may-xu-ly-mo",
+        "http://127.0.0.1:8293/san-pham/may-duc-benh-pham",
+        "http://127.0.0.1:8293/san-pham/be-cang-mo",
+        "http://127.0.0.1:8293/san-pham/ban-say-tieu-ban",
+        "http://127.0.0.1:8293/san-pham/may-nhuom-hoa-mo-mien-dich-tu-dong-vitrostainer",
+        "http://127.0.0.1:8293/san-pham/may-dan-lamen-tu-dong-ipi-pathomat",
+        "http://127.0.0.1:8293/san-pham/may-dan-lamen-tung-lam-ipi-pathoslide",
+        "http://127.0.0.1:8293/san-pham/may-quet-tieu-ban-tu-dong-tissuescope-le",
+        "http://127.0.0.1:8293/san-pham/may-quet-tieu-ban-tu-dong-tissuescope-le120",
+        "http://127.0.0.1:8293/san-pham/may-quet-tieu-ban-tu-dong-vx504",
+        "http://127.0.0.1:8293/san-pham/may-quet-tieu-ban-tu-dong-ht540",
+        "http://127.0.0.1:8293/san-pham/may-in-ma-vach-cassette-uc-600",
+        "http://127.0.0.1:8293/san-pham/may-in-ma-vach-cassette-uc-160",
+        "http://127.0.0.1:8293/san-pham/may-in-ma-vach-lam-kinh-us-100",
+        "http://127.0.0.1:8293/san-pham/may-quet-tieu-ban-tissuescope-iq-huron"
+      ],
+      "images": []
+    },
+    {
+      "url": "http://127.0.0.1:8293/vat-tu-tieu-hao",
+      "path": "/vat-tu-tieu-hao",
+      "type": "category-or-static",
+      "title": "Vật tư tiêu hao mô học: lam kính, cassette, lamen | Ecolink",
+      "description": "Xem lam kính, cassette mô, lamen và vật tư tiêu hao phục vụ giải phẫu bệnh tại Ecolink. Kiểm tra model, tính tương thích và gửi yêu cầu báo giá.",
+      "h1": "Vật tư tiêu hao mô học: lam kính, cassette, lamen",
+      "links": [
+        "http://127.0.0.1:8293/",
+        "http://127.0.0.1:8293/san-pham",
+        "http://127.0.0.1:8293/vat-tu-tieu-hao/lam-kinh",
+        "http://127.0.0.1:8293/vat-tu-tieu-hao/lamen-phu-tieu-ban",
+        "http://127.0.0.1:8293/vat-tu-tieu-hao/cassette",
+        "http://127.0.0.1:8293/vat-tu-tieu-hao/nen-hat-tinh-khiet",
+        "http://127.0.0.1:8293/vat-tu-tieu-hao/khuon-duc-inox",
+        "http://127.0.0.1:8293/vat-tu-tieu-hao/be-nhuom-tieu-ban",
+        "http://127.0.0.1:8293/san-pham/lam-kinh-tich-dien-duong-pci",
+        "http://127.0.0.1:8293/san-pham/lamen-phu-lam-kinh",
+        "http://127.0.0.1:8293/san-pham/casette-co-nap",
+        "http://127.0.0.1:8293/san-pham/cassette-khong-co-nap",
+        "http://127.0.0.1:8293/san-pham/sap-parafin",
+        "http://127.0.0.1:8293/san-pham/bo-be-nhuom-lien-hoan-12-be-bio-optica-10-10",
+        "http://127.0.0.1:8293/san-pham/khuon-duc-inox-co-the-tai-su-dung",
+        "http://127.0.0.1:8293/san-pham/be-nhuom-tieu-ban-300ml-bio-optica-10-30",
+        "http://127.0.0.1:8293/san-pham/gia-nhuom-tieu-ban-25-lam-bio-optica-10-42"
+      ],
+      "images": []
+    },
+    {
+      "url": "http://127.0.0.1:8293/hoa-chat",
+      "path": "/hoa-chat",
+      "type": "category-or-static",
+      "title": "Hóa chất mô học và tế bào học: H&E, PAP, PAS | Ecolink",
+      "description": "Tìm hóa chất cho mô học và tế bào học tại Ecolink, gồm Hematoxylin, Eosin, PAP và thuốc thử PAS. Đối chiếu quy cách, tài liệu hãng và yêu cầu báo giá.",
+      "h1": "Hóa chất mô học và tế bào học: H&E, PAP, PAS",
+      "links": [
+        "http://127.0.0.1:8293/",
+        "http://127.0.0.1:8293/san-pham",
+        "http://127.0.0.1:8293/hoa-chat/nhuom-thuong-quy",
+        "http://127.0.0.1:8293/san-pham/mayer-hematoxylin",
+        "http://127.0.0.1:8293/san-pham/eosin-y-alcoholic-solution-0-5",
+        "http://127.0.0.1:8293/san-pham/harris-hematoxylin",
+        "http://127.0.0.1:8293/san-pham/papanicolaou-ea50",
+        "http://127.0.0.1:8293/san-pham/papanicolaou-og6",
+        "http://127.0.0.1:8293/san-pham/dung-dich-periodic-acid-1",
+        "http://127.0.0.1:8293/san-pham/thuoc-thu-schiff-reagent-hotchkiss-mcmanus"
+      ],
+      "images": []
+    },
+    {
+      "url": "http://127.0.0.1:8293/khang-the",
+      "path": "/khang-the",
+      "type": "category-or-static",
+      "title": "Kháng thể hóa mô miễn dịch Vitro theo nhóm bệnh lý | Ecolink",
+      "description": "Tra cứu nhóm kháng thể hóa mô miễn dịch Vitro theo marker, clone và nhóm bệnh lý tại Ecolink. Đối chiếu tài liệu hãng và yêu cầu tư vấn từng kháng thể.",
+      "h1": "Kháng thể hóa mô miễn dịch Vitro theo nhóm bệnh lý",
+      "links": [
+        "http://127.0.0.1:8293/",
+        "http://127.0.0.1:8293/san-pham",
+        "http://127.0.0.1:8293/khang-the/khang-the-vitro",
+        "http://127.0.0.1:8293/khang-the/khang-the-vitro/benh-ly-mo-lympho",
+        "http://127.0.0.1:8293/khang-the/khang-the-vitro/benh-ly-phoi-mang-phoi",
+        "http://127.0.0.1:8293/khang-the/khang-the-vitro/benh-ly-mo-mem",
+        "http://127.0.0.1:8293/khang-the/khang-the-vitro/benh-ly-than-kinh",
+        "http://127.0.0.1:8293/khang-the/khang-the-vitro/benh-ly-tiet-nieu",
+        "http://127.0.0.1:8293/khang-the/khang-the-vitro/benh-ly-tuyen-giap",
+        "http://127.0.0.1:8293/khang-the/khang-the-vitro/benh-ly-tuyen-yen",
+        "http://127.0.0.1:8293/khang-the/khang-the-vitro/benh-truyen-nhiem"
+      ],
+      "images": []
+    },
+    {
+      "url": "http://127.0.0.1:8293/kinh-hien-vi",
+      "path": "/kinh-hien-vi",
+      "type": "category-or-static",
+      "title": "Kính hiển vi quang học, kỹ thuật số và soi nổi | Ecolink",
+      "description": "Xem các dòng kính hiển vi quang học, kỹ thuật số và soi nổi tại Ecolink. So sánh model, ứng dụng và cấu hình trước khi gửi yêu cầu tư vấn.",
+      "h1": "Kính hiển vi quang học, kỹ thuật số và soi nổi",
+      "links": [
+        "http://127.0.0.1:8293/",
+        "http://127.0.0.1:8293/san-pham",
+        "http://127.0.0.1:8293/kinh-hien-vi/light-microscopes",
+        "http://127.0.0.1:8293/kinh-hien-vi/digital-microscopes",
+        "http://127.0.0.1:8293/san-pham/kinh-hien-vi-ky-thuat-so-dvm6-a",
+        "http://127.0.0.1:8293/san-pham/kinh-hien-vi-thang-dung-dm4-b-dm6-b",
+        "http://127.0.0.1:8293/san-pham/kinh-hien-vi-thang-dung-visoria-b",
+        "http://127.0.0.1:8293/san-pham/kinh-hien-vi-thang-dung-dm500",
+        "http://127.0.0.1:8293/san-pham/kinh-hien-vi-thang-dung-dm750",
+        "http://127.0.0.1:8293/san-pham/kinh-hien-vi-dao-nguoc-mateo",
+        "http://127.0.0.1:8293/san-pham/kinh-hien-vi-dao-nguoc-thunder",
+        "http://127.0.0.1:8293/san-pham/kinh-hien-vi-dao-nguoc-dm-il-led",
+        "http://127.0.0.1:8293/san-pham/kinh-hien-vi-dao-nguoc-dmi8-m-c-a",
+        "http://127.0.0.1:8293/san-pham/kinh-hien-vi-dao-nguoc-dm-ilm",
+        "http://127.0.0.1:8293/san-pham/kinh-hien-vi-dao-nguoc-dmi1",
+        "http://127.0.0.1:8293/san-pham/kinh-hien-vi-soi-noi-leica-ivesta-3",
+        "http://127.0.0.1:8293/san-pham/kinh-hien-vi-vi-phau-laser-leica-lmd6",
+        "http://127.0.0.1:8293/san-pham/kinh-hien-vi-vi-phau-laser-leica-lmd7"
+      ],
+      "images": []
+    },
+    {
+      "url": "http://127.0.0.1:8293/hoi-suc-tich-cuc",
+      "path": "/hoi-suc-tich-cuc",
+      "type": "category-or-static",
+      "title": "Đường tiếp cận mạch máu | Ecolink",
+      "description": "Xem các sản phẩm đường tiếp cận mạch máu đang được giới thiệu tại Ecolink.",
+      "h1": "Đường tiếp cận mạch máu",
+      "links": [
+        "http://127.0.0.1:8293/",
+        "http://127.0.0.1:8293/san-pham",
+        "http://127.0.0.1:8293/hoi-suc-tich-cuc/duong-truyen-trung-tam",
+        "http://127.0.0.1:8293/san-pham/healthport-minimax",
+        "http://127.0.0.1:8293/san-pham/healthport-lp",
+        "http://127.0.0.1:8293/san-pham/healthport-plp",
+        "http://127.0.0.1:8293/san-pham/healthport-power-ti",
+        "http://127.0.0.1:8293/san-pham/healthport-power-lpt"
+      ],
+      "images": []
+    },
+    {
+      "url": "http://127.0.0.1:8293/giam-dinh-hinh-su",
+      "path": "/giam-dinh-hinh-su",
+      "type": "category-or-static",
+      "title": "Giám định hình sự | Ecolink",
+      "description": "Xem các sản phẩm giám định hình sự đang được giới thiệu tại Ecolink.",
+      "h1": "Giám định hình sự",
+      "links": [
+        "http://127.0.0.1:8293/",
+        "http://127.0.0.1:8293/san-pham",
+        "http://127.0.0.1:8293/giam-dinh-hinh-su/giam-dinh-truyen-thong-co-hoc-sung-dan",
+        "http://127.0.0.1:8293/san-pham/kinh-hien-vi-so-sanh-fs-c-fs-m"
+      ],
+      "images": []
+    },
+    {
+      "url": "http://127.0.0.1:8293/lien-he",
+      "path": "/lien-he",
+      "type": "core",
+      "title": "Liên hệ Ecolink | Tư vấn thiết bị",
+      "description": "Liên hệ Ecolink để được tư vấn về thiết bị, vật tư và giải pháp khoa học, y tế. Gửi yêu cầu qua biểu mẫu liên hệ.",
+      "h1": "Liên hệ Ecolink | Tư vấn thiết bị",
+      "links": [
+        "http://127.0.0.1:8293/"
+      ],
+      "images": []
+    },
+    {
+      "url": "http://127.0.0.1:8293/chinh-sach",
+      "path": "/chinh-sach",
+      "type": "category-or-static",
+      "title": "Chính sách và điều khoản | Ecolink",
+      "description": "Xem điều khoản sử dụng, chính sách giá, thanh toán, giao nhận, đổi trả, bảo mật và hỗ trợ khách hàng của Ecolink.",
+      "h1": "Chính sách và điều khoản",
+      "links": [
+        "http://127.0.0.1:8293/",
+        "http://127.0.0.1:8293/chinh-sach/dieu-khoan-su-dung",
+        "http://127.0.0.1:8293/chinh-sach/chinh-sach-noi-dung",
+        "http://127.0.0.1:8293/chinh-sach/tiep-nhan-va-giai-quyet-khieu-nai",
+        "http://127.0.0.1:8293/chinh-sach/chinh-sach-gia",
+        "http://127.0.0.1:8293/chinh-sach/chinh-sach-thanh-toan",
+        "http://127.0.0.1:8293/chinh-sach/dieu-kien-cung-cap",
+        "http://127.0.0.1:8293/chinh-sach/giao-hang-doi-tra-hoan-tien",
+        "http://127.0.0.1:8293/chinh-sach/ho-tro-truc-tuyen",
+        "http://127.0.0.1:8293/lien-he"
+      ],
+      "images": []
+    },
+    {
+      "url": "http://127.0.0.1:8293/chinh-sach-bao-mat",
+      "path": "/chinh-sach-bao-mat",
+      "type": "category-or-static",
+      "title": "Chính sách bảo mật thông tin khách hàng | Ecolink",
+      "description": "Tìm hiểu Ecolink thu thập, sử dụng, lưu giữ và bảo vệ thông tin khách hàng khi truy cập website, gửi yêu cầu tư vấn hoặc báo giá.",
+      "h1": "Chính sách bảo mật thông tin khách hàng",
+      "links": [
+        "http://127.0.0.1:8293/",
+        "http://127.0.0.1:8293/lien-he"
+      ],
+      "images": []
+    },
+    {
+      "url": "http://127.0.0.1:8293/hang-dai-dien",
+      "path": "/hang-dai-dien",
+      "type": "category-or-static",
+      "title": "Hãng đại diện | Ecolink",
+      "description": "Xem các hãng và đối tác đang được giới thiệu trên website Ecolink, cùng thông tin về lĩnh vực sản phẩm của từng hãng.",
+      "h1": "Hãng đại diện",
+      "links": [
+        "http://127.0.0.1:8293/",
+        "http://127.0.0.1:8293/lien-he"
+      ],
+      "images": []
+    },
+    {
+      "url": "http://127.0.0.1:8293/dich-vu-ho-tro",
+      "path": "/dich-vu-ho-tro",
+      "type": "category-or-static",
+      "title": "Dịch vụ hỗ trợ | Ecolink",
+      "description": "Tìm hiểu dịch vụ tư vấn, lắp đặt, vận hành và bảo trì thiết bị của Ecolink. Liên hệ để gửi yêu cầu hỗ trợ.",
+      "h1": "Dịch vụ hỗ trợ",
+      "links": [
+        "http://127.0.0.1:8293/",
+        "http://127.0.0.1:8293/lien-he"
+      ],
+      "images": []
+    },
+    {
+      "url": "http://127.0.0.1:8293/chinh-sach/dieu-khoan-su-dung",
+      "path": "/chinh-sach/dieu-khoan-su-dung",
+      "type": "category-or-static",
+      "title": "Điều khoản sử dụng | Ecolink",
+      "description": "Phạm vi sử dụng website, thông tin sản phẩm và cách hình thành giao dịch với Ecolink.",
+      "h1": "Điều khoản sử dụng",
+      "links": [
+        "http://127.0.0.1:8293/",
+        "http://127.0.0.1:8293/lien-he"
+      ],
+      "images": []
+    },
+    {
+      "url": "http://127.0.0.1:8293/chinh-sach/chinh-sach-noi-dung",
+      "path": "/chinh-sach/chinh-sach-noi-dung",
+      "type": "category-or-static",
+      "title": "Chính sách nội dung | Ecolink",
+      "description": "Nguồn nội dung, cách sử dụng hình ảnh và giới hạn của thông tin kỹ thuật trên website Ecolink.",
+      "h1": "Chính sách nội dung",
+      "links": [
+        "http://127.0.0.1:8293/",
+        "http://127.0.0.1:8293/lien-he"
+      ],
+      "images": []
+    },
+    {
+      "url": "http://127.0.0.1:8293/chinh-sach/tiep-nhan-va-giai-quyet-khieu-nai",
+      "path": "/chinh-sach/tiep-nhan-va-giai-quyet-khieu-nai",
+      "type": "category-or-static",
+      "title": "Tiếp nhận và giải quyết phản ánh, yêu cầu, khiếu nại | Ecolink",
+      "description": "Kênh liên hệ và các bước Ecolink xử lý phản ánh về sản phẩm, giao nhận hoặc dịch vụ.",
+      "h1": "Tiếp nhận và giải quyết phản ánh, yêu cầu, khiếu nại",
+      "links": [
+        "http://127.0.0.1:8293/",
+        "http://127.0.0.1:8293/lien-he"
+      ],
+      "images": []
+    },
+    {
+      "url": "http://127.0.0.1:8293/chinh-sach/chinh-sach-gia",
+      "path": "/chinh-sach/chinh-sach-gia",
+      "type": "category-or-static",
+      "title": "Chính sách giá và báo giá | Ecolink",
+      "description": "Cách Ecolink xác nhận giá, cấu hình và các chi phí liên quan trước khi khách hàng đặt mua.",
+      "h1": "Chính sách giá và báo giá",
+      "links": [
+        "http://127.0.0.1:8293/",
+        "http://127.0.0.1:8293/lien-he"
+      ],
+      "images": []
+    },
+    {
+      "url": "http://127.0.0.1:8293/chinh-sach/chinh-sach-thanh-toan",
+      "path": "/chinh-sach/chinh-sach-thanh-toan",
+      "type": "category-or-static",
+      "title": "Chính sách thanh toán | Ecolink",
+      "description": "Thanh toán theo thông tin trong báo giá hoặc hợp đồng; website Ecolink không thu tiền trực tuyến.",
+      "h1": "Chính sách thanh toán",
+      "links": [
+        "http://127.0.0.1:8293/",
+        "http://127.0.0.1:8293/lien-he"
+      ],
+      "images": []
+    },
+    {
+      "url": "http://127.0.0.1:8293/chinh-sach/dieu-kien-cung-cap",
+      "path": "/chinh-sach/dieu-kien-cung-cap",
+      "type": "category-or-static",
+      "title": "Điều kiện và hạn chế cung cấp | Ecolink",
+      "description": "Thông tin về khả năng cung cấp, cấu hình, phạm vi giao hàng và điều kiện sử dụng sản phẩm Ecolink.",
+      "h1": "Điều kiện và hạn chế cung cấp",
+      "links": [
+        "http://127.0.0.1:8293/",
+        "http://127.0.0.1:8293/lien-he"
+      ],
+      "images": []
+    },
+    {
+      "url": "http://127.0.0.1:8293/chinh-sach/giao-hang-doi-tra-hoan-tien",
+      "path": "/chinh-sach/giao-hang-doi-tra-hoan-tien",
+      "type": "category-or-static",
+      "title": "Giao hàng, kiểm hàng, đổi trả và hoàn tiền | Ecolink",
+      "description": "Cách xác nhận giao nhận, kiểm tra hàng và xử lý trường hợp sai lệch hoặc hư hỏng.",
+      "h1": "Giao hàng, kiểm hàng, đổi trả và hoàn tiền",
+      "links": [
+        "http://127.0.0.1:8293/",
+        "http://127.0.0.1:8293/lien-he"
+      ],
+      "images": []
+    },
+    {
+      "url": "http://127.0.0.1:8293/chinh-sach/ho-tro-truc-tuyen",
+      "path": "/chinh-sach/ho-tro-truc-tuyen",
+      "type": "category-or-static",
+      "title": "Hình thức hỗ trợ trực tuyến | Ecolink",
+      "description": "Các kênh tư vấn sản phẩm, hướng dẫn sử dụng và tiếp nhận yêu cầu kỹ thuật tại Ecolink.",
+      "h1": "Hình thức hỗ trợ trực tuyến",
+      "links": [
+        "http://127.0.0.1:8293/",
+        "http://127.0.0.1:8293/lien-he"
+      ],
+      "images": []
+    },
+    {
+      "url": "http://127.0.0.1:8293/khang-the/khang-the-vitro",
+      "path": "/khang-the/khang-the-vitro",
+      "type": "category-or-static",
+      "title": "Kháng thể Vitro | Ecolink",
+      "description": "Tìm hiểu tám nhóm kháng thể hóa mô miễn dịch được Vitro giới thiệu, xem tài liệu nhà sản xuất và các sản phẩm hiện có tại Ecolink.",
+      "h1": "Kháng thể Vitro",
+      "links": [
+        "http://127.0.0.1:8293/",
+        "http://127.0.0.1:8293/san-pham",
+        "http://127.0.0.1:8293/khang-the/khang-the-vitro/benh-ly-than-kinh",
+        "http://127.0.0.1:8293/khang-the/khang-the-vitro/benh-truyen-nhiem",
+        "http://127.0.0.1:8293/khang-the/khang-the-vitro/benh-ly-mo-mem",
+        "http://127.0.0.1:8293/khang-the/khang-the-vitro/benh-ly-tuyen-yen",
+        "http://127.0.0.1:8293/khang-the/khang-the-vitro/benh-ly-mo-lympho",
+        "http://127.0.0.1:8293/khang-the/khang-the-vitro/benh-ly-tiet-nieu",
+        "http://127.0.0.1:8293/khang-the/khang-the-vitro/benh-ly-phoi-mang-phoi",
+        "http://127.0.0.1:8293/khang-the/khang-the-vitro/benh-ly-tuyen-giap",
+        "http://127.0.0.1:8293/khang-the/khang-the-vitro/benh-ly-mo-lympho",
+        "http://127.0.0.1:8293/khang-the/khang-the-vitro/benh-ly-phoi-mang-phoi",
+        "http://127.0.0.1:8293/khang-the/khang-the-vitro/benh-ly-mo-mem",
+        "http://127.0.0.1:8293/khang-the/khang-the-vitro/benh-ly-than-kinh",
+        "http://127.0.0.1:8293/khang-the/khang-the-vitro/benh-ly-tiet-nieu",
+        "http://127.0.0.1:8293/khang-the/khang-the-vitro/benh-ly-tuyen-giap",
+        "http://127.0.0.1:8293/khang-the/khang-the-vitro/benh-ly-tuyen-yen",
+        "http://127.0.0.1:8293/khang-the/khang-the-vitro/benh-truyen-nhiem"
+      ],
+      "images": []
+    },
+    {
+      "url": "http://127.0.0.1:8293/khang-the/khang-the-vitro/benh-ly-than-kinh",
+      "path": "/khang-the/khang-the-vitro/benh-ly-than-kinh",
+      "type": "category-or-static",
+      "title": "Kháng thể Vitro – Bệnh lý thần kinh | Ecolink",
+      "description": "Xem danh sách kháng thể bệnh lý thần kinh theo tài liệu Vitro và gửi yêu cầu báo giá từng kháng thể tại Ecolink.",
+      "h1": "Kháng thể Vitro – Bệnh lý thần kinh",
+      "links": [
+        "http://127.0.0.1:8293/",
+        "http://127.0.0.1:8293/lien-he"
+      ],
+      "images": []
+    },
+    {
+      "url": "http://127.0.0.1:8293/khang-the/khang-the-vitro/benh-truyen-nhiem",
+      "path": "/khang-the/khang-the-vitro/benh-truyen-nhiem",
+      "type": "category-or-static",
+      "title": "Kháng thể Vitro – Bệnh truyền nhiễm | Ecolink",
+      "description": "Tìm hiểu nhóm kháng thể bệnh truyền nhiễm của Vitro và gửi yêu cầu tư vấn tại Ecolink.",
+      "h1": "Kháng thể Vitro – Bệnh truyền nhiễm",
+      "links": [
+        "http://127.0.0.1:8293/",
+        "http://127.0.0.1:8293/lien-he"
+      ],
+      "images": []
+    },
+    {
+      "url": "http://127.0.0.1:8293/khang-the/khang-the-vitro/benh-ly-mo-mem",
+      "path": "/khang-the/khang-the-vitro/benh-ly-mo-mem",
+      "type": "category-or-static",
+      "title": "Kháng thể Vitro – Bệnh lý mô mềm | Ecolink",
+      "description": "Xem danh sách kháng thể bệnh lý mô mềm theo tài liệu Vitro và gửi yêu cầu báo giá từng kháng thể tại Ecolink.",
+      "h1": "Kháng thể Vitro – Bệnh lý mô mềm",
+      "links": [
+        "http://127.0.0.1:8293/",
+        "http://127.0.0.1:8293/lien-he"
+      ],
+      "images": []
+    },
+    {
+      "url": "http://127.0.0.1:8293/khang-the/khang-the-vitro/benh-ly-tuyen-yen",
+      "path": "/khang-the/khang-the-vitro/benh-ly-tuyen-yen",
+      "type": "category-or-static",
+      "title": "Kháng thể Vitro – Bệnh lý tuyến yên | Ecolink",
+      "description": "Xem danh sách kháng thể bệnh lý tuyến yên theo tài liệu Vitro và gửi yêu cầu báo giá từng kháng thể tại Ecolink.",
+      "h1": "Kháng thể Vitro – Bệnh lý tuyến yên",
+      "links": [
+        "http://127.0.0.1:8293/",
+        "http://127.0.0.1:8293/lien-he"
+      ],
+      "images": []
+    },
+    {
+      "url": "http://127.0.0.1:8293/khang-the/khang-the-vitro/benh-ly-mo-lympho",
+      "path": "/khang-the/khang-the-vitro/benh-ly-mo-lympho",
+      "type": "category-or-static",
+      "title": "Kháng thể Vitro – Bệnh lý mô lympho | Ecolink",
+      "description": "Xem danh sách kháng thể bệnh lý mô lympho theo tài liệu Vitro và gửi yêu cầu báo giá từng kháng thể tại Ecolink.",
+      "h1": "Kháng thể Vitro – Bệnh lý mô lympho",
+      "links": [
+        "http://127.0.0.1:8293/",
+        "http://127.0.0.1:8293/lien-he"
+      ],
+      "images": []
+    },
+    {
+      "url": "http://127.0.0.1:8293/khang-the/khang-the-vitro/benh-ly-tiet-nieu",
+      "path": "/khang-the/khang-the-vitro/benh-ly-tiet-nieu",
+      "type": "category-or-static",
+      "title": "Kháng thể Vitro – Bệnh lý tiết niệu | Ecolink",
+      "description": "Xem danh sách kháng thể bệnh lý tiết niệu theo tài liệu Vitro và gửi yêu cầu báo giá từng kháng thể tại Ecolink.",
+      "h1": "Kháng thể Vitro – Bệnh lý tiết niệu",
+      "links": [
+        "http://127.0.0.1:8293/",
+        "http://127.0.0.1:8293/lien-he"
+      ],
+      "images": []
+    },
+    {
+      "url": "http://127.0.0.1:8293/khang-the/khang-the-vitro/benh-ly-phoi-mang-phoi",
+      "path": "/khang-the/khang-the-vitro/benh-ly-phoi-mang-phoi",
+      "type": "category-or-static",
+      "title": "Kháng thể Vitro – Bệnh lý phổi và màng phổi | Ecolink",
+      "description": "Xem danh sách kháng thể bệnh lý phổi và màng phổi theo tài liệu Vitro và gửi yêu cầu báo giá từng kháng thể tại Ecolink.",
+      "h1": "Kháng thể Vitro – Bệnh lý phổi và màng phổi",
+      "links": [
+        "http://127.0.0.1:8293/",
+        "http://127.0.0.1:8293/lien-he"
+      ],
+      "images": []
+    },
+    {
+      "url": "http://127.0.0.1:8293/khang-the/khang-the-vitro/benh-ly-tuyen-giap",
+      "path": "/khang-the/khang-the-vitro/benh-ly-tuyen-giap",
+      "type": "category-or-static",
+      "title": "Kháng thể Vitro – Bệnh lý tuyến giáp | Ecolink",
+      "description": "Xem danh sách kháng thể bệnh lý tuyến giáp theo tài liệu Vitro và gửi yêu cầu báo giá từng kháng thể tại Ecolink.",
+      "h1": "Kháng thể Vitro – Bệnh lý tuyến giáp",
+      "links": [
+        "http://127.0.0.1:8293/",
+        "http://127.0.0.1:8293/lien-he"
+      ],
+      "images": []
+    },
+    {
+      "url": "http://127.0.0.1:8293/giai-phau-benh/trimmingtech",
+      "path": "/giai-phau-benh/trimmingtech",
+      "type": "category-or-static",
+      "title": "Bàn phẫu tích bệnh phẩm | Ecolink",
+      "description": "Danh mục Bàn phẫu tích bệnh phẩm tại Ecolink. Xem các sản phẩm đang được giới thiệu.",
+      "h1": "Bàn phẫu tích bệnh phẩm",
+      "links": [
+        "http://127.0.0.1:8293/",
+        "http://127.0.0.1:8293/san-pham",
+        "http://127.0.0.1:8293/san-pham/ban-phau-tich-benh-pham"
+      ],
+      "images": []
+    },
+    {
+      "url": "http://127.0.0.1:8293/giai-phau-benh/tissue-processing",
+      "path": "/giai-phau-benh/tissue-processing",
+      "type": "category-or-static",
+      "title": "Máy xử lý mô bệnh phẩm | Ecolink",
+      "description": "Danh mục Máy xử lý mô bệnh phẩm tại Ecolink. Xem các sản phẩm đang được giới thiệu.",
+      "h1": "Máy xử lý mô bệnh phẩm",
+      "links": [
+        "http://127.0.0.1:8293/",
+        "http://127.0.0.1:8293/san-pham",
+        "http://127.0.0.1:8293/san-pham/may-xu-ly-mo"
+      ],
+      "images": []
+    },
+    {
+      "url": "http://127.0.0.1:8293/giai-phau-benh/casting",
+      "path": "/giai-phau-benh/casting",
+      "type": "category-or-static",
+      "title": "Máy đúc mô bệnh phẩm | Ecolink",
+      "description": "Danh mục Máy đúc mô bệnh phẩm tại Ecolink. Xem các sản phẩm đang được giới thiệu.",
+      "h1": "Máy đúc mô bệnh phẩm",
+      "links": [
+        "http://127.0.0.1:8293/",
+        "http://127.0.0.1:8293/san-pham",
+        "http://127.0.0.1:8293/san-pham/may-duc-benh-pham"
+      ],
+      "images": []
+    },
+    {
+      "url": "http://127.0.0.1:8293/giai-phau-benh/tissue-tension",
+      "path": "/giai-phau-benh/tissue-tension",
+      "type": "category-or-static",
+      "title": "Bể căng mô | Ecolink",
+      "description": "Danh mục Bể căng mô tại Ecolink. Xem các sản phẩm đang được giới thiệu.",
+      "h1": "Bể căng mô",
+      "links": [
+        "http://127.0.0.1:8293/",
+        "http://127.0.0.1:8293/san-pham",
+        "http://127.0.0.1:8293/san-pham/be-cang-mo"
+      ],
+      "images": []
+    },
+    {
+      "url": "http://127.0.0.1:8293/giai-phau-benh/drying-table",
+      "path": "/giai-phau-benh/drying-table",
+      "type": "category-or-static",
+      "title": "Bàn sấy tiêu bản | Ecolink",
+      "description": "Danh mục Bàn sấy tiêu bản tại Ecolink. Xem các sản phẩm đang được giới thiệu.",
+      "h1": "Bàn sấy tiêu bản",
+      "links": [
+        "http://127.0.0.1:8293/",
+        "http://127.0.0.1:8293/san-pham",
+        "http://127.0.0.1:8293/san-pham/ban-say-tieu-ban"
+      ],
+      "images": []
+    },
+    {
+      "url": "http://127.0.0.1:8293/giai-phau-benh/immunohistochemistry",
+      "path": "/giai-phau-benh/immunohistochemistry",
+      "type": "category-or-static",
+      "title": "Máy nhuộm hóa mô miễn dịch | Ecolink",
+      "description": "Danh mục Máy nhuộm hóa mô miễn dịch tại Ecolink. Xem các sản phẩm đang được giới thiệu.",
+      "h1": "Máy nhuộm hóa mô miễn dịch",
+      "links": [
+        "http://127.0.0.1:8293/",
+        "http://127.0.0.1:8293/san-pham",
+        "http://127.0.0.1:8293/san-pham/may-nhuom-hoa-mo-mien-dich-tu-dong-vitrostainer"
+      ],
+      "images": []
+    },
+    {
+      "url": "http://127.0.0.1:8293/giai-phau-benh/laminating-machine",
+      "path": "/giai-phau-benh/laminating-machine",
+      "type": "category-or-static",
+      "title": "Máy dán lamen tự động cho giải phẫu bệnh, vi thể | Ecolink",
+      "description": "Tìm máy dán lamen, máy dán lam kính tự động cho giải phẫu bệnh và giám định vi thể. Xem model, cách chọn theo số lam mỗi ca và yêu cầu tư vấn.",
+      "h1": "Máy dán lamen tự động cho giải phẫu bệnh, vi thể",
+      "links": [
+        "http://127.0.0.1:8293/",
+        "http://127.0.0.1:8293/san-pham",
+        "http://127.0.0.1:8293/san-pham/may-dan-lamen-tu-dong-ipi-pathomat",
+        "http://127.0.0.1:8293/san-pham/may-dan-lamen-tung-lam-ipi-pathoslide"
+      ],
+      "images": []
+    },
+    {
+      "url": "http://127.0.0.1:8293/giai-phau-benh/scaning",
+      "path": "/giai-phau-benh/scaning",
+      "type": "category-or-static",
+      "title": "Máy quét tiêu bản kỹ thuật số | Ecolink",
+      "description": "Danh mục Máy quét tiêu bản kỹ thuật số tại Ecolink. Xem các sản phẩm đang được giới thiệu.",
+      "h1": "Máy quét tiêu bản kỹ thuật số",
+      "links": [
+        "http://127.0.0.1:8293/",
+        "http://127.0.0.1:8293/san-pham",
+        "http://127.0.0.1:8293/san-pham/may-quet-tieu-ban-tu-dong-tissuescope-le",
+        "http://127.0.0.1:8293/san-pham/may-quet-tieu-ban-tu-dong-tissuescope-le120",
+        "http://127.0.0.1:8293/san-pham/may-quet-tieu-ban-tu-dong-vx504",
+        "http://127.0.0.1:8293/san-pham/may-quet-tieu-ban-tu-dong-ht540",
+        "http://127.0.0.1:8293/san-pham/may-quet-tieu-ban-tissuescope-iq-huron"
+      ],
+      "images": []
+    },
+    {
+      "url": "http://127.0.0.1:8293/giai-phau-benh/laser-cassette",
+      "path": "/giai-phau-benh/laser-cassette",
+      "type": "category-or-static",
+      "title": "Máy in mã vạch cassette | Ecolink",
+      "description": "Danh mục Máy in mã vạch cassette tại Ecolink. Xem các sản phẩm đang được giới thiệu.",
+      "h1": "Máy in mã vạch cassette",
+      "links": [
+        "http://127.0.0.1:8293/",
+        "http://127.0.0.1:8293/san-pham",
+        "http://127.0.0.1:8293/san-pham/may-in-ma-vach-cassette-uc-600",
+        "http://127.0.0.1:8293/san-pham/may-in-ma-vach-cassette-uc-160"
+      ],
+      "images": []
+    },
+    {
+      "url": "http://127.0.0.1:8293/giai-phau-benh/may-in-lam-kinh",
+      "path": "/giai-phau-benh/may-in-lam-kinh",
+      "type": "category-or-static",
+      "title": "Máy in lam kính | Ecolink",
+      "description": "Danh mục Máy in lam kính tại Ecolink. Xem các sản phẩm đang được giới thiệu.",
+      "h1": "Máy in lam kính",
+      "links": [
+        "http://127.0.0.1:8293/",
+        "http://127.0.0.1:8293/san-pham",
+        "http://127.0.0.1:8293/san-pham/may-in-ma-vach-lam-kinh-us-100"
+      ],
+      "images": []
+    },
+    {
+      "url": "http://127.0.0.1:8293/vat-tu-tieu-hao/lam-kinh",
+      "path": "/vat-tu-tieu-hao/lam-kinh",
+      "type": "category-or-static",
+      "title": "Lam kính | Ecolink",
+      "description": "Danh mục Lam kính tại Ecolink. Xem các sản phẩm đang được giới thiệu.",
+      "h1": "Lam kính",
+      "links": [
+        "http://127.0.0.1:8293/",
+        "http://127.0.0.1:8293/san-pham",
+        "http://127.0.0.1:8293/san-pham/lam-kinh-tich-dien-duong-pci"
+      ],
+      "images": []
+    },
+    {
+      "url": "http://127.0.0.1:8293/vat-tu-tieu-hao/lamen-phu-tieu-ban",
+      "path": "/vat-tu-tieu-hao/lamen-phu-tieu-ban",
+      "type": "category-or-static",
+      "title": "Lamen phủ tiêu bản | Ecolink",
+      "description": "Danh mục Lamen phủ tiêu bản tại Ecolink. Xem các sản phẩm đang được giới thiệu.",
+      "h1": "Lamen phủ tiêu bản",
+      "links": [
+        "http://127.0.0.1:8293/",
+        "http://127.0.0.1:8293/san-pham",
+        "http://127.0.0.1:8293/san-pham/lamen-phu-lam-kinh"
+      ],
+      "images": []
+    },
+    {
+      "url": "http://127.0.0.1:8293/vat-tu-tieu-hao/cassette",
+      "path": "/vat-tu-tieu-hao/cassette",
+      "type": "category-or-static",
+      "title": "Cassette | Ecolink",
+      "description": "Danh mục Cassette tại Ecolink. Xem các sản phẩm đang được giới thiệu.",
+      "h1": "Cassette",
+      "links": [
+        "http://127.0.0.1:8293/",
+        "http://127.0.0.1:8293/san-pham",
+        "http://127.0.0.1:8293/san-pham/casette-co-nap",
+        "http://127.0.0.1:8293/san-pham/cassette-khong-co-nap"
+      ],
+      "images": []
+    },
+    {
+      "url": "http://127.0.0.1:8293/vat-tu-tieu-hao/nen-hat-tinh-khiet",
+      "path": "/vat-tu-tieu-hao/nen-hat-tinh-khiet",
+      "type": "category-or-static",
+      "title": "Nến hạt tinh khiết | Ecolink",
+      "description": "Danh mục Nến hạt tinh khiết tại Ecolink. Xem các sản phẩm đang được giới thiệu.",
+      "h1": "Nến hạt tinh khiết",
+      "links": [
+        "http://127.0.0.1:8293/",
+        "http://127.0.0.1:8293/san-pham",
+        "http://127.0.0.1:8293/san-pham/sap-parafin"
+      ],
+      "images": []
+    },
+    {
+      "url": "http://127.0.0.1:8293/vat-tu-tieu-hao/khuon-duc-inox",
+      "path": "/vat-tu-tieu-hao/khuon-duc-inox",
+      "type": "category-or-static",
+      "title": "Khuôn đúc inox | Ecolink",
+      "description": "Danh mục Khuôn đúc inox tại Ecolink. Xem các sản phẩm đang được giới thiệu.",
+      "h1": "Khuôn đúc inox",
+      "links": [
+        "http://127.0.0.1:8293/",
+        "http://127.0.0.1:8293/san-pham",
+        "http://127.0.0.1:8293/san-pham/khuon-duc-inox-co-the-tai-su-dung"
+      ],
+      "images": []
+    },
+    {
+      "url": "http://127.0.0.1:8293/vat-tu-tieu-hao/be-nhuom-tieu-ban",
+      "path": "/vat-tu-tieu-hao/be-nhuom-tieu-ban",
+      "type": "category-or-static",
+      "title": "Bể nhuộm tiêu bản | Ecolink",
+      "description": "Danh mục Bể nhuộm tiêu bản tại Ecolink. Xem các sản phẩm đang được giới thiệu.",
+      "h1": "Bể nhuộm tiêu bản",
+      "links": [
+        "http://127.0.0.1:8293/",
+        "http://127.0.0.1:8293/san-pham",
+        "http://127.0.0.1:8293/san-pham/bo-be-nhuom-lien-hoan-12-be-bio-optica-10-10",
+        "http://127.0.0.1:8293/san-pham/be-nhuom-tieu-ban-300ml-bio-optica-10-30",
+        "http://127.0.0.1:8293/san-pham/gia-nhuom-tieu-ban-25-lam-bio-optica-10-42"
+      ],
+      "images": []
+    },
+    {
+      "url": "http://127.0.0.1:8293/hoa-chat/nhuom-thuong-quy",
+      "path": "/hoa-chat/nhuom-thuong-quy",
+      "type": "category-or-static",
+      "title": "Nhuộm thường quy | Ecolink",
+      "description": "Danh mục Nhuộm thường quy tại Ecolink. Xem các sản phẩm đang được giới thiệu.",
+      "h1": "Nhuộm thường quy",
+      "links": [
+        "http://127.0.0.1:8293/",
+        "http://127.0.0.1:8293/san-pham",
+        "http://127.0.0.1:8293/san-pham/mayer-hematoxylin",
+        "http://127.0.0.1:8293/san-pham/eosin-y-alcoholic-solution-0-5",
+        "http://127.0.0.1:8293/san-pham/harris-hematoxylin",
+        "http://127.0.0.1:8293/san-pham/papanicolaou-ea50",
+        "http://127.0.0.1:8293/san-pham/papanicolaou-og6",
+        "http://127.0.0.1:8293/san-pham/dung-dich-periodic-acid-1",
+        "http://127.0.0.1:8293/san-pham/thuoc-thu-schiff-reagent-hotchkiss-mcmanus"
+      ],
+      "images": []
+    },
+    {
+      "url": "http://127.0.0.1:8293/giam-dinh-hinh-su/giam-dinh-truyen-thong-co-hoc-sung-dan",
+      "path": "/giam-dinh-hinh-su/giam-dinh-truyen-thong-co-hoc-sung-dan",
+      "type": "category-or-static",
+      "title": "Truyền thống, cơ học, súng đạn | Ecolink",
+      "description": "Danh mục Truyền thống, cơ học, súng đạn tại Ecolink. Xem các sản phẩm đang được giới thiệu.",
+      "h1": "Truyền thống, cơ học, súng đạn",
+      "links": [
+        "http://127.0.0.1:8293/",
+        "http://127.0.0.1:8293/san-pham",
+        "http://127.0.0.1:8293/san-pham/kinh-hien-vi-so-sanh-fs-c-fs-m"
+      ],
+      "images": []
+    },
+    {
+      "url": "http://127.0.0.1:8293/hoi-suc-tich-cuc/duong-truyen-trung-tam",
+      "path": "/hoi-suc-tich-cuc/duong-truyen-trung-tam",
+      "type": "category-or-static",
+      "title": "Đường truyền trung tâm | Ecolink",
+      "description": "Danh mục Đường truyền trung tâm tại Ecolink. Xem các sản phẩm đang được giới thiệu.",
+      "h1": "Đường truyền trung tâm",
+      "links": [
+        "http://127.0.0.1:8293/",
+        "http://127.0.0.1:8293/san-pham",
+        "http://127.0.0.1:8293/san-pham/healthport-minimax",
+        "http://127.0.0.1:8293/san-pham/healthport-lp",
+        "http://127.0.0.1:8293/san-pham/healthport-plp",
+        "http://127.0.0.1:8293/san-pham/healthport-power-ti",
+        "http://127.0.0.1:8293/san-pham/healthport-power-lpt"
+      ],
+      "images": []
+    },
+    {
+      "url": "http://127.0.0.1:8293/kinh-hien-vi/light-microscopes",
+      "path": "/kinh-hien-vi/light-microscopes",
+      "type": "category-or-static",
+      "title": "Kính hiển vi quang học | Ecolink",
+      "description": "Danh mục Kính hiển vi quang học tại Ecolink. Xem các sản phẩm đang được giới thiệu.",
+      "h1": "Kính hiển vi quang học",
+      "links": [
+        "http://127.0.0.1:8293/",
+        "http://127.0.0.1:8293/san-pham",
+        "http://127.0.0.1:8293/kinh-hien-vi/light-microscopes/kinh-hien-vi-thang-dung",
+        "http://127.0.0.1:8293/kinh-hien-vi/light-microscopes/kinh-hien-vi-dao-nguoc",
+        "http://127.0.0.1:8293/kinh-hien-vi/light-microscopes/kinh-hien-vi-soi-noi",
+        "http://127.0.0.1:8293/san-pham/kinh-hien-vi-thang-dung-dm4-b-dm6-b",
+        "http://127.0.0.1:8293/san-pham/kinh-hien-vi-thang-dung-visoria-b",
+        "http://127.0.0.1:8293/san-pham/kinh-hien-vi-thang-dung-dm500",
+        "http://127.0.0.1:8293/san-pham/kinh-hien-vi-thang-dung-dm750",
+        "http://127.0.0.1:8293/san-pham/kinh-hien-vi-dao-nguoc-mateo",
+        "http://127.0.0.1:8293/san-pham/kinh-hien-vi-dao-nguoc-thunder",
+        "http://127.0.0.1:8293/san-pham/kinh-hien-vi-dao-nguoc-dm-il-led",
+        "http://127.0.0.1:8293/san-pham/kinh-hien-vi-dao-nguoc-dmi8-m-c-a",
+        "http://127.0.0.1:8293/san-pham/kinh-hien-vi-dao-nguoc-dm-ilm",
+        "http://127.0.0.1:8293/san-pham/kinh-hien-vi-dao-nguoc-dmi1",
+        "http://127.0.0.1:8293/san-pham/kinh-hien-vi-soi-noi-leica-ivesta-3",
+        "http://127.0.0.1:8293/san-pham/kinh-hien-vi-vi-phau-laser-leica-lmd6",
+        "http://127.0.0.1:8293/san-pham/kinh-hien-vi-vi-phau-laser-leica-lmd7"
+      ],
+      "images": []
+    },
+    {
+      "url": "http://127.0.0.1:8293/kinh-hien-vi/light-microscopes/kinh-hien-vi-thang-dung",
+      "path": "/kinh-hien-vi/light-microscopes/kinh-hien-vi-thang-dung",
+      "type": "category-or-static",
+      "title": "Kính hiển vi thẳng đứng | Ecolink",
+      "description": "Danh mục Kính hiển vi thẳng đứng tại Ecolink. Xem các sản phẩm đang được giới thiệu.",
+      "h1": "Kính hiển vi thẳng đứng",
+      "links": [
+        "http://127.0.0.1:8293/",
+        "http://127.0.0.1:8293/san-pham",
+        "http://127.0.0.1:8293/san-pham/kinh-hien-vi-thang-dung-dm4-b-dm6-b",
+        "http://127.0.0.1:8293/san-pham/kinh-hien-vi-thang-dung-visoria-b",
+        "http://127.0.0.1:8293/san-pham/kinh-hien-vi-thang-dung-dm500",
+        "http://127.0.0.1:8293/san-pham/kinh-hien-vi-thang-dung-dm750",
+        "http://127.0.0.1:8293/san-pham/kinh-hien-vi-vi-phau-laser-leica-lmd6",
+        "http://127.0.0.1:8293/san-pham/kinh-hien-vi-vi-phau-laser-leica-lmd7"
+      ],
+      "images": []
+    },
+    {
+      "url": "http://127.0.0.1:8293/kinh-hien-vi/light-microscopes/kinh-hien-vi-dao-nguoc",
+      "path": "/kinh-hien-vi/light-microscopes/kinh-hien-vi-dao-nguoc",
+      "type": "category-or-static",
+      "title": "Kính hiển vi đảo ngược | Ecolink",
+      "description": "Danh mục Kính hiển vi đảo ngược tại Ecolink. Xem các sản phẩm đang được giới thiệu.",
+      "h1": "Kính hiển vi đảo ngược",
+      "links": [
+        "http://127.0.0.1:8293/",
+        "http://127.0.0.1:8293/san-pham",
+        "http://127.0.0.1:8293/san-pham/kinh-hien-vi-dao-nguoc-mateo",
+        "http://127.0.0.1:8293/san-pham/kinh-hien-vi-dao-nguoc-thunder",
+        "http://127.0.0.1:8293/san-pham/kinh-hien-vi-dao-nguoc-dm-il-led",
+        "http://127.0.0.1:8293/san-pham/kinh-hien-vi-dao-nguoc-dmi8-m-c-a",
+        "http://127.0.0.1:8293/san-pham/kinh-hien-vi-dao-nguoc-dm-ilm",
+        "http://127.0.0.1:8293/san-pham/kinh-hien-vi-dao-nguoc-dmi1"
+      ],
+      "images": []
+    },
+    {
+      "url": "http://127.0.0.1:8293/kinh-hien-vi/digital-microscopes",
+      "path": "/kinh-hien-vi/digital-microscopes",
+      "type": "category-or-static",
+      "title": "Kính hiển vi kỹ thuật số | Ecolink",
+      "description": "Danh mục Kính hiển vi kỹ thuật số tại Ecolink. Xem các sản phẩm đang được giới thiệu.",
+      "h1": "Kính hiển vi kỹ thuật số",
+      "links": [
+        "http://127.0.0.1:8293/",
+        "http://127.0.0.1:8293/san-pham",
+        "http://127.0.0.1:8293/san-pham/kinh-hien-vi-ky-thuat-so-dvm6-a"
+      ],
+      "images": []
+    },
+    {
+      "url": "http://127.0.0.1:8293/kinh-hien-vi/light-microscopes/kinh-hien-vi-soi-noi",
+      "path": "/kinh-hien-vi/light-microscopes/kinh-hien-vi-soi-noi",
+      "type": "category-or-static",
+      "title": "Kính hiển vi soi nổi | Ecolink",
+      "description": "Danh mục Kính hiển vi soi nổi tại Ecolink. Xem các sản phẩm đang được giới thiệu.",
+      "h1": "Kính hiển vi soi nổi",
+      "links": [
+        "http://127.0.0.1:8293/",
+        "http://127.0.0.1:8293/san-pham",
+        "http://127.0.0.1:8293/san-pham/kinh-hien-vi-soi-noi-leica-ivesta-3"
+      ],
+      "images": []
+    },
+    {
+      "url": "http://127.0.0.1:8293/san-pham/ban-phau-tich-benh-pham",
+      "path": "/san-pham/ban-phau-tich-benh-pham",
+      "type": "product",
+      "title": "Bàn phẫu tích Trimming Tech 130 Bio-Optica | Ecolink",
+      "description": "Bàn phẫu tích Trimming Tech 130 của Bio-Optica cho thao tác cắt đại thể bệnh phẩm, có hệ thống hút hơi formalin. Xem thông số và yêu cầu báo giá tại Ecolink.",
+      "h1": "Bàn phẫu tích bệnh phẩm TrimmingTech130 – Bio-Optica",
+      "links": [
+        "http://127.0.0.1:8293/",
+        "http://127.0.0.1:8293/san-pham",
+        "http://127.0.0.1:8293/san-pham/may-xu-ly-mo",
+        "http://127.0.0.1:8293/san-pham/may-duc-benh-pham",
+        "http://127.0.0.1:8293/san-pham/be-cang-mo",
+        "http://127.0.0.1:8293/san-pham/ban-say-tieu-ban",
+        "http://127.0.0.1:8293/san-pham/may-nhuom-hoa-mo-mien-dich-tu-dong-vitrostainer",
+        "http://127.0.0.1:8293/lien-he"
+      ],
+      "images": [
+        "http://127.0.0.1:8293/uploads/products/1789619190140_TrimmingTech.jpg",
+        "http://127.0.0.1:8293/uploads/products/1797603331829_B__n_x____l___b___nh_ph___m_Bio-Optica-7.png"
+      ]
+    },
+    {
+      "url": "http://127.0.0.1:8293/san-pham/lam-kinh-tich-dien-duong-pci",
+      "path": "/san-pham/lam-kinh-tich-dien-duong-pci",
+      "type": "product",
+      "title": "Lam kính tích điện dương PCI Citotest cho nhuộm IHC | Ecolink",
+      "description": "Lam kính tích điện dương PCI Citotest hỗ trợ giữ lát cắt mô trên lam trong nhuộm IHC tự động và thủ công. Xem ứng dụng và liên hệ Ecolink để được tư vấn.",
+      "h1": "Lam kính tích điện dương PCI – Citotest",
+      "links": [
+        "http://127.0.0.1:8293/",
+        "http://127.0.0.1:8293/san-pham",
+        "http://127.0.0.1:8293/san-pham/lamen-phu-lam-kinh",
+        "http://127.0.0.1:8293/san-pham/casette-co-nap",
+        "http://127.0.0.1:8293/san-pham/cassette-khong-co-nap",
+        "http://127.0.0.1:8293/san-pham/sap-parafin",
+        "http://127.0.0.1:8293/san-pham/bo-be-nhuom-lien-hoan-12-be-bio-optica-10-10",
+        "http://127.0.0.1:8293/tin-tuc/lam-kinh-tich-dien-duong-pci-citotest-dung-cho-nhuom-ihc-nhu-the-nao",
+        "http://127.0.0.1:8293/tin-tuc/lam-kinh-hien-vi-citotest-chon-loai-phu-hop-cho-phong-xet-nghiem",
+        "http://127.0.0.1:8293/lien-he"
+      ],
+      "images": []
+    },
+    {
+      "url": "http://127.0.0.1:8293/san-pham/may-xu-ly-mo",
+      "path": "/san-pham/may-xu-ly-mo",
+      "type": "product",
+      "title": "Máy xử lý mô tự động B-PRO450 Bio-Optica | Ecolink",
+      "description": "Máy xử lý mô B-PRO450 Bio-Optica, tối đa 450 cassette mỗi chu trình, quản lý thuốc thử RFID và gia nhiệt EHE. Xem thông số, tài liệu hãng và yêu cầu báo giá.",
+      "h1": "Máy xử lý mô B-PRO450 – Bio-Optica",
+      "links": [
+        "http://127.0.0.1:8293/",
+        "http://127.0.0.1:8293/san-pham",
+        "http://127.0.0.1:8293/san-pham/ban-phau-tich-benh-pham",
+        "http://127.0.0.1:8293/san-pham/may-duc-benh-pham",
+        "http://127.0.0.1:8293/san-pham/be-cang-mo",
+        "http://127.0.0.1:8293/san-pham/ban-say-tieu-ban",
+        "http://127.0.0.1:8293/san-pham/may-nhuom-hoa-mo-mien-dich-tu-dong-vitrostainer",
+        "http://127.0.0.1:8293/tin-tuc/ecolink-hoan-thien-lap-dat-may-xu-ly-mo-b-pro450-bio-optica",
+        "http://127.0.0.1:8293/lien-he"
+      ],
+      "images": [
+        "http://127.0.0.1:8293/uploads/products/1789619233642_BPRO450.jpg",
+        "http://127.0.0.1:8293/uploads/products/1797988280460_Bio-Optica_B-PRO450_t___i_hi___n_tr_____ng-7.png"
+      ]
+    },
+    {
+      "url": "http://127.0.0.1:8293/san-pham/lamen-phu-lam-kinh",
+      "path": "/san-pham/lamen-phu-lam-kinh",
+      "type": "product",
+      "title": "Lamen phủ lam kính Citotest | Ecolink",
+      "description": "Lamen phủ lam kính: Được làm từ các tấm kính siêu trắng, có đặc tính quang học lý tưởng, cấu trúc phân tử ổn định, độ phẳng đồng đều và kích thước đồng nhất. Ứn",
+      "h1": "Lamen phủ lam kính – Citotest",
+      "links": [
+        "http://127.0.0.1:8293/",
+        "http://127.0.0.1:8293/san-pham",
+        "http://127.0.0.1:8293/san-pham/lam-kinh-tich-dien-duong-pci",
+        "http://127.0.0.1:8293/san-pham/casette-co-nap",
+        "http://127.0.0.1:8293/san-pham/cassette-khong-co-nap",
+        "http://127.0.0.1:8293/san-pham/sap-parafin",
+        "http://127.0.0.1:8293/san-pham/bo-be-nhuom-lien-hoan-12-be-bio-optica-10-10",
+        "http://127.0.0.1:8293/lien-he"
+      ],
+      "images": [
+        "http://127.0.0.1:8293/uploads/products/1793331430901_chaobaigaipian-800-800.webp"
+      ]
+    },
+    {
+      "url": "http://127.0.0.1:8293/san-pham/may-duc-benh-pham",
+      "path": "/san-pham/may-duc-benh-pham",
+      "type": "product",
+      "title": "Trạm đúc mô BEC150 và BCP170 Bio-Optica | Ecolink",
+      "description": "Trạm đúc mô Bio-Optica gồm bộ cấp paraffin BEC150 và bàn làm lạnh BCP170, hỗ trợ tạo khối mô bệnh học. Xem thông số, tài liệu hãng và yêu cầu báo giá.",
+      "h1": "Máy đúc bệnh phẩm BEC150-170 – Bio-Optica",
+      "links": [
+        "http://127.0.0.1:8293/",
+        "http://127.0.0.1:8293/san-pham",
+        "http://127.0.0.1:8293/san-pham/ban-phau-tich-benh-pham",
+        "http://127.0.0.1:8293/san-pham/may-xu-ly-mo",
+        "http://127.0.0.1:8293/san-pham/be-cang-mo",
+        "http://127.0.0.1:8293/san-pham/ban-say-tieu-ban",
+        "http://127.0.0.1:8293/san-pham/may-nhuom-hoa-mo-mien-dich-tu-dong-vitrostainer",
+        "http://127.0.0.1:8293/lien-he"
+      ],
+      "images": [
+        "http://127.0.0.1:8293/uploads/products/1789619322396_bec150-170.jpg"
+      ]
+    },
+    {
+      "url": "http://127.0.0.1:8293/san-pham/casette-co-nap",
+      "path": "/san-pham/casette-co-nap",
+      "type": "product",
+      "title": "Casette có nắp Citotest | Ecolink",
+      "description": "Casette có nắp: Thiết kế liền khối và khóa gài cho phép thao tác thuận tiện bằng một tay, đồng thời giúp khóa chặt nắp trong quá trình sử dụng. • Được làm từ ch",
+      "h1": "Casette có nắp – Citotest",
+      "links": [
+        "http://127.0.0.1:8293/",
+        "http://127.0.0.1:8293/san-pham",
+        "http://127.0.0.1:8293/san-pham/cassette-khong-co-nap",
+        "http://127.0.0.1:8293/san-pham/lam-kinh-tich-dien-duong-pci",
+        "http://127.0.0.1:8293/san-pham/lamen-phu-lam-kinh",
+        "http://127.0.0.1:8293/san-pham/sap-parafin",
+        "http://127.0.0.1:8293/san-pham/bo-be-nhuom-lien-hoan-12-be-bio-optica-10-10",
+        "http://127.0.0.1:8293/tin-tuc/cassette-mo-hoc-citotest-co-nap-luu-y-khi-chon-cho-xu-ly-va-duc-mau",
+        "http://127.0.0.1:8293/lien-he"
+      ],
+      "images": [
+        "http://127.0.0.1:8293/uploads/products/1793331629460_118-640-640.webp"
+      ]
+    },
+    {
+      "url": "http://127.0.0.1:8293/san-pham/cassette-khong-co-nap",
+      "path": "/san-pham/cassette-khong-co-nap",
+      "type": "product",
+      "title": "Cassette không có nắp Citotest | Ecolink",
+      "description": "Cassette không có nắp: EM 109 Khay xử lý/nhúng mô Được làm từ chất liệu POM, có lỗ hình vuông.",
+      "h1": "Cassette không có nắp – Citotest",
+      "links": [
+        "http://127.0.0.1:8293/",
+        "http://127.0.0.1:8293/san-pham",
+        "http://127.0.0.1:8293/san-pham/casette-co-nap",
+        "http://127.0.0.1:8293/san-pham/lam-kinh-tich-dien-duong-pci",
+        "http://127.0.0.1:8293/san-pham/lamen-phu-lam-kinh",
+        "http://127.0.0.1:8293/san-pham/sap-parafin",
+        "http://127.0.0.1:8293/san-pham/bo-be-nhuom-lien-hoan-12-be-bio-optica-10-10",
+        "http://127.0.0.1:8293/lien-he"
+      ],
+      "images": [
+        "http://127.0.0.1:8293/uploads/products/1793331671289_108-640-640.webp"
+      ]
+    },
+    {
+      "url": "http://127.0.0.1:8293/san-pham/be-cang-mo",
+      "path": "/san-pham/be-cang-mo",
+      "type": "product",
+      "title": "Bể căng mô WB1770 Bio-Optica | Ecolink",
+      "description": "Bể căng mô WB1770 Bio-Optica có bồn Pyrex tháo rời, nhiệt độ nước 20–70°C và mặt sấy tối đa 24 lam. Xem thông số và yêu cầu báo giá.",
+      "h1": "Bể căng mô WB1770 – Bio-Optica",
+      "links": [
+        "http://127.0.0.1:8293/",
+        "http://127.0.0.1:8293/san-pham",
+        "http://127.0.0.1:8293/san-pham/ban-phau-tich-benh-pham",
+        "http://127.0.0.1:8293/san-pham/may-xu-ly-mo",
+        "http://127.0.0.1:8293/san-pham/may-duc-benh-pham",
+        "http://127.0.0.1:8293/san-pham/ban-say-tieu-ban",
+        "http://127.0.0.1:8293/san-pham/may-nhuom-hoa-mo-mien-dich-tu-dong-vitrostainer",
+        "http://127.0.0.1:8293/lien-he"
+      ],
+      "images": [
+        "http://127.0.0.1:8293/uploads/products/1789619506594_1784100062719_image__9_.png"
+      ]
+    },
+    {
+      "url": "http://127.0.0.1:8293/san-pham/sap-parafin",
+      "path": "/san-pham/sap-parafin",
+      "type": "product",
+      "title": "Sáp parafin Citotest | Ecolink",
+      "description": "Sáp parafin: Được thiết kế để cải thiện khả năng thấm và nhúng mô, và được cung cấp dưới dạng hình hạt ngọc trai tiện dụng.",
+      "h1": "Sáp parafin – Citotest",
+      "links": [
+        "http://127.0.0.1:8293/",
+        "http://127.0.0.1:8293/san-pham",
+        "http://127.0.0.1:8293/san-pham/lam-kinh-tich-dien-duong-pci",
+        "http://127.0.0.1:8293/san-pham/lamen-phu-lam-kinh",
+        "http://127.0.0.1:8293/san-pham/casette-co-nap",
+        "http://127.0.0.1:8293/san-pham/cassette-khong-co-nap",
+        "http://127.0.0.1:8293/san-pham/bo-be-nhuom-lien-hoan-12-be-bio-optica-10-10",
+        "http://127.0.0.1:8293/lien-he"
+      ],
+      "images": [
+        "http://127.0.0.1:8293/uploads/products/1793331908878_DSC_137212-800-800.webp"
+      ]
+    },
+    {
+      "url": "http://127.0.0.1:8293/san-pham/mayer-hematoxylin",
+      "path": "/san-pham/mayer-hematoxylin",
+      "type": "product",
+      "title": "Mayer hematoxylin Bio-optica | Ecolink",
+      "description": "Mayer hematoxylin: Dung dịch Mayer’s Hematoxylin là thuốc nhuộm nhân tế bào được sử dụng phổ biến trong phương pháp nhuộm Hematoxylin & Eosin (H&E). Hóa chất gi",
+      "h1": "Mayer hematoxylin – Bio-optica",
+      "links": [
+        "http://127.0.0.1:8293/",
+        "http://127.0.0.1:8293/san-pham",
+        "http://127.0.0.1:8293/san-pham/eosin-y-alcoholic-solution-0-5",
+        "http://127.0.0.1:8293/san-pham/harris-hematoxylin",
+        "http://127.0.0.1:8293/san-pham/papanicolaou-ea50",
+        "http://127.0.0.1:8293/san-pham/papanicolaou-og6",
+        "http://127.0.0.1:8293/san-pham/dung-dich-periodic-acid-1",
+        "http://127.0.0.1:8293/lien-he"
+      ],
+      "images": []
+    },
+    {
+      "url": "http://127.0.0.1:8293/san-pham/eosin-y-alcoholic-solution-0-5",
+      "path": "/san-pham/eosin-y-alcoholic-solution-0-5",
+      "type": "product",
+      "title": "Eosin Y Alcoholic Solution 0,5% Bio-optica | Ecolink",
+      "description": "Eosin Y Alcoholic Solution 0,5%: Dung dịch Eosin Y Alcoholic 0,5% là thuốc nhuộm bào tương trong quy trình nhuộm H&E, giúp các thành phần bào tương và mô liên k",
+      "h1": "Eosin Y Alcoholic Solution 0,5% – Bio-optica",
+      "links": [
+        "http://127.0.0.1:8293/",
+        "http://127.0.0.1:8293/san-pham",
+        "http://127.0.0.1:8293/san-pham/mayer-hematoxylin",
+        "http://127.0.0.1:8293/san-pham/harris-hematoxylin",
+        "http://127.0.0.1:8293/san-pham/papanicolaou-ea50",
+        "http://127.0.0.1:8293/san-pham/papanicolaou-og6",
+        "http://127.0.0.1:8293/san-pham/dung-dich-periodic-acid-1",
+        "http://127.0.0.1:8293/lien-he"
+      ],
+      "images": []
+    },
+    {
+      "url": "http://127.0.0.1:8293/san-pham/harris-hematoxylin",
+      "path": "/san-pham/harris-hematoxylin",
+      "type": "product",
+      "title": "Harris Hematoxylin Bio-optica | Ecolink",
+      "description": "Dung dịch Harris Hematoxylin là thuốc nhuộm nhân tế bào, thường được sử dụng trong quy trình nhuộm tế bào học Papanicolaou (Pap). Hóa chất giúp nhân tế bào bắt",
+      "h1": "Harris Hematoxylin – Bio-optica",
+      "links": [
+        "http://127.0.0.1:8293/",
+        "http://127.0.0.1:8293/san-pham",
+        "http://127.0.0.1:8293/san-pham/mayer-hematoxylin",
+        "http://127.0.0.1:8293/san-pham/eosin-y-alcoholic-solution-0-5",
+        "http://127.0.0.1:8293/san-pham/papanicolaou-ea50",
+        "http://127.0.0.1:8293/san-pham/papanicolaou-og6",
+        "http://127.0.0.1:8293/san-pham/dung-dich-periodic-acid-1",
+        "http://127.0.0.1:8293/lien-he"
+      ],
+      "images": []
+    },
+    {
+      "url": "http://127.0.0.1:8293/san-pham/papanicolaou-ea50",
+      "path": "/san-pham/papanicolaou-ea50",
+      "type": "product",
+      "title": "Papanicolaou EA50 Bio-optica | Ecolink",
+      "description": "Dung dịch Papanicolaou EA50 là thuốc nhuộm đa sắc dùng để nhuộm bào tương trong phương pháp Papanicolaou. Hóa chất giúp phân biệt các loại tế bào dựa trên đặc t",
+      "h1": "Papanicolaou EA50 – Bio-optica",
+      "links": [
+        "http://127.0.0.1:8293/",
+        "http://127.0.0.1:8293/san-pham",
+        "http://127.0.0.1:8293/san-pham/mayer-hematoxylin",
+        "http://127.0.0.1:8293/san-pham/eosin-y-alcoholic-solution-0-5",
+        "http://127.0.0.1:8293/san-pham/harris-hematoxylin",
+        "http://127.0.0.1:8293/san-pham/papanicolaou-og6",
+        "http://127.0.0.1:8293/san-pham/dung-dich-periodic-acid-1",
+        "http://127.0.0.1:8293/lien-he"
+      ],
+      "images": []
+    },
+    {
+      "url": "http://127.0.0.1:8293/san-pham/papanicolaou-og6",
+      "path": "/san-pham/papanicolaou-og6",
+      "type": "product",
+      "title": "Papanicolaou OG6 Bio-optica | Ecolink",
+      "description": "Dung dịch Papanicolaou OG6 là thuốc nhuộm chuyên biệt trong phương pháp Papanicolaou, có tác dụng làm nổi bật các tế bào và thành phần bào tương bị sừng hóa bằn",
+      "h1": "Papanicolaou OG6 – Bio-optica",
+      "links": [
+        "http://127.0.0.1:8293/",
+        "http://127.0.0.1:8293/san-pham",
+        "http://127.0.0.1:8293/san-pham/mayer-hematoxylin",
+        "http://127.0.0.1:8293/san-pham/eosin-y-alcoholic-solution-0-5",
+        "http://127.0.0.1:8293/san-pham/harris-hematoxylin",
+        "http://127.0.0.1:8293/san-pham/papanicolaou-ea50",
+        "http://127.0.0.1:8293/san-pham/dung-dich-periodic-acid-1",
+        "http://127.0.0.1:8293/lien-he"
+      ],
+      "images": []
+    },
+    {
+      "url": "http://127.0.0.1:8293/san-pham/dung-dich-periodic-acid-1",
+      "path": "/san-pham/dung-dich-periodic-acid-1",
+      "type": "product",
+      "title": "Dung dịch Periodic Acid 1% Bio-optica | Ecolink",
+      "description": "Dung dịch Periodic Acid 1% là thuốc thử oxy hóa được sử dụng trong phương pháp nhuộm PAS (Periodic Acid–Schiff). Hóa chất oxy hóa các nhóm glycol trong carbohyd",
+      "h1": "Dung dịch Periodic Acid 1% – Bio-optica",
+      "links": [
+        "http://127.0.0.1:8293/",
+        "http://127.0.0.1:8293/san-pham",
+        "http://127.0.0.1:8293/san-pham/mayer-hematoxylin",
+        "http://127.0.0.1:8293/san-pham/eosin-y-alcoholic-solution-0-5",
+        "http://127.0.0.1:8293/san-pham/harris-hematoxylin",
+        "http://127.0.0.1:8293/san-pham/papanicolaou-ea50",
+        "http://127.0.0.1:8293/san-pham/papanicolaou-og6",
+        "http://127.0.0.1:8293/lien-he"
+      ],
+      "images": []
+    },
+    {
+      "url": "http://127.0.0.1:8293/san-pham/thuoc-thu-schiff-reagent-hotchkiss-mcmanus",
+      "path": "/san-pham/thuoc-thu-schiff-reagent-hotchkiss-mcmanus",
+      "type": "product",
+      "title": "Thuốc thử Schiff Reagent Hotchkiss McManus Bio-optica | Ecolink",
+      "description": "Thuốc thử Schiff Reagent Hotchkiss McManus được sử dụng trong phương pháp nhuộm PAS nhằm phát hiện các cấu trúc chứa carbohydrate trong mô. Khi kết hợp với Peri",
+      "h1": "Thuốc thử Schiff Reagent Hotchkiss McManus – Bio-optica",
+      "links": [
+        "http://127.0.0.1:8293/",
+        "http://127.0.0.1:8293/san-pham",
+        "http://127.0.0.1:8293/san-pham/mayer-hematoxylin",
+        "http://127.0.0.1:8293/san-pham/eosin-y-alcoholic-solution-0-5",
+        "http://127.0.0.1:8293/san-pham/harris-hematoxylin",
+        "http://127.0.0.1:8293/san-pham/papanicolaou-ea50",
+        "http://127.0.0.1:8293/san-pham/papanicolaou-og6",
+        "http://127.0.0.1:8293/lien-he"
+      ],
+      "images": []
+    },
+    {
+      "url": "http://127.0.0.1:8293/san-pham/bo-be-nhuom-lien-hoan-12-be-bio-optica-10-10",
+      "path": "/san-pham/bo-be-nhuom-lien-hoan-12-be-bio-optica-10-10",
+      "type": "product",
+      "title": "Bộ bể nhuộm liên hoàn 12 bể Bio-Optica 10-10 | Ecolink",
+      "description": "Bộ nhuộm tiêu bản thủ công Bio-Optica 10-10 gồm 12 bể 300 ml, khung thép và giá 25 lam. Ứng dụng nhuộm mô bệnh học, tế bào học. Xem thông tin tại Ecolink.",
+      "h1": "Bộ bể nhuộm liên hoàn 12 bể Bio-Optica 10-10",
+      "links": [
+        "http://127.0.0.1:8293/",
+        "http://127.0.0.1:8293/san-pham",
+        "http://127.0.0.1:8293/san-pham/be-nhuom-tieu-ban-300ml-bio-optica-10-30",
+        "http://127.0.0.1:8293/san-pham/gia-nhuom-tieu-ban-25-lam-bio-optica-10-42",
+        "http://127.0.0.1:8293/san-pham/lam-kinh-tich-dien-duong-pci",
+        "http://127.0.0.1:8293/san-pham/lamen-phu-lam-kinh",
+        "http://127.0.0.1:8293/san-pham/casette-co-nap",
+        "http://127.0.0.1:8293/lien-he"
+      ],
+      "images": []
+    },
+    {
+      "url": "http://127.0.0.1:8293/san-pham/ban-say-tieu-ban",
+      "path": "/san-pham/ban-say-tieu-ban",
+      "type": "product",
+      "title": "Bàn sấy tiêu bản PC800 Bio-Optica | Ecolink",
+      "description": "Bàn sấy tiêu bản PC800 Bio-Optica sấy tối đa 30 lam, điều chỉnh nhiệt độ 20–90°C. Xem tài liệu kỹ thuật và yêu cầu báo giá tại Ecolink.",
+      "h1": "Bàn sấy tiêu bản PC800 – Bio-Optica",
+      "links": [
+        "http://127.0.0.1:8293/",
+        "http://127.0.0.1:8293/san-pham",
+        "http://127.0.0.1:8293/san-pham/ban-phau-tich-benh-pham",
+        "http://127.0.0.1:8293/san-pham/may-xu-ly-mo",
+        "http://127.0.0.1:8293/san-pham/may-duc-benh-pham",
+        "http://127.0.0.1:8293/san-pham/be-cang-mo",
+        "http://127.0.0.1:8293/san-pham/may-nhuom-hoa-mo-mien-dich-tu-dong-vitrostainer",
+        "http://127.0.0.1:8293/lien-he"
+      ],
+      "images": []
+    },
+    {
+      "url": "http://127.0.0.1:8293/san-pham/khuon-duc-inox-co-the-tai-su-dung",
+      "path": "/san-pham/khuon-duc-inox-co-the-tai-su-dung",
+      "type": "product",
+      "title": "Khuôn đúc Inox có thể tái sử dụng Citotest | Ecolink",
+      "description": "Khuôn đúc Inox có thể tái sử dụng: Được thiết kế để hỗ trợ các loại và kiểu băng cassette giống nhau, cũng như việc nhúng vòng O vào mẫu vật, tương thích với hầ",
+      "h1": "Khuôn đúc Inox có thể tái sử dụng – Citotest",
+      "links": [
+        "http://127.0.0.1:8293/",
+        "http://127.0.0.1:8293/san-pham",
+        "http://127.0.0.1:8293/san-pham/lam-kinh-tich-dien-duong-pci",
+        "http://127.0.0.1:8293/san-pham/lamen-phu-lam-kinh",
+        "http://127.0.0.1:8293/san-pham/casette-co-nap",
+        "http://127.0.0.1:8293/san-pham/cassette-khong-co-nap",
+        "http://127.0.0.1:8293/san-pham/sap-parafin",
+        "http://127.0.0.1:8293/lien-he"
+      ],
+      "images": [
+        "http://127.0.0.1:8293/uploads/products/1793331983222_buxiugangdimo-640-640.webp"
+      ]
+    },
+    {
+      "url": "http://127.0.0.1:8293/san-pham/be-nhuom-tieu-ban-300ml-bio-optica-10-30",
+      "path": "/san-pham/be-nhuom-tieu-ban-300ml-bio-optica-10-30",
+      "type": "product",
+      "title": "Bể nhuộm tiêu bản 300 ml Bio-Optica 10-30 | Ecolink",
+      "description": "Bể nhuộm tiêu bản Bio-Optica 10-30, dung tích 300 ml, nắp liền, dùng cho bộ nhuộm thủ công 10-10. Quy cách 12 bể/hộp. Xem chi tiết tại Ecolink.",
+      "h1": "Bể nhuộm tiêu bản 300 ml Bio-Optica 10-30",
+      "links": [
+        "http://127.0.0.1:8293/",
+        "http://127.0.0.1:8293/san-pham",
+        "http://127.0.0.1:8293/san-pham/bo-be-nhuom-lien-hoan-12-be-bio-optica-10-10",
+        "http://127.0.0.1:8293/san-pham/gia-nhuom-tieu-ban-25-lam-bio-optica-10-42",
+        "http://127.0.0.1:8293/san-pham/lam-kinh-tich-dien-duong-pci",
+        "http://127.0.0.1:8293/san-pham/lamen-phu-lam-kinh",
+        "http://127.0.0.1:8293/san-pham/casette-co-nap",
+        "http://127.0.0.1:8293/lien-he"
+      ],
+      "images": []
+    },
+    {
+      "url": "http://127.0.0.1:8293/san-pham/may-nhuom-hoa-mo-mien-dich-tu-dong-vitrostainer",
+      "path": "/san-pham/may-nhuom-hoa-mo-mien-dich-tu-dong-vitrostainer",
+      "type": "product",
+      "title": "Máy nhuộm IHC tự động VitroStainer 42 | Ecolink",
+      "description": "VitroStainer 42 của Vitro hỗ trợ nhuộm IHC và lai tại chỗ, với 42 vị trí lam và 56 vị trí thuốc thử. Xem thông tin kỹ thuật và yêu cầu báo giá.",
+      "h1": "Máy nhuộm hóa mô miễn dịch tự động VitroStainer VitroStainer 42 – Vitro Master Diagnóstica",
+      "links": [
+        "http://127.0.0.1:8293/",
+        "http://127.0.0.1:8293/san-pham",
+        "http://127.0.0.1:8293/san-pham/ban-phau-tich-benh-pham",
+        "http://127.0.0.1:8293/san-pham/may-xu-ly-mo",
+        "http://127.0.0.1:8293/san-pham/may-duc-benh-pham",
+        "http://127.0.0.1:8293/san-pham/be-cang-mo",
+        "http://127.0.0.1:8293/san-pham/ban-say-tieu-ban",
+        "http://127.0.0.1:8293/lien-he"
+      ],
+      "images": [
+        "http://127.0.0.1:8293/uploads/products/1789619772239_VitroSteiner-cargada-y-descargada.gif"
+      ]
+    },
+    {
+      "url": "http://127.0.0.1:8293/san-pham/gia-nhuom-tieu-ban-25-lam-bio-optica-10-42",
+      "path": "/san-pham/gia-nhuom-tieu-ban-25-lam-bio-optica-10-42",
+      "type": "product",
+      "title": "Giá nhuộm tiêu bản 25 lam Bio-Optica 10-42 | Ecolink",
+      "description": "Giá nhuộm tiêu bản Bio-Optica 10-42 bằng nhựa, chứa 25 lam kính, dùng cùng bộ bể nhuộm thủ công 10-10. Quy cách 6 giá/hộp tại Ecolink.",
+      "h1": "Giá nhuộm tiêu bản 25 lam Bio-Optica 10-42",
+      "links": [
+        "http://127.0.0.1:8293/",
+        "http://127.0.0.1:8293/san-pham",
+        "http://127.0.0.1:8293/san-pham/bo-be-nhuom-lien-hoan-12-be-bio-optica-10-10",
+        "http://127.0.0.1:8293/san-pham/be-nhuom-tieu-ban-300ml-bio-optica-10-30",
+        "http://127.0.0.1:8293/san-pham/lam-kinh-tich-dien-duong-pci",
+        "http://127.0.0.1:8293/san-pham/lamen-phu-lam-kinh",
+        "http://127.0.0.1:8293/san-pham/casette-co-nap",
+        "http://127.0.0.1:8293/lien-he"
+      ],
+      "images": []
+    },
+    {
+      "url": "http://127.0.0.1:8293/san-pham/may-dan-lamen-tu-dong-ipi-pathomat",
+      "path": "/san-pham/may-dan-lamen-tu-dong-ipi-pathomat",
+      "type": "product",
+      "title": "Máy dán lamen phim tự động IPI Pathomat | Ecolink",
+      "description": "IPI Pathomat là máy dán lamen phim tự động cho phòng xét nghiệm giải phẫu bệnh, xử lý tối đa 120 lam mỗi chu trình 10 phút. Xem thông số và yêu cầu báo giá.",
+      "h1": "Máy dán lamen tự động IPI Pathomat – IPI – Island Polymer Industries",
+      "links": [
+        "http://127.0.0.1:8293/",
+        "http://127.0.0.1:8293/san-pham",
+        "http://127.0.0.1:8293/san-pham/may-dan-lamen-tung-lam-ipi-pathoslide",
+        "http://127.0.0.1:8293/san-pham/ban-phau-tich-benh-pham",
+        "http://127.0.0.1:8293/san-pham/may-xu-ly-mo",
+        "http://127.0.0.1:8293/san-pham/may-duc-benh-pham",
+        "http://127.0.0.1:8293/san-pham/be-cang-mo",
+        "http://127.0.0.1:8293/lien-he"
+      ],
+      "images": [
+        "http://127.0.0.1:8293/uploads/products/1789619963576_IPI-Pathomat-freigestellt.png"
+      ]
+    },
+    {
+      "url": "http://127.0.0.1:8293/san-pham/may-dan-lamen-tung-lam-ipi-pathoslide",
+      "path": "/san-pham/may-dan-lamen-tung-lam-ipi-pathoslide",
+      "type": "product",
+      "title": "Máy dán lamen từng lam IPI Pathoslide Máy dán lam kính",
+      "description": "IPI Pathoslide là máy dán lamen phim tự động theo từng lam, phù hợp phòng xét nghiệm ít mẫu và mẫu cắt lạnh. Xem thông tin kỹ thuật và yêu cầu báo giá.",
+      "h1": "Máy dán lamen từng lam IPI Pathoslide – IPI – Island Polymer Industries",
+      "links": [
+        "http://127.0.0.1:8293/",
+        "http://127.0.0.1:8293/san-pham",
+        "http://127.0.0.1:8293/san-pham/may-dan-lamen-tu-dong-ipi-pathomat",
+        "http://127.0.0.1:8293/san-pham/ban-phau-tich-benh-pham",
+        "http://127.0.0.1:8293/san-pham/may-xu-ly-mo",
+        "http://127.0.0.1:8293/san-pham/may-duc-benh-pham",
+        "http://127.0.0.1:8293/san-pham/be-cang-mo",
+        "http://127.0.0.1:8293/lien-he"
+      ],
+      "images": [
+        "http://127.0.0.1:8293/uploads/products/1789620071438_IPI_Pathoslide_closeup.png"
+      ]
+    },
+    {
+      "url": "http://127.0.0.1:8293/san-pham/may-quet-tieu-ban-tu-dong-tissuescope-le",
+      "path": "/san-pham/may-quet-tieu-ban-tu-dong-tissuescope-le",
+      "type": "product",
+      "title": "TissueScope LE – Máy quét tiêu bản whole-mount | Ecolink",
+      "description": "TissueScope LE Huron quét tối đa 12 lam tiêu chuẩn và mẫu whole-mount tới 6 × 8 inch. Xem thông số, tài liệu và yêu cầu tư vấn tại Ecolink.",
+      "h1": "Máy quét tiêu bản tự động TissueScope LE – Huron Technologies",
+      "links": [
+        "http://127.0.0.1:8293/",
+        "http://127.0.0.1:8293/san-pham",
+        "http://127.0.0.1:8293/san-pham/may-quet-tieu-ban-tu-dong-tissuescope-le120",
+        "http://127.0.0.1:8293/san-pham/may-quet-tieu-ban-tu-dong-vx504",
+        "http://127.0.0.1:8293/san-pham/may-quet-tieu-ban-tu-dong-ht540",
+        "http://127.0.0.1:8293/san-pham/may-quet-tieu-ban-tissuescope-iq-huron",
+        "http://127.0.0.1:8293/san-pham/ban-phau-tich-benh-pham",
+        "http://127.0.0.1:8293/lien-he"
+      ],
+      "images": [
+        "http://127.0.0.1:8293/uploads/products/1789620131384_LE-optimized-without-CE-0004.jpg"
+      ]
+    },
+    {
+      "url": "http://127.0.0.1:8293/san-pham/may-quet-tieu-ban-tu-dong-tissuescope-le120",
+      "path": "/san-pham/may-quet-tieu-ban-tu-dong-tissuescope-le120",
+      "type": "product",
+      "title": "TissueScope LE120 – Máy quét tiêu bản 120 lam | Ecolink",
+      "description": "TissueScope LE120 Huron quét tối đa 120 lam tiêu chuẩn và hỗ trợ whole-mount tới 6 × 8 inch. Xem thông số, tài liệu và liên hệ Ecolink.",
+      "h1": "Máy quét tiêu bản tự động TissueScope™ LE120 TissueScope LE120 – Huron Technologies",
+      "links": [
+        "http://127.0.0.1:8293/",
+        "http://127.0.0.1:8293/san-pham",
+        "http://127.0.0.1:8293/san-pham/may-quet-tieu-ban-tu-dong-tissuescope-le",
+        "http://127.0.0.1:8293/san-pham/may-quet-tieu-ban-tu-dong-vx504",
+        "http://127.0.0.1:8293/san-pham/may-quet-tieu-ban-tu-dong-ht540",
+        "http://127.0.0.1:8293/san-pham/may-quet-tieu-ban-tissuescope-iq-huron",
+        "http://127.0.0.1:8293/san-pham/ban-phau-tich-benh-pham",
+        "http://127.0.0.1:8293/lien-he"
+      ],
+      "images": [
+        "http://127.0.0.1:8293/uploads/products/1789627498338_LE120-optimized-without-CE-0004.jpg"
+      ]
+    },
+    {
+      "url": "http://127.0.0.1:8293/san-pham/may-quet-tieu-ban-tu-dong-vx504",
+      "path": "/san-pham/may-quet-tieu-ban-tu-dong-vx504",
+      "type": "product",
+      "title": "Máy quét tiêu bản VX504 Huron | Ecolink",
+      "description": "Máy quét tiêu bản VX504 Huron sức chứa 504 lam, tốc độ công bố đến 200 lam/giờ và hỗ trợ tiêu bản khổ lớn đến 6 × 8 inch. Xem thông số và yêu cầu tư vấn.",
+      "h1": "Máy quét tiêu bản tự động VX504 – Huron Technologies",
+      "links": [
+        "http://127.0.0.1:8293/",
+        "http://127.0.0.1:8293/san-pham",
+        "http://127.0.0.1:8293/san-pham/may-quet-tieu-ban-tu-dong-tissuescope-le",
+        "http://127.0.0.1:8293/san-pham/may-quet-tieu-ban-tu-dong-tissuescope-le120",
+        "http://127.0.0.1:8293/san-pham/may-quet-tieu-ban-tu-dong-ht540",
+        "http://127.0.0.1:8293/san-pham/may-quet-tieu-ban-tissuescope-iq-huron",
+        "http://127.0.0.1:8293/san-pham/ban-phau-tich-benh-pham",
+        "http://127.0.0.1:8293/lien-he"
+      ],
+      "images": [
+        "http://127.0.0.1:8293/uploads/products/1789627775800_VX504-trimmed.webp"
+      ]
+    },
+    {
+      "url": "http://127.0.0.1:8293/san-pham/may-quet-tieu-ban-tu-dong-ht540",
+      "path": "/san-pham/may-quet-tieu-ban-tu-dong-ht540",
+      "type": "product",
+      "title": "Máy quét tiêu bản HT540 Huron | Ecolink",
+      "description": "HT540 Huron là máy quét tiêu bản đang được hãng giới thiệu, sức chứa 540 lam và tốc độ công bố đến 360 lam/giờ. Sản phẩm dành cho nghiên cứu; liên hệ Ecolink để",
+      "h1": "Máy quét tiêu bản tự động HT540 – Huron Technologies",
+      "links": [
+        "http://127.0.0.1:8293/",
+        "http://127.0.0.1:8293/san-pham",
+        "http://127.0.0.1:8293/san-pham/may-quet-tieu-ban-tu-dong-tissuescope-le",
+        "http://127.0.0.1:8293/san-pham/may-quet-tieu-ban-tu-dong-tissuescope-le120",
+        "http://127.0.0.1:8293/san-pham/may-quet-tieu-ban-tu-dong-vx504",
+        "http://127.0.0.1:8293/san-pham/may-quet-tieu-ban-tissuescope-iq-huron",
+        "http://127.0.0.1:8293/san-pham/ban-phau-tich-benh-pham",
+        "http://127.0.0.1:8293/lien-he"
+      ],
+      "images": [
+        "http://127.0.0.1:8293/uploads/products/1789627851831_HT540-trimmed.webp"
+      ]
+    },
+    {
+      "url": "http://127.0.0.1:8293/san-pham/may-in-ma-vach-cassette-uc-600",
+      "path": "/san-pham/may-in-ma-vach-cassette-uc-600",
+      "type": "product",
+      "title": "Máy in laser cassette UC-600 Citotest | Ecolink",
+      "description": "Máy in laser cassette UC-600 Citotest in chữ, mã vạch 1D/2D bằng laser UV, hỗ trợ LIS/HIS và nhiều màu cassette. Xem thông số và yêu cầu báo giá.",
+      "h1": "Máy in mã vạch cassette UC-600 – Citotest",
+      "links": [
+        "http://127.0.0.1:8293/",
+        "http://127.0.0.1:8293/san-pham",
+        "http://127.0.0.1:8293/san-pham/may-in-ma-vach-cassette-uc-160",
+        "http://127.0.0.1:8293/san-pham/ban-phau-tich-benh-pham",
+        "http://127.0.0.1:8293/san-pham/may-xu-ly-mo",
+        "http://127.0.0.1:8293/san-pham/may-duc-benh-pham",
+        "http://127.0.0.1:8293/san-pham/be-cang-mo",
+        "http://127.0.0.1:8293/lien-he"
+      ],
+      "images": [
+        "http://127.0.0.1:8293/uploads/products/1789627925184_cassette.jpeg"
+      ]
+    },
+    {
+      "url": "http://127.0.0.1:8293/san-pham/may-in-ma-vach-cassette-uc-160",
+      "path": "/san-pham/may-in-ma-vach-cassette-uc-160",
+      "type": "product",
+      "title": "Máy in laser cassette UC-160 Citotest | Ecolink",
+      "description": "Máy in laser cassette UC-160 Citotest hỗ trợ mã vạch 1D/2D, màn hình cảm ứng 10 inch và kết nối LIS/HIS. Xem thông số và yêu cầu báo giá.",
+      "h1": "Máy in mã vạch cassette UC-160 – Citotest",
+      "links": [
+        "http://127.0.0.1:8293/",
+        "http://127.0.0.1:8293/san-pham",
+        "http://127.0.0.1:8293/san-pham/may-in-ma-vach-cassette-uc-600",
+        "http://127.0.0.1:8293/san-pham/ban-phau-tich-benh-pham",
+        "http://127.0.0.1:8293/san-pham/may-xu-ly-mo",
+        "http://127.0.0.1:8293/san-pham/may-duc-benh-pham",
+        "http://127.0.0.1:8293/san-pham/be-cang-mo",
+        "http://127.0.0.1:8293/lien-he"
+      ],
+      "images": [
+        "http://127.0.0.1:8293/uploads/products/1789628142646_UC-160.webp"
+      ]
+    },
+    {
+      "url": "http://127.0.0.1:8293/san-pham/may-in-ma-vach-lam-kinh-us-100",
+      "path": "/san-pham/may-in-ma-vach-lam-kinh-us-100",
+      "type": "product",
+      "title": "Máy in laser lam kính US-100 Citotest | Ecolink",
+      "description": "Máy in laser lam kính US-100 Citotest in chữ và mã vạch 1D/2D trên vùng nhãn lam, tích hợp LIS/HIS và màn hình cảm ứng. Xem thông số, nhận báo giá.",
+      "h1": "Máy in mã vạch lam kính US-100 – Citotest",
+      "links": [
+        "http://127.0.0.1:8293/",
+        "http://127.0.0.1:8293/san-pham",
+        "http://127.0.0.1:8293/san-pham/ban-phau-tich-benh-pham",
+        "http://127.0.0.1:8293/san-pham/may-xu-ly-mo",
+        "http://127.0.0.1:8293/san-pham/may-duc-benh-pham",
+        "http://127.0.0.1:8293/san-pham/be-cang-mo",
+        "http://127.0.0.1:8293/san-pham/ban-say-tieu-ban",
+        "http://127.0.0.1:8293/lien-he"
+      ],
+      "images": [
+        "http://127.0.0.1:8293/uploads/products/1789628242030_in_lam_kinnhs.webp"
+      ]
+    },
+    {
+      "url": "http://127.0.0.1:8293/san-pham/may-quet-tieu-ban-tissuescope-iq-huron",
+      "path": "/san-pham/may-quet-tieu-ban-tissuescope-iq-huron",
+      "type": "product",
+      "title": "Máy quét tiêu bản TissueScope iQ Huron | Ecolink",
+      "description": "TissueScope iQ của Huron chứa tối đa 400 lam chuẩn hoặc 200 lam khổ kép; quét brightfield tới 40X, hỗ trợ Z-Stack. Xem brochure và yêu cầu báo giá tại Ecolink.",
+      "h1": "Máy quét tiêu bản TissueScope iQ – Huron Technologies",
+      "links": [
+        "http://127.0.0.1:8293/",
+        "http://127.0.0.1:8293/san-pham",
+        "http://127.0.0.1:8293/san-pham/may-quet-tieu-ban-tu-dong-tissuescope-le",
+        "http://127.0.0.1:8293/san-pham/may-quet-tieu-ban-tu-dong-tissuescope-le120",
+        "http://127.0.0.1:8293/san-pham/may-quet-tieu-ban-tu-dong-vx504",
+        "http://127.0.0.1:8293/san-pham/may-quet-tieu-ban-tu-dong-ht540",
+        "http://127.0.0.1:8293/san-pham/ban-phau-tich-benh-pham",
+        "http://127.0.0.1:8293/tin-tuc/tissuescope-iq-may-quet-tieu-ban-400-lam",
+        "http://127.0.0.1:8293/lien-he"
+      ],
+      "images": [
+        "http://127.0.0.1:8293/assetsFull/mayquet3.png"
+      ]
+    },
+    {
+      "url": "http://127.0.0.1:8293/san-pham/kinh-hien-vi-ky-thuat-so-dvm6-a",
+      "path": "/san-pham/kinh-hien-vi-ky-thuat-so-dvm6-a",
+      "type": "product",
+      "title": "Kính hiển vi kỹ thuật số Leica DVM6 A | Ecolink",
+      "description": "Leica DVM6 A là kính hiển vi kỹ thuật số có lấy nét và bàn XY điều khiển motor, hỗ trợ ảnh đa tiêu cự và phân tích 3D. Xem thông số, yêu cầu tư vấn.",
+      "h1": "Kính hiển vi kỹ thuật số DVM6 A – Leica Microsystems",
+      "links": [
+        "http://127.0.0.1:8293/",
+        "http://127.0.0.1:8293/san-pham",
+        "http://127.0.0.1:8293/san-pham/kinh-hien-vi-thang-dung-dm4-b-dm6-b",
+        "http://127.0.0.1:8293/san-pham/kinh-hien-vi-thang-dung-visoria-b",
+        "http://127.0.0.1:8293/san-pham/kinh-hien-vi-thang-dung-dm500",
+        "http://127.0.0.1:8293/san-pham/kinh-hien-vi-thang-dung-dm750",
+        "http://127.0.0.1:8293/san-pham/kinh-hien-vi-dao-nguoc-mateo",
+        "http://127.0.0.1:8293/lien-he"
+      ],
+      "images": [
+        "http://127.0.0.1:8293/uploads/1793330344731_DVM6.webp"
+      ]
+    },
+    {
+      "url": "http://127.0.0.1:8293/san-pham/kinh-hien-vi-thang-dung-dm4-b-dm6-b",
+      "path": "/san-pham/kinh-hien-vi-thang-dung-dm4-b-dm6-b",
+      "type": "product",
+      "title": "Kính hiển vi Leica DM4 B và DM6 B | Ecolink",
+      "description": "Leica DM4 B và DM6 B là kính hiển vi thẳng đứng cho nghiên cứu mô học và bệnh học; DM6 B có nhiều chức năng motor hóa. Xem cấu hình và yêu cầu tư vấn.",
+      "h1": "Kính hiển vi thẳng đứng DM4 B & DM6 B – Leica Microsystems",
+      "links": [
+        "http://127.0.0.1:8293/",
+        "http://127.0.0.1:8293/san-pham",
+        "http://127.0.0.1:8293/san-pham/kinh-hien-vi-thang-dung-visoria-b",
+        "http://127.0.0.1:8293/san-pham/kinh-hien-vi-thang-dung-dm500",
+        "http://127.0.0.1:8293/san-pham/kinh-hien-vi-thang-dung-dm750",
+        "http://127.0.0.1:8293/san-pham/kinh-hien-vi-vi-phau-laser-leica-lmd6",
+        "http://127.0.0.1:8293/san-pham/kinh-hien-vi-vi-phau-laser-leica-lmd7",
+        "http://127.0.0.1:8293/lien-he"
+      ],
+      "images": [
+        "http://127.0.0.1:8293/uploads/1794194610129_DM4-6B.webp"
+      ]
+    },
+    {
+      "url": "http://127.0.0.1:8293/san-pham/kinh-hien-vi-thang-dung-visoria-b",
+      "path": "/san-pham/kinh-hien-vi-thang-dung-visoria-b",
+      "type": "product",
+      "title": "Kính hiển vi phòng xét nghiệm Leica Visoria B | Ecolink",
+      "description": "Leica Visoria B là kính hiển vi thẳng đứng cho mô học, bệnh học và khoa học sự sống, có chức năng mã hóa và chiếu sáng LED. Xem cấu hình và yêu cầu tư vấn.",
+      "h1": "Kính hiển vi thẳng đứng Visoria B – Leica Microsystems",
+      "links": [
+        "http://127.0.0.1:8293/",
+        "http://127.0.0.1:8293/san-pham",
+        "http://127.0.0.1:8293/san-pham/kinh-hien-vi-thang-dung-dm4-b-dm6-b",
+        "http://127.0.0.1:8293/san-pham/kinh-hien-vi-thang-dung-dm500",
+        "http://127.0.0.1:8293/san-pham/kinh-hien-vi-thang-dung-dm750",
+        "http://127.0.0.1:8293/san-pham/kinh-hien-vi-vi-phau-laser-leica-lmd6",
+        "http://127.0.0.1:8293/san-pham/kinh-hien-vi-vi-phau-laser-leica-lmd7",
+        "http://127.0.0.1:8293/tin-tuc/leica-visoria-b-kinh-hien-vi-dung-mo-benh-hoc",
+        "http://127.0.0.1:8293/lien-he"
+      ],
+      "images": [
+        "http://127.0.0.1:8293/uploads/1794194765083_Visoria_B.webp"
+      ]
+    },
+    {
+      "url": "http://127.0.0.1:8293/san-pham/kinh-hien-vi-thang-dung-dm500",
+      "path": "/san-pham/kinh-hien-vi-thang-dung-dm500",
+      "type": "product",
+      "title": "Kính hiển vi giáo dục Leica DM500 | Ecolink",
+      "description": "Leica DM500 là kính hiển vi thẳng đứng dùng trong đào tạo khoa học sự sống, với quang học hiệu chỉnh vô cực và chiếu sáng LED. Xem cấu hình, yêu cầu tư vấn.",
+      "h1": "Kính hiển vi thẳng đứng DM500 – Leica Microsystems",
+      "links": [
+        "http://127.0.0.1:8293/",
+        "http://127.0.0.1:8293/san-pham",
+        "http://127.0.0.1:8293/san-pham/kinh-hien-vi-thang-dung-dm4-b-dm6-b",
+        "http://127.0.0.1:8293/san-pham/kinh-hien-vi-thang-dung-visoria-b",
+        "http://127.0.0.1:8293/san-pham/kinh-hien-vi-thang-dung-dm750",
+        "http://127.0.0.1:8293/san-pham/kinh-hien-vi-vi-phau-laser-leica-lmd6",
+        "http://127.0.0.1:8293/san-pham/kinh-hien-vi-vi-phau-laser-leica-lmd7",
+        "http://127.0.0.1:8293/lien-he"
+      ],
+      "images": [
+        "http://127.0.0.1:8293/uploads/1794194828802_DM500.webp"
+      ]
+    },
+    {
+      "url": "http://127.0.0.1:8293/san-pham/kinh-hien-vi-thang-dung-dm750",
+      "path": "/san-pham/kinh-hien-vi-thang-dung-dm750",
+      "type": "product",
+      "title": "Kính hiển vi giáo dục Leica DM750 | Ecolink",
+      "description": "Leica DM750 là kính hiển vi thẳng đứng cho đào tạo và nghiên cứu khoa học sự sống, có hệ quang học hiệu chỉnh vô cực. Xem cấu hình, yêu cầu tư vấn.",
+      "h1": "Kính hiển vi thẳng đứng DM750 – Leica Microsystems",
+      "links": [
+        "http://127.0.0.1:8293/",
+        "http://127.0.0.1:8293/san-pham",
+        "http://127.0.0.1:8293/san-pham/kinh-hien-vi-thang-dung-dm4-b-dm6-b",
+        "http://127.0.0.1:8293/san-pham/kinh-hien-vi-thang-dung-visoria-b",
+        "http://127.0.0.1:8293/san-pham/kinh-hien-vi-thang-dung-dm500",
+        "http://127.0.0.1:8293/san-pham/kinh-hien-vi-vi-phau-laser-leica-lmd6",
+        "http://127.0.0.1:8293/san-pham/kinh-hien-vi-vi-phau-laser-leica-lmd7",
+        "http://127.0.0.1:8293/lien-he"
+      ],
+      "images": [
+        "http://127.0.0.1:8293/uploads/1794194964197_DM750.webp"
+      ]
+    },
+    {
+      "url": "http://127.0.0.1:8293/san-pham/kinh-hien-vi-dao-nguoc-mateo",
+      "path": "/san-pham/kinh-hien-vi-dao-nguoc-mateo",
+      "type": "product",
+      "title": "Kính hiển vi đảo ngược Leica Mateo TL và FL | Ecolink",
+      "description": "So sánh Leica Mateo TL và Mateo FL cho nuôi cấy tế bào: trường sáng, tương phản pha và huỳnh quang theo cấu hình. Xem thông tin và yêu cầu tư vấn.",
+      "h1": "Kính hiển vi đảo ngược MaTeo Mateo Fl, Mateo TL – Leica Microsystems",
+      "links": [
+        "http://127.0.0.1:8293/",
+        "http://127.0.0.1:8293/san-pham",
+        "http://127.0.0.1:8293/san-pham/kinh-hien-vi-dao-nguoc-thunder",
+        "http://127.0.0.1:8293/san-pham/kinh-hien-vi-dao-nguoc-dm-il-led",
+        "http://127.0.0.1:8293/san-pham/kinh-hien-vi-dao-nguoc-dmi8-m-c-a",
+        "http://127.0.0.1:8293/san-pham/kinh-hien-vi-dao-nguoc-dm-ilm",
+        "http://127.0.0.1:8293/san-pham/kinh-hien-vi-dao-nguoc-dmi1",
+        "http://127.0.0.1:8293/tin-tuc/leica-mateo-fl-kinh-hien-vi-huynh-quang-nuoi-cay-te-bao",
+        "http://127.0.0.1:8293/tin-tuc/leica-mateo-tl-kinh-hien-vi-dao-nguoc-nuoi-cay-te-bao",
+        "http://127.0.0.1:8293/lien-he"
+      ],
+      "images": [
+        "http://127.0.0.1:8293/uploads/1794897901431_MaTeo_TL_FL.webp"
+      ]
+    },
+    {
+      "url": "http://127.0.0.1:8293/san-pham/kinh-hien-vi-dao-nguoc-thunder",
+      "path": "/san-pham/kinh-hien-vi-dao-nguoc-thunder",
+      "type": "product",
+      "title": "Leica THUNDER Imager Cell – Kính huỳnh quang | Ecolink",
+      "description": "Leica THUNDER Imager Cell hỗ trợ ghi ảnh huỳnh quang mẫu tế bào và mô dày bằng Computational Clearing. Xem ứng dụng, cấu hình và yêu cầu tư vấn.",
+      "h1": "Kính hiển vi đảo ngược THUNDER – Leica Microsystems",
+      "links": [
+        "http://127.0.0.1:8293/",
+        "http://127.0.0.1:8293/san-pham",
+        "http://127.0.0.1:8293/san-pham/kinh-hien-vi-dao-nguoc-mateo",
+        "http://127.0.0.1:8293/san-pham/kinh-hien-vi-dao-nguoc-dm-il-led",
+        "http://127.0.0.1:8293/san-pham/kinh-hien-vi-dao-nguoc-dmi8-m-c-a",
+        "http://127.0.0.1:8293/san-pham/kinh-hien-vi-dao-nguoc-dm-ilm",
+        "http://127.0.0.1:8293/san-pham/kinh-hien-vi-dao-nguoc-dmi1",
+        "http://127.0.0.1:8293/lien-he"
+      ],
+      "images": [
+        "http://127.0.0.1:8293/uploads/1794898899620_THUNDER.webp"
+      ]
+    },
+    {
+      "url": "http://127.0.0.1:8293/san-pham/kinh-hien-vi-dao-nguoc-dm-il-led",
+      "path": "/san-pham/kinh-hien-vi-dao-nguoc-dm-il-led",
+      "type": "product",
+      "title": "Kính hiển vi đảo ngược Leica DM IL LED | Ecolink",
+      "description": "Leica DM IL LED dùng quan sát tế bào sống và nuôi cấy, hỗ trợ trường sáng, tương phản pha và các tùy chọn ghi ảnh. Xem cấu hình và yêu cầu tư vấn.",
+      "h1": "Kính hiển vi đảo ngược DM IL LED – Leica Microsystems",
+      "links": [
+        "http://127.0.0.1:8293/",
+        "http://127.0.0.1:8293/san-pham",
+        "http://127.0.0.1:8293/san-pham/kinh-hien-vi-dao-nguoc-mateo",
+        "http://127.0.0.1:8293/san-pham/kinh-hien-vi-dao-nguoc-thunder",
+        "http://127.0.0.1:8293/san-pham/kinh-hien-vi-dao-nguoc-dmi8-m-c-a",
+        "http://127.0.0.1:8293/san-pham/kinh-hien-vi-dao-nguoc-dm-ilm",
+        "http://127.0.0.1:8293/san-pham/kinh-hien-vi-dao-nguoc-dmi1",
+        "http://127.0.0.1:8293/lien-he"
+      ],
+      "images": [
+        "http://127.0.0.1:8293/uploads/1794899233308_DMIL_Led.webp"
+      ]
+    },
+    {
+      "url": "http://127.0.0.1:8293/san-pham/kinh-hien-vi-dao-nguoc-dmi8-m-c-a",
+      "path": "/san-pham/kinh-hien-vi-dao-nguoc-dmi8-m-c-a",
+      "type": "product",
+      "title": "Kính hiển vi vật liệu Leica DMi8 M/C/A | Ecolink",
+      "description": "Leica DMi8 M/C/A là kính hiển vi đảo ngược cho kiểm tra vật liệu và linh kiện, từ cấu hình thủ công đến tự động. Xem thông số và yêu cầu tư vấn.",
+      "h1": "Kính hiển vi đảo ngược DMi8 M/C/A – Leica Microsystems",
+      "links": [
+        "http://127.0.0.1:8293/",
+        "http://127.0.0.1:8293/san-pham",
+        "http://127.0.0.1:8293/san-pham/kinh-hien-vi-dao-nguoc-mateo",
+        "http://127.0.0.1:8293/san-pham/kinh-hien-vi-dao-nguoc-thunder",
+        "http://127.0.0.1:8293/san-pham/kinh-hien-vi-dao-nguoc-dm-il-led",
+        "http://127.0.0.1:8293/san-pham/kinh-hien-vi-dao-nguoc-dm-ilm",
+        "http://127.0.0.1:8293/san-pham/kinh-hien-vi-dao-nguoc-dmi1",
+        "http://127.0.0.1:8293/lien-he"
+      ],
+      "images": [
+        "http://127.0.0.1:8293/uploads/1794899355221_DMi8_M_C_A.webp"
+      ]
+    },
+    {
+      "url": "http://127.0.0.1:8293/san-pham/kinh-hien-vi-dao-nguoc-dm-ilm",
+      "path": "/san-pham/kinh-hien-vi-dao-nguoc-dm-ilm",
+      "type": "product",
+      "title": "Kính hiển vi kim tương Leica DM ILM | Ecolink",
+      "description": "Leica DM ILM là kính hiển vi đảo ngược cho kiểm tra mẫu kim loại và vật liệu công nghiệp. Tìm hiểu ứng dụng, cấu hình và tình trạng cung ứng.",
+      "h1": "Kính hiển vi đảo ngược DM ILM – Leica Microsystems",
+      "links": [
+        "http://127.0.0.1:8293/",
+        "http://127.0.0.1:8293/san-pham",
+        "http://127.0.0.1:8293/san-pham/kinh-hien-vi-dao-nguoc-mateo",
+        "http://127.0.0.1:8293/san-pham/kinh-hien-vi-dao-nguoc-thunder",
+        "http://127.0.0.1:8293/san-pham/kinh-hien-vi-dao-nguoc-dm-il-led",
+        "http://127.0.0.1:8293/san-pham/kinh-hien-vi-dao-nguoc-dmi8-m-c-a",
+        "http://127.0.0.1:8293/san-pham/kinh-hien-vi-dao-nguoc-dmi1",
+        "http://127.0.0.1:8293/lien-he"
+      ],
+      "images": [
+        "http://127.0.0.1:8293/uploads/1794899824546_DM_ILM.webp"
+      ]
+    },
+    {
+      "url": "http://127.0.0.1:8293/san-pham/kinh-hien-vi-dao-nguoc-dmi1",
+      "path": "/san-pham/kinh-hien-vi-dao-nguoc-dmi1",
+      "type": "product",
+      "title": "Kính hiển vi nuôi cấy tế bào Leica DMi1 | Ecolink",
+      "description": "Leica DMi1 là kính hiển vi đảo ngược cho kiểm tra tế bào nuôi cấy, hỗ trợ trường sáng và tương phản pha. Xem cấu hình và yêu cầu tư vấn.",
+      "h1": "Kính hiển vi đảo ngược DMi1 – Leica Microsystems",
+      "links": [
+        "http://127.0.0.1:8293/",
+        "http://127.0.0.1:8293/san-pham",
+        "http://127.0.0.1:8293/san-pham/kinh-hien-vi-dao-nguoc-mateo",
+        "http://127.0.0.1:8293/san-pham/kinh-hien-vi-dao-nguoc-thunder",
+        "http://127.0.0.1:8293/san-pham/kinh-hien-vi-dao-nguoc-dm-il-led",
+        "http://127.0.0.1:8293/san-pham/kinh-hien-vi-dao-nguoc-dmi8-m-c-a",
+        "http://127.0.0.1:8293/san-pham/kinh-hien-vi-dao-nguoc-dm-ilm",
+        "http://127.0.0.1:8293/lien-he"
+      ],
+      "images": [
+        "http://127.0.0.1:8293/uploads/1794899979708_Dmi1.webp"
+      ]
+    },
+    {
+      "url": "http://127.0.0.1:8293/san-pham/kinh-hien-vi-soi-noi-leica-ivesta-3",
+      "path": "/san-pham/kinh-hien-vi-soi-noi-leica-ivesta-3",
+      "type": "product",
+      "title": "Kính hiển vi soi nổi Leica Ivesta 3 | Zoom 9:1 | Ecolink",
+      "description": "Leica Ivesta 3 là kính hiển vi soi nổi Greenough với FusionOptics, zoom 9:1, phóng đại 6,1–55x và khoảng cách làm việc 122 mm. Xem thông số và tư vấn cấu hình t",
+      "h1": "Kính hiển vi soi nổi Leica Ivesta 3 – Leica Microsystems",
+      "links": [
+        "http://127.0.0.1:8293/",
+        "http://127.0.0.1:8293/san-pham",
+        "http://127.0.0.1:8293/san-pham/kinh-hien-vi-ky-thuat-so-dvm6-a",
+        "http://127.0.0.1:8293/san-pham/kinh-hien-vi-thang-dung-dm4-b-dm6-b",
+        "http://127.0.0.1:8293/san-pham/kinh-hien-vi-thang-dung-visoria-b",
+        "http://127.0.0.1:8293/san-pham/kinh-hien-vi-thang-dung-dm500",
+        "http://127.0.0.1:8293/san-pham/kinh-hien-vi-thang-dung-dm750",
+        "http://127.0.0.1:8293/lien-he"
+      ],
+      "images": [
+        "http://127.0.0.1:8293/uploads/1796269172009_csm_Ivesta3-Greenough-Stereo-Microscopes_5cc5fa063b.jpg"
+      ]
+    },
+    {
+      "url": "http://127.0.0.1:8293/san-pham/kinh-hien-vi-vi-phau-laser-leica-lmd6",
+      "path": "/san-pham/kinh-hien-vi-vi-phau-laser-leica-lmd6",
+      "type": "product",
+      "title": "Leica LMD6 - Kính hiển vi vi phẫu cắt laser | Ecolink",
+      "description": "Leica LMD6 dùng laser UV 355 nm để vi phẫu cắt và tách chọn lọc tế bào, vùng mô mềm. Thu mẫu bằng trọng lực, không tiếp xúc. Xem ứng dụng và thông số.",
+      "h1": "Kính hiển vi vi phẫu cắt laser Leica LMD6 – Leica Microsystems",
+      "links": [
+        "http://127.0.0.1:8293/",
+        "http://127.0.0.1:8293/san-pham",
+        "http://127.0.0.1:8293/san-pham/kinh-hien-vi-thang-dung-dm4-b-dm6-b",
+        "http://127.0.0.1:8293/san-pham/kinh-hien-vi-thang-dung-visoria-b",
+        "http://127.0.0.1:8293/san-pham/kinh-hien-vi-thang-dung-dm500",
+        "http://127.0.0.1:8293/san-pham/kinh-hien-vi-thang-dung-dm750",
+        "http://127.0.0.1:8293/san-pham/kinh-hien-vi-vi-phau-laser-leica-lmd7",
+        "http://127.0.0.1:8293/lien-he"
+      ],
+      "images": []
+    },
+    {
+      "url": "http://127.0.0.1:8293/san-pham/kinh-hien-vi-vi-phau-laser-leica-lmd7",
+      "path": "/san-pham/kinh-hien-vi-vi-phau-laser-leica-lmd7",
+      "type": "product",
+      "title": "Leica LMD7 - Kính hiển vi vi phẫu cắt laser | Ecolink",
+      "description": "Leica LMD7 vi phẫu cắt laser UV 349 nm với tần số xung 10–5.000 Hz, phù hợp từ mô mềm đến mẫu khó như xương, răng, thực vật. Xem ứng dụng và thông số.",
+      "h1": "Kính hiển vi vi phẫu cắt laser Leica LMD7 – Leica Microsystems",
+      "links": [
+        "http://127.0.0.1:8293/",
+        "http://127.0.0.1:8293/san-pham",
+        "http://127.0.0.1:8293/san-pham/kinh-hien-vi-thang-dung-dm4-b-dm6-b",
+        "http://127.0.0.1:8293/san-pham/kinh-hien-vi-thang-dung-visoria-b",
+        "http://127.0.0.1:8293/san-pham/kinh-hien-vi-thang-dung-dm500",
+        "http://127.0.0.1:8293/san-pham/kinh-hien-vi-thang-dung-dm750",
+        "http://127.0.0.1:8293/san-pham/kinh-hien-vi-vi-phau-laser-leica-lmd6",
+        "http://127.0.0.1:8293/lien-he"
+      ],
+      "images": []
+    },
+    {
+      "url": "http://127.0.0.1:8293/san-pham/kinh-hien-vi-so-sanh-fs-c-fs-m",
+      "path": "/san-pham/kinh-hien-vi-so-sanh-fs-c-fs-m",
+      "type": "product",
+      "title": "Kính hiển vi so sánh FS C & FS M Leica Microsystems | Ecolink",
+      "description": "Kính hiển vi so sánh FS C & FS M: Kính hiển vi so sánh Leica FS C và FS M cho phép quan sát, đối chiếu đồng thời hai mẫu vật dưới kính. Ứng dụng trong giám định",
+      "h1": "Kính hiển vi so sánh FS C & FS M – Leica Microsystems",
+      "links": [
+        "http://127.0.0.1:8293/",
+        "http://127.0.0.1:8293/san-pham",
+        "http://127.0.0.1:8293/lien-he"
+      ],
+      "images": [
+        "http://127.0.0.1:8293/uploads/1795017142286_fsc.jpeg"
+      ]
+    },
+    {
+      "url": "http://127.0.0.1:8293/tin-tuc/thong-bao-thu-hoi-ban-cong-bo-tieu-chuan-ap-dung-thiet-bi-y-te-loai-a",
+      "path": "/tin-tuc/thong-bao-thu-hoi-ban-cong-bo-tieu-chuan-ap-dung-thiet-bi-y-te-loai-a",
+      "type": "article",
+      "title": "Thông báo về việc thu hồi các Bản công bố tiêu chuẩn áp dụng đối với thiết bị y tế loại A | Ecolink",
+      "description": "Ecolink thông báo tự nguyện thu hồi sáu số công bố tiêu chuẩn áp dụng thiết bị y tế loại A để sắp xếp lại hồ sơ. Đây là cập nhật hành chính, không phải thu hồi sản phẩm do chất lượng hay an toàn.",
+      "h1": "Thông báo về việc thu hồi các Bản công bố tiêu chuẩn áp dụng đối với thiết bị y tế loại A",
+      "links": [
+        "http://127.0.0.1:8293/",
+        "http://127.0.0.1:8293/tin-tuc",
+        "http://127.0.0.1:8293/uploads/1798181125181_Scan_0012.pdf"
+      ],
+      "images": []
+    },
+    {
+      "url": "http://127.0.0.1:8293/tin-tuc/ecolink-hoan-thien-lap-dat-may-xu-ly-mo-b-pro450-bio-optica",
+      "path": "/tin-tuc/ecolink-hoan-thien-lap-dat-may-xu-ly-mo-b-pro450-bio-optica",
+      "type": "article",
+      "title": "Ecolink hoàn thiện lắp đặt máy xử lý mô tự động Bio-Optica B-PRO450 | Ecolink",
+      "description": "Hình ảnh thực tế máy xử lý mô tự động B-PRO450 sau khi Ecolink hoàn thiện lắp đặt. Kỹ thuật viên kiểm tra màn hình điều khiển và khu vực chứa thuốc thử tại nơi triển khai.",
+      "h1": "Ecolink hoàn thiện lắp đặt máy xử lý mô tự động Bio-Optica B-PRO450",
+      "links": [
+        "http://127.0.0.1:8293/",
+        "http://127.0.0.1:8293/tin-tuc",
+        "http://127.0.0.1:8293/san-pham/may-xu-ly-mo"
+      ],
+      "images": []
+    },
+    {
+      "url": "http://127.0.0.1:8293/tin-tuc/ecolink-ban-giao-lap-dat-kinh-hien-vi-so-sanh-leica-fs-c",
+      "path": "/tin-tuc/ecolink-ban-giao-lap-dat-kinh-hien-vi-so-sanh-leica-fs-c",
+      "type": "article",
+      "title": "Ecolink bàn giao và hướng dẫn sử dụng kính hiển vi so sánh Leica FS C | Ecolink",
+      "description": "Ecolink đã bàn giao, lắp đặt và hướng dẫn sử dụng kính hiển vi so sánh Leica FS C. Hình ảnh thực tế ghi lại quá trình hoàn thiện hệ thống và hướng dẫn thao tác phục vụ công việc giám định.",
+      "h1": "Ecolink bàn giao và hướng dẫn sử dụng kính hiển vi so sánh Leica FS C",
+      "links": [
+        "http://127.0.0.1:8293/",
+        "http://127.0.0.1:8293/tin-tuc"
+      ],
+      "images": []
+    },
+    {
+      "url": "http://127.0.0.1:8293/san-pham/healthport-minimax",
+      "path": "/san-pham/healthport-minimax",
+      "type": "product",
+      "title": "HEALTHPORT MINIMAX Plan 1 Health | Ecolink",
+      "description": "HEALTHPORT miniMAX của Plan 1 Health là buồng tiêm truyền cấy dưới da có kích thước nhỏ, dùng tạo đường tiếp cận tĩnh mạch trung tâm lâu dài. Ứng dụng khi người",
+      "h1": "HEALTHPORT MINIMAX – Plan 1 Health",
+      "links": [
+        "http://127.0.0.1:8293/",
+        "http://127.0.0.1:8293/san-pham",
+        "http://127.0.0.1:8293/san-pham/healthport-lp",
+        "http://127.0.0.1:8293/san-pham/healthport-plp",
+        "http://127.0.0.1:8293/san-pham/healthport-power-ti",
+        "http://127.0.0.1:8293/san-pham/healthport-power-lpt",
+        "http://127.0.0.1:8293/lien-he"
+      ],
+      "images": [
+        "http://127.0.0.1:8293/uploads/1795012295213_MINIMAX.png"
+      ]
+    },
+    {
+      "url": "http://127.0.0.1:8293/san-pham/healthport-lp",
+      "path": "/san-pham/healthport-lp",
+      "type": "product",
+      "title": "HEALTHPORT LP Plan 1 Health | Ecolink",
+      "description": "HEALTHPORT LP (Low Profile) của Plan 1 Health là buồng tiêm truyền cấy dưới da dạng thấp cho đường tiếp cận tĩnh mạch trung tâm lâu dài. Ứng dụng trong phác đồ",
+      "h1": "HEALTHPORT LP – Plan 1 Health",
+      "links": [
+        "http://127.0.0.1:8293/",
+        "http://127.0.0.1:8293/san-pham",
+        "http://127.0.0.1:8293/san-pham/healthport-minimax",
+        "http://127.0.0.1:8293/san-pham/healthport-plp",
+        "http://127.0.0.1:8293/san-pham/healthport-power-ti",
+        "http://127.0.0.1:8293/san-pham/healthport-power-lpt",
+        "http://127.0.0.1:8293/lien-he"
+      ],
+      "images": [
+        "http://127.0.0.1:8293/uploads/1795012350744_LP.png"
+      ]
+    },
+    {
+      "url": "http://127.0.0.1:8293/san-pham/healthport-plp",
+      "path": "/san-pham/healthport-plp",
+      "type": "product",
+      "title": "HEALTHPORT PLP Plan 1 Health | Ecolink",
+      "description": "HEALTHPORT PLP (Plastic Low Profile) của Plan 1 Health là buồng tiêm truyền cấy dưới da dạng thấp, thân nhẹ với khoang trong bằng titan theo cấu hình hãng. Thiế",
+      "h1": "HEALTHPORT PLP – Plan 1 Health",
+      "links": [
+        "http://127.0.0.1:8293/",
+        "http://127.0.0.1:8293/san-pham",
+        "http://127.0.0.1:8293/san-pham/healthport-minimax",
+        "http://127.0.0.1:8293/san-pham/healthport-lp",
+        "http://127.0.0.1:8293/san-pham/healthport-power-ti",
+        "http://127.0.0.1:8293/san-pham/healthport-power-lpt",
+        "http://127.0.0.1:8293/lien-he"
+      ],
+      "images": [
+        "http://127.0.0.1:8293/uploads/1795012393621_PLP.jpg"
+      ]
+    },
+    {
+      "url": "http://127.0.0.1:8293/san-pham/healthport-power-ti",
+      "path": "/san-pham/healthport-power-ti",
+      "type": "product",
+      "title": "HEALTHPORT POWER TI Plan 1 Health | Ecolink",
+      "description": "HEALTHPORT POWER TI của Plan 1 Health là buồng tiêm truyền cấy dưới da bằng titan, thuộc dòng hỗ trợ tiêm thuốc cản quang bằng bơm áp lực theo cấu hình được hãn",
+      "h1": "HEALTHPORT POWER TI – Plan 1 Health",
+      "links": [
+        "http://127.0.0.1:8293/",
+        "http://127.0.0.1:8293/san-pham",
+        "http://127.0.0.1:8293/san-pham/healthport-minimax",
+        "http://127.0.0.1:8293/san-pham/healthport-lp",
+        "http://127.0.0.1:8293/san-pham/healthport-plp",
+        "http://127.0.0.1:8293/san-pham/healthport-power-lpt",
+        "http://127.0.0.1:8293/lien-he"
+      ],
+      "images": [
+        "http://127.0.0.1:8293/uploads/1795012436534_POWER_TI.png"
+      ]
+    },
+    {
+      "url": "http://127.0.0.1:8293/san-pham/healthport-power-lpt",
+      "path": "/san-pham/healthport-power-lpt",
+      "type": "product",
+      "title": "HEALTHPORT – POWER LPT Plan 1 Health | Ecolink",
+      "description": "HEALTHPORT – POWER LPT: HEALTHPORT POWER LPT của Plan 1 Health là buồng tiêm truyền cấy dưới da dạng thấp thuộc dòng hỗ trợ tiêm thuốc cản quang bằng bơm áp lực",
+      "h1": "HEALTHPORT – POWER LPT – Plan 1 Health",
+      "links": [
+        "http://127.0.0.1:8293/",
+        "http://127.0.0.1:8293/san-pham",
+        "http://127.0.0.1:8293/san-pham/healthport-minimax",
+        "http://127.0.0.1:8293/san-pham/healthport-lp",
+        "http://127.0.0.1:8293/san-pham/healthport-plp",
+        "http://127.0.0.1:8293/san-pham/healthport-power-ti",
+        "http://127.0.0.1:8293/lien-he"
+      ],
+      "images": [
+        "http://127.0.0.1:8293/uploads/1795012463273_LPT.png"
+      ]
+    },
+    {
+      "url": "http://127.0.0.1:8293/tin-tuc/leica-mateo-fl-kinh-hien-vi-huynh-quang-nuoi-cay-te-bao",
+      "path": "/tin-tuc/leica-mateo-fl-kinh-hien-vi-huynh-quang-nuoi-cay-te-bao",
+      "type": "article",
+      "title": "Leica Mateo FL: kính hiển vi huỳnh quang cho nghiên cứu nuôi cấy tế bào | Ecolink",
+      "description": "Leica Mateo FL kết hợp quan sát ánh sáng truyền qua, huỳnh quang và công cụ phân tích tế bào. Bài viết giúp phân biệt Mateo FL với Mateo TL và chuẩn bị thông tin khi chọn cấu hình.",
+      "h1": "Leica Mateo FL: kính hiển vi huỳnh quang cho nghiên cứu nuôi cấy tế bào",
+      "links": [
+        "http://127.0.0.1:8293/",
+        "http://127.0.0.1:8293/tin-tuc",
+        "http://127.0.0.1:8293/san-pham/kinh-hien-vi-dao-nguoc-mateo"
+      ],
+      "images": []
+    },
+    {
+      "url": "http://127.0.0.1:8293/tin-tuc/leica-mateo-tl-kinh-hien-vi-dao-nguoc-nuoi-cay-te-bao",
+      "path": "/tin-tuc/leica-mateo-tl-kinh-hien-vi-dao-nguoc-nuoi-cay-te-bao",
+      "type": "article",
+      "title": "Leica Mateo TL: kiểm tra nuôi cấy tế bào bằng kính hiển vi đảo ngược | Ecolink",
+      "description": "Mateo TL của Leica hỗ trợ quan sát nuôi cấy tế bào bằng ánh sáng truyền qua và đánh giá độ phủ tế bào nhất quán. Tìm hiểu ứng dụng, cách chọn cấu hình và khi nào nên cân nhắc Mateo FL.",
+      "h1": "Leica Mateo TL: kiểm tra nuôi cấy tế bào bằng kính hiển vi đảo ngược",
+      "links": [
+        "http://127.0.0.1:8293/",
+        "http://127.0.0.1:8293/tin-tuc",
+        "http://127.0.0.1:8293/san-pham/kinh-hien-vi-dao-nguoc-mateo"
+      ],
+      "images": []
+    },
+    {
+      "url": "http://127.0.0.1:8293/tin-tuc/leica-visoria-b-kinh-hien-vi-dung-mo-benh-hoc",
+      "path": "/tin-tuc/leica-visoria-b-kinh-hien-vi-dung-mo-benh-hoc",
+      "type": "article",
+      "title": "Leica Visoria B: kính hiển vi đứng cho quan sát mô bệnh học thường quy | Ecolink",
+      "description": "Leica Visoria B là kính hiển vi đứng dành cho quan sát mô học và tiêu bản bệnh học. Tìm hiểu ứng dụng, các điểm cần chọn khi cấu hình vật kính, camera và phương pháp quan sát cho phòng xét nghiệm.",
+      "h1": "Leica Visoria B: kính hiển vi đứng cho quan sát mô bệnh học thường quy",
+      "links": [
+        "http://127.0.0.1:8293/",
+        "http://127.0.0.1:8293/tin-tuc",
+        "http://127.0.0.1:8293/san-pham/kinh-hien-vi-thang-dung-visoria-b"
+      ],
+      "images": []
+    },
+    {
+      "url": "http://127.0.0.1:8293/tin-tuc/so-sanh-tissuescope-iq-le-le120-may-quet-tieu-ban",
+      "path": "/tin-tuc/so-sanh-tissuescope-iq-le-le120-may-quet-tieu-ban",
+      "type": "article",
+      "title": "So sánh TissueScope iQ, LE và LE120: chọn máy quét tiêu bản nào? | Ecolink",
+      "description": "Đối chiếu sức chứa, kích thước lam và nhu cầu sử dụng của TissueScope iQ, LE, LE120 để chọn máy quét tiêu bản phù hợp cho phòng xét nghiệm.",
+      "h1": "So sánh TissueScope iQ, LE và LE120: chọn máy quét tiêu bản nào?",
+      "links": [
+        "http://127.0.0.1:8293/",
+        "http://127.0.0.1:8293/tin-tuc",
+        "http://127.0.0.1:8293/giai-phau-benh/scaning"
+      ],
+      "images": []
+    },
+    {
+      "url": "http://127.0.0.1:8293/tin-tuc/tissuescope-le120-may-quet-tieu-ban-120-lam",
+      "path": "/tin-tuc/tissuescope-le120-may-quet-tieu-ban-120-lam",
+      "type": "article",
+      "title": "TissueScope LE120: máy quét tiêu bản 120 lam và mẫu whole-mount | Ecolink",
+      "description": "Khám phá TissueScope LE120 của Huron: tối đa 120 lam tiêu chuẩn, hỗ trợ khay nhiều kích thước tới 6 × 8 inch, quét brightfield và Z-Stack.",
+      "h1": "TissueScope LE120: máy quét tiêu bản 120 lam và mẫu whole-mount",
+      "links": [
+        "http://127.0.0.1:8293/",
+        "http://127.0.0.1:8293/tin-tuc",
+        "http://127.0.0.1:8293/san-pham/may-quet-tieu-ban-tu-dong-tissuescope-le120-product-ia7ccxoa03z3"
+      ],
+      "images": []
+    },
+    {
+      "url": "http://127.0.0.1:8293/tin-tuc/tissuescope-le-may-quet-tieu-ban-whole-mount",
+      "path": "/tin-tuc/tissuescope-le-may-quet-tieu-ban-whole-mount",
+      "type": "article",
+      "title": "TissueScope LE: máy quét tiêu bản cho lam chuẩn và mẫu whole-mount | Ecolink",
+      "description": "TissueScope LE quét tối đa 12 lam tiêu chuẩn hoặc 6 lam khổ kép mỗi lượt, hỗ trợ mẫu whole-mount tới 6 × 8 inch và ảnh brightfield 40X.",
+      "h1": "TissueScope LE: máy quét tiêu bản cho lam chuẩn và mẫu whole-mount",
+      "links": [
+        "http://127.0.0.1:8293/",
+        "http://127.0.0.1:8293/tin-tuc",
+        "http://127.0.0.1:8293/san-pham/may-quet-tieu-ban-tu-dong-tissuescope-le-product-kbog7oe1kd5r"
+      ],
+      "images": []
+    },
+    {
+      "url": "http://127.0.0.1:8293/tin-tuc/tissuescope-iq-may-quet-tieu-ban-400-lam",
+      "path": "/tin-tuc/tissuescope-iq-may-quet-tieu-ban-400-lam",
+      "type": "article",
+      "title": "TissueScope iQ: máy quét tiêu bản 400 lam cho giải phẫu bệnh số | Ecolink",
+      "description": "Tìm hiểu máy quét tiêu bản TissueScope iQ của Huron: tối đa 400 lam tiêu chuẩn hoặc 200 lam khổ kép, quét brightfield, Z-Stack và lưu ảnh số.",
+      "h1": "TissueScope iQ: máy quét tiêu bản 400 lam cho giải phẫu bệnh số",
+      "links": [
+        "http://127.0.0.1:8293/",
+        "http://127.0.0.1:8293/tin-tuc",
+        "http://127.0.0.1:8293/san-pham/may-quet-tieu-ban-tissuescope-iq-huron"
+      ],
+      "images": []
+    },
+    {
+      "url": "http://127.0.0.1:8293/tin-tuc/he-phat-hien-ihc-vitro-hrp-ap-nhuom-kep",
+      "path": "/tin-tuc/he-phat-hien-ihc-vitro-hrp-ap-nhuom-kep",
+      "type": "article",
+      "title": "Hệ phát hiện IHC của Vitro: phân biệt HRP, AP và nhuộm kép khi tra cứu sản phẩm | Ecolink",
+      "description": "Danh mục hệ phát hiện hóa mô miễn dịch của Vitro gồm HRP, AP và giải pháp nhuộm kép. Tìm hiểu cách đặt câu hỏi về kỹ thuật, thuốc thử và tương thích trước khi yêu cầu tư vấn.",
+      "h1": "Hệ phát hiện IHC của Vitro: phân biệt HRP, AP và nhuộm kép khi tra cứu sản phẩm",
+      "links": [
+        "http://127.0.0.1:8293/",
+        "http://127.0.0.1:8293/tin-tuc",
+        "http://127.0.0.1:8293/khang-the/khang-the-vitro"
+      ],
+      "images": []
+    },
+    {
+      "url": "http://127.0.0.1:8293/tin-tuc/vitrostainer-42-may-nhuom-hoa-mo-mien-dich-tu-dong",
+      "path": "/tin-tuc/vitrostainer-42-may-nhuom-hoa-mo-mien-dich-tu-dong",
+      "type": "article",
+      "title": "VitroStainer 42: những điểm cần xem khi chọn máy nhuộm hóa mô miễn dịch tự động | Ecolink",
+      "description": "VitroStainer 42 có 42 vị trí lam và 56 vị trí thuốc thử theo thông tin hãng. Bài viết tóm tắt các tính năng cần đối chiếu với nhu cầu thực tế của phòng giải phẫu bệnh.",
+      "h1": "VitroStainer 42: những điểm cần xem khi chọn máy nhuộm hóa mô miễn dịch tự động",
+      "links": [
+        "http://127.0.0.1:8293/",
+        "http://127.0.0.1:8293/tin-tuc",
+        "http://127.0.0.1:8293/giai-phau-benh/immunohistochemistry"
+      ],
+      "images": []
+    },
+    {
+      "url": "http://127.0.0.1:8293/tin-tuc/khang-the-hoa-mo-mien-dich-vitro-tam-nhom-benh-ly",
+      "path": "/tin-tuc/khang-the-hoa-mo-mien-dich-vitro-tam-nhom-benh-ly",
+      "type": "article",
+      "title": "Kháng thể hóa mô miễn dịch Vitro: tra cứu 8 nhóm theo lĩnh vực bệnh lý | Ecolink",
+      "description": "Tìm hiểu cách Vitro sắp xếp kháng thể IHC thành tám nhóm bệnh lý và những thông tin cần kiểm tra trước khi chọn mã, clone, quy cách cho phòng xét nghiệm.",
+      "h1": "Kháng thể hóa mô miễn dịch Vitro: tra cứu 8 nhóm theo lĩnh vực bệnh lý",
+      "links": [
+        "http://127.0.0.1:8293/",
+        "http://127.0.0.1:8293/tin-tuc",
+        "http://127.0.0.1:8293/khang-the/khang-the-vitro"
+      ],
+      "images": []
+    },
+    {
+      "url": "http://127.0.0.1:8293/tin-tuc/cassette-mo-hoc-citotest-co-nap-luu-y-khi-chon-cho-xu-ly-va-duc-mau",
+      "path": "/tin-tuc/cassette-mo-hoc-citotest-co-nap-luu-y-khi-chon-cho-xu-ly-va-duc-mau",
+      "type": "article",
+      "title": "Cassette mô học Citotest có nắp: lưu ý khi chọn cho xử lý và đúc mẫu | Ecolink",
+      "description": "Tham khảo cấu tạo nắp, vật liệu POM, bề mặt ghi nhãn và quy cách cấp liệu của cassette mô học Citotest trước khi chọn vật tư cho phòng xét nghiệm.",
+      "h1": "Cassette mô học Citotest có nắp: lưu ý khi chọn cho xử lý và đúc mẫu",
+      "links": [
+        "http://127.0.0.1:8293/",
+        "http://127.0.0.1:8293/tin-tuc",
+        "http://127.0.0.1:8293/san-pham/casette-co-nap"
+      ],
+      "images": []
+    },
+    {
+      "url": "http://127.0.0.1:8293/tin-tuc/lam-kinh-tich-dien-duong-pci-citotest-dung-cho-nhuom-ihc-nhu-the-nao",
+      "path": "/tin-tuc/lam-kinh-tich-dien-duong-pci-citotest-dung-cho-nhuom-ihc-nhu-the-nao",
+      "type": "article",
+      "title": "Lam kính tích điện dương PCI Citotest dùng cho nhuộm IHC như thế nào? | Ecolink",
+      "description": "Tìm hiểu kích thước, bề mặt, vùng ghi nhãn và ứng dụng được Citotest đề xuất cho lam kính tích điện dương PCI trong nhuộm hóa mô miễn dịch.",
+      "h1": "Lam kính tích điện dương PCI Citotest dùng cho nhuộm IHC như thế nào?",
+      "links": [
+        "http://127.0.0.1:8293/",
+        "http://127.0.0.1:8293/tin-tuc",
+        "http://127.0.0.1:8293/san-pham/lam-kinh-tich-dien-duong-pci"
+      ],
+      "images": []
+    },
+    {
+      "url": "http://127.0.0.1:8293/tin-tuc/lam-kinh-hien-vi-citotest-chon-loai-phu-hop-cho-phong-xet-nghiem",
+      "path": "/tin-tuc/lam-kinh-hien-vi-citotest-chon-loai-phu-hop-cho-phong-xet-nghiem",
+      "type": "article",
+      "title": "Lam kính hiển vi Citotest: chọn loại phù hợp cho phòng xét nghiệm | Ecolink",
+      "description": "Phân biệt lam kính thường, lam kính một đầu mờ và lam kính tích điện dương PCI của Citotest theo cách ghi nhãn, quy trình nhuộm và nhu cầu sử dụng.",
+      "h1": "Lam kính hiển vi Citotest: chọn loại phù hợp cho phòng xét nghiệm",
+      "links": [
+        "http://127.0.0.1:8293/",
+        "http://127.0.0.1:8293/tin-tuc",
+        "http://127.0.0.1:8293/san-pham/lam-kinh-tich-dien-duong-pci"
+      ],
+      "images": []
+    },
+    {
+      "url": "http://127.0.0.1:8293/tin-tuc/trimming-tech-khong-gian-cat-dai-the-an-toan",
+      "path": "/tin-tuc/trimming-tech-khong-gian-cat-dai-the-an-toan",
+      "type": "article",
+      "title": "Trimming Tech: giải pháp cho khu vực cắt đại thể bệnh phẩm | Ecolink",
+      "description": "Tìm hiểu thiết kế hút hơi nhiều vị trí, kết cấu thép không gỉ và các lựa chọn kích thước của bàn cắt đại thể Trimming Tech từ Bio-Optica.",
+      "h1": "Trimming Tech: giải pháp cho khu vực cắt đại thể bệnh phẩm",
+      "links": [
+        "http://127.0.0.1:8293/",
+        "http://127.0.0.1:8293/tin-tuc",
+        "http://127.0.0.1:8293/giai-phau-benh/trimmingtech"
+      ],
+      "images": []
+    },
+    {
+      "url": "http://127.0.0.1:8293/tin-tuc/b-pro450-ket-noi-lis-truy-xuat-quy-trinh-xu-ly-mo",
+      "path": "/tin-tuc/b-pro450-ket-noi-lis-truy-xuat-quy-trinh-xu-ly-mo",
+      "type": "article",
+      "title": "B-PRO450 kết nối LIS: hỗ trợ truy xuất quy trình xử lý mô | Ecolink",
+      "description": "Bio-Optica giới thiệu khả năng kết nối máy xử lý mô B-PRO450 với hệ thống quản lý thông tin xét nghiệm LIS, giúp phòng xét nghiệm theo dõi và lưu vết chu trình xử lý mô.",
+      "h1": "B-PRO450 kết nối LIS: hỗ trợ truy xuất quy trình xử lý mô",
+      "links": [
+        "http://127.0.0.1:8293/",
+        "http://127.0.0.1:8293/tin-tuc",
+        "http://127.0.0.1:8293/giai-phau-benh/tissue-processing"
+      ],
+      "images": []
+    },
+    {
+      "url": "http://127.0.0.1:8293/tin-tuc/dung-dich-dan-lamen-b-mount-tieu-ban-mo-hoc",
+      "path": "/tin-tuc/dung-dich-dan-lamen-b-mount-tieu-ban-mo-hoc",
+      "type": "article",
+      "title": "Dung dịch dán lamen B-Mount: chọn môi trường gắn cho tiêu bản mô học | Ecolink",
+      "description": "Bio-Optica giới thiệu các môi trường gắn lamen B-Mount dành cho quy trình dùng xylene, chất thay thế xylene hoặc môi trường nước trong phòng mô học.",
+      "h1": "Dung dịch dán lamen B-Mount: chọn môi trường gắn cho tiêu bản mô học",
+      "links": [
+        "http://127.0.0.1:8293/",
+        "http://127.0.0.1:8293/tin-tuc"
+      ],
+      "images": []
+    },
+    {
+      "url": "http://127.0.0.1:8293/tin-tuc/may-in-cassette-laser-uv-b-print-c-ma-qr-ket-noi-lis",
+      "path": "/tin-tuc/may-in-cassette-laser-uv-b-print-c-ma-qr-ket-noi-lis",
+      "type": "article",
+      "title": "Máy in cassette laser UV B-PRINT C: mã QR, tốc độ và kết nối LIS | Ecolink",
+      "description": "B-PRINT C là máy in trực tiếp lên cassette mô học bằng laser UV; Bio-Optica công bố tốc độ khoảng 4 giây mỗi cassette và độ phân giải 2.500 dpi.",
+      "h1": "Máy in cassette laser UV B-PRINT C: mã QR, tốc độ và kết nối LIS",
+      "links": [
+        "http://127.0.0.1:8293/",
+        "http://127.0.0.1:8293/tin-tuc"
+      ],
+      "images": []
+    },
+    {
+      "url": "http://127.0.0.1:8293/tin-tuc/bo-dung-cu-kham-nghiem-tu-thi-bio-optica-phap-y",
+      "path": "/tin-tuc/bo-dung-cu-kham-nghiem-tu-thi-bio-optica-phap-y",
+      "type": "article",
+      "title": "Bộ dụng cụ khám nghiệm tử thi Bio-Optica cho pháp y và giải phẫu bệnh | Ecolink",
+      "description": "Bio-Optica giới thiệu danh mục hơn 60 dụng cụ khám nghiệm tử thi, từ dao, kéo, kẹp, đầu dò đến dụng cụ đo và cưa chuyên dụng.",
+      "h1": "Bộ dụng cụ khám nghiệm tử thi Bio-Optica cho pháp y và giải phẫu bệnh",
+      "links": [
+        "http://127.0.0.1:8293/",
+        "http://127.0.0.1:8293/tin-tuc"
+      ],
+      "images": []
+    },
+    {
+      "url": "http://127.0.0.1:8293/tin-tuc/bo-xu-ly-su-co-tran-formalin-hoa-chat-phong-xet-nghiem",
+      "path": "/tin-tuc/bo-xu-ly-su-co-tran-formalin-hoa-chat-phong-xet-nghiem",
+      "type": "article",
+      "title": "Bộ xử lý sự cố tràn formalin và hóa chất trong phòng xét nghiệm | Ecolink",
+      "description": "Bio-Optica giới thiệu hai bộ kit ứng phó tràn đổ: KIT059FO cho formaldehyde và KIT060Y cho các hóa chất khác trong phòng xét nghiệm.",
+      "h1": "Bộ xử lý sự cố tràn formalin và hóa chất trong phòng xét nghiệm",
+      "links": [
+        "http://127.0.0.1:8293/",
+        "http://127.0.0.1:8293/tin-tuc"
+      ],
+      "images": []
+    },
+    {
+      "url": "http://127.0.0.1:8293/tin-tuc/tu-luu-tru-histocolor-lam-kinh-block-paraffin",
+      "path": "/tin-tuc/tu-luu-tru-histocolor-lam-kinh-block-paraffin",
+      "type": "article",
+      "title": "Tủ lưu trữ HISTOCOLOR: sắp xếp lam kính và block paraffin | Ecolink",
+      "description": "HISTOCOLOR Filing Cabinet là hệ tủ mô đun của Bio-Optica, dùng lưu trữ lam kính mô học và block paraffin theo quy trình phân loại của phòng xét nghiệm.",
+      "h1": "Tủ lưu trữ HISTOCOLOR: sắp xếp lam kính và block paraffin",
+      "links": [
+        "http://127.0.0.1:8293/",
+        "http://127.0.0.1:8293/tin-tuc"
+      ],
+      "images": []
+    },
+    {
+      "url": "http://127.0.0.1:8293/tin-tuc/tram-duc-block-paraffin-bec150-bcp170-bcp230",
+      "path": "/tin-tuc/tram-duc-block-paraffin-bec150-bcp170-bcp230",
+      "type": "article",
+      "title": "Trạm đúc block paraffin BEC150 và bàn lạnh BCP170, BCP230 | Ecolink",
+      "description": "Bộ trạm đúc mô Bio-Optica kết hợp bộ phân phối paraffin BEC150 với bàn lạnh BCP170 hoặc BCP230 cho quy trình tạo block mô học.",
+      "h1": "Trạm đúc block paraffin BEC150 và bàn lạnh BCP170, BCP230",
+      "links": [
+        "http://127.0.0.1:8293/",
+        "http://127.0.0.1:8293/tin-tuc"
+      ],
+      "images": []
+    },
+    {
+      "url": "http://127.0.0.1:8293/tin-tuc/lam-kinh-mo-hoc-dong-goi-50-chiec",
+      "path": "/tin-tuc/lam-kinh-mo-hoc-dong-goi-50-chiec",
+      "type": "article",
+      "title": "Lam kính mô học đóng gói 50 chiếc: lựa chọn cho phòng xét nghiệm quy mô nhỏ | Ecolink",
+      "description": "Bio-Optica giới thiệu quy cách 50 lam kính mỗi hộp, giúp đơn vị có nhu cầu sử dụng thấp lựa chọn số lượng mua phù hợp.",
+      "h1": "Lam kính mô học đóng gói 50 chiếc: lựa chọn cho phòng xét nghiệm quy mô nhỏ",
+      "links": [
+        "http://127.0.0.1:8293/",
+        "http://127.0.0.1:8293/tin-tuc"
+      ],
+      "images": []
+    },
+    {
+      "url": "http://127.0.0.1:8293/tin-tuc/bo-nhuom-dac-biet-bio-optica-uk-neqas",
+      "path": "/tin-tuc/bo-nhuom-dac-biet-bio-optica-uk-neqas",
+      "type": "article",
+      "title": "Bốn bộ nhuộm đặc biệt Bio-Optica được UK NEQAS đánh giá | Ecolink",
+      "description": "Bio-Optica công bố kết quả đánh giá cho các kit Warthin Starry, Giemsa H. pylori, Gram và Oil Red O trong chương trình UK NEQAS.",
+      "h1": "Bốn bộ nhuộm đặc biệt Bio-Optica được UK NEQAS đánh giá",
+      "links": [
+        "http://127.0.0.1:8293/",
+        "http://127.0.0.1:8293/tin-tuc"
+      ],
+      "images": []
+    },
+    {
+      "url": "http://127.0.0.1:8293/tin-tuc/klessidra-20-emo-fix-co-dinh-mau-tuy-xuong",
+      "path": "/tin-tuc/klessidra-20-emo-fix-co-dinh-mau-tuy-xuong",
+      "type": "article",
+      "title": "Klessidra 20 Emo-Fix: cố định mẫu mô tạo máu không dùng muối thủy ngân | Ecolink",
+      "description": "Bio-Optica giới thiệu Klessidra 20 Emo-Fix cho mẫu mô tạo máu, kết hợp hệ chứa mẫu an toàn với dung dịch cố định không chứa muối thủy ngân.",
+      "h1": "Klessidra 20 Emo-Fix: cố định mẫu mô tạo máu không dùng muối thủy ngân",
+      "links": [
+        "http://127.0.0.1:8293/",
+        "http://127.0.0.1:8293/tin-tuc"
+      ],
+      "images": []
+    },
+    {
+      "url": "http://127.0.0.1:8293/tin-tuc/emo-fix-dung-dich-co-dinh-mo-tao-mau",
+      "path": "/tin-tuc/emo-fix-dung-dich-co-dinh-mo-tao-mau",
+      "type": "article",
+      "title": "EMO-FIX: dung dịch cố định mẫu mô tạo máu không chứa muối thủy ngân | Ecolink",
+      "description": "EMO-FIX của Bio-Optica là dung dịch cố định dành cho mẫu mô tạo máu, được giới thiệu như lựa chọn thay thế B5 không chứa muối thủy ngân.",
+      "h1": "EMO-FIX: dung dịch cố định mẫu mô tạo máu không chứa muối thủy ngân",
+      "links": [
+        "http://127.0.0.1:8293/",
+        "http://127.0.0.1:8293/tin-tuc"
+      ],
+      "images": []
+    },
+    {
+      "url": "http://127.0.0.1:8293/tin-tuc/muc-danh-dau-dien-cat-bio-marking-dyes",
+      "path": "/tin-tuc/muc-danh-dau-dien-cat-bio-marking-dyes",
+      "type": "article",
+      "title": "Mực đánh dấu diện cắt Bio Marking Dyes cho mẫu giải phẫu bệnh | Ecolink",
+      "description": "Bio Marking Dyes của Bio-Optica hỗ trợ đánh dấu diện cắt mẫu phẫu thuật để định hướng mô và quan sát ranh giới trên tiêu bản.",
+      "h1": "Mực đánh dấu diện cắt Bio Marking Dyes cho mẫu giải phẫu bệnh",
+      "links": [
+        "http://127.0.0.1:8293/",
+        "http://127.0.0.1:8293/tin-tuc"
+      ],
+      "images": []
+    },
+    {
+      "url": "http://127.0.0.1:8293/tin-tuc/myelodec-mercury-free-co-dinh-khu-voi-tuy-xuong",
+      "path": "/tin-tuc/myelodec-mercury-free-co-dinh-khu-voi-tuy-xuong",
+      "type": "article",
+      "title": "MYELODEC Mercury Free: bộ cố định và khử vôi mẫu sinh thiết tủy xương | Ecolink",
+      "description": "MYELODEC Mercury Free của Bio-Optica kết hợp dung dịch cố định và khử vôi cho sinh thiết xương, không chứa muối thủy ngân.",
+      "h1": "MYELODEC Mercury Free: bộ cố định và khử vôi mẫu sinh thiết tủy xương",
+      "links": [
+        "http://127.0.0.1:8293/",
+        "http://127.0.0.1:8293/tin-tuc"
+      ],
+      "images": []
+    },
+    {
+      "url": "http://127.0.0.1:8293/tin-tuc/paraffin-rfid-cho-may-xu-ly-mo-b-pro450",
+      "path": "/tin-tuc/paraffin-rfid-cho-may-xu-ly-mo-b-pro450",
+      "type": "article",
+      "title": "Paraffin RFID cho máy xử lý mô B-PRO450: theo dõi thuốc thử thuận tiện hơn | Ecolink",
+      "description": "Bio-Optica giới thiệu quy cách paraffin có nhận diện RFID cho B-PRO450 nhằm hỗ trợ kiểm soát và truy xuất vật tư trong quy trình xử lý mô.",
+      "h1": "Paraffin RFID cho máy xử lý mô B-PRO450: theo dõi thuốc thử thuận tiện hơn",
+      "links": [
+        "http://127.0.0.1:8293/",
+        "http://127.0.0.1:8293/tin-tuc"
+      ],
+      "images": []
+    },
+    {
+      "url": "http://127.0.0.1:8293/tin-tuc/khu-nuoc-mo-day-nong-do-con-b-pro450",
+      "path": "/tin-tuc/khu-nuoc-mo-day-nong-do-con-b-pro450",
+      "type": "article",
+      "title": "Khử nước mô bằng dãy nồng độ cồn: lưu ý khi xử lý mô tự động | Ecolink",
+      "description": "Bio-Optica trao đổi về quy trình khử nước tăng dần bằng cồn trong xử lý mô và cách áp dụng trên máy B-PRO450.",
+      "h1": "Khử nước mô bằng dãy nồng độ cồn: lưu ý khi xử lý mô tự động",
+      "links": [
+        "http://127.0.0.1:8293/",
+        "http://127.0.0.1:8293/tin-tuc"
+      ],
+      "images": []
+    },
+    {
+      "url": "http://127.0.0.1:8293/tin-tuc/bo-nhuom-dac-biet-giai-phau-benh",
+      "path": "/tin-tuc/bo-nhuom-dac-biet-giai-phau-benh",
+      "type": "article",
+      "title": "Bộ nhuộm đặc biệt cho giải phẫu bệnh: chuẩn hóa thuốc thử và thao tác | Ecolink",
+      "description": "Bio-Optica giới thiệu các kit nhuộm đặc biệt có thành phần đo sẵn cho phòng giải phẫu bệnh, bổ sung cho nhuộm H&E thường quy.",
+      "h1": "Bộ nhuộm đặc biệt cho giải phẫu bệnh: chuẩn hóa thuốc thử và thao tác",
+      "links": [
+        "http://127.0.0.1:8293/",
+        "http://127.0.0.1:8293/tin-tuc"
+      ],
+      "images": []
+    },
+    {
+      "url": "http://127.0.0.1:8293/tin-tuc/mucicarmine-thuoc-nhuom-mucin-mo-hoc",
+      "path": "/tin-tuc/mucicarmine-thuoc-nhuom-mucin-mo-hoc",
+      "type": "article",
+      "title": "Mucicarmine: thuốc nhuộm đặc biệt làm nổi bật mucin trong mô học | Ecolink",
+      "description": "Bio-Optica giới thiệu lại thuốc nhuộm Mucicarmine mã 04-190812 cho lát cắt mô cần khảo sát mucin biểu mô.",
+      "h1": "Mucicarmine: thuốc nhuộm đặc biệt làm nổi bật mucin trong mô học",
+      "links": [
+        "http://127.0.0.1:8293/",
+        "http://127.0.0.1:8293/tin-tuc"
+      ],
+      "images": []
+    },
+    {
+      "url": "http://127.0.0.1:8293/tin-tuc/bo-nhuom-giemsa-hai-ung-dung-may-tu-dong",
+      "path": "/tin-tuc/bo-nhuom-giemsa-hai-ung-dung-may-tu-dong",
+      "type": "article",
+      "title": "Bộ nhuộm Giemsa hai ứng dụng cho máy nhuộm tự động | Ecolink",
+      "description": "Bio-Optica giới thiệu một bộ Giemsa dùng cho hai mục đích: quan sát Helicobacter pylori và phân biệt mô tạo máu trên mẫu phù hợp.",
+      "h1": "Bộ nhuộm Giemsa hai ứng dụng cho máy nhuộm tự động",
+      "links": [
+        "http://127.0.0.1:8293/",
+        "http://127.0.0.1:8293/tin-tuc"
+      ],
+      "images": []
+    },
+    {
+      "url": "http://127.0.0.1:8293/tin-tuc/ma-qr-nhan-bio-optica-tra-cuu-tai-lieu-ky-thuat",
+      "path": "/tin-tuc/ma-qr-nhan-bio-optica-tra-cuu-tai-lieu-ky-thuat",
+      "type": "article",
+      "title": "Mã QR trên nhãn Bio-Optica: truy cập tài liệu kỹ thuật sản phẩm | Ecolink",
+      "description": "Bio-Optica giới thiệu nhãn sản phẩm có mã QR để tra cứu hướng dẫn và tài liệu kỹ thuật trên nhiều ngôn ngữ.",
+      "h1": "Mã QR trên nhãn Bio-Optica: truy cập tài liệu kỹ thuật sản phẩm",
+      "links": [
+        "http://127.0.0.1:8293/",
+        "http://127.0.0.1:8293/tin-tuc"
+      ],
+      "images": []
+    },
+    {
+      "url": "http://127.0.0.1:8293/tin-tuc/vat-tu-mau-dai-the-kich-thuoc-lon-macrosection",
+      "path": "/tin-tuc/vat-tu-mau-dai-the-kich-thuoc-lon-macrosection",
+      "type": "article",
+      "title": "Vật tư cho mẫu đại thể kích thước lớn: cassette, khuôn và lam kính | Ecolink",
+      "description": "Bio-Optica giới thiệu dòng vật tư cho macrosection gồm cassette lớn, khuôn đúc thép không gỉ và lam kính cỡ lớn.",
+      "h1": "Vật tư cho mẫu đại thể kích thước lớn: cassette, khuôn và lam kính",
+      "links": [
+        "http://127.0.0.1:8293/",
+        "http://127.0.0.1:8293/tin-tuc"
+      ],
+      "images": []
+    },
+    {
+      "url": "http://127.0.0.1:8293/tin-tuc/tram-nhuom-dan-lam-tu-dong-aus240-cvr909-plus",
+      "path": "/tin-tuc/tram-nhuom-dan-lam-tu-dong-aus240-cvr909-plus",
+      "type": "article",
+      "title": "AUS240 Plus và CVR909 Plus: trạm nhuộm, dán lam tự động | Ecolink",
+      "description": "Bio-Optica giới thiệu trạm tự động kết hợp máy nhuộm AUS240 Plus và máy dán lamen CVR909 Plus cho tiêu bản mô học.",
+      "h1": "AUS240 Plus và CVR909 Plus: trạm nhuộm, dán lam tự động",
+      "links": [
+        "http://127.0.0.1:8293/",
+        "http://127.0.0.1:8293/tin-tuc"
+      ],
+      "images": []
+    },
+    {
+      "url": "http://127.0.0.1:8293/tin-tuc/aus240-plus-giao-dien-theo-doi-khay-thuoc-thu",
+      "path": "/tin-tuc/aus240-plus-giao-dien-theo-doi-khay-thuoc-thu",
+      "type": "article",
+      "title": "AUS240 Plus: giao diện theo dõi khay thuốc thử và giỏ lam khi nhuộm | Ecolink",
+      "description": "Bio-Optica giới thiệu các chức năng giao diện của máy nhuộm tự động AUS240 Plus, hỗ trợ theo dõi giỏ lam và trạng thái thuốc thử.",
+      "h1": "AUS240 Plus: giao diện theo dõi khay thuốc thử và giỏ lam khi nhuộm",
+      "links": [
+        "http://127.0.0.1:8293/",
+        "http://127.0.0.1:8293/tin-tuc"
+      ],
+      "images": []
+    },
+    {
+      "url": "http://127.0.0.1:8293/tin-tuc/dung-dich-vat-tu-te-bao-hoc-nhuom-pap",
+      "path": "/tin-tuc/dung-dich-vat-tu-te-bao-hoc-nhuom-pap",
+      "type": "article",
+      "title": "Dung dịch và vật tư tế bào học: lựa chọn cho quy trình nhuộm Pap | Ecolink",
+      "description": "Bio-Optica giới thiệu danh mục thuốc nhuộm, chất cố định và vật tư cho tế bào học, gồm các thành phần nhuộm Papanicolaou.",
+      "h1": "Dung dịch và vật tư tế bào học: lựa chọn cho quy trình nhuộm Pap",
+      "links": [
+        "http://127.0.0.1:8293/",
+        "http://127.0.0.1:8293/tin-tuc"
+      ],
+      "images": []
+    },
+    {
+      "url": "http://127.0.0.1:8293/tin-tuc/be-trai-lat-cat-wb1770-phong-mo-hoc",
+      "path": "/tin-tuc/be-trai-lat-cat-wb1770-phong-mo-hoc",
+      "type": "article",
+      "title": "Thiết bị nhỏ cho phòng mô học Bio-Optica: bể trải lát cắt WB1770 | Ecolink",
+      "description": "Bio-Optica giới thiệu bể trải lát cắt WB1770 với khay thủy tinh tháo rời và mặt đặt lam có gia nhiệt.",
+      "h1": "Thiết bị nhỏ cho phòng mô học Bio-Optica: bể trải lát cắt WB1770",
+      "links": [
+        "http://127.0.0.1:8293/",
+        "http://127.0.0.1:8293/tin-tuc"
+      ],
+      "images": []
+    },
+    {
+      "url": "http://127.0.0.1:8293/tin-tuc/dung-dich-nhuom-he-pha-san-mo-hoc",
+      "path": "/tin-tuc/dung-dich-nhuom-he-pha-san-mo-hoc",
+      "type": "article",
+      "title": "Dung dịch nhuộm H&E pha sẵn cho tiêu bản mô học thường quy | Ecolink",
+      "description": "Bio-Optica giới thiệu dung dịch hematoxylin và eosin pha sẵn cho nhuộm H&E thủ công hoặc trên hệ thống tự động phù hợp.",
+      "h1": "Dung dịch nhuộm H&E pha sẵn cho tiêu bản mô học thường quy",
+      "links": [
+        "http://127.0.0.1:8293/",
+        "http://127.0.0.1:8293/tin-tuc"
+      ],
+      "images": []
+    },
+    {
+      "url": "http://127.0.0.1:8293/tin-tuc?page=2",
+      "path": "/tin-tuc?page=2",
+      "type": "news-index",
+      "title": "Tin tức và cập nhật - Trang 2 | Ecolink",
+      "description": "Trang 2 của mục tin tức Ecolink: thông tin về thiết bị, sản phẩm và giải pháp khoa học, y tế.",
+      "h1": "Tin tức và cập nhật từ Ecolink - Trang 2",
+      "links": [
+        "http://127.0.0.1:8293/",
+        "http://127.0.0.1:8293/tin-tuc/so-sanh-tissuescope-iq-le-le120-may-quet-tieu-ban",
+        "http://127.0.0.1:8293/tin-tuc/tissuescope-le120-may-quet-tieu-ban-120-lam",
+        "http://127.0.0.1:8293/tin-tuc/tissuescope-le-may-quet-tieu-ban-whole-mount",
+        "http://127.0.0.1:8293/tin-tuc/tissuescope-iq-may-quet-tieu-ban-400-lam",
+        "http://127.0.0.1:8293/tin-tuc/he-phat-hien-ihc-vitro-hrp-ap-nhuom-kep",
+        "http://127.0.0.1:8293/tin-tuc/vitrostainer-42-may-nhuom-hoa-mo-mien-dich-tu-dong",
+        "http://127.0.0.1:8293/tin-tuc",
+        "http://127.0.0.1:8293/tin-tuc?page=3"
+      ],
+      "images": []
+    },
+    {
+      "url": "http://127.0.0.1:8293/tin-tuc?page=3",
+      "path": "/tin-tuc?page=3",
+      "type": "news-index",
+      "title": "Tin tức và cập nhật - Trang 3 | Ecolink",
+      "description": "Trang 3 của mục tin tức Ecolink: thông tin về thiết bị, sản phẩm và giải pháp khoa học, y tế.",
+      "h1": "Tin tức và cập nhật từ Ecolink - Trang 3",
+      "links": [
+        "http://127.0.0.1:8293/",
+        "http://127.0.0.1:8293/tin-tuc/khang-the-hoa-mo-mien-dich-vitro-tam-nhom-benh-ly",
+        "http://127.0.0.1:8293/tin-tuc/cassette-mo-hoc-citotest-co-nap-luu-y-khi-chon-cho-xu-ly-va-duc-mau",
+        "http://127.0.0.1:8293/tin-tuc/lam-kinh-tich-dien-duong-pci-citotest-dung-cho-nhuom-ihc-nhu-the-nao",
+        "http://127.0.0.1:8293/tin-tuc/lam-kinh-hien-vi-citotest-chon-loai-phu-hop-cho-phong-xet-nghiem",
+        "http://127.0.0.1:8293/tin-tuc/trimming-tech-khong-gian-cat-dai-the-an-toan",
+        "http://127.0.0.1:8293/tin-tuc/b-pro450-ket-noi-lis-truy-xuat-quy-trinh-xu-ly-mo",
+        "http://127.0.0.1:8293/tin-tuc?page=2",
+        "http://127.0.0.1:8293/tin-tuc?page=4"
+      ],
+      "images": []
+    },
+    {
+      "url": "http://127.0.0.1:8293/tin-tuc?page=4",
+      "path": "/tin-tuc?page=4",
+      "type": "news-index",
+      "title": "Tin tức và cập nhật - Trang 4 | Ecolink",
+      "description": "Trang 4 của mục tin tức Ecolink: thông tin về thiết bị, sản phẩm và giải pháp khoa học, y tế.",
+      "h1": "Tin tức và cập nhật từ Ecolink - Trang 4",
+      "links": [
+        "http://127.0.0.1:8293/",
+        "http://127.0.0.1:8293/tin-tuc/dung-dich-dan-lamen-b-mount-tieu-ban-mo-hoc",
+        "http://127.0.0.1:8293/tin-tuc/may-in-cassette-laser-uv-b-print-c-ma-qr-ket-noi-lis",
+        "http://127.0.0.1:8293/tin-tuc/bo-dung-cu-kham-nghiem-tu-thi-bio-optica-phap-y",
+        "http://127.0.0.1:8293/tin-tuc/bo-xu-ly-su-co-tran-formalin-hoa-chat-phong-xet-nghiem",
+        "http://127.0.0.1:8293/tin-tuc/tu-luu-tru-histocolor-lam-kinh-block-paraffin",
+        "http://127.0.0.1:8293/tin-tuc/tram-duc-block-paraffin-bec150-bcp170-bcp230",
+        "http://127.0.0.1:8293/tin-tuc?page=3",
+        "http://127.0.0.1:8293/tin-tuc?page=5"
+      ],
+      "images": []
+    },
+    {
+      "url": "http://127.0.0.1:8293/tin-tuc?page=5",
+      "path": "/tin-tuc?page=5",
+      "type": "news-index",
+      "title": "Tin tức và cập nhật - Trang 5 | Ecolink",
+      "description": "Trang 5 của mục tin tức Ecolink: thông tin về thiết bị, sản phẩm và giải pháp khoa học, y tế.",
+      "h1": "Tin tức và cập nhật từ Ecolink - Trang 5",
+      "links": [
+        "http://127.0.0.1:8293/",
+        "http://127.0.0.1:8293/tin-tuc/lam-kinh-mo-hoc-dong-goi-50-chiec",
+        "http://127.0.0.1:8293/tin-tuc/bo-nhuom-dac-biet-bio-optica-uk-neqas",
+        "http://127.0.0.1:8293/tin-tuc/klessidra-20-emo-fix-co-dinh-mau-tuy-xuong",
+        "http://127.0.0.1:8293/tin-tuc/emo-fix-dung-dich-co-dinh-mo-tao-mau",
+        "http://127.0.0.1:8293/tin-tuc/muc-danh-dau-dien-cat-bio-marking-dyes",
+        "http://127.0.0.1:8293/tin-tuc/myelodec-mercury-free-co-dinh-khu-voi-tuy-xuong",
+        "http://127.0.0.1:8293/tin-tuc?page=4",
+        "http://127.0.0.1:8293/tin-tuc?page=6"
+      ],
+      "images": []
+    },
+    {
+      "url": "http://127.0.0.1:8293/tin-tuc?page=6",
+      "path": "/tin-tuc?page=6",
+      "type": "news-index",
+      "title": "Tin tức và cập nhật - Trang 6 | Ecolink",
+      "description": "Trang 6 của mục tin tức Ecolink: thông tin về thiết bị, sản phẩm và giải pháp khoa học, y tế.",
+      "h1": "Tin tức và cập nhật từ Ecolink - Trang 6",
+      "links": [
+        "http://127.0.0.1:8293/",
+        "http://127.0.0.1:8293/tin-tuc/paraffin-rfid-cho-may-xu-ly-mo-b-pro450",
+        "http://127.0.0.1:8293/tin-tuc/khu-nuoc-mo-day-nong-do-con-b-pro450",
+        "http://127.0.0.1:8293/tin-tuc/bo-nhuom-dac-biet-giai-phau-benh",
+        "http://127.0.0.1:8293/tin-tuc/mucicarmine-thuoc-nhuom-mucin-mo-hoc",
+        "http://127.0.0.1:8293/tin-tuc/bo-nhuom-giemsa-hai-ung-dung-may-tu-dong",
+        "http://127.0.0.1:8293/tin-tuc/ma-qr-nhan-bio-optica-tra-cuu-tai-lieu-ky-thuat",
+        "http://127.0.0.1:8293/tin-tuc?page=5",
+        "http://127.0.0.1:8293/tin-tuc?page=7"
+      ],
+      "images": []
+    },
+    {
+      "url": "http://127.0.0.1:8293/tin-tuc?page=7",
+      "path": "/tin-tuc?page=7",
+      "type": "news-index",
+      "title": "Tin tức và cập nhật - Trang 7 | Ecolink",
+      "description": "Trang 7 của mục tin tức Ecolink: thông tin về thiết bị, sản phẩm và giải pháp khoa học, y tế.",
+      "h1": "Tin tức và cập nhật từ Ecolink - Trang 7",
+      "links": [
+        "http://127.0.0.1:8293/",
+        "http://127.0.0.1:8293/tin-tuc/vat-tu-mau-dai-the-kich-thuoc-lon-macrosection",
+        "http://127.0.0.1:8293/tin-tuc/tram-nhuom-dan-lam-tu-dong-aus240-cvr909-plus",
+        "http://127.0.0.1:8293/tin-tuc/aus240-plus-giao-dien-theo-doi-khay-thuoc-thu",
+        "http://127.0.0.1:8293/tin-tuc/dung-dich-vat-tu-te-bao-hoc-nhuom-pap",
+        "http://127.0.0.1:8293/tin-tuc/be-trai-lat-cat-wb1770-phong-mo-hoc",
+        "http://127.0.0.1:8293/tin-tuc/dung-dich-nhuom-he-pha-san-mo-hoc",
+        "http://127.0.0.1:8293/tin-tuc?page=6"
+      ],
+      "images": []
+    }
+  ]
+}

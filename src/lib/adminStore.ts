@@ -1,3 +1,4 @@
+import type { Editorial, Relations } from '../lib/editorial'
 import type { InstallationPhoto } from './installationPhotos'
 import { normalizeProductHighlights } from './productHighlights'
 import type { ProductFaq } from './productFaqContent'
@@ -29,6 +30,9 @@ export type Product = {
   youtubeUrl?: string
   slug?: string
   seoTitle?: string
+  related?: Relations
+  breadcrumbs?: {name:string;path:string}[]
+  editorial?: Editorial
   seoName?: string
   seoDescription?: string
   legacySlugs?: string[]

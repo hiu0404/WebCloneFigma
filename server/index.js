@@ -1,3 +1,4 @@
+import { editorialFields, articleRelations, productRelations, collectionSchema } from './editorial.js'
 import cors from 'cors'
 import crypto from 'node:crypto'
 import express from 'express'
@@ -562,6 +563,7 @@ function normalizeMicroscope(item) {
     imageUrls: Array.isArray(item?.imageUrls) ? item.imageUrls.map((url) => normalizeUploadRef(String(url || '').trim())).filter(Boolean) : undefined,
     installationPhotos: normalizeInstallationPhotos(item?.installationPhotos),
     highlights: normalizeProductHighlights(item?.highlights),
+    editorial: editorialFields(item?.editorial),
     faqs: normalizeProductFaqs(item?.faqs),
     shortDescription: String(item?.shortDescription || '').trim(),
     description: String(item?.description || '').trim() || undefined,
@@ -604,6 +606,7 @@ function normalizeForensicProduct(item) {
     imageUrl: normalizeUploadRef(String(item?.imageUrl || '').trim()) || undefined,
     installationPhotos: normalizeInstallationPhotos(item?.installationPhotos),
     highlights: normalizeProductHighlights(item?.highlights),
+    editorial: editorialFields(item?.editorial),
     faqs: normalizeProductFaqs(item?.faqs),
     shortDescription: String(item?.shortDescription || '').trim(),
     description: String(item?.description || '').trim() || undefined,
@@ -647,6 +650,7 @@ function normalizePiccProduct(item) {
     imageUrl: normalizeUploadRef(String(item?.imageUrl || '').trim()) || undefined,
     installationPhotos: normalizeInstallationPhotos(item?.installationPhotos),
     highlights: normalizeProductHighlights(item?.highlights),
+    editorial: editorialFields(item?.editorial),
     faqs: normalizeProductFaqs(item?.faqs),
     shortDescription: String(item?.shortDescription || '').trim(),
     description: String(item?.description || '').trim() || undefined,
@@ -1050,7 +1054,7 @@ function seoProduct(type, item, categories = [], microscopeCategories = []) {
     parentCategorySlug: parentSlug,
     slug,
     seoName: String(item.seoName || '').trim() || undefined,
-    seoTitle: buildProductSeoTitle(name, item.seoTitle, item.sku || item.model, item.brand, item.seoName),
+    seoTitle: buildProductSeoTitle(name, item.seoTitle, item.model || item.sku, item.brand, item.seoName),
     seoDescription: seoDescription(item),
     canonicalPath: `/san-pham/${encodeURIComponent(slug)}`,
     categoryLabel: microscopeCategory?.label || child?.label || parent?.label || (type === 'microscope' ? 'Kính hiển vi' : ''),
@@ -1081,9 +1085,8 @@ function antibodyPanelPath(product) {
   return Object.hasOwn(vitroPanelNames, panelSlug) ? `/khang-the/khang-the-vitro/${panelSlug}` : ''
 }
 
-function findSeoProductBySlug(slug) {
-  const products = allSeoProducts()
-  const exact = products.find((item) => item.slug === slug || item.legacySlugs?.includes(slug))
+function findSeoProductBySlug(slug, products = allSeoProducts()) {
+  const exact = products.find(item => item.slug === slug) || products.find(item => item.legacySlugs?.includes(slug))
   if (exact) return exact
   // Keep fallback links valid if a stored slug is added later.
   const fallbackMatches = products.filter((item) => fallbackSeoSlug(item.type, item) === slug)
@@ -1094,24 +1097,58 @@ function findSeoProductBySlug(slug) {
   return legacyMatches.length === 1 ? legacyMatches[0] : null
 }
 
-function canonicalRelatedProductUrl(article) {
+function canonicalRelatedProductUrl(article, products) {
   const raw = String(article.relatedProductUrl || '').trim()
-  let pathname
+  if (!raw) return ''
   try {
     const url = new URL(raw, SITE_URL)
-    if (url.origin !== SITE_URL) return raw
-    pathname = url.pathname
-  } catch { return raw }
-  const match = pathname.match(/^\/san-pham\/([^/]+)$/)
-  if (!match) return raw
-  const product = findSeoProductBySlug(decodeURIComponent(match[1]))
-  if (!product) return raw
-  return product.status === 'active' ? product.canonicalPath : ''
+    if (![SITE_URL, 'https://eco-link.vn'].includes(url.origin)) return url.protocol === 'https:' ? raw : ''
+    const path = url.pathname.replace(/\/+$/, '')
+    const match = path.match(/^\/san-pham\/([^/]+)$/)
+    if (!match && path !== '/san-pham-chi-tiet') return path
+    const product = match ? findSeoProductBySlug(decodeURIComponent(match[1]), products)
+      : products.find(p=>p.id === url.searchParams.get('id'))
+    return product?.status === 'active' ? antibodyPanelPath(product) || product.canonicalPath : ''
+  } catch { return '' }
+}
+
+function publicCatalog() {
+  const all = allSeoProducts()
+  const products = all.filter(p=>p.status === 'active' && !antibodyPanelPath(p))
+  const articles = newsStore.published().map(article => ({
+    ...article, relatedProductUrl: canonicalRelatedProductUrl(article, all),
+  }))
+  return { products, articles }
 }
 
 function publicNewsArticle(article) {
-  return { ...article, relatedProductUrl: canonicalRelatedProductUrl(article) }
+  const { products, articles } = publicCatalog()
+  const current = articles.find(a=>a.id === article.id) || article
+  return { ...current, related: articleRelations(current, products, articles) }
 }
+
+function publicProductDetail(product) {
+  const { products, articles } = publicCatalog()
+  const visible = publicCatalogItem(product)
+  return { ...visible, breadcrumbs: productSeoBreadcrumbs(product), related: productRelations(product, products, articles) }
+}
+
+function publicCatalogItem(item) {
+  const faqs = normalizeProductFaqs(item.faqs).filter(f=>f.enabled)
+  const suppressFaq = Boolean(item.editorial?.suppressFaq || (item.faqs?.length && !faqs.length))
+  return { ...item, faqs, editorial: { ...item.editorial, suppressFaq } }
+}
+
+function catalogResponse(req, res, items) {
+  res.set('Cache-Control', 'private, no-store')
+  res.json(readAdminSession(req) ? items : items.filter(p=>p.status === 'active').map(publicCatalogItem))
+}
+
+app.get('/api/admin/editorial-options', requireAdminApi, (_req, res) => {
+  const { products, articles } = publicCatalog()
+  const options = items => items.map(item=>({id:item.id, title:item.name || item.title}))
+  res.json({ products:options(products), articles:options(articles) })
+})
 
 function findSeoProductByLegacyId(id) {
   return readProducts().map((item) => seoProduct('product', normalizeProductCategoryFields(item), readCategories())).find((item) => item.id === id)
@@ -1349,7 +1386,7 @@ app.post('/api/admin/totp/reset/cancel', requireAdminApi, (req, res) => {
   return res.json({ ok: true })
 })
 
-app.use('/uploads', express.static(uploadsDir))
+app.use('/uploads', express.static(uploadsDir, { maxAge: '1d' }))
 
 app.post('/api/translate', async (req, res) => {
   const texts = req.body?.texts
@@ -1501,6 +1538,13 @@ function publicCategoryLinksForPath(pathName) {
     return Object.entries(vitroPanelNames).map(([slug, name]) => ({ href: `/khang-the/khang-the-vitro/${slug}`, name }))
   }
   const parentSlug = Object.entries(publicCategoryBases).find(([, base]) => base === pathName)?.[0]
+  if (parts[0] === 'hoi-suc-tich-cuc' && parts.length === 2) {
+    const parent = readCategories().find(c=>c.slug === 'intensive-care' && c.status === 'active')
+    const child = parent?.children?.find(c=>c.slug === parts[1] && c.status === 'active')
+    return (child?.children || []).filter(c=>c.status === 'active')
+      .map(c=>({name:c.label, href:'/hoi-suc-tich-cuc/' + encodeURIComponent(c.slug)}))
+      .filter(c=>hasPublicCategoryProducts(c.href, activeProducts))
+  }
   if (!parentSlug) return []
   const parent = readCategories().find((item) => item.slug === parentSlug && item.status === 'active')
   const links = (parent?.children || []).filter((item) => item.status === 'active')
@@ -1512,12 +1556,41 @@ function publicCategoryLinksForPath(pathName) {
   return links
 }
 
+function withInitialDetail(html, kind, detail) {
+  const json = JSON.stringify(detail).replace(/</g, '\\u003c')
+  return html.replace('</body>', () => '<script type="application/json" id="ecolink-detail" data-kind="' + kind + '">' + json + '</script></body>')
+}
+
+const categoryHeadings = {
+  '/giai-phau-benh': 'Thiết bị giải phẫu bệnh',
+  '/giai-phau-benh/laminating-machine': 'Máy dán lamen tự động',
+  '/khang-the': 'Kháng thể',
+  '/khang-the/khang-the-vitro': 'Kháng thể cho hóa mô miễn dịch',
+  '/hoa-chat': 'Hóa chất',
+  '/vat-tu-tieu-hao': 'Vật tư tiêu hao',
+  '/kinh-hien-vi': 'Kính hiển vi',
+}
+
+function categoryHtml(path, title, description, products, categories) {
+  title = categoryHeadings[path] || title
+  const schema = collectionSchema(SITE_URL, path, title, products)
+  const json = JSON.stringify(schema).replace(/</g, '\\u003c')
+  return renderCategoryInitialHtml(title, description, products, categories) +
+    '<script type="application/ld+json" id="ecolink-collection">' + json + '</script>'
+}
+
 function productSeoBreadcrumbs(product) {
   const parentPath = product.parentCategorySlug === 'microscopes'
     ? '/kinh-hien-vi' : Object.entries(publicCategoryBases).find(([slug]) => slug === product.parentCategorySlug)?.[1]
   return [
     { name: 'Trang chủ', path: '/' },
     ...(parentPath ? [{ name: product.parentCategoryLabel || 'Sản phẩm', path: parentPath }] : [{ name: 'Sản phẩm', path: '/san-pham' }]),
+    ...(parentPath && product.categoryParentLabel && product.categoryParentSlug
+      ? [{name:product.categoryParentLabel, path:parentPath + '/' + encodeURIComponent(product.categoryParentSlug)}] : []),
+    ...(parentPath && product.categorySlug && product.categoryLabel && product.categoryLabel !== product.parentCategoryLabel
+      ? [{name:product.categoryLabel, path:parentPath + '/' +
+        (product.type === 'microscope' && product.categoryParentSlug ? encodeURIComponent(product.categoryParentSlug) + '/' : '') +
+        encodeURIComponent(product.categorySlug)}] : []),
     { name: buildProductHeading(product.name, product.model || product.sku, product.brand, product.seoName), path: product.canonicalPath },
   ]
 }
@@ -1548,7 +1621,10 @@ app.get('/sitemap.xml', (_req, res) => {
   res.set('Cache-Control', 'no-store')
   const urls = new Map()
   const images = new Map()
-  const add = (pathName, lastmod) => urls.set(pathName, lastmod ? new Date(lastmod).toISOString().slice(0, 10) : null)
+  const add = (pathName, lastmod) => {
+    const date = new Date(lastmod)
+    urls.set(pathName, lastmod && Number.isFinite(date.getTime()) && date <= new Date() ? date.toISOString() : null)
+  }
   ;['/', '/gioi-thieu', '/tin-tuc', '/san-pham', '/giai-phau-benh', '/vat-tu-tieu-hao', '/hoa-chat', '/khang-the', '/kinh-hien-vi', '/hoi-suc-tich-cuc', '/giam-dinh-hinh-su', '/lien-he', '/chinh-sach', '/chinh-sach-bao-mat', '/hang-dai-dien', '/dich-vu-ho-tro'].forEach((pathName) => add(pathName))
   for (const slug of Object.keys(publicPolicySeo)) add(`/chinh-sach/${slug}`)
   add('/khang-the/khang-the-vitro')
@@ -1559,6 +1635,12 @@ app.get('/sitemap.xml', (_req, res) => {
       const base = publicCategoryBases[category.slug]
       const pathName = base ? `${base}/${encodeURIComponent(child.slug)}` : null
       if (pathName && hasPublicCategoryProducts(pathName, activeProducts)) add(pathName)
+      if (base && category.slug === 'intensive-care') {
+        for (const nested of child.children || []) {
+          const path = base + '/' + encodeURIComponent(nested.slug)
+          if (nested.status === 'active' && hasPublicCategoryProducts(path, activeProducts)) add(path)
+        }
+      }
     }
   }
   const microscopeCategories = readMicroscopeCategories()
@@ -1572,14 +1654,18 @@ app.get('/sitemap.xml', (_req, res) => {
   }
   for (const product of activeProducts) {
     // Group cards have dedicated panel pages, listed above in this sitemap.
-    if (!antibodyPanelPath(product)) {
+    if (!antibodyPanelPath(product) && !product.editorial?.noindex) {
       add(product.canonicalPath, product.updatedAt)
       const productImages = productSeoImageUrls(product, SITE_URL)
       if (productImages.length) images.set(product.canonicalPath, productImages)
     }
   }
   for (const article of newsStore.published()) {
-    add(`/tin-tuc/${encodeURIComponent(article.slug)}`, article.updatedAt || article.createdAt || article.publishedAt)
+    if (article.editorial?.noindex) continue
+    const articlePath = `/tin-tuc/${encodeURIComponent(article.slug)}`
+    add(articlePath, article.updatedAt || article.createdAt || article.publishedAt)
+    const image = buildArticleSeoSchema(article, SITE_URL)['@graph'][0].image
+    if (image) images.set(articlePath, [image])
   }
   for (let page = 2; page <= Math.ceil(newsStore.published().length / 6); page += 1) add(`/tin-tuc?page=${page}`)
   const body = [...urls.entries()].map(([pathName, lastmod]) => {
@@ -1593,13 +1679,23 @@ app.use((req, res, next) => {
   if (req.method !== 'GET' && req.method !== 'HEAD') return next()
   if (req.path.length > 1 && req.path.endsWith('/') && !req.path.startsWith('/api/') && !req.path.startsWith('/uploads/')) {
     const query = req.originalUrl.includes('?') ? req.originalUrl.slice(req.originalUrl.indexOf('?')) : ''
-    return res.redirect(301, `${req.path.replace(/\/+$/, '')}${query}`)
+    const clean = req.path.replace(/\/+$/, '').replace(/^\/+/, '/')
+    const old = legacyPublicRedirect(clean)
+    const slug = clean.match(/^\/san-pham\/([^/]+)$/)?.[1]
+    const product = slug && findSeoProductBySlug(slug)
+    const target = old || (product?.status === 'active' && (antibodyPanelPath(product) || product.canonicalPath))
+    return res.redirect(301, (target || clean || '/') + query)
   }
   const target = legacyPublicRedirect(req.path)
   if (target) return res.redirect(301, target)
   if (publicCategorySubpagePattern.test(req.path)) {
     const category = resolvePublicCategorySeo(req.path, readCategories(), readMicroscopeCategories())
-    if (category?.redirect) return res.redirect(301, category.redirect)
+    if (category?.redirect) {
+      // Only known retired URLs redirect. Unknown category slugs must be real 404s.
+      if (['/giai-phau-benh/may-in-lam-kinh', '/kinh-hien-vi/light-microscopes/kinh-hien-vi-dao-nguoc'].includes(req.path))
+        return res.redirect(301, category.redirect)
+      return res.set('X-Robots-Tag','noindex').sendStatus(404)
+    }
   }
   return next()
 })
@@ -1607,19 +1703,19 @@ app.use((req, res, next) => {
 app.get('/api/public/products/:slug', (req, res) => {
   const product = findSeoProductBySlug(req.params.slug)
   if (!product || product.status !== 'active') return res.status(404).json({ error: 'Product not found' })
-  res.json(product)
+  res.json(publicProductDetail(product))
 })
 
 app.get('/san-pham-chi-tiet', (req, res, next) => {
   const id = String(req.query.id || '').trim()
   const product = id ? findSeoProductByLegacyId(id) : null
-  if (product) return res.redirect(301, antibodyPanelPath(product) || product.canonicalPath)
-  return next()
+  if (product?.status === 'active') return res.redirect(301, antibodyPanelPath(product) || product.canonicalPath)
+  return res.set('X-Robots-Tag','noindex').sendStatus(404)
 })
 
 app.get('/san-pham/:slug', (req, res, next) => {
   const product = findSeoProductBySlug(req.params.slug)
-  if (product && product.status !== 'active') return res.sendStatus(404)
+  if (product && product.status !== 'active') return res.set('X-Robots-Tag','noindex').sendStatus(404)
   const panelPath = antibodyPanelPath(product)
   if (panelPath) return res.redirect(301, panelPath)
   if (product && req.params.slug !== product.slug) return res.redirect(301, product.canonicalPath)
@@ -1735,8 +1831,8 @@ app.delete('/api/categories/:id', requireAdminApi, (req, res) => {
   res.json(readCategories())
 })
 
-app.get('/api/products', (_req, res) => {
-  res.json(readProducts().map(normalizeProductCategoryFields).map(normalizeProductImages).sort(compareDisplayOrder))
+app.get('/api/products', (req, res) => {
+  catalogResponse(req, res, readProducts().map(normalizeProductCategoryFields).map(normalizeProductImages).sort(compareDisplayOrder))
 })
 
 app.post('/api/products', requireAdminApi, (req, res) => {
@@ -1815,6 +1911,7 @@ app.post('/api/products', requireAdminApi, (req, res) => {
       imageUrls: normalizedImageUrls,
       installationPhotos: normalizeInstallationPhotos(installationPhotos),
       highlights: highlights === undefined ? list[idx].highlights : normalizeProductHighlights(highlights),
+      editorial: editorialFields(req.body.editorial, list[idx].editorial),
       faqs: faqs === undefined ? list[idx].faqs : normalizeProductFaqs(faqs),
       shortDescription,
       price,
@@ -1849,6 +1946,7 @@ app.post('/api/products', requireAdminApi, (req, res) => {
     imageUrls: normalizedImageUrls,
     installationPhotos: normalizeInstallationPhotos(installationPhotos),
     highlights: normalizeProductHighlights(highlights),
+    editorial: editorialFields(req.body.editorial),
     faqs: normalizeProductFaqs(faqs),
     shortDescription,
     price,
@@ -1922,7 +2020,7 @@ app.delete('/api/brands/:id', requireAdminApi, (req, res) => {
 })
 
 app.get('/api/news', (_req, res) => {
-  res.json(newsStore.published().map(publicNewsArticle))
+  res.json(publicCatalog().articles)
 })
 
 app.get('/api/news/:slug', (req, res) => {
@@ -2017,8 +2115,8 @@ app.delete('/api/microscope-categories/:id', requireAdminApi, (req, res) => {
   res.json(readMicroscopeCategories())
 })
 
-app.get('/api/microscopes', (_req, res) => {
-  res.json(readMicroscopes())
+app.get('/api/microscopes', (req, res) => {
+  catalogResponse(req, res, readMicroscopes())
 })
 
 app.post('/api/microscopes', requireAdminApi, (req, res) => {
@@ -2068,6 +2166,7 @@ app.post('/api/microscopes', requireAdminApi, (req, res) => {
     imageUrls: req.body?.imageUrls === undefined ? previous?.imageUrls : imageUrls,
     installationPhotos: req.body?.installationPhotos === undefined ? previous?.installationPhotos : installationPhotos,
     highlights: req.body?.highlights === undefined ? previous?.highlights : highlights,
+    editorial: editorialFields(req.body.editorial, previous?.editorial),
     faqs: req.body?.faqs === undefined ? previous?.faqs : normalizeProductFaqs(req.body.faqs),
     shortDescription,
     description: req.body?.description === undefined ? previous?.description : description,
@@ -2102,8 +2201,8 @@ app.delete('/api/microscopes/:id', requireAdminApi, (req, res) => {
   res.json({ ok: true })
 })
 
-app.get('/api/forensic-products', (_req, res) => {
-  res.json(readForensicProducts())
+app.get('/api/forensic-products', (req, res) => {
+  catalogResponse(req, res, readForensicProducts())
 })
 
 app.post('/api/forensic-products', requireAdminApi, (req, res) => {
@@ -2146,6 +2245,7 @@ app.post('/api/forensic-products', requireAdminApi, (req, res) => {
     imageUrl,
     installationPhotos,
     highlights,
+    editorial: editorialFields(req.body.editorial, previous?.editorial),
     faqs: req.body?.faqs === undefined ? list[index]?.faqs : normalizeProductFaqs(req.body.faqs),
     shortDescription,
     description: req.body?.description === undefined ? previous?.description : String(req.body.description || '').trim() || undefined,
@@ -2181,8 +2281,8 @@ app.delete('/api/forensic-products/:id', requireAdminApi, (req, res) => {
   res.json({ ok: true })
 })
 
-app.get('/api/picc-products', (_req, res) => {
-  res.json(readPiccProducts())
+app.get('/api/picc-products', (req, res) => {
+  catalogResponse(req, res, readPiccProducts())
 })
 
 app.post('/api/picc-products', requireAdminApi, (req, res) => {
@@ -2225,6 +2325,7 @@ app.post('/api/picc-products', requireAdminApi, (req, res) => {
     imageUrl,
     installationPhotos,
     highlights,
+    editorial: editorialFields(req.body.editorial, previous?.editorial),
     faqs: req.body?.faqs === undefined ? list[index]?.faqs : normalizeProductFaqs(req.body.faqs),
     shortDescription,
     description: req.body?.description === undefined ? previous?.description : String(req.body.description || '').trim() || undefined,
@@ -2329,18 +2430,18 @@ const staticSeo = {
   '/': ['Ecolink | Thiết bị khoa học, y tế và an ninh', 'Ecolink cung cấp thiết bị và giải pháp cho khoa học, y tế và an ninh. Xem danh mục sản phẩm và liên hệ tư vấn.'],
   '/san-pham': ['Sản phẩm | Ecolink', 'Sản phẩm Ecolink theo nhóm: giải phẫu bệnh, giám định hình sự, kính hiển vi, vật tư tiêu hao, hóa chất, kháng thể và đường tiếp cận mạch máu.'],
   '/gioi-thieu': ['Giới thiệu Ecolink | Thiết bị và giải pháp khoa học', 'Tìm hiểu Ecolink và các lĩnh vực thiết bị giải phẫu bệnh, giám định, an ninh và nghiên cứu khoa học.'],
-  '/lien-he': ['Liên hệ Ecolink | Tư vấn thiết bị', 'Liên hệ Ecolink để được tư vấn về thiết bị, vật tư và giải pháp khoa học, y tế. Gửi yêu cầu qua biểu mẫu liên hệ.'],
+  '/lien-he': ['Liên hệ Ecolink | Tư vấn thiết bị và giải pháp', 'Liên hệ Ecolink qua hotline, email hoặc biểu mẫu để được tư vấn thiết bị, hóa chất, vật tư và giải pháp cho phòng xét nghiệm.'],
   '/chinh-sach-bao-mat': ['Chính sách bảo mật thông tin khách hàng | Ecolink', 'Tìm hiểu Ecolink thu thập, sử dụng, lưu giữ và bảo vệ thông tin khách hàng khi truy cập website, gửi yêu cầu tư vấn hoặc báo giá.'],
   '/chinh-sach': ['Chính sách và điều khoản | Ecolink', 'Xem điều khoản sử dụng, chính sách giá, thanh toán, giao nhận, đổi trả, bảo mật và hỗ trợ khách hàng của Ecolink.'],
   ...Object.fromEntries(Object.entries(publicPolicySeo).map(([slug, [title, description]]) => [`/chinh-sach/${slug}`, [`${title} | Ecolink`, description]])),
   '/dich-vu-ho-tro': ['Dịch vụ hỗ trợ | Ecolink', 'Tìm hiểu dịch vụ tư vấn, lắp đặt, vận hành và bảo trì thiết bị của Ecolink. Liên hệ để gửi yêu cầu hỗ trợ.'],
   '/giai-phau-benh': ['Thiết bị giải phẫu bệnh: xử lý mô, nhuộm và quét tiêu bản | Ecolink', 'Khám phá thiết bị giải phẫu bệnh tại Ecolink: máy xử lý mô, nhuộm hóa mô miễn dịch, in mã vạch lam kính và quét tiêu bản. Xem model và yêu cầu báo giá.'],
-  '/giam-dinh-hinh-su': ['Giám định hình sự | Ecolink', 'Xem các sản phẩm giám định hình sự đang được giới thiệu tại Ecolink.'],
+  '/giam-dinh-hinh-su': ['Giám định, khoa học, kỹ thuật, hình sự | Ecolink', 'Xem các sản phẩm giám định hình sự đang được giới thiệu tại Ecolink.'],
   '/kinh-hien-vi': ['Kính hiển vi quang học, kỹ thuật số và soi nổi | Ecolink', 'Xem các dòng kính hiển vi quang học, kỹ thuật số và soi nổi tại Ecolink. So sánh model, ứng dụng và cấu hình trước khi gửi yêu cầu tư vấn.'],
   '/vat-tu-tieu-hao': ['Vật tư tiêu hao mô học: lam kính, cassette, lamen | Ecolink', 'Xem lam kính, cassette mô, lamen và vật tư tiêu hao phục vụ giải phẫu bệnh tại Ecolink. Kiểm tra model, tính tương thích và gửi yêu cầu báo giá.'],
   '/hoa-chat': ['Hóa chất mô học và tế bào học: H&E, PAP, PAS | Ecolink', 'Tìm hóa chất cho mô học và tế bào học tại Ecolink, gồm Hematoxylin, Eosin, PAP và thuốc thử PAS. Đối chiếu quy cách, tài liệu hãng và yêu cầu báo giá.'],
   '/khang-the': ['Kháng thể hóa mô miễn dịch Vitro theo nhóm bệnh lý | Ecolink', 'Tra cứu nhóm kháng thể hóa mô miễn dịch Vitro theo marker, clone và nhóm bệnh lý tại Ecolink. Đối chiếu tài liệu hãng và yêu cầu tư vấn từng kháng thể.'],
-  '/khang-the/khang-the-vitro': ['Kháng thể Vitro | Ecolink', 'Tìm hiểu tám nhóm kháng thể hóa mô miễn dịch được Vitro giới thiệu, xem tài liệu nhà sản xuất và các sản phẩm hiện có tại Ecolink.'],
+  '/khang-the/khang-the-vitro': ['Kháng thể hóa mô miễn dịch Vitro | Ecolink', 'Tám nhóm kháng thể hóa mô miễn dịch theo danh mục Vitro: thần kinh, bệnh truyền nhiễm, mô mềm, tuyến yên, mô lympho, tiết niệu, phổi và tuyến giáp.'],
   ...Object.fromEntries(Object.entries(vitroPanelNames).map(([slug, name]) => [
     `/khang-the/khang-the-vitro/${slug}`,
     [`Kháng thể Vitro – ${name} | Ecolink`, slug === 'benh-truyen-nhiem'
@@ -2353,6 +2454,7 @@ const staticSeo = {
   '/tim-kiem': ['Tìm kiếm | Ecolink', 'Tìm thiết bị, vật tư tiêu hao, hóa chất, kháng thể và bài viết giải pháp tại Ecolink.'],
 }
 if (isProd && fs.existsSync(path.join(distDir, 'index.html'))) {
+  app.use((req,res,next) => req.path === '/index.html' ? res.redirect(301, '/') : next())
   app.use(express.static(distDir, {
     index: false,
     setHeaders(res, filePath) {
@@ -2368,80 +2470,84 @@ if (isProd && fs.existsSync(path.join(distDir, 'index.html'))) {
     const match = req.originalUrl.split('?')[0].match(/^\/san-pham\/([^/]+)$/)
     const product = match ? findSeoProductBySlug(decodeURIComponent(match[1])) : null
     const newsMatch = req.path.match(/^\/tin-tuc\/([^/]+)$/)
-    const article = newsMatch ? newsStore.findPublished(decodeURIComponent(newsMatch[1])) : null
+    const article = newsMatch ? newsStore.findPublished(newsMatch[1]) : null
+    if (article && newsMatch[1] !== article.slug) return res.redirect(301, '/tin-tuc/' + encodeURIComponent(article.slug))
     const categorySeo = publicCategorySubpagePattern.test(req.path)
       ? resolvePublicCategorySeo(req.path, readCategories(), readMicroscopeCategories()) : null
-    if (!product && match) return res.status(404).sendFile(path.join(distDir, 'index.html'))
-    if (!article && newsMatch) return res.status(404).sendFile(path.join(distDir, 'index.html'))
+    if (!product && match) return res.set('X-Robots-Tag','noindex').status(404).sendFile(path.join(distDir, 'index.html'))
+    if (!article && newsMatch) return res.set('X-Robots-Tag','noindex').status(404).sendFile(path.join(distDir, 'index.html'))
     if (!product && !article && !categorySeo && !staticSeo[req.path]
       && req.path !== '/san-pham-chi-tiet' && req.path !== '/LaserSlide'
       && !/^\/admin(?:\/|$)/.test(req.path)) {
       res.set('X-Robots-Tag', 'noindex')
-      return res.status(404).sendFile(path.join(distDir, 'index.html'))
+      return res.set('X-Robots-Tag','noindex').status(404).sendFile(path.join(distDir, 'index.html'))
     }
     let html = fs.readFileSync(path.join(distDir, 'index.html'), 'utf-8')
+    if ((product || article)?.editorial?.noindex || (req.path === '/tin-tuc' && (req.query.q || req.query.category))) {
+      res.set('X-Robots-Tag','noindex, follow')
+      html = html.replace('</head>', '<meta name="robots" content="noindex,follow"></head>')
+    }
     if (product) {
       const canonical = `${SITE_URL}${product.canonicalPath}`
-      const image = productSeoImageUrls(product, SITE_URL)[0] || ''
+      const image = product.editorial?.ogImage ? new URL(product.editorial.ogImage, SITE_URL).href : productSeoImageUrls(product, SITE_URL)[0] || ''
       const schema = buildProductSeoSchema(product, SITE_URL, productSeoBreadcrumbs(product))
       const head = `<meta name="description" content="${escapeHtml(product.seoDescription)}"><link rel="canonical" href="${escapeHtml(canonical)}"><meta property="og:title" content="${escapeHtml(product.seoTitle)}"><meta property="og:description" content="${escapeHtml(product.seoDescription)}"><meta property="og:url" content="${escapeHtml(canonical)}">${image ? `<meta property="og:image" content="${escapeHtml(image)}">` : ''}<script type="application/ld+json" data-ecolink-seo="true">${JSON.stringify(schema).replace(/</g, '\\u003c')}</script>`
-      html = html.replace('<title>Ecolink</title>', `<title>${escapeHtml(product.seoTitle)}</title>`)
-      html = html.replace('</head>', `${head}</head>`)
-      const relatedProducts = allSeoProducts({ activeOnly: true })
-        .filter((item) => item.slug !== product.slug && item.parentCategorySlug === product.parentCategorySlug && !antibodyPanelPath(item))
-        .filter((item) => (Boolean(product.categorySlug) && item.categorySlug === product.categorySlug)
-          || (Boolean(product.brand) && item.brand?.toLocaleLowerCase('vi') === product.brand.toLocaleLowerCase('vi')))
-        .sort((a, b) => Number(b.categorySlug === product.categorySlug) - Number(a.categorySlug === product.categorySlug))
-        .slice(0, 5)
-        .map((item) => ({ name: item.name, href: item.canonicalPath }))
-      const relatedArticles = newsStore.published().map(publicNewsArticle)
-        .filter((item) => item.relatedProductUrl === product.canonicalPath || item.relatedProductUrl === `${SITE_URL}${product.canonicalPath}`)
-        .slice(0, 5)
-        .map((item) => ({ name: item.title, href: `/tin-tuc/${encodeURIComponent(item.slug)}` }))
-      html = html.replace('<div id="root"></div>', `<div id="root">${renderProductInitialHtml(product, SITE_URL, { products: relatedProducts, articles: relatedArticles })}</div>`)
+      html = html.replace('<title>Ecolink</title>', () => `<title>${escapeHtml(product.seoTitle)}</title>`)
+      html = html.replace('</head>', () => `${head}</head>`)
+      const detail = publicProductDetail(product)
+      html = withInitialDetail(html, 'product', detail)
+      html = html.replace('<div id="root"></div>', () => `<div id="root">${renderProductInitialHtml(detail, SITE_URL, detail.related)}</div>`)
     } else if (article) {
-      const title = `${article.title} | Ecolink`
+      const currentArticle = publicNewsArticle(article)
+      html = withInitialDetail(html, 'article', currentArticle)
+      const title = article.editorial?.seoTitle || `${article.editorial?.heading || article.title} | Ecolink`
       const canonical = `${SITE_URL}/tin-tuc/${article.slug}`
       const schema = buildArticleSeoSchema(article, SITE_URL)
-      const image = schema['@graph'][0].image || ''
-      const head = `<meta name="description" content="${escapeHtml(article.excerpt)}"><link rel="canonical" href="${escapeHtml(canonical)}"><meta property="og:type" content="article"><meta property="og:title" content="${escapeHtml(title)}"><meta property="og:description" content="${escapeHtml(article.excerpt)}"><meta property="og:url" content="${escapeHtml(canonical)}">${image ? `<meta property="og:image" content="${escapeHtml(image)}">` : ''}<script type="application/ld+json" data-ecolink-seo="true">${JSON.stringify(schema).replace(/</g, '\\u003c')}</script>`
-      html = html.replace('<title>Ecolink</title>', `<title>${escapeHtml(title)}</title>`)
-      html = html.replace('</head>', `${head}</head>`)
-      html = html.replace('<div id="root"></div>', `<div id="root">${renderNewsInitialHtml(publicNewsArticle(article))}</div>`)
+      const image = article.editorial?.ogImage ? new URL(article.editorial.ogImage, SITE_URL).href : schema['@graph'][0].image || ''
+      const head = `<meta name="description" content="${escapeHtml(article.editorial?.seoDescription || article.excerpt)}"><link rel="canonical" href="${escapeHtml(canonical)}"><meta property="og:type" content="article"><meta property="og:title" content="${escapeHtml(title)}"><meta property="og:description" content="${escapeHtml(article.editorial?.seoDescription || article.excerpt)}"><meta property="og:url" content="${escapeHtml(canonical)}">${image ? `<meta property="og:image" content="${escapeHtml(image)}">` : ''}<script type="application/ld+json" data-ecolink-seo="true">${JSON.stringify(schema).replace(/</g, '\\u003c')}</script>`
+      html = html.replace('<title>Ecolink</title>', () => `<title>${escapeHtml(title)}</title>`)
+      html = html.replace('</head>', () => `${head}</head>`)
+      html = html.replace('<div id="root"></div>', () => `<div id="root">${renderNewsInitialHtml(currentArticle)}</div>`)
     } else if (categorySeo && !categorySeo.redirect) {
       const { title, description } = categorySeo
       const canonical = `${SITE_URL}${req.path}`
       const emptyCategory = !hasPublicCategoryProducts(req.path, allSeoProducts({ activeOnly: true }))
       if (emptyCategory) res.set('X-Robots-Tag', 'noindex, follow')
       const head = `<meta name="description" content="${escapeHtml(description)}">${emptyCategory ? '<meta name="robots" content="noindex,follow">' : ''}<link rel="canonical" href="${escapeHtml(canonical)}"><meta property="og:title" content="${escapeHtml(title)}"><meta property="og:description" content="${escapeHtml(description)}"><meta property="og:url" content="${escapeHtml(canonical)}">`
-      html = html.replace('<title>Ecolink</title>', `<title>${escapeHtml(title)}</title>`)
-      html = html.replace('</head>', `${head}</head>`)
-      html = html.replace('<div id="root"></div>', `<div id="root">${renderCategoryInitialHtml(title.split(' | ')[0], description, publicProductLinksForPath(req.path), publicCategoryLinksForPath(req.path))}</div>`)
+      html = html.replace('<title>Ecolink</title>', () => `<title>${escapeHtml(title)}</title>`)
+      html = html.replace('</head>', () => `${head}</head>`)
+      html = html.replace('<div id="root"></div>', () => `<div id="root">${categoryHtml(req.path, title.split(' | ')[0], description, publicProductLinksForPath(req.path), publicCategoryLinksForPath(req.path))}</div>`)
     } else if (staticSeo[req.path]) {
       const [baseTitle, baseDescription] = staticSeo[req.path]
       const searchPage = req.path === '/tim-kiem'
       if (searchPage) res.set('X-Robots-Tag', 'noindex, follow')
       const requestedNewsPage = Number(req.query.page)
       const totalNewsPages = Math.max(1, Math.ceil(newsStore.published().length / 6))
+      if (req.path === '/tin-tuc' && !req.query.q && !req.query.category && req.query.page !== undefined) {
+        if (!Number.isInteger(requestedNewsPage) || requestedNewsPage < 1 || requestedNewsPage > totalNewsPages)
+          return res.set('X-Robots-Tag','noindex').sendStatus(404)
+        if (requestedNewsPage === 1) return res.redirect(301, '/tin-tuc')
+      }
       const newsPage = req.path === '/tin-tuc' && !req.query.q && !req.query.category && Number.isInteger(requestedNewsPage) && requestedNewsPage > 1
         ? Math.min(requestedNewsPage, totalNewsPages) : 1
       const title = newsPage > 1 ? `Tin tức và cập nhật - Trang ${newsPage} | Ecolink` : baseTitle
       const description = newsPage > 1 ? `Trang ${newsPage} của mục tin tức Ecolink: thông tin về thiết bị, sản phẩm và giải pháp khoa học, y tế.` : baseDescription
       const canonical = `${SITE_URL}${req.path}${newsPage > 1 ? `?page=${newsPage}` : ''}`
       const head = `<meta name="description" content="${escapeHtml(description)}">${searchPage ? '<meta name="robots" content="noindex,follow">' : ''}<link rel="canonical" href="${escapeHtml(canonical)}"><meta property="og:title" content="${escapeHtml(title)}"><meta property="og:description" content="${escapeHtml(description)}"><meta property="og:url" content="${escapeHtml(canonical)}">`
-      html = html.replace('<title>Ecolink</title>', `<title>${escapeHtml(title)}</title>`)
-      html = html.replace('</head>', `${head}</head>`)
+      html = html.replace('<title>Ecolink</title>', () => `<title>${escapeHtml(title)}</title>`)
+      html = html.replace('</head>', () => `${head}</head>`)
       if (req.path === '/tin-tuc') {
-        html = html.replace('<div id="root"></div>', `<div id="root">${renderNewsIndexInitialHtml(newsStore.published(), newsPage)}</div>`)
+        html = html.replace('<div id="root"></div>', () => `<div id="root">${renderNewsIndexInitialHtml(newsStore.published(), newsPage)}</div>`)
       } else if (req.path === '/san-pham' || Object.values(publicCategoryBases).includes(req.path) || req.path === '/kinh-hien-vi' || req.path === '/khang-the/khang-the-vitro') {
         const heading = req.path === '/giai-phau-benh' ? 'Thiết bị giải phẫu bệnh' : title.split(' | ')[0]
-        html = html.replace('<div id="root"></div>', `<div id="root">${renderCategoryInitialHtml(heading, description, publicProductLinksForPath(req.path), publicCategoryLinksForPath(req.path))}</div>`)
+        html = html.replace('<div id="root"></div>', () => `<div id="root">${categoryHtml(req.path, heading, description, publicProductLinksForPath(req.path), publicCategoryLinksForPath(req.path))}</div>`)
       } else {
         const panelSlug = req.path.startsWith('/khang-the/khang-the-vitro/') ? req.path.split('/').at(-1) : ''
         const names = panelSlug ? readJsonFile(vitroAntibodyNamesFile, {})[panelSlug] || [] : []
         const policies = req.path.startsWith('/chinh-sach') ? readJsonFile(sitePoliciesFile, []) : []
         const policySlug = req.path.startsWith('/chinh-sach/') ? req.path.split('/').at(-1) : ''
-        html = html.replace('<div id="root"></div>', `<div id="root">${renderStaticInitialHtml(req.path, title, description, {
+        html = html.replace('<div id="root"></div>', () => `<div id="root">${renderStaticInitialHtml(req.path, title, description, {
+          heading: vitroPanelNames[panelSlug] || ({'/gioi-thieu':'GIỚI THIỆU ECOLINK','/lien-he':'Liên hệ'})[req.path],
           products: req.path === '/' ? publicProductLinksForPath('/san-pham') : [],
           articles: req.path === '/' ? newsStore.published().map((article) => ({ name: article.title, href: `/tin-tuc/${encodeURIComponent(article.slug)}` })) : [],
           brands: req.path === '/hang-dai-dien' ? readBrands().filter((brand) => brand.status === 'active') : [],
@@ -2456,7 +2562,7 @@ if (isProd && fs.existsSync(path.join(distDir, 'index.html'))) {
       res.set('X-Robots-Tag', 'noindex, follow')
       html = html.replace('</head>', '<meta name="robots" content="noindex,follow"></head>')
     }
-    html = html.replace('</head>', `<script type="application/ld+json" data-ecolink-organization="true">${JSON.stringify(buildOrganizationSeoSchema(SITE_URL)).replace(/</g, '\\u003c')}</script><script type="application/ld+json" data-ecolink-website="true">${JSON.stringify(buildWebsiteSeoSchema(SITE_URL)).replace(/</g, '\\u003c')}</script></head>`)
+    html = html.replace('</head>', () => `<script type="application/ld+json" data-ecolink-organization="true">${JSON.stringify(buildOrganizationSeoSchema(SITE_URL)).replace(/</g, '\\u003c')}</script><script type="application/ld+json" data-ecolink-website="true">${JSON.stringify(buildWebsiteSeoSchema(SITE_URL)).replace(/</g, '\\u003c')}</script></head>`)
     res.type('html').send(html)
   })
 }

@@ -1,6 +1,9 @@
 export function buildArticleSeoSchema(article, siteUrl = 'https://eco-link.vn') {
   const origin = new URL(siteUrl).origin
   const canonical = `${origin}/tin-tuc/${encodeURIComponent(article.slug)}`
+  const fields = article.editorial || {}
+  const headline = fields.heading || article.title
+  const person = (name, role) => ({ '@type':'Person', name, ...(role ? { jobTitle:role } : {}) })
   const published = /^\d{4}-\d{2}-\d{2}$/.test(String(article.publishedAt || ''))
     ? `${article.publishedAt}T00:00:00+07:00` : undefined
   const modifiedDate = new Date(article.updatedAt || article.createdAt || article.publishedAt)
@@ -18,13 +21,13 @@ export function buildArticleSeoSchema(article, siteUrl = 'https://eco-link.vn') 
       {
         '@type': 'Article',
         '@id': `${canonical}#article`,
-        headline: article.title,
-        description: article.excerpt,
+        headline,
+        description: fields.seoDescription || article.excerpt,
         mainEntityOfPage: { '@id': canonical },
         url: canonical,
         inLanguage: 'vi-VN',
         articleSection: article.category,
-        author: { '@type': 'Organization', '@id': `${origin}/#organization`, name: 'Ecolink' },
+        author: fields.author ? person(fields.author, fields.authorRole) : { '@type': 'Organization', '@id': `${origin}/#organization`, name: 'Ecolink' },
         publisher: { '@type': 'Organization', '@id': `${origin}/#organization`, name: 'Ecolink' },
         ...(published ? { datePublished: published } : {}),
         ...(modified ? { dateModified: modified } : {}),
@@ -37,8 +40,13 @@ export function buildArticleSeoSchema(article, siteUrl = 'https://eco-link.vn') 
         itemListElement: [
           { '@type': 'ListItem', position: 1, name: 'Trang chủ', item: `${origin}/` },
           { '@type': 'ListItem', position: 2, name: 'Tin tức', item: `${origin}/tin-tuc` },
-          { '@type': 'ListItem', position: 3, name: article.title, item: canonical },
+          { '@type': 'ListItem', position: 3, name: headline, item: canonical },
         ],
+      },
+      {
+        '@type':'WebPage', '@id':canonical, url:canonical, name:headline,
+        isPartOf:{ '@id': origin + '/#website' }, mainEntity:{ '@id': canonical + '#article' },
+        ...(fields.reviewer ? { reviewedBy:person(fields.reviewer,fields.reviewerRole) } : {}),
       },
     ],
   }

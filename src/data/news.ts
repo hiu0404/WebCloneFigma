@@ -1,6 +1,9 @@
+import type { Editorial, Relations } from '../lib/editorial'
 export type NewsStatus = 'draft' | 'published'
 
 export type NewsArticle = {
+  editorial?: Editorial
+  related?: Relations
   id: string
   slug: string
   title: string
@@ -21,7 +24,7 @@ export type NewsArticle = {
 }
 
 export type NewsInput = Pick<NewsArticle,
-  'slug' | 'title' | 'category' | 'excerpt' | 'content' | 'imageUrl' |
+  'editorial' | 'slug' | 'title' | 'category' | 'excerpt' | 'content' | 'imageUrl' |
   'sourceUrl' | 'attachmentUrl' | 'attachmentPreviewUrl' | 'relatedProductUrl' | 'linkUrl' | 'status' | 'publishedAt' | 'featured'
 >
 

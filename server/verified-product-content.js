@@ -78,7 +78,14 @@ export const verifiedProductContent = {
     ],
   },
   'kvns9yu4lmqy': {
-    manufacturerUrl: 'https://vitro.bio/en/instrumentacion-anatomia-patologica/',
+    manufacturerUrl: 'https://vitro.bio/en/anatomical-pathology-instrumentation-vitrostainer/',
+    faqs: [
+      { question: 'VitroStainer 42 có bao nhiêu vị trí lam và thuốc thử?', answer: 'Theo Vitro, máy có 42 vị trí lam độc lập và 56 vị trí thuốc thử. Đây là sức chứa, không phải số lam xử lý mỗi giờ.', sourceUrl: 'https://vitro.bio/en/anatomical-pathology-instrumentation-vitrostainer/' },
+      { question: 'Các lam trong cùng một lượt có phải dùng chung quy trình nhuộm không?', answer: 'Mỗi lam được xử lý độc lập. VitroStainer 42 có thể thực hiện đồng thời nhiều quy trình nhuộm khác nhau.', sourceUrl: 'https://vitro.bio/en/anatomical-pathology-instrumentation-vitrostainer/' },
+      { question: 'VitroStainer 42 kiểm soát nhiệt độ thuốc thử bằng cách nào?', answer: 'Máy có tấm làm lạnh tích hợp để duy trì nhiệt độ thuốc thử trong quá trình làm việc.', sourceUrl: 'https://vitro.bio/en/anatomical-pathology-instrumentation-vitrostainer/' },
+      { question: 'Máy có tự kiểm tra vật tư không?', answer: 'Vitro công bố chức năng kiểm tra tự động thuốc thử và vật tư tiêu hao trên VitroStainer 42.', sourceUrl: 'https://vitro.bio/en/anatomical-pathology-instrumentation-vitrostainer/' },
+      { question: 'VitroStainer 42 có chức năng vệ sinh tự động không?', answer: 'Máy tích hợp chu trình vệ sinh tự động. Lịch bảo trì cụ thể cần đối chiếu với hướng dẫn của hãng cho thiết bị đã lắp đặt.', sourceUrl: 'https://vitro.bio/en/anatomical-pathology-instrumentation-vitrostainer/' },
+    ],
   },
   'gwbrx2mer5l7': {
     manufacturerUrl: 'https://www.leica-microsystems.com/en/products/microscopes/family/leica-dm-il-led',
@@ -255,6 +262,11 @@ export const verifiedProductContent = {
 export function withVerifiedProductContent(item) {
   const verified = verifiedProductContent[item?.id]
   if (!verified) return item
+  // Upgrade only an exact, unedited Phase 2 seed. Preserve hidden and edited answers.
+  const seedSize = { esa97g9i6in7: 2, beuvhzwx91j1: 1 }[item.id]
+  if (seedSize && item.faqs?.length === seedSize && item.faqs.every((faq,i) =>
+    !faq.sourceUrl && faq.enabled !== false && faq.question === verified.faqs[i].question &&
+    faq.answer === verified.faqs[i].answer)) item = { ...item, faqs: verified.faqs }
   return Object.fromEntries([
     ...Object.entries(item),
     ...Object.entries(verified).filter(([key]) => !item[key] || (key === 'faqs' && Array.isArray(item[key]) && item[key].length === 0)),

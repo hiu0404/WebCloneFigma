@@ -41,6 +41,9 @@ function ImageWithFallback({
   return (
     <img
       src={activeSrc}
+      srcSet={activeSrc === '/assetsFull/dna-1920.webp' ? '/assetsFull/dna-800.webp 800w, /assetsFull/dna-1920.webp 1920w' : undefined}
+      sizes={activeSrc === '/assetsFull/dna-1920.webp' ? '(max-width: 600px) 100vw, 1920px' : undefined}
+      decoding="async"
       className={className}
       style={style}
       alt={alt}
@@ -59,6 +62,9 @@ function ImageWithFallback({
 }
 
 export function FigmaImage(props: Props) {
+  if (props.src === '/assetsFull/page-banner-dna.png') {
+    return <ImageWithFallback key={props.src} {...props} src="/assetsFull/dna-1920.webp" fallbackSrc={props.src} />
+  }
   return <ImageWithFallback key={props.src} {...props} />
 }
 

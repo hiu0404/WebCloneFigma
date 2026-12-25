@@ -90,12 +90,12 @@ export default function NewsPage() {
   }
 
   return <div className={styles.page}>
-    <SeoHead title={seoPage > 1 ? `Tin tức và cập nhật - Trang ${seoPage} | Ecolink` : 'Tin tức và cập nhật | Ecolink'} description={seoPage > 1 ? `Trang ${seoPage} của mục tin tức Ecolink: thông tin về thiết bị, sản phẩm và giải pháp khoa học, y tế.` : 'Tin tức về sản phẩm, thiết bị và giải pháp được Ecolink giới thiệu trong lĩnh vực khoa học và y tế.'} canonical={normalizedQuery || selectedCategory !== 'Tất cả' || seoPage === 1 ? '/tin-tuc' : pageHref(seoPage)} />
+    <SeoHead robots={normalizedQuery || selectedCategory !== 'Tất cả' ? 'noindex,follow' : undefined} title={seoPage > 1 ? `Tin tức và cập nhật - Trang ${seoPage} | Ecolink` : 'Tin tức và cập nhật | Ecolink'} description={seoPage > 1 ? `Trang ${seoPage} của mục tin tức Ecolink: thông tin về thiết bị, sản phẩm và giải pháp khoa học, y tế.` : 'Tin tức về sản phẩm, thiết bị và giải pháp được Ecolink giới thiệu trong lĩnh vực khoa học và y tế.'} canonical={normalizedQuery || selectedCategory !== 'Tất cả' || seoPage === 1 ? '/tin-tuc' : pageHref(seoPage)} />
     <main className={styles.content}>
       <nav className={styles.breadcrumb} aria-label="Đường dẫn trang">
         <Link to="/">Trang chủ</Link><span aria-hidden="true">›</span><span aria-current="page">Tin tức</span>
       </nav>
-      <h1 className={styles.visuallyHidden}>Tin tức và sự kiện Ecolink</h1>
+      <h1 className={styles.visuallyHidden}>Tin tức và cập nhật từ Ecolink{seoPage > 1 ? ' - Trang ' + seoPage : ''}</h1>
       <div className={styles.filterBar}>
         <div className={styles.filterGroup}>
           <label htmlFor="news-category">Lọc theo danh mục:</label>

@@ -1,3 +1,5 @@
+import type { Editorial } from '../../lib/editorial'
+import { EditorialFields } from './EditorialFields'
 import { useEffect, useMemo, useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { FiEdit2, FiPlus, FiRefreshCw, FiTrash2 } from 'react-icons/fi'
@@ -48,6 +50,7 @@ type FormValues = {
   youtubeUrl: string
   slug: string
   seoTitle: string
+  editorial: Editorial
   seoName: string
   seoDescription: string
   status: Microscope['status']
@@ -75,6 +78,7 @@ function emptyForm(categorySlug = ''): FormValues {
     youtubeUrl: '',
     slug: '',
     seoTitle: '',
+    editorial: {},
     seoName: '',
     seoDescription: '',
     status: 'active',
@@ -180,9 +184,10 @@ export function MicroscopeManagePage() {
         manufacturerUrl: values.manufacturerUrl.trim() || undefined,
         youtubeUrl: values.youtubeUrl.trim() || undefined,
         slug: values.slug.trim() || undefined,
-        seoTitle: values.seoTitle.trim() || undefined,
-        seoName: values.seoName.trim() || undefined,
-        seoDescription: values.seoDescription.trim() || undefined,
+        seoTitle: values.seoTitle.trim(),
+        editorial: values.editorial,
+        seoName: values.seoName.trim(),
+        seoDescription: values.seoDescription.trim(),
         sortOrder: Number(values.sortOrder) || undefined,
         status: values.status,
       }, true)
@@ -233,6 +238,7 @@ export function MicroscopeManagePage() {
       youtubeUrl: microscope.youtubeUrl ?? '',
       slug: microscope.slug ?? '',
       seoTitle: microscope.seoTitle ?? '',
+      editorial: microscope.editorial ?? {},
       seoName: microscope.seoName ?? '',
       seoDescription: microscope.seoDescription ?? '',
       status: microscope.status,
@@ -461,6 +467,7 @@ export function MicroscopeManagePage() {
                 <span className={styles.muted}>Nhập 1, 2, 3... Sản phẩm chưa nhập sẽ nằm cuối danh sách.</span>
               </label>
             </div>
+            <EditorialFields id={editingId} value={seoFormWatch.editorial} slug={seoFormWatch.slug} onChange={value=>setValue('editorial',value,{shouldDirty:true})} />
             <ProductSeoWarnings value={seoFormWatch} items={microscopes} />
             <div className={styles.actions}>
               <button className={styles.button} type="submit" disabled={busy || activeCategories.length === 0}>

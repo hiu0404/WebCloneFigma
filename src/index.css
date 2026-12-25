@@ -98,3 +98,8 @@ th {
   margin: 0;
   padding: 0;
 }
+
+:root { --dna-banner: url('/assetsFull/dna-1920.webp'); }
+@media (max-width: 600px) and (max-resolution: 1.5dppx) {
+  :root { --dna-banner: url('/assetsFull/dna-800.webp'); }
+}

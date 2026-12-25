@@ -32,7 +32,7 @@
   height: 425px;
   background:
     linear-gradient(90deg, rgba(246, 251, 254, 0.98) 0 32%, rgba(246, 251, 254, 0.78) 48%, rgba(246, 251, 254, 0.18) 100%),
-    url('/assetsFull/page-banner-dna.png') center / cover no-repeat;
+    var(--dna-banner) center / cover no-repeat;
 }
 
 .heroTitle {

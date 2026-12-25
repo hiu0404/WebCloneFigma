@@ -44,6 +44,11 @@ export function resolvePublicCategorySeo(pathname, categories, microscopeCategor
   if (pathname === '/khang-the/khang-the-vitro') return null
   const parent = categories.find((item) => item.slug === parentSlug && item.status === 'active')
   const child = parent?.children?.find((item) => item.slug === parts[1] && item.status === 'active')
+  if (!child && parentSlug === 'intensive-care') {
+    const nested = parent?.children?.filter(c=>c.status === 'active').flatMap(c=>c.children || [])
+      .find(c=>c.slug === parts[1] && c.status === 'active')
+    if (nested) return { title: nested.label + ' | Ecolink', description:categoryDescription(nested) }
+  }
   if (!child) return { redirect: base }
   if (pathname === '/giai-phau-benh/laminating-machine') return {
     title: 'Máy dán lamen tự động cho giải phẫu bệnh, vi thể | Ecolink',
@@ -76,7 +81,13 @@ export function renderNewsInitialHtml(article) {
     : related.startsWith('https://eco-link.vn/') ? new URL(related).pathname : ''
   const productLink = /^\/(?:san-pham|giai-phau-benh|kinh-hien-vi|hoa-chat|vat-tu-tieu-hao|khang-the|hoi-suc-tich-cuc|giam-dinh-hinh-su)\/[^/]/.test(relatedPath)
     ? `<p><a href="${escapeSeoHtml(relatedPath)}">Xem sản phẩm liên quan</a></p>` : ''
-  return `<main class="seo-initial-article" style="max-width:960px;margin:32px auto;padding:0 24px;line-height:1.7"><nav><a href="/">Trang chủ</a> › <a href="/tin-tuc">Tin tức</a></nav><article><h1>${escapeSeoHtml(article.title)}</h1><p>${escapeSeoHtml(article.excerpt)}</p>${newsContentHtml(article.content)}${productLink}${attachment}</article></main>`
+  const links = [...(article.related?.categories || []), ...(article.related?.products || []), ...(article.related?.articles || [])]
+    .map(link=>'<p><a href="' + escapeSeoHtml(link.href) + '">' + escapeSeoHtml(link.name) + '</a></p>').join('')
+  const fields = article.editorial || {}
+  const byline = [fields.author || 'Ecolink', fields.authorRole, fields.reviewer && 'Kiểm duyệt kỹ thuật – ' + fields.reviewer, fields.reviewerRole, article.publishedAt].filter(Boolean).map(escapeSeoHtml).join(' · ')
+  const source = /^https:\/\//i.test(article.sourceUrl) ? '<a href="' + escapeSeoHtml(article.sourceUrl) + '">Nguồn tham khảo</a>' : ''
+  const photo = /^(?:\/(?!\/)|https:\/\/)/i.test(article.imageUrl) ? '<img style="display:block;width:100%;aspect-ratio:16/9;object-fit:contain" src="' + escapeSeoHtml(article.imageUrl) + '" alt="' + escapeSeoHtml(fields.imageAlt || article.title) + '">' : ''
+  return `<main class="seo-initial-article" style="max-width:960px;margin:32px auto;padding:0 24px;line-height:1.7"><nav><a href="/">Trang chủ</a> › <a href="/tin-tuc">Tin tức</a></nav><article><h1>${escapeSeoHtml(fields.heading || article.title)}</h1><p>${byline}</p>${article.attachmentUrl ? '' : '<p>' + escapeSeoHtml(article.excerpt) + '</p>'}${photo}${newsContentHtml(article.content)}${productLink}${links}${source}${attachment}</article></main>`
 }
 
 export function renderNewsIndexInitialHtml(articles, requestedPage = 1, pageSize = 6) {
@@ -99,7 +110,10 @@ export function renderProductInitialHtml(product, siteUrl = 'https://eco-link.vn
   const title = escapeSeoHtml(buildProductHeading(product.name, product.model || product.sku, product.brand, product.seoName))
   const summary = escapeSeoHtml(product.shortDescription || product.seoDescription || '')
   const description = newsContentHtml(product.description || '')
-  const model = product.sku || product.model
+  const model = product.model || product.sku
+  const breadcrumbs = (product.breadcrumbs || [{name:'Trang chủ',path:'/'},{name:'Sản phẩm',path:'/san-pham'}])
+    .filter(c=>c.path !== product.canonicalPath).map(c=>'<a href="' + escapeSeoHtml(c.path) + '">' + escapeSeoHtml(c.name) + '</a>').join(' › ')
+  const pdf = /^(?:\/(?!\/)|https:\/\/)/i.test(product.pdfUrl) ? '<p><a href="' + escapeSeoHtml(product.pdfUrl) + '">Tải tài liệu kỹ thuật</a></p>' : ''
   const image = String(product.imageUrl || '').trim()
   const safeImage = (image.startsWith('/') && !image.startsWith('//')) || /^https:\/\//i.test(image) ? image : ''
   const preferredImage = productSeoImageUrls(product, siteUrl)[0] || ''
@@ -117,7 +131,7 @@ export function renderProductInitialHtml(product, siteUrl = 'https://eco-link.vn
     .map((item) => `<li><a href="${escapeSeoHtml(item.href)}">${escapeSeoHtml(item.name)}</a></li>`).join('')
   const relatedArticles = (related.articles || []).filter((item) => item?.name && /^\/tin-tuc\/[^/]/.test(item.href || ''))
     .map((item) => `<li><a href="${escapeSeoHtml(item.href)}">${escapeSeoHtml(item.name)}</a></li>`).join('')
-  return `<main class="seo-initial-product" style="max-width:960px;margin:32px auto;padding:0 24px;line-height:1.7"><nav><a href="/">Trang chủ</a> › <a href="/san-pham">Sản phẩm</a></nav><article><h1>${title}</h1>${model ? `<p>Model: ${escapeSeoHtml(model)}</p>` : ''}${identity ? `<p>${identity}</p>` : ''}${safeImage ? `<img src="${escapeSeoHtml(safeImage)}" alt="${title}" style="display:block;max-width:360px;max-height:280px;object-fit:contain" fetchpriority="high">` : ''}${summary ? `<p>${summary}</p>` : ''}${highlights.length ? `<h2>Điểm nổi bật</h2><ul>${highlights.map((item) => `<li>${escapeSeoHtml(item)}</li>`).join('')}</ul>` : ''}${description ? `<h2>Mô tả sản phẩm</h2>${description}` : ''}${specs.length ? `<h2>Thông số kỹ thuật</h2><ul>${specs.map((line) => `<li>${escapeSeoHtml(line)}</li>`).join('')}</ul>` : ''}${additionalImage ? `<h2>Hình ảnh lắp đặt thực tế</h2><img src="${escapeSeoHtml(additionalImage)}" alt="${title} tại vị trí lắp đặt" style="display:block;max-width:360px;max-height:280px;object-fit:contain" loading="lazy">` : ''}${safeManufacturerUrl ? `<p><a href="${escapeSeoHtml(safeManufacturerUrl)}" rel="noopener noreferrer">Thông tin từ nhà sản xuất</a></p>` : ''}${faqs ? `<section><h2>Câu hỏi thường gặp</h2>${faqs}</section>` : ''}${relatedProducts ? `<section><h2>Sản phẩm liên quan</h2><ul>${relatedProducts}</ul></section>` : ''}${relatedArticles ? `<section><h2>Bài viết liên quan</h2><ul>${relatedArticles}</ul></section>` : ''}</article><p><a href="/lien-he">Liên hệ tư vấn và yêu cầu báo giá</a></p></main>`
+  return `<main class="seo-initial-product" style="max-width:960px;margin:32px auto;padding:0 24px;line-height:1.7"><nav>${breadcrumbs} › ${title}</nav><article><h1>${title}</h1>${model ? `<p>Model: ${escapeSeoHtml(model)}</p>` : ''}${identity ? `<p>${identity}</p>` : ''}${safeImage ? `<img src="${escapeSeoHtml(safeImage)}" alt="${escapeSeoHtml(product.editorial?.imageAlt) || title}" style="display:block;max-width:360px;max-height:280px;object-fit:contain" fetchpriority="high">` : ''}${summary ? `<p>${summary}</p>` : ''}${highlights.length ? `<h2>Điểm nổi bật</h2><ul>${highlights.map((item) => `<li>${escapeSeoHtml(item)}</li>`).join('')}</ul>` : ''}${description ? `<h2>Mô tả sản phẩm</h2>${description}` : ''}${specs.length ? `<h2>Thông số kỹ thuật</h2><ul>${specs.map((line) => `<li>${escapeSeoHtml(line)}</li>`).join('')}</ul>` : ''}${additionalImage ? `<h2>Hình ảnh lắp đặt thực tế</h2><img src="${escapeSeoHtml(additionalImage)}" alt="${title} tại vị trí lắp đặt" style="display:block;max-width:360px;max-height:280px;object-fit:contain" loading="lazy">` : ''}${pdf}${safeManufacturerUrl ? `<p><a href="${escapeSeoHtml(safeManufacturerUrl)}" rel="noopener noreferrer">Thông tin từ nhà sản xuất</a></p>` : ''}${faqs ? `<section><h2>Câu hỏi thường gặp</h2>${faqs}</section>` : ''}${relatedProducts ? `<section><h2>Sản phẩm liên quan</h2><ul>${relatedProducts}</ul></section>` : ''}${relatedArticles ? `<section><h2>Bài viết liên quan</h2><ul>${relatedArticles}</ul></section>` : ''}</article><p><a href="/lien-he">Liên hệ tư vấn và yêu cầu báo giá</a></p></main>`
 }
 
 export function renderCategoryInitialHtml(title, description, products = [], categories = []) {
@@ -134,9 +148,9 @@ export function renderCategoryInitialHtml(title, description, products = [], cat
 // Visible HTML fallback for public routes that otherwise ship only a client-side shell.
 // React replaces it after loading; the same public links and copy remain usable without JS.
 export function renderStaticInitialHtml(pathName, title, description, options = {}) {
-  const heading = pathName === '/'
-    ? 'ECOLINK - Giải pháp công nghệ cho khoa học, y tế và an ninh'
-    : title.replace(/\s*\|\s*Ecolink$/i, '')
+  const heading = options.heading || (pathName === '/'
+    ? 'ECOLINK - Giải pháp công nghệ tiên tiến cho khoa học, y tế và an ninh'
+    : title.replace(/\s*\|\s*Ecolink$/i, ''))
   const linkList = (items) => items.filter((item) => item?.name && /^\/(?!\/)[^?#]*$/.test(item.href || ''))
     .map((item) => `<li><a href="${escapeSeoHtml(item.href)}">${escapeSeoHtml(item.name)}</a></li>`).join('')
   const categories = linkList([

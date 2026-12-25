@@ -1,3 +1,5 @@
+import type { Editorial } from '../../lib/editorial'
+import { EditorialFields } from './EditorialFields'
 import { useEffect, useMemo, useState } from 'react'
 import { useForm, useWatch } from 'react-hook-form'
 import { FiEdit2, FiPlus, FiRefreshCw, FiTrash2 } from 'react-icons/fi'
@@ -39,6 +41,7 @@ type AdminProductFormValues = {
   youtubeUrl: string
   slug: string
   seoTitle: string
+  editorial: Editorial
   seoName: string
   seoDescription: string
   status: NonNullable<Product['status']>
@@ -83,6 +86,7 @@ function emptyForm(): AdminProductFormValues {
     youtubeUrl: '',
     slug: '',
     seoTitle: '',
+    editorial: {},
     seoName: '',
     seoDescription: '',
     status: 'active',
@@ -129,6 +133,7 @@ function toFormValues(product: Product): AdminProductFormValues {
     youtubeUrl: normalized.youtubeUrl ?? '',
     slug: normalized.slug ?? '',
     seoTitle: normalized.seoTitle ?? '',
+    editorial: normalized.editorial ?? {},
     seoName: normalized.seoName ?? '',
     seoDescription: normalized.seoDescription ?? '',
     status: normalized.status ?? 'active',
@@ -321,9 +326,10 @@ export function AdminProductsPage() {
         manufacturerUrl: values.manufacturerUrl.trim() || undefined,
         youtubeUrl: values.youtubeUrl.trim() || undefined,
         slug: values.slug.trim() || undefined,
-        seoTitle: values.seoTitle.trim() || undefined,
-        seoName: values.seoName.trim() || undefined,
-        seoDescription: values.seoDescription.trim() || undefined,
+        seoTitle: values.seoTitle.trim(),
+        editorial: values.editorial,
+        seoName: values.seoName.trim(),
+        seoDescription: values.seoDescription.trim(),
         status: values.status,
         featured: values.featured,
         sortOrder: Number(values.sortOrder) || undefined,
@@ -712,6 +718,7 @@ export function AdminProductsPage() {
               </div>
             </div>
 
+            <EditorialFields id={editingId} value={seoFormWatch.editorial} slug={seoFormWatch.slug} onChange={value=>setValue('editorial',value,{shouldDirty:true})} />
             <ProductSeoWarnings value={{ ...seoFormWatch, id: seoFormWatch.id ?? '' }} items={normalizedItems} />
             <div className={styles.actions}>
               <button className={styles.button} type="submit" disabled={busy}>

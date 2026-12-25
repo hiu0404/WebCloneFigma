@@ -70,6 +70,7 @@ async function inspect(path) {
   const images = [...html.matchAll(/<img\b[^>]*>/gi)].map((match) => ({
     src: localUrl(attr(match[0], 'src'), url), alt: attr(match[0], 'alt'),
   }))
+  const questions = [...html.matchAll(/<h3>(.*?)<\/h3>/gi)].map(m=>plain(m[1]))
   const main = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i)?.[1] || ''
   if (!title) issue(url, type, 'missing_title', 'High', 'Đặt SEO Title riêng cho trang.')
   if (!description) issue(url, type, 'missing_description', 'Medium', 'Đặt Meta Description riêng cho trang.')
@@ -82,6 +83,9 @@ async function inspect(path) {
   if (type === 'article' && !schema.includes('Article')) issue(url, type, 'missing_article_schema', 'High', 'Bổ sung Article JSON-LD.')
   if (['product', 'article'].includes(type) && !schema.includes('BreadcrumbList')) issue(url, type, 'missing_breadcrumb_schema', 'Medium', 'Bổ sung BreadcrumbList.')
   if (type === 'product') {
+    const folded = (headings[0] || '').normalize('NFC').toLowerCase().replace(/[™®]/g,'')
+    if (/\b([a-z]{3,}[a-z0-9]*)[\s–-]+\1\b/.test(folded))
+      issue(url,type,'repeated_heading_word','Medium','Rà soát tên model lặp trong H1.', headings[0])
     const product = entities.find((item) => item['@type'] === 'Product')
     const page = entities.find((item) => item['@type'] === 'WebPage')
     const crumb = entities.find((item) => item['@type'] === 'BreadcrumbList')?.itemListElement?.at(-1)
@@ -90,12 +94,17 @@ async function inspect(path) {
     if (crumb?.name && crumb.name !== headings[0]) issue(url, type, 'breadcrumb_name_h1_mismatch', 'Low', 'Đồng nhất tên sản phẩm trong breadcrumb.', `${crumb.name} <> ${headings[0]}`)
     try {
       const productResponse = await fetch(`${base}/api/public/products/${encodeURIComponent(path.split('/').at(-1))}`, { headers, signal: AbortSignal.timeout(20000) })
-      if (productResponse.ok) {
+      if (!productResponse.ok) issue(url, type, 'product_api_unavailable', 'High', 'Kiểm tra API sản phẩm.', String(productResponse.status))
+      else {
         const item = await productResponse.json()
+        if (!item.faqs?.some(faq=>faq.enabled !== false)) issue(url,type,'review_product_faq','Review','Đối chiếu tài liệu hãng trước khi thêm FAQ riêng.')
+        if (item.faqs?.some(faq=>faq.enabled !== false && !item.editorial?.suppressFaq && !questions.includes(faq.question)))
+          issue(url,type,'missing_initial_faq','High','Kiểm tra đồng bộ FAQ giữa API và HTML.')
+        if (item.pdfUrl && !html.includes(item.pdfUrl.replaceAll('&','&amp;'))) issue(url,type,'missing_initial_pdf','Medium','Bổ sung liên kết tài liệu trong HTML.')
         const expected = buildProductHeading(item.name || item.title, item.model || item.sku, item.brand, item.seoName)
         if (expected !== headings[0]) issue(url, type, 'product_heading_inconsistent', 'Medium', 'Kiểm tra tên, model, hãng và H1 phía server.', `${expected} <> ${headings[0]}`)
       }
-    } catch { issue(url, type, 'product_api_unavailable', 'Low', 'Kiểm tra API sản phẩm công khai.') }
+    } catch { issue(url, type, 'product_api_unavailable', 'High', 'Kiểm tra API sản phẩm công khai.') }
   }
   if (plain(main).length < (['product', 'article'].includes(type) ? 180 : 70)) {
     issue(url, type, 'thin_initial_html', 'Medium', 'Bổ sung nội dung đã xác minh vào HTML phía server.', `characters=${plain(main).length}`)
@@ -103,7 +112,7 @@ async function inspect(path) {
   for (const image of images) if (image.src && !image.alt.trim()) {
     issue(url, type, 'missing_image_alt', 'Low', 'Viết alt mô tả đúng ảnh có ý nghĩa nội dung.', image.src)
   }
-  pages.push({ url, path, type, title, description, h1: headings[0] || '', links, images: images.map((item) => item.src).filter(Boolean) })
+  pages.push({ url, path, type, canonical, schema, questions, title, description, h1: headings[0] || '', links, images: images.map((item) => item.src).filter(Boolean) })
 }
 
 async function batches(items, size, action) {
@@ -132,6 +141,11 @@ async function inspectTechnicalRoutes() {
       if (!/noindex/i.test(robots)) issue(url, 'technical', 'nonpublic_page_indexable', 'High', 'Đặt noindex cho trang quản trị và tìm kiếm nội bộ.', robots)
     } catch (error) { issue(url, 'technical', 'technical_route_failed', 'Medium', 'Kiểm tra trang và chỉ thị noindex.', String(error)) }
   }
+  for (const route of ['/san-pham/', '/tin-tuc/', '/giai-phau-benh/', '/kinh-hien-vi/']) {
+    const url = base+route+'__missing_ecolink_page__'
+    const status = await headStatus(url)
+    if(status!==404) issue(url,'technical','missing_route_not_404','High','Trả 404 cho URL không tồn tại.',String(status))
+  }
   const missingUrl = `${base}/__ecolink_seo_audit_missing_page__`
   const missingStatus = await headStatus(missingUrl)
   if (missingStatus !== 404) issue(missingUrl, 'technical', 'soft_404', 'High', 'Trả HTTP 404 thật cho URL không tồn tại.', `HTTP ${missingStatus || 'failed'}`)
@@ -155,6 +169,9 @@ async function main() {
   if (!sitemap.ok) throw new Error(`Sitemap HTTP ${sitemap.status}`)
   const xml = await sitemap.text()
   const locations = [...xml.matchAll(/<url>\s*<loc>([^<]+)<\/loc>/g)].map((match) => decode(match[1]))
+  if (!locations.length || !/<urlset\b/.test(xml) || !xml.trim().endsWith('</urlset>') || locations.length !== (xml.match(/<url>/g)||[]).length)
+    issue(base+'/sitemap.xml','sitemap','invalid_sitemap','Critical','Kiểm tra cấu trúc XML và danh sách URL.')
+  const imageLocations = [...xml.matchAll(/<image:loc>([^<]+)<\/image:loc>/g)].map(m=>localUrl(decode(m[1]),base)).filter(Boolean)
   const seen = new Set()
   const paths = []
   for (const location of locations) {
@@ -166,14 +183,14 @@ async function main() {
   }
   await batches(paths, 8, inspect)
   await inspectTechnicalRoutes()
-  for (const field of ['title', 'description']) {
+  for (const field of ['title', 'description', 'h1']) {
     const groups = new Map()
     for (const page of pages) {
       const value = page[field].toLocaleLowerCase('vi').replace(/\s+/g, ' ').trim()
       if (value) groups.set(value, [...(groups.get(value) || []), page])
     }
     for (const group of groups.values()) if (group.length > 1) for (const page of group) {
-      issue(page.url, page.type, `duplicate_${field}`, 'Medium', `Viết ${field === 'title' ? 'SEO Title' : 'Meta Description'} riêng.`, group.map((item) => item.path).join(', '))
+      issue(page.url, page.type, `duplicate_${field}`, 'Medium', `Viết ${field === 'title' ? 'SEO Title' : field} riêng.`, group.map((item) => item.path).join(', '))
     }
   }
   const inbound = new Map(paths.map((path) => [`${base}${path}`, 0]))
@@ -187,16 +204,36 @@ async function main() {
   await batches(linked, 8, async (url) => {
     const status = await headStatus(url)
     if (!status || status >= 400) issue(url, 'internal-link', 'broken_internal_link', 'High', 'Sửa hoặc gỡ liên kết bị lỗi.', `HTTP ${status || 'failed'}`)
-    else if (status >= 300) issue(url, 'internal-link', 'redirecting_internal_link', 'Low', 'Trỏ trực tiếp đến URL đích khi phù hợp.', `HTTP ${status}`)
+    else if (status >= 300) {
+      const visited = new Set()
+      let next = url
+      let error = 'redirecting_internal_link'
+      while (next) {
+        if (visited.has(next)) {error = 'redirect_loop';break}
+        if (visited.size >= 8) {error='redirect_chain';break}
+        visited.add(next)
+        const r = await fetch(next,{method:'HEAD',redirect:'manual',headers,signal:AbortSignal.timeout(10000)}).catch(()=>null)
+        if(!r || r.status >= 400) {error='broken_redirect';break}
+        if(r.status < 300) break
+        if(visited.size > 1) error='redirect_chain'
+        next = localUrl(r.headers.get('location'),next)
+      }
+      issue(url,'internal-link',error,['redirect_loop','broken_redirect'].includes(error)?'High':'Low','Trỏ trực tiếp đến URL đích.',[...visited].join(' → '))
+    }
   })
-  const imageUrls = [...new Set(pages.flatMap((page) => page.images))]
+  const imageUrls = [...new Set([...imageLocations,...pages.flatMap(page=>page.images)])]
+  const imageChecks = []
   await batches(imageUrls, 8, async (url) => {
-    const status = await headStatus(url)
-    if (!status || status >= 400) issue(url, 'image', 'broken_image', 'High', 'Sửa đường dẫn ảnh lỗi.', `HTTP ${status || 'failed'}`)
+    const response = await fetch(url,{method:'HEAD',headers,signal:AbortSignal.timeout(15000)}).catch(()=>null)
+    const status = response?.status || 0
+    const size = Number(response?.headers.get('content-length'))
+    imageChecks.push({url,status,bytes:size})
+    if(size > 1000000) issue(url,'image','large_image','Review','Kiểm tra kích thước ảnh và phương án WebP.',String(size))
+    if (!response?.ok || !response.headers.get('content-type')?.startsWith('image/')) issue(url, 'image', 'broken_image', 'High', 'Sửa đường dẫn ảnh lỗi.', `HTTP ${status || 'failed'}`)
   })
   const summary = { sitemapUrls: paths.length, pagesChecked: pages.length, findings: findings.length,
-    bySeverity: Object.fromEntries(['Critical', 'High', 'Medium', 'Low'].map((level) => [level, findings.filter((item) => item.severity === level).length])) }
-  const report = { base, generatedAt: new Date().toISOString(), summary, findings, pages }
+    bySeverity: Object.fromEntries(['Critical', 'High', 'Medium', 'Low', 'Review'].map((level) => [level, findings.filter((item) => item.severity === level).length])) }
+  const report = { imageChecks, base, generatedAt: new Date().toISOString(), summary, findings, pages }
   await save(jsonPath, JSON.stringify(report, null, 2))
   await save(csvPath, ['URL,Loại trang,Vấn đề,Mức độ nghiêm trọng,Đề xuất xử lý,Chi tiết,Trạng thái',
     ...findings.map((item) => [item.url, item.type, item.issue, item.severity, item.recommendation, item.details, item.status].map(csvCell).join(','))].join('\n'))

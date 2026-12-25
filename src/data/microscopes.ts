@@ -1,3 +1,4 @@
+import type { Editorial } from '../lib/editorial'
 import type { InstallationPhoto } from '../lib/installationPhotos'
 import { normalizeProductHighlights } from '../lib/productHighlights'
 import type { ProductFaq } from '../lib/productFaqContent'
@@ -32,6 +33,7 @@ export type Microscope = {
   youtubeUrl?: string
   slug?: string
   seoTitle?: string
+  editorial?: Editorial
   seoName?: string
   seoDescription?: string
   legacySlugs?: string[]
@@ -69,6 +71,7 @@ export type MicroscopeInput = {
   youtubeUrl?: string
   slug?: string
   seoTitle?: string
+  editorial?: Editorial
   seoName?: string
   seoDescription?: string
   legacySlugs?: string[]

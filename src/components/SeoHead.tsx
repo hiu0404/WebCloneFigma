@@ -26,6 +26,7 @@ export function SeoHead({ title, description, canonical, image, jsonLd, robots }
     setMeta('name', 'description', description)
     if (robots) setMeta('name', 'robots', robots)
     else document.head.querySelector('meta[name="robots"]')?.remove()
+    setMeta('property', 'og:type', canonical?.startsWith('/tin-tuc/') ? 'article' : 'website')
     setMeta('property', 'og:title', title)
     setMeta('property', 'og:description', description)
     setMeta('property', 'og:url', absoluteCanonical)
@@ -42,14 +43,25 @@ export function SeoHead({ title, description, canonical, image, jsonLd, robots }
     }
     canonicalNode.href = absoluteCanonical
     let jsonLdNode = document.head.querySelector('script[data-ecolink-seo]') as HTMLScriptElement | null
-    if (jsonLd) {
+    let schema = jsonLd
+    const initial = document.getElementById('ecolink-collection')
+    if (initial?.textContent) {
+      const collection = JSON.parse(initial.textContent)
+      if (collection.url === absoluteCanonical) {
+        const graph = jsonLd?.['@graph']
+        schema = Array.isArray(graph) ? { ...jsonLd, '@graph': graph.map(entity =>
+          entity['@type'] === 'CollectionPage' ? collection : entity
+        ) } : jsonLd || collection
+      } else initial.remove()
+    }
+    if (schema) {
       if (!jsonLdNode) {
         jsonLdNode = document.createElement('script')
         jsonLdNode.type = 'application/ld+json'
         jsonLdNode.dataset.ecolinkSeo = 'true'
         document.head.appendChild(jsonLdNode)
       }
-      jsonLdNode.text = JSON.stringify(jsonLd)
+      jsonLdNode.text = JSON.stringify(schema)
     }
     return () => {
       jsonLdNode?.remove()

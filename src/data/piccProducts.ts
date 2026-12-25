@@ -1,3 +1,4 @@
+import type { Editorial } from '../lib/editorial'
 import type { InstallationPhoto } from '../lib/installationPhotos'
 import { normalizeProductHighlights } from '../lib/productHighlights'
 import type { ProductFaq } from '../lib/productFaqContent'
@@ -16,6 +17,7 @@ export type PiccProduct = {
   shortDescription: string
   slug?: string
   seoTitle?: string
+  editorial?: Editorial
   seoName?: string
   seoDescription?: string
   legacySlugs?: string[]
@@ -43,6 +45,7 @@ export type PiccProductInput = {
   shortDescription: string
   slug?: string
   seoTitle?: string
+  editorial?: Editorial
   seoName?: string
   seoDescription?: string
   legacySlugs?: string[]

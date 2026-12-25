@@ -1,0 +1,70 @@
+[
+  {
+    "url": "https://downloads.leica-microsystems.com/DMi1/Brochure%20or%20Flyer/20211021_Leica_DMi1_Flyer_English.pdf",
+    "status": 403,
+    "location": null,
+    "mime": "application/xml",
+    "cache": null
+  },
+  {
+    "url": "https://downloads.leica-microsystems.com/DM6%20B/Brochure%20or%20Flyer/Leica_DM4_6_B-Brochure_en.pdf",
+    "status": 403,
+    "location": null,
+    "mime": "application/xml",
+    "cache": null
+  },
+  {
+    "url": "https://casaalvarez.com/wp-content/uploads/2025/04/IPI-Pathomat-brochure-English_.pdf",
+    "error": "UND_ERR_SOCKET"
+  },
+  {
+    "url": "http://eco-link.vn/",
+    "status": 301,
+    "location": "https://eco-link.vn/",
+    "mime": "text/html",
+    "cache": null
+  },
+  {
+    "url": "http://www.eco-link.vn/",
+    "status": 301,
+    "location": "https://www.eco-link.vn/",
+    "mime": "text/html",
+    "cache": null
+  },
+  {
+    "url": "https://www.eco-link.vn/",
+    "status": 301,
+    "location": "https://eco-link.vn/",
+    "mime": "text/plain; charset=utf-8",
+    "cache": null
+  },
+  {
+    "url": "https://eco-link.vn/robots.txt",
+    "status": 200,
+    "location": null,
+    "mime": "text/plain; charset=utf-8",
+    "cache": null,
+    "robots": "User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /api/admin\nDisallow: /api/contact-messages\nDisallow: /api/translate\nSitemap: https://eco-link.vn/sitemap.xml\n"
+  },
+  {
+    "url": "https://eco-link.vn/assets/index-DKV1vyAd.js",
+    "status": 200,
+    "location": null,
+    "mime": "text/javascript; charset=utf-8",
+    "cache": "public, max-age=31536000, immutable"
+  },
+  {
+    "url": "https://eco-link.vn/assets/index-CHwzrT6z.css",
+    "status": 200,
+    "location": null,
+    "mime": "text/css; charset=utf-8",
+    "cache": "public, max-age=31536000, immutable"
+  },
+  {
+    "url": "https://eco-link.vn/san-pham-chi-tiet?id=esa97g9i6in7",
+    "status": 301,
+    "location": "/san-pham/may-xu-ly-mo",
+    "mime": "text/plain; charset=utf-8",
+    "cache": null
+  }
+]

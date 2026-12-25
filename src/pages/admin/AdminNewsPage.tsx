@@ -1,3 +1,4 @@
+import { EditorialFields } from './EditorialFields'
 import { useCallback, useEffect, useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { FiEdit2, FiExternalLink, FiPlus, FiRefreshCw, FiTrash2, FiUpload } from 'react-icons/fi'
@@ -8,7 +9,7 @@ import newsStyles from './AdminNewsPage.module.css'
 
 function blank(): NewsInput {
   return {
-    slug: '', title: '', category: 'Tin tức', excerpt: '', content: '',
+    editorial: {}, slug: '', title: '', category: 'Tin tức', excerpt: '', content: '',
     imageUrl: '', sourceUrl: '', attachmentUrl: '', attachmentPreviewUrl: '', relatedProductUrl: '', linkUrl: '',
     status: 'draft', publishedAt: new Date().toISOString().slice(0, 10), featured: false,
   }
@@ -49,7 +50,7 @@ export function AdminNewsPage() {
   function edit(article: NewsArticle) {
     setEditingId(article.id)
     reset({
-      slug: article.slug, title: article.title, category: article.category,
+      editorial: article.editorial || {}, slug: article.slug, title: article.title, category: article.category,
       excerpt: article.excerpt, content: article.content,
       imageUrl: article.imageUrl, sourceUrl: article.sourceUrl, attachmentUrl: article.attachmentUrl || '', attachmentPreviewUrl: article.attachmentPreviewUrl || '',
       relatedProductUrl: article.relatedProductUrl, linkUrl: article.linkUrl,
@@ -218,6 +219,7 @@ export function AdminNewsPage() {
               <label className={styles.field}><span className={styles.label}>Sản phẩm liên quan</span><input className={styles.input} placeholder="/san-pham/..." {...register('relatedProductUrl')} /></label>
               <label className={styles.field}><span className={styles.label}>Liên kết ngoài thay bài chi tiết</span><input className={styles.input} placeholder="https://..." {...register('linkUrl')} /></label>
             </div>
+            <EditorialFields article id={editingId} value={watch('editorial')} slug={watch('slug')} onChange={value=>setValue('editorial',value,{shouldDirty:true})} />
             <label className={styles.switchRow}>
               <input className={styles.checkbox} type="checkbox" {...register('featured')} />
               <span className={styles.label}>Đưa vào mục tin tức trên trang chủ</span>

@@ -1,3 +1,5 @@
+import type { Editorial } from '../../lib/editorial'
+import { EditorialFields } from './EditorialFields'
 import { useEffect, useMemo, useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { FiEdit2, FiPlus, FiRefreshCw, FiTrash2 } from 'react-icons/fi'
@@ -45,6 +47,7 @@ type FormValues = {
   pdfUrl: string
   slug: string
   seoTitle: string
+  editorial: Editorial
   seoName: string
   seoDescription: string
   specs: string
@@ -70,6 +73,7 @@ function emptyForm(categorySlug = ''): FormValues {
     pdfUrl: '',
     slug: '',
     seoTitle: '',
+    editorial: {},
     seoName: '',
     seoDescription: '',
     specs: '',
@@ -149,9 +153,10 @@ export function PiccProductManagePage() {
         manufacturerUrl: values.manufacturerUrl.trim() || undefined,
         pdfUrl: values.pdfUrl.trim() || undefined,
         slug: values.slug.trim() || undefined,
-        seoTitle: values.seoTitle.trim() || undefined,
-        seoName: values.seoName.trim() || undefined,
-        seoDescription: values.seoDescription.trim() || undefined,
+        seoTitle: values.seoTitle.trim(),
+        editorial: values.editorial,
+        seoName: values.seoName.trim(),
+        seoDescription: values.seoDescription.trim(),
         specs: values.specs.trim() || undefined,
         sortOrder: Number(values.sortOrder) || undefined,
         status: values.status,
@@ -191,6 +196,7 @@ export function PiccProductManagePage() {
       pdfUrl: product.pdfUrl ?? '',
       slug: product.slug ?? '',
       seoTitle: product.seoTitle ?? '',
+      editorial: product.editorial ?? {},
       seoName: product.seoName ?? '',
       seoDescription: product.seoDescription ?? '',
       specs: product.specs ?? '',
@@ -334,6 +340,7 @@ export function PiccProductManagePage() {
                 <span className={styles.muted}>Nhập 1, 2, 3... Sản phẩm chưa nhập sẽ nằm cuối danh sách.</span>
               </label>
             </div>
+            <EditorialFields id={editingId} value={seoFormWatch.editorial} slug={seoFormWatch.slug} onChange={value=>setValue('editorial',value,{shouldDirty:true})} />
             <ProductSeoWarnings value={seoFormWatch} items={products} />
             <div className={styles.actions}>
               <button className={styles.button} type="submit" disabled={busy || activeCategories.length === 0}>

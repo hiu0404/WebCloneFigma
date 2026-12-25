@@ -82,6 +82,12 @@ export function VitroAntibodiesStandalonePage() {
         title="Kháng thể hóa mô miễn dịch Vitro | Ecolink"
         description="Tám nhóm kháng thể hóa mô miễn dịch theo danh mục Vitro: thần kinh, bệnh truyền nhiễm, mô mềm, tuyến yên, mô lympho, tiết niệu, phổi và tuyến giáp."
         canonical="/khang-the/khang-the-vitro"
+        jsonLd={{'@context':'https://schema.org', '@graph':[{
+          '@type':'CollectionPage', name:'Kháng thể cho hóa mô miễn dịch',
+          url: window.location.origin + '/khang-the/khang-the-vitro',
+          '@id': window.location.origin + '/khang-the/khang-the-vitro',
+          isPartOf:{'@id':window.location.origin + '/#website'},
+        }]}}
         image="/assetsFull/vitro-antibody-hero-leica.png"
       />
       <main className={styles.page}>

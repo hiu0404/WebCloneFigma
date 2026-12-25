@@ -91,3 +91,10 @@ test('product naming handles partial models, punctuation, case and explicit SEO 
   assert.equal(graph[0].name, 'Máy xử lý mô Bio-Optica B-PRO450')
   assert.equal(graph[1].name, graph[0].name)
 })
+
+test('joined and partial codes retain their commercial form', () => {
+  assert.equal(buildProductHeading('Máy BPRO450', 'B-PRO450'), 'Máy BPRO450')
+  assert.equal(buildProductHeading('Máy B', 'B-PRO450'), 'Máy B-PRO450')
+  assert.equal(buildProductHeading('Máy US100', 'US-100'), 'Máy US100')
+  assert.equal(buildProductHeading('Máy VitroStainer®', 'VitroStainer 42'), 'Máy VitroStainer® 42')
+})

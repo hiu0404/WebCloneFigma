@@ -1,0 +1,3549 @@
+[
+  {
+    "path": "/",
+    "mobile": false,
+    "http": 200,
+    "compression": "none",
+    "h1": [
+      "ECOLINK - Giải pháp công nghệ tiên tiến cho khoa học, y tế và an ninh"
+    ],
+    "canonical": "http://127.0.0.1:8294/",
+    "title": "Ecolink | Thiết bị khoa học, y tế và an ninh",
+    "faq": [],
+    "overflow": false,
+    "schema": [
+      "Organization",
+      "WebSite"
+    ],
+    "differences": []
+  },
+  {
+    "path": "/tin-tuc",
+    "mobile": false,
+    "http": 200,
+    "compression": "none",
+    "h1": [
+      "Tin tức và cập nhật từ Ecolink"
+    ],
+    "canonical": "http://127.0.0.1:8294/tin-tuc",
+    "title": "Tin tức và cập nhật | Ecolink",
+    "faq": [],
+    "overflow": false,
+    "schema": [
+      "Organization",
+      "WebSite"
+    ],
+    "differences": []
+  },
+  {
+    "path": "/gioi-thieu",
+    "mobile": false,
+    "http": 200,
+    "compression": "none",
+    "h1": [
+      "GIỚI THIỆU ECOLINK"
+    ],
+    "canonical": "http://127.0.0.1:8294/gioi-thieu",
+    "title": "Giới thiệu Ecolink | Thiết bị và giải pháp khoa học",
+    "faq": [],
+    "overflow": false,
+    "schema": [
+      "Organization",
+      "WebSite"
+    ],
+    "differences": []
+  },
+  {
+    "path": "/san-pham",
+    "mobile": false,
+    "http": 200,
+    "compression": "none",
+    "h1": [
+      "Sản phẩm"
+    ],
+    "canonical": "http://127.0.0.1:8294/san-pham",
+    "title": "Sản phẩm | Ecolink",
+    "faq": [],
+    "overflow": false,
+    "schema": [
+      "Organization",
+      "WebSite",
+      "CollectionPage",
+      "BreadcrumbList"
+    ],
+    "differences": []
+  },
+  {
+    "path": "/vat-tu-tieu-hao",
+    "mobile": false,
+    "http": 200,
+    "compression": "none",
+    "h1": [
+      "Vật tư tiêu hao"
+    ],
+    "canonical": "http://127.0.0.1:8294/vat-tu-tieu-hao",
+    "title": "Vật tư tiêu hao mô học: lam kính, cassette, lamen | Ecolink",
+    "faq": [],
+    "overflow": false,
+    "schema": [
+      "Organization",
+      "WebSite",
+      "CollectionPage",
+      "BreadcrumbList"
+    ],
+    "differences": []
+  },
+  {
+    "path": "/giai-phau-benh",
+    "mobile": false,
+    "http": 200,
+    "compression": "none",
+    "h1": [
+      "Thiết bị giải phẫu bệnh"
+    ],
+    "canonical": "http://127.0.0.1:8294/giai-phau-benh",
+    "title": "Thiết bị giải phẫu bệnh: xử lý mô, nhuộm và quét tiêu bản | Ecolink",
+    "faq": [],
+    "overflow": false,
+    "schema": [
+      "Organization",
+      "WebSite",
+      "CollectionPage",
+      "BreadcrumbList"
+    ],
+    "differences": []
+  },
+  {
+    "path": "/hoa-chat",
+    "mobile": false,
+    "http": 200,
+    "compression": "none",
+    "h1": [
+      "Hóa chất"
+    ],
+    "canonical": "http://127.0.0.1:8294/hoa-chat",
+    "title": "Hóa chất mô học và tế bào học: H&E, PAP, PAS | Ecolink",
+    "faq": [],
+    "overflow": false,
+    "schema": [
+      "Organization",
+      "WebSite",
+      "CollectionPage",
+      "BreadcrumbList"
+    ],
+    "differences": []
+  },
+  {
+    "path": "/khang-the",
+    "mobile": false,
+    "http": 200,
+    "compression": "none",
+    "h1": [
+      "Kháng thể"
+    ],
+    "canonical": "http://127.0.0.1:8294/khang-the",
+    "title": "Kháng thể hóa mô miễn dịch Vitro theo nhóm bệnh lý | Ecolink",
+    "faq": [],
+    "overflow": false,
+    "schema": [
+      "Organization",
+      "WebSite",
+      "CollectionPage",
+      "BreadcrumbList"
+    ],
+    "differences": []
+  },
+  {
+    "path": "/kinh-hien-vi",
+    "mobile": false,
+    "http": 200,
+    "compression": "none",
+    "h1": [
+      "Kính hiển vi"
+    ],
+    "canonical": "http://127.0.0.1:8294/kinh-hien-vi",
+    "title": "Kính hiển vi quang học, kỹ thuật số và soi nổi | Ecolink",
+    "faq": [],
+    "overflow": false,
+    "schema": [
+      "Organization",
+      "WebSite",
+      "CollectionPage",
+      "BreadcrumbList"
+    ],
+    "differences": []
+  },
+  {
+    "path": "/hoi-suc-tich-cuc",
+    "mobile": false,
+    "http": 200,
+    "compression": "none",
+    "h1": [
+      "Đường tiếp cận mạch máu"
+    ],
+    "canonical": "http://127.0.0.1:8294/hoi-suc-tich-cuc",
+    "title": "Đường tiếp cận mạch máu | Ecolink",
+    "faq": [],
+    "overflow": false,
+    "schema": [
+      "Organization",
+      "WebSite",
+      "CollectionPage",
+      "BreadcrumbList"
+    ],
+    "differences": []
+  },
+  {
+    "path": "/giam-dinh-hinh-su",
+    "mobile": false,
+    "http": 200,
+    "compression": "none",
+    "h1": [
+      "Giám định, khoa học, kỹ thuật, hình sự"
+    ],
+    "canonical": "http://127.0.0.1:8294/giam-dinh-hinh-su",
+    "title": "Giám định, khoa học, kỹ thuật, hình sự | Ecolink",
+    "faq": [],
+    "overflow": false,
+    "schema": [
+      "Organization",
+      "WebSite",
+      "CollectionPage",
+      "BreadcrumbList"
+    ],
+    "differences": []
+  },
+  {
+    "path": "/lien-he",
+    "mobile": false,
+    "http": 200,
+    "compression": "none",
+    "h1": [
+      "Liên hệ"
+    ],
+    "canonical": "http://127.0.0.1:8294/lien-he",
+    "title": "Liên hệ Ecolink | Tư vấn thiết bị và giải pháp",
+    "faq": [],
+    "overflow": false,
+    "schema": [
+      "Organization",
+      "WebSite"
+    ],
+    "differences": []
+  },
+  {
+    "path": "/chinh-sach",
+    "mobile": false,
+    "http": 200,
+    "compression": "none",
+    "h1": [
+      "Chính sách và điều khoản"
+    ],
+    "canonical": "http://127.0.0.1:8294/chinh-sach",
+    "title": "Chính sách và điều khoản | Ecolink",
+    "faq": [],
+    "overflow": false,
+    "schema": [
+      "Organization",
+      "WebSite"
+    ],
+    "differences": []
+  },
+  {
+    "path": "/chinh-sach-bao-mat",
+    "mobile": false,
+    "http": 200,
+    "compression": "none",
+    "h1": [
+      "Chính sách bảo mật thông tin khách hàng"
+    ],
+    "canonical": "http://127.0.0.1:8294/chinh-sach-bao-mat",
+    "title": "Chính sách bảo mật thông tin khách hàng | Ecolink",
+    "faq": [],
+    "overflow": false,
+    "schema": [
+      "Organization",
+      "WebSite"
+    ],
+    "differences": []
+  },
+  {
+    "path": "/hang-dai-dien",
+    "mobile": false,
+    "http": 200,
+    "compression": "none",
+    "h1": [
+      "Hãng đại diện"
+    ],
+    "canonical": "http://127.0.0.1:8294/hang-dai-dien",
+    "title": "Hãng đại diện | Ecolink",
+    "faq": [],
+    "overflow": false,
+    "schema": [
+      "Organization",
+      "WebSite"
+    ],
+    "differences": []
+  },
+  {
+    "path": "/dich-vu-ho-tro",
+    "mobile": false,
+    "http": 200,
+    "compression": "none",
+    "h1": [
+      "Dịch vụ hỗ trợ"
+    ],
+    "canonical": "http://127.0.0.1:8294/dich-vu-ho-tro",
+    "title": "Dịch vụ hỗ trợ | Ecolink",
+    "faq": [],
+    "overflow": false,
+    "schema": [
+      "Organization",
+      "WebSite"
+    ],
+    "differences": []
+  },
+  {
+    "path": "/chinh-sach/chinh-sach-noi-dung",
+    "mobile": false,
+    "http": 200,
+    "compression": "none",
+    "h1": [
+      "Chính sách nội dung"
+    ],
+    "canonical": "http://127.0.0.1:8294/chinh-sach/chinh-sach-noi-dung",
+    "title": "Chính sách nội dung | Ecolink",
+    "faq": [],
+    "overflow": false,
+    "schema": [
+      "Organization",
+      "WebSite"
+    ],
+    "differences": []
+  },
+  {
+    "path": "/chinh-sach/dieu-khoan-su-dung",
+    "mobile": false,
+    "http": 200,
+    "compression": "none",
+    "h1": [
+      "Điều khoản sử dụng"
+    ],
+    "canonical": "http://127.0.0.1:8294/chinh-sach/dieu-khoan-su-dung",
+    "title": "Điều khoản sử dụng | Ecolink",
+    "faq": [],
+    "overflow": false,
+    "schema": [
+      "Organization",
+      "WebSite"
+    ],
+    "differences": []
+  },
+  {
+    "path": "/chinh-sach/tiep-nhan-va-giai-quyet-khieu-nai",
+    "mobile": false,
+    "http": 200,
+    "compression": "none",
+    "h1": [
+      "Tiếp nhận và giải quyết phản ánh, yêu cầu, khiếu nại"
+    ],
+    "canonical": "http://127.0.0.1:8294/chinh-sach/tiep-nhan-va-giai-quyet-khieu-nai",
+    "title": "Tiếp nhận và giải quyết phản ánh, yêu cầu, khiếu nại | Ecolink",
+    "faq": [],
+    "overflow": false,
+    "schema": [
+      "Organization",
+      "WebSite"
+    ],
+    "differences": []
+  },
+  {
+    "path": "/chinh-sach/chinh-sach-gia",
+    "mobile": false,
+    "http": 200,
+    "compression": "none",
+    "h1": [
+      "Chính sách giá và báo giá"
+    ],
+    "canonical": "http://127.0.0.1:8294/chinh-sach/chinh-sach-gia",
+    "title": "Chính sách giá và báo giá | Ecolink",
+    "faq": [],
+    "overflow": false,
+    "schema": [
+      "Organization",
+      "WebSite"
+    ],
+    "differences": []
+  },
+  {
+    "path": "/chinh-sach/chinh-sach-thanh-toan",
+    "mobile": false,
+    "http": 200,
+    "compression": "none",
+    "h1": [
+      "Chính sách thanh toán"
+    ],
+    "canonical": "http://127.0.0.1:8294/chinh-sach/chinh-sach-thanh-toan",
+    "title": "Chính sách thanh toán | Ecolink",
+    "faq": [],
+    "overflow": false,
+    "schema": [
+      "Organization",
+      "WebSite"
+    ],
+    "differences": []
+  },
+  {
+    "path": "/chinh-sach/giao-hang-doi-tra-hoan-tien",
+    "mobile": false,
+    "http": 200,
+    "compression": "none",
+    "h1": [
+      "Giao hàng, kiểm hàng, đổi trả và hoàn tiền"
+    ],
+    "canonical": "http://127.0.0.1:8294/chinh-sach/giao-hang-doi-tra-hoan-tien",
+    "title": "Giao hàng, kiểm hàng, đổi trả và hoàn tiền | Ecolink",
+    "faq": [],
+    "overflow": false,
+    "schema": [
+      "Organization",
+      "WebSite"
+    ],
+    "differences": []
+  },
+  {
+    "path": "/chinh-sach/dieu-kien-cung-cap",
+    "mobile": false,
+    "http": 200,
+    "compression": "none",
+    "h1": [
+      "Điều kiện và hạn chế cung cấp"
+    ],
+    "canonical": "http://127.0.0.1:8294/chinh-sach/dieu-kien-cung-cap",
+    "title": "Điều kiện và hạn chế cung cấp | Ecolink",
+    "faq": [],
+    "overflow": false,
+    "schema": [
+      "Organization",
+      "WebSite"
+    ],
+    "differences": []
+  },
+  {
+    "path": "/chinh-sach/ho-tro-truc-tuyen",
+    "mobile": false,
+    "http": 200,
+    "compression": "none",
+    "h1": [
+      "Hình thức hỗ trợ trực tuyến"
+    ],
+    "canonical": "http://127.0.0.1:8294/chinh-sach/ho-tro-truc-tuyen",
+    "title": "Hình thức hỗ trợ trực tuyến | Ecolink",
+    "faq": [],
+    "overflow": false,
+    "schema": [
+      "Organization",
+      "WebSite"
+    ],
+    "differences": []
+  },
+  {
+    "path": "/khang-the/khang-the-vitro/benh-truyen-nhiem",
+    "mobile": false,
+    "http": 200,
+    "compression": "none",
+    "h1": [
+      "Bệnh truyền nhiễm"
+    ],
+    "canonical": "http://127.0.0.1:8294/khang-the/khang-the-vitro/benh-truyen-nhiem",
+    "title": "Kháng thể Vitro – Bệnh truyền nhiễm | Ecolink",
+    "faq": [],
+    "overflow": false,
+    "schema": [
+      "Organization",
+      "WebSite",
+      "BreadcrumbList"
+    ],
+    "differences": []
+  },
+  {
+    "path": "/khang-the/khang-the-vitro/benh-ly-than-kinh",
+    "mobile": false,
+    "http": 200,
+    "compression": "none",
+    "h1": [
+      "Bệnh lý thần kinh"
+    ],
+    "canonical": "http://127.0.0.1:8294/khang-the/khang-the-vitro/benh-ly-than-kinh",
+    "title": "Kháng thể Vitro – Bệnh lý thần kinh | Ecolink",
+    "faq": [],
+    "overflow": false,
+    "schema": [
+      "Organization",
+      "WebSite",
+      "BreadcrumbList"
+    ],
+    "differences": []
+  },
+  {
+    "path": "/khang-the/khang-the-vitro",
+    "mobile": false,
+    "http": 200,
+    "compression": "none",
+    "h1": [
+      "Kháng thể cho hóa mô miễn dịch"
+    ],
+    "canonical": "http://127.0.0.1:8294/khang-the/khang-the-vitro",
+    "title": "Kháng thể hóa mô miễn dịch Vitro | Ecolink",
+    "faq": [],
+    "overflow": false,
+    "schema": [
+      "Organization",
+      "WebSite",
+      "CollectionPage"
+    ],
+    "differences": []
+  },
+  {
+    "path": "/khang-the/khang-the-vitro/benh-ly-mo-mem",
+    "mobile": false,
+    "http": 200,
+    "compression": "none",
+    "h1": [
+      "Bệnh lý mô mềm"
+    ],
+    "canonical": "http://127.0.0.1:8294/khang-the/khang-the-vitro/benh-ly-mo-mem",
+    "title": "Kháng thể Vitro – Bệnh lý mô mềm | Ecolink",
+    "faq": [],
+    "overflow": false,
+    "schema": [
+      "Organization",
+      "WebSite",
+      "BreadcrumbList"
+    ],
+    "differences": []
+  },
+  {
+    "path": "/khang-the/khang-the-vitro/benh-ly-tuyen-yen",
+    "mobile": false,
+    "http": 200,
+    "compression": "none",
+    "h1": [
+      "Bệnh lý tuyến yên"
+    ],
+    "canonical": "http://127.0.0.1:8294/khang-the/khang-the-vitro/benh-ly-tuyen-yen",
+    "title": "Kháng thể Vitro – Bệnh lý tuyến yên | Ecolink",
+    "faq": [],
+    "overflow": false,
+    "schema": [
+      "Organization",
+      "WebSite",
+      "BreadcrumbList"
+    ],
+    "differences": []
+  },
+  {
+    "path": "/khang-the/khang-the-vitro/benh-ly-mo-lympho",
+    "mobile": false,
+    "http": 200,
+    "compression": "none",
+    "h1": [
+      "Bệnh lý mô lympho"
+    ],
+    "canonical": "http://127.0.0.1:8294/khang-the/khang-the-vitro/benh-ly-mo-lympho",
+    "title": "Kháng thể Vitro – Bệnh lý mô lympho | Ecolink",
+    "faq": [],
+    "overflow": false,
+    "schema": [
+      "Organization",
+      "WebSite",
+      "BreadcrumbList"
+    ],
+    "differences": []
+  },
+  {
+    "path": "/khang-the/khang-the-vitro/benh-ly-tiet-nieu",
+    "mobile": false,
+    "http": 200,
+    "compression": "none",
+    "h1": [
+      "Bệnh lý tiết niệu"
+    ],
+    "canonical": "http://127.0.0.1:8294/khang-the/khang-the-vitro/benh-ly-tiet-nieu",
+    "title": "Kháng thể Vitro – Bệnh lý tiết niệu | Ecolink",
+    "faq": [],
+    "overflow": false,
+    "schema": [
+      "Organization",
+      "WebSite",
+      "BreadcrumbList"
+    ],
+    "differences": []
+  },
+  {
+    "path": "/khang-the/khang-the-vitro/benh-ly-phoi-mang-phoi",
+    "mobile": false,
+    "http": 200,
+    "compression": "none",
+    "h1": [
+      "Bệnh lý phổi và màng phổi"
+    ],
+    "canonical": "http://127.0.0.1:8294/khang-the/khang-the-vitro/benh-ly-phoi-mang-phoi",
+    "title": "Kháng thể Vitro – Bệnh lý phổi và màng phổi | Ecolink",
+    "faq": [],
+    "overflow": false,
+    "schema": [
+      "Organization",
+      "WebSite",
+      "BreadcrumbList"
+    ],
+    "differences": []
+  },
+  {
+    "path": "/khang-the/khang-the-vitro/benh-ly-tuyen-giap",
+    "mobile": false,
+    "http": 200,
+    "compression": "none",
+    "h1": [
+      "Bệnh lý tuyến giáp"
+    ],
+    "canonical": "http://127.0.0.1:8294/khang-the/khang-the-vitro/benh-ly-tuyen-giap",
+    "title": "Kháng thể Vitro – Bệnh lý tuyến giáp | Ecolink",
+    "faq": [],
+    "overflow": false,
+    "schema": [
+      "Organization",
+      "WebSite",
+      "BreadcrumbList"
+    ],
+    "differences": []
+  },
+  {
+    "path": "/giai-phau-benh/trimmingtech",
+    "mobile": false,
+    "http": 200,
+    "compression": "none",
+    "h1": [
+      "Bàn phẫu tích bệnh phẩm"
+    ],
+    "canonical": "http://127.0.0.1:8294/giai-phau-benh/trimmingtech",
+    "title": "Bàn phẫu tích bệnh phẩm | Ecolink",
+    "faq": [],
+    "overflow": false,
+    "schema": [
+      "Organization",
+      "WebSite",
+      "CollectionPage",
+      "BreadcrumbList"
+    ],
+    "differences": []
+  },
+  {
+    "path": "/giai-phau-benh/tissue-processing",
+    "mobile": false,
+    "http": 200,
+    "compression": "none",
+    "h1": [
+      "Máy xử lý mô bệnh phẩm"
+    ],
+    "canonical": "http://127.0.0.1:8294/giai-phau-benh/tissue-processing",
+    "title": "Máy xử lý mô bệnh phẩm | Ecolink",
+    "faq": [],
+    "overflow": false,
+    "schema": [
+      "Organization",
+      "WebSite",
+      "CollectionPage",
+      "BreadcrumbList"
+    ],
+    "differences": []
+  },
+  {
+    "path": "/giai-phau-benh/casting",
+    "mobile": false,
+    "http": 200,
+    "compression": "none",
+    "h1": [
+      "Máy đúc mô bệnh phẩm"
+    ],
+    "canonical": "http://127.0.0.1:8294/giai-phau-benh/casting",
+    "title": "Máy đúc mô bệnh phẩm | Ecolink",
+    "faq": [],
+    "overflow": false,
+    "schema": [
+      "Organization",
+      "WebSite",
+      "CollectionPage",
+      "BreadcrumbList"
+    ],
+    "differences": []
+  },
+  {
+    "path": "/giai-phau-benh/drying-table",
+    "mobile": false,
+    "http": 200,
+    "compression": "none",
+    "h1": [
+      "Bàn sấy tiêu bản"
+    ],
+    "canonical": "http://127.0.0.1:8294/giai-phau-benh/drying-table",
+    "title": "Bàn sấy tiêu bản | Ecolink",
+    "faq": [],
+    "overflow": false,
+    "schema": [
+      "Organization",
+      "WebSite",
+      "CollectionPage",
+      "BreadcrumbList"
+    ],
+    "differences": []
+  },
+  {
+    "path": "/giai-phau-benh/tissue-tension",
+    "mobile": false,
+    "http": 200,
+    "compression": "none",
+    "h1": [
+      "Bể căng mô"
+    ],
+    "canonical": "http://127.0.0.1:8294/giai-phau-benh/tissue-tension",
+    "title": "Bể căng mô | Ecolink",
+    "faq": [],
+    "overflow": false,
+    "schema": [
+      "Organization",
+      "WebSite",
+      "CollectionPage",
+      "BreadcrumbList"
+    ],
+    "differences": []
+  },
+  {
+    "path": "/giai-phau-benh/immunohistochemistry",
+    "mobile": false,
+    "http": 200,
+    "compression": "none",
+    "h1": [
+      "Máy nhuộm hóa mô miễn dịch"
+    ],
+    "canonical": "http://127.0.0.1:8294/giai-phau-benh/immunohistochemistry",
+    "title": "Máy nhuộm hóa mô miễn dịch | Ecolink",
+    "faq": [],
+    "overflow": false,
+    "schema": [
+      "Organization",
+      "WebSite",
+      "CollectionPage",
+      "BreadcrumbList"
+    ],
+    "differences": []
+  },
+  {
+    "path": "/giai-phau-benh/laminating-machine",
+    "mobile": false,
+    "http": 200,
+    "compression": "none",
+    "h1": [
+      "Máy dán lamen tự động"
+    ],
+    "canonical": "http://127.0.0.1:8294/giai-phau-benh/laminating-machine",
+    "title": "Máy dán lamen tự động cho giải phẫu bệnh, vi thể | Ecolink",
+    "faq": [],
+    "overflow": false,
+    "schema": [
+      "Organization",
+      "WebSite",
+      "CollectionPage",
+      "BreadcrumbList"
+    ],
+    "differences": []
+  },
+  {
+    "path": "/giai-phau-benh/scaning",
+    "mobile": false,
+    "http": 200,
+    "compression": "none",
+    "h1": [
+      "Máy quét tiêu bản kỹ thuật số"
+    ],
+    "canonical": "http://127.0.0.1:8294/giai-phau-benh/scaning",
+    "title": "Máy quét tiêu bản kỹ thuật số | Ecolink",
+    "faq": [],
+    "overflow": false,
+    "schema": [
+      "Organization",
+      "WebSite",
+      "CollectionPage",
+      "BreadcrumbList"
+    ],
+    "differences": []
+  },
+  {
+    "path": "/giai-phau-benh/laser-cassette",
+    "mobile": false,
+    "http": 200,
+    "compression": "none",
+    "h1": [
+      "Máy in mã vạch cassette"
+    ],
+    "canonical": "http://127.0.0.1:8294/giai-phau-benh/laser-cassette",
+    "title": "Máy in mã vạch cassette | Ecolink",
+    "faq": [],
+    "overflow": false,
+    "schema": [
+      "Organization",
+      "WebSite",
+      "CollectionPage",
+      "BreadcrumbList"
+    ],
+    "differences": []
+  },
+  {
+    "path": "/giai-phau-benh/may-in-lam-kinh",
+    "mobile": false,
+    "http": 200,
+    "compression": "none",
+    "h1": [
+      "Máy in lam kính"
+    ],
+    "canonical": "http://127.0.0.1:8294/giai-phau-benh/may-in-lam-kinh",
+    "title": "Máy in lam kính | Ecolink",
+    "faq": [],
+    "overflow": false,
+    "schema": [
+      "Organization",
+      "WebSite",
+      "CollectionPage",
+      "BreadcrumbList"
+    ],
+    "differences": []
+  },
+  {
+    "path": "/vat-tu-tieu-hao/lam-kinh",
+    "mobile": false,
+    "http": 200,
+    "compression": "none",
+    "h1": [
+      "Lam kính"
+    ],
+    "canonical": "http://127.0.0.1:8294/vat-tu-tieu-hao/lam-kinh",
+    "title": "Lam kính | Ecolink",
+    "faq": [],
+    "overflow": false,
+    "schema": [
+      "Organization",
+      "WebSite",
+      "CollectionPage",
+      "BreadcrumbList"
+    ],
+    "differences": []
+  },
+  {
+    "path": "/vat-tu-tieu-hao/lamen-phu-tieu-ban",
+    "mobile": false,
+    "http": 200,
+    "compression": "none",
+    "h1": [
+      "Lamen phủ tiêu bản"
+    ],
+    "canonical": "http://127.0.0.1:8294/vat-tu-tieu-hao/lamen-phu-tieu-ban",
+    "title": "Lamen phủ tiêu bản | Ecolink",
+    "faq": [],
+    "overflow": false,
+    "schema": [
+      "Organization",
+      "WebSite",
+      "CollectionPage",
+      "BreadcrumbList"
+    ],
+    "differences": []
+  },
+  {
+    "path": "/vat-tu-tieu-hao/cassette",
+    "mobile": false,
+    "http": 200,
+    "compression": "none",
+    "h1": [
+      "Cassette"
+    ],
+    "canonical": "http://127.0.0.1:8294/vat-tu-tieu-hao/cassette",
+    "title": "Cassette | Ecolink",
+    "faq": [],
+    "overflow": false,
+    "schema": [
+      "Organization",
+      "WebSite",
+      "CollectionPage",
+      "BreadcrumbList"
+    ],
+    "differences": []
+  },
+  {
+    "path": "/vat-tu-tieu-hao/nen-hat-tinh-khiet",
+    "mobile": false,
+    "http": 200,
+    "compression": "none",
+    "h1": [
+      "Nến hạt tinh khiết"
+    ],
+    "canonical": "http://127.0.0.1:8294/vat-tu-tieu-hao/nen-hat-tinh-khiet",
+    "title": "Nến hạt tinh khiết | Ecolink",
+    "faq": [],
+    "overflow": false,
+    "schema": [
+      "Organization",
+      "WebSite",
+      "CollectionPage",
+      "BreadcrumbList"
+    ],
+    "differences": []
+  },
+  {
+    "path": "/vat-tu-tieu-hao/khuon-duc-inox",
+    "mobile": false,
+    "http": 200,
+    "compression": "none",
+    "h1": [
+      "Khuôn đúc inox"
+    ],
+    "canonical": "http://127.0.0.1:8294/vat-tu-tieu-hao/khuon-duc-inox",
+    "title": "Khuôn đúc inox | Ecolink",
+    "faq": [],
+    "overflow": false,
+    "schema": [
+      "Organization",
+      "WebSite",
+      "CollectionPage",
+      "BreadcrumbList"
+    ],
+    "differences": []
+  },
+  {
+    "path": "/vat-tu-tieu-hao/be-nhuom-tieu-ban",
+    "mobile": false,
+    "http": 200,
+    "compression": "none",
+    "h1": [
+      "Bể nhuộm tiêu bản"
+    ],
+    "canonical": "http://127.0.0.1:8294/vat-tu-tieu-hao/be-nhuom-tieu-ban",
+    "title": "Bể nhuộm tiêu bản | Ecolink",
+    "faq": [],
+    "overflow": false,
+    "schema": [
+      "Organization",
+      "WebSite",
+      "CollectionPage",
+      "BreadcrumbList"
+    ],
+    "differences": []
+  },
+  {
+    "path": "/hoa-chat/nhuom-thuong-quy",
+    "mobile": false,
+    "http": 200,
+    "compression": "none",
+    "h1": [
+      "Nhuộm thường quy"
+    ],
+    "canonical": "http://127.0.0.1:8294/hoa-chat/nhuom-thuong-quy",
+    "title": "Nhuộm thường quy | Ecolink",
+    "faq": [],
+    "overflow": false,
+    "schema": [
+      "Organization",
+      "WebSite",
+      "CollectionPage",
+      "BreadcrumbList"
+    ],
+    "differences": []
+  },
+  {
+    "path": "/giam-dinh-hinh-su/giam-dinh-truyen-thong-co-hoc-sung-dan",
+    "mobile": false,
+    "http": 200,
+    "compression": "none",
+    "h1": [
+      "Truyền thống, cơ học, súng đạn"
+    ],
+    "canonical": "http://127.0.0.1:8294/giam-dinh-hinh-su/giam-dinh-truyen-thong-co-hoc-sung-dan",
+    "title": "Truyền thống, cơ học, súng đạn | Ecolink",
+    "faq": [],
+    "overflow": false,
+    "schema": [
+      "Organization",
+      "WebSite",
+      "CollectionPage",
+      "BreadcrumbList"
+    ],
+    "differences": []
+  },
+  {
+    "path": "/hoi-suc-tich-cuc/duong-truyen-trung-tam",
+    "mobile": false,
+    "http": 200,
+    "compression": "none",
+    "h1": [
+      "Đường truyền trung tâm"
+    ],
+    "canonical": "http://127.0.0.1:8294/hoi-suc-tich-cuc/duong-truyen-trung-tam",
+    "title": "Đường truyền trung tâm | Ecolink",
+    "faq": [],
+    "overflow": false,
+    "schema": [
+      "Organization",
+      "WebSite",
+      "CollectionPage",
+      "BreadcrumbList"
+    ],
+    "differences": []
+  },
+  {
+    "path": "/kinh-hien-vi/light-microscopes",
+    "mobile": false,
+    "http": 200,
+    "compression": "none",
+    "h1": [
+      "Kính hiển vi quang học"
+    ],
+    "canonical": "http://127.0.0.1:8294/kinh-hien-vi/light-microscopes",
+    "title": "Kính hiển vi quang học | Ecolink",
+    "faq": [],
+    "overflow": false,
+    "schema": [
+      "Organization",
+      "WebSite",
+      "CollectionPage",
+      "BreadcrumbList"
+    ],
+    "differences": []
+  },
+  {
+    "path": "/kinh-hien-vi/light-microscopes/kinh-hien-vi-thang-dung",
+    "mobile": false,
+    "http": 200,
+    "compression": "none",
+    "h1": [
+      "Kính hiển vi thẳng đứng"
+    ],
+    "canonical": "http://127.0.0.1:8294/kinh-hien-vi/light-microscopes/kinh-hien-vi-thang-dung",
+    "title": "Kính hiển vi thẳng đứng | Ecolink",
+    "faq": [],
+    "overflow": false,
+    "schema": [
+      "Organization",
+      "WebSite",
+      "CollectionPage",
+      "BreadcrumbList"
+    ],
+    "differences": []
+  },
+  {
+    "path": "/kinh-hien-vi/light-microscopes/kinh-hien-vi-dao-nguoc",
+    "mobile": false,
+    "http": 200,
+    "compression": "none",
+    "h1": [
+      "Kính hiển vi đảo ngược"
+    ],
+    "canonical": "http://127.0.0.1:8294/kinh-hien-vi/light-microscopes/kinh-hien-vi-dao-nguoc",
+    "title": "Kính hiển vi đảo ngược | Ecolink",
+    "faq": [],
+    "overflow": false,
+    "schema": [
+      "Organization",
+      "WebSite",
+      "CollectionPage",
+      "BreadcrumbList"
+    ],
+    "differences": []
+  },
+  {
+    "path": "/kinh-hien-vi/digital-microscopes",
+    "mobile": false,
+    "http": 200,
+    "compression": "none",
+    "h1": [
+      "Kính hiển vi kỹ thuật số"
+    ],
+    "canonical": "http://127.0.0.1:8294/kinh-hien-vi/digital-microscopes",
+    "title": "Kính hiển vi kỹ thuật số | Ecolink",
+    "faq": [],
+    "overflow": false,
+    "schema": [
+      "Organization",
+      "WebSite",
+      "CollectionPage",
+      "BreadcrumbList"
+    ],
+    "differences": []
+  },
+  {
+    "path": "/kinh-hien-vi/light-microscopes/kinh-hien-vi-soi-noi",
+    "mobile": false,
+    "http": 200,
+    "compression": "none",
+    "h1": [
+      "Kính hiển vi soi nổi"
+    ],
+    "canonical": "http://127.0.0.1:8294/kinh-hien-vi/light-microscopes/kinh-hien-vi-soi-noi",
+    "title": "Kính hiển vi soi nổi | Ecolink",
+    "faq": [],
+    "overflow": false,
+    "schema": [
+      "Organization",
+      "WebSite",
+      "CollectionPage",
+      "BreadcrumbList"
+    ],
+    "differences": []
+  },
+  {
+    "path": "/san-pham/ban-phau-tich-benh-pham",
+    "mobile": false,
+    "http": 200,
+    "compression": "none",
+    "h1": [
+      "Bàn phẫu tích bệnh phẩm TrimmingTech130 – Bio-Optica"
+    ],
+    "canonical": "http://127.0.0.1:8294/san-pham/ban-phau-tich-benh-pham",
+    "title": "Bàn phẫu tích Trimming Tech 130 Bio-Optica | Ecolink",
+    "faq": [
+      "Bàn phẫu tích bệnh phẩm dùng để làm gì?",
+      "TrimmingTech130 có chất liệu hoặc thành phần gì?",
+      "TrimmingTech130 có thông số kích thước và khối lượng nào?",
+      "TrimmingTech130 có thông số hút khí nào?",
+      "TrimmingTech130 có mã đặt hàng nào theo danh mục?"
+    ],
+    "overflow": false,
+    "schema": [
+      "WebPage",
+      "Product",
+      "BreadcrumbList",
+      "Organization",
+      "WebSite"
+    ],
+    "differences": [],
+    "missingLinks": []
+  },
+  {
+    "path": "/san-pham/lam-kinh-tich-dien-duong-pci",
+    "mobile": false,
+    "http": 200,
+    "compression": "none",
+    "h1": [
+      "Lam kính tích điện dương PCI – Citotest"
+    ],
+    "canonical": "http://127.0.0.1:8294/san-pham/lam-kinh-tich-dien-duong-pci",
+    "title": "Lam kính tích điện dương PCI Citotest cho nhuộm IHC | Ecolink",
+    "faq": [
+      "Lam kính tích điện dương PCI dùng để làm gì?",
+      "Lam kính tích điện dương PCI có chất liệu hoặc thành phần gì?",
+      "Lam kính tích điện dương PCI có thông số kích thước và khối lượng nào?",
+      "Lam kính tích điện dương PCI của hãng nào?"
+    ],
+    "overflow": false,
+    "schema": [
+      "WebPage",
+      "Product",
+      "BreadcrumbList",
+      "Organization",
+      "WebSite"
+    ],
+    "differences": [],
+    "missingLinks": []
+  },
+  {
+    "path": "/san-pham/may-xu-ly-mo",
+    "mobile": false,
+    "http": 200,
+    "compression": "none",
+    "h1": [
+      "Máy xử lý mô B-PRO450 – Bio-Optica"
+    ],
+    "canonical": "http://127.0.0.1:8294/san-pham/may-xu-ly-mo",
+    "title": "Máy xử lý mô tự động B-PRO450 Bio-Optica | Ecolink",
+    "faq": [
+      "Máy xử lý mô B-PRO450 dùng trong công đoạn nào?",
+      "B-PRO450 có theo dõi thuốc thử không?",
+      "B-PRO450 có chế độ xử lý mẫu nhanh không?",
+      "B-PRO450 có hỗ trợ kỹ thuật từ xa không?",
+      "B-PRO450 xử lý thuốc thử và khí thải như thế nào?"
+    ],
+    "overflow": false,
+    "schema": [
+      "WebPage",
+      "Product",
+      "BreadcrumbList",
+      "Organization",
+      "WebSite"
+    ],
+    "differences": [],
+    "missingLinks": []
+  },
+  {
+    "path": "/san-pham/lamen-phu-lam-kinh",
+    "mobile": false,
+    "http": 200,
+    "compression": "none",
+    "h1": [
+      "Lamen phủ lam kính – Citotest"
+    ],
+    "canonical": "http://127.0.0.1:8294/san-pham/lamen-phu-lam-kinh",
+    "title": "Lamen phủ lam kính – Citotest | Ecolink",
+    "faq": [
+      "Lamen phủ lam kính dùng để làm gì?",
+      "Lamen phủ lam kính có chất liệu hoặc thành phần gì?",
+      "Lamen phủ lam kính có thông số kích thước và khối lượng nào?",
+      "Lamen phủ lam kính của hãng nào?"
+    ],
+    "overflow": false,
+    "schema": [
+      "WebPage",
+      "Product",
+      "BreadcrumbList",
+      "Organization",
+      "WebSite"
+    ],
+    "differences": [],
+    "missingLinks": []
+  },
+  {
+    "path": "/san-pham/may-duc-benh-pham",
+    "mobile": false,
+    "http": 200,
+    "compression": "none",
+    "h1": [
+      "Máy đúc bệnh phẩm BEC150-170 – Bio-Optica"
+    ],
+    "canonical": "http://127.0.0.1:8294/san-pham/may-duc-benh-pham",
+    "title": "Trạm đúc mô BEC150 và BCP170 Bio-Optica | Ecolink",
+    "faq": [
+      "Máy đúc bệnh phẩm dùng để làm gì?",
+      "BEC150-170 có sức chứa bao nhiêu?",
+      "BEC150-170 có thông số nhiệt độ nào?",
+      "BEC150-170 của hãng nào?"
+    ],
+    "overflow": false,
+    "schema": [
+      "WebPage",
+      "Product",
+      "BreadcrumbList",
+      "Organization",
+      "WebSite"
+    ],
+    "differences": [],
+    "missingLinks": []
+  },
+  {
+    "path": "/san-pham/casette-co-nap",
+    "mobile": false,
+    "http": 200,
+    "compression": "none",
+    "h1": [
+      "Casette có nắp – Citotest"
+    ],
+    "canonical": "http://127.0.0.1:8294/san-pham/casette-co-nap",
+    "title": "Casette có nắp – Citotest | Ecolink",
+    "faq": [
+      "Casette có nắp dùng để làm gì?",
+      "Casette có nắp có chất liệu hoặc thành phần gì?",
+      "Casette có nắp có đặc điểm cấu tạo nào?",
+      "Casette có nắp có quy cách cung cấp nào?",
+      "Casette có nắp của hãng nào?"
+    ],
+    "overflow": false,
+    "schema": [
+      "WebPage",
+      "Product",
+      "BreadcrumbList",
+      "Organization",
+      "WebSite"
+    ],
+    "differences": [],
+    "missingLinks": []
+  },
+  {
+    "path": "/san-pham/cassette-khong-co-nap",
+    "mobile": false,
+    "http": 200,
+    "compression": "none",
+    "h1": [
+      "Cassette không có nắp – Citotest"
+    ],
+    "canonical": "http://127.0.0.1:8294/san-pham/cassette-khong-co-nap",
+    "title": "Cassette không có nắp – Citotest | Ecolink",
+    "faq": [
+      "Cassette không có nắp dùng để làm gì?",
+      "Cassette không có nắp có chất liệu hoặc thành phần gì?",
+      "Cassette không có nắp có đặc điểm cấu tạo nào?",
+      "Cassette không có nắp của hãng nào?"
+    ],
+    "overflow": false,
+    "schema": [
+      "WebPage",
+      "Product",
+      "BreadcrumbList",
+      "Organization",
+      "WebSite"
+    ],
+    "differences": [],
+    "missingLinks": []
+  },
+  {
+    "path": "/san-pham/sap-parafin",
+    "mobile": false,
+    "http": 200,
+    "compression": "none",
+    "h1": [
+      "Sáp parafin – Citotest"
+    ],
+    "canonical": "http://127.0.0.1:8294/san-pham/sap-parafin",
+    "title": "Sáp parafin – Citotest | Ecolink",
+    "faq": [
+      "Sáp parafin dùng để làm gì?",
+      "Sáp parafin có thông số nhiệt độ nào?",
+      "Sáp parafin của hãng nào?"
+    ],
+    "overflow": false,
+    "schema": [
+      "WebPage",
+      "Product",
+      "BreadcrumbList",
+      "Organization",
+      "WebSite"
+    ],
+    "differences": [],
+    "missingLinks": []
+  },
+  {
+    "path": "/san-pham/be-cang-mo",
+    "mobile": false,
+    "http": 200,
+    "compression": "none",
+    "h1": [
+      "Bể căng mô WB1770 – Bio-Optica"
+    ],
+    "canonical": "http://127.0.0.1:8294/san-pham/be-cang-mo",
+    "title": "Bể căng mô WB1770 Bio-Optica | Ecolink",
+    "faq": [
+      "Bể căng mô dùng để làm gì?",
+      "WB1770 có thông số kích thước và khối lượng nào?",
+      "WB1770 có sức chứa bao nhiêu?",
+      "WB1770 có thông số nhiệt độ nào?",
+      "WB1770 có mã đặt hàng nào theo danh mục?"
+    ],
+    "overflow": false,
+    "schema": [
+      "WebPage",
+      "Product",
+      "BreadcrumbList",
+      "Organization",
+      "WebSite"
+    ],
+    "differences": [],
+    "missingLinks": []
+  },
+  {
+    "path": "/san-pham/mayer-hematoxylin",
+    "mobile": false,
+    "http": 200,
+    "compression": "none",
+    "h1": [
+      "Mayer hematoxylin – Bio-optica"
+    ],
+    "canonical": "http://127.0.0.1:8294/san-pham/mayer-hematoxylin",
+    "title": "Mayer hematoxylin – Bio-optica | Ecolink",
+    "faq": [
+      "Mayer hematoxylin dùng để làm gì?",
+      "Mayer hematoxylin có quy cách cung cấp nào?",
+      "Mayer hematoxylin của hãng nào?"
+    ],
+    "overflow": false,
+    "schema": [
+      "WebPage",
+      "Product",
+      "BreadcrumbList",
+      "Organization",
+      "WebSite"
+    ],
+    "differences": [],
+    "missingLinks": []
+  },
+  {
+    "path": "/san-pham/eosin-y-alcoholic-solution-0-5",
+    "mobile": false,
+    "http": 200,
+    "compression": "none",
+    "h1": [
+      "Eosin Y Alcoholic Solution 0,5% – Bio-optica"
+    ],
+    "canonical": "http://127.0.0.1:8294/san-pham/eosin-y-alcoholic-solution-0-5",
+    "title": "Eosin Y Alcoholic Solution 0,5% – Bio-optica | Ecolink",
+    "faq": [
+      "Eosin Y Alcoholic Solution 0,5% dùng để làm gì?",
+      "Eosin Y Alcoholic Solution 0,5% có quy cách cung cấp nào?",
+      "Eosin Y Alcoholic Solution 0,5% của hãng nào?"
+    ],
+    "overflow": false,
+    "schema": [
+      "WebPage",
+      "Product",
+      "BreadcrumbList",
+      "Organization",
+      "WebSite"
+    ],
+    "differences": [],
+    "missingLinks": []
+  },
+  {
+    "path": "/san-pham/harris-hematoxylin",
+    "mobile": false,
+    "http": 200,
+    "compression": "none",
+    "h1": [
+      "Harris Hematoxylin – Bio-optica"
+    ],
+    "canonical": "http://127.0.0.1:8294/san-pham/harris-hematoxylin",
+    "title": "Harris Hematoxylin – Bio-optica | Ecolink",
+    "faq": [
+      "Harris Hematoxylin dùng để làm gì?",
+      "Harris Hematoxylin có quy cách cung cấp nào?",
+      "Harris Hematoxylin của hãng nào?"
+    ],
+    "overflow": false,
+    "schema": [
+      "WebPage",
+      "Product",
+      "BreadcrumbList",
+      "Organization",
+      "WebSite"
+    ],
+    "differences": [],
+    "missingLinks": []
+  },
+  {
+    "path": "/san-pham/papanicolaou-ea50",
+    "mobile": false,
+    "http": 200,
+    "compression": "none",
+    "h1": [
+      "Papanicolaou EA50 – Bio-optica"
+    ],
+    "canonical": "http://127.0.0.1:8294/san-pham/papanicolaou-ea50",
+    "title": "Papanicolaou EA50 – Bio-optica | Ecolink",
+    "faq": [
+      "Papanicolaou EA50 dùng để làm gì?",
+      "Papanicolaou EA50 có quy cách cung cấp nào?",
+      "Papanicolaou EA50 của hãng nào?"
+    ],
+    "overflow": false,
+    "schema": [
+      "WebPage",
+      "Product",
+      "BreadcrumbList",
+      "Organization",
+      "WebSite"
+    ],
+    "differences": [],
+    "missingLinks": []
+  },
+  {
+    "path": "/san-pham/papanicolaou-og6",
+    "mobile": false,
+    "http": 200,
+    "compression": "none",
+    "h1": [
+      "Papanicolaou OG6 – Bio-optica"
+    ],
+    "canonical": "http://127.0.0.1:8294/san-pham/papanicolaou-og6",
+    "title": "Papanicolaou OG6 – Bio-optica | Ecolink",
+    "faq": [
+      "Papanicolaou OG6 dùng để làm gì?",
+      "Papanicolaou OG6 có quy cách cung cấp nào?",
+      "Papanicolaou OG6 của hãng nào?"
+    ],
+    "overflow": false,
+    "schema": [
+      "WebPage",
+      "Product",
+      "BreadcrumbList",
+      "Organization",
+      "WebSite"
+    ],
+    "differences": [],
+    "missingLinks": []
+  },
+  {
+    "path": "/san-pham/dung-dich-periodic-acid-1",
+    "mobile": false,
+    "http": 200,
+    "compression": "none",
+    "h1": [
+      "Dung dịch Periodic Acid 1% – Bio-optica"
+    ],
+    "canonical": "http://127.0.0.1:8294/san-pham/dung-dich-periodic-acid-1",
+    "title": "Dung dịch Periodic Acid 1% – Bio-optica | Ecolink",
+    "faq": [
+      "Dung dịch Periodic Acid 1% dùng để làm gì?",
+      "Dung dịch Periodic Acid 1% có quy cách cung cấp nào?",
+      "Dung dịch Periodic Acid 1% của hãng nào?"
+    ],
+    "overflow": false,
+    "schema": [
+      "WebPage",
+      "Product",
+      "BreadcrumbList",
+      "Organization",
+      "WebSite"
+    ],
+    "differences": [],
+    "missingLinks": []
+  },
+  {
+    "path": "/san-pham/thuoc-thu-schiff-reagent-hotchkiss-mcmanus",
+    "mobile": false,
+    "http": 200,
+    "compression": "none",
+    "h1": [
+      "Thuốc thử Schiff Reagent Hotchkiss McManus – Bio-optica"
+    ],
+    "canonical": "http://127.0.0.1:8294/san-pham/thuoc-thu-schiff-reagent-hotchkiss-mcmanus",
+    "title": "Thuốc thử Schiff Reagent Hotchkiss McManus – Bio-optica | Ecolink",
+    "faq": [
+      "Thuốc thử Schiff Reagent Hotchkiss McManus dùng để làm gì?",
+      "Thuốc thử Schiff Reagent Hotchkiss McManus có quy cách cung cấp nào?",
+      "Thuốc thử Schiff Reagent Hotchkiss McManus của hãng nào?"
+    ],
+    "overflow": false,
+    "schema": [
+      "WebPage",
+      "Product",
+      "BreadcrumbList",
+      "Organization",
+      "WebSite"
+    ],
+    "differences": [],
+    "missingLinks": []
+  },
+  {
+    "path": "/san-pham/bo-be-nhuom-lien-hoan-12-be-bio-optica-10-10",
+    "mobile": false,
+    "http": 200,
+    "compression": "none",
+    "h1": [
+      "Bộ bể nhuộm liên hoàn 12 bể Bio-Optica 10-10"
+    ],
+    "canonical": "http://127.0.0.1:8294/san-pham/bo-be-nhuom-lien-hoan-12-be-bio-optica-10-10",
+    "title": "Bộ bể nhuộm liên hoàn 12 bể Bio-Optica 10-10 | Ecolink",
+    "faq": [
+      "Bộ bể nhuộm liên hoàn 12 bể Bio-Optica 10-10 dùng để làm gì?",
+      "10-10 có thông số kích thước và khối lượng nào?",
+      "10-10 có quy cách cung cấp nào?",
+      "10-10 có sức chứa bao nhiêu?",
+      "10-10 có mã đặt hàng nào theo danh mục?"
+    ],
+    "overflow": false,
+    "schema": [
+      "WebPage",
+      "Product",
+      "BreadcrumbList",
+      "Organization",
+      "WebSite"
+    ],
+    "differences": [],
+    "missingLinks": []
+  },
+  {
+    "path": "/san-pham/ban-say-tieu-ban",
+    "mobile": false,
+    "http": 200,
+    "compression": "none",
+    "h1": [
+      "Bàn sấy tiêu bản PC800 – Bio-Optica"
+    ],
+    "canonical": "http://127.0.0.1:8294/san-pham/ban-say-tieu-ban",
+    "title": "Bàn sấy tiêu bản PC800 Bio-Optica | Ecolink",
+    "faq": [
+      "Bàn sấy tiêu bản dùng để làm gì?",
+      "PC800 có thông số kích thước và khối lượng nào?",
+      "PC800 có sức chứa bao nhiêu?",
+      "PC800 có thông số nhiệt độ nào?",
+      "PC800 có mã đặt hàng nào theo danh mục?"
+    ],
+    "overflow": false,
+    "schema": [
+      "WebPage",
+      "Product",
+      "BreadcrumbList",
+      "Organization",
+      "WebSite"
+    ],
+    "differences": [],
+    "missingLinks": []
+  },
+  {
+    "path": "/san-pham/khuon-duc-inox-co-the-tai-su-dung",
+    "mobile": false,
+    "http": 200,
+    "compression": "none",
+    "h1": [
+      "Khuôn đúc Inox có thể tái sử dụng – Citotest"
+    ],
+    "canonical": "http://127.0.0.1:8294/san-pham/khuon-duc-inox-co-the-tai-su-dung",
+    "title": "Khuôn đúc Inox có thể tái sử dụng – Citotest | Ecolink",
+    "faq": [
+      "Khuôn đúc Inox có thể tái sử dụng dùng để làm gì?",
+      "Khuôn đúc Inox có thể tái sử dụng có chất liệu hoặc thành phần gì?",
+      "Khuôn đúc Inox có thể tái sử dụng có thông số kích thước và khối lượng nào?",
+      "Khuôn đúc Inox có thể tái sử dụng của hãng nào?"
+    ],
+    "overflow": false,
+    "schema": [
+      "WebPage",
+      "Product",
+      "BreadcrumbList",
+      "Organization",
+      "WebSite"
+    ],
+    "differences": [],
+    "missingLinks": []
+  },
+  {
+    "path": "/san-pham/be-nhuom-tieu-ban-300ml-bio-optica-10-30",
+    "mobile": false,
+    "http": 200,
+    "compression": "none",
+    "h1": [
+      "Bể nhuộm tiêu bản 300 ml Bio-Optica 10-30"
+    ],
+    "canonical": "http://127.0.0.1:8294/san-pham/be-nhuom-tieu-ban-300ml-bio-optica-10-30",
+    "title": "Bể nhuộm tiêu bản 300 ml Bio-Optica 10-30 | Ecolink",
+    "faq": [
+      "Bể nhuộm tiêu bản 300 ml Bio-Optica 10-30 dùng để làm gì?",
+      "10-30 có đặc điểm cấu tạo nào?",
+      "10-30 có quy cách cung cấp nào?",
+      "10-30 có sức chứa bao nhiêu?",
+      "10-30 có mã đặt hàng nào theo danh mục?"
+    ],
+    "overflow": false,
+    "schema": [
+      "WebPage",
+      "Product",
+      "BreadcrumbList",
+      "Organization",
+      "WebSite"
+    ],
+    "differences": [],
+    "missingLinks": []
+  },
+  {
+    "path": "/san-pham/may-nhuom-hoa-mo-mien-dich-tu-dong-vitrostainer",
+    "mobile": false,
+    "http": 200,
+    "compression": "none",
+    "h1": [
+      "Máy nhuộm hóa mô miễn dịch tự động VitroStainer 42 – Vitro Master Diagnóstica"
+    ],
+    "canonical": "http://127.0.0.1:8294/san-pham/may-nhuom-hoa-mo-mien-dich-tu-dong-vitrostainer",
+    "title": "Máy nhuộm IHC tự động VitroStainer 42 | Ecolink",
+    "faq": [
+      "VitroStainer 42 có bao nhiêu vị trí lam và thuốc thử?",
+      "Các lam trong cùng một lượt có phải dùng chung quy trình nhuộm không?",
+      "VitroStainer 42 kiểm soát nhiệt độ thuốc thử bằng cách nào?",
+      "Máy có tự kiểm tra vật tư không?",
+      "VitroStainer 42 có chức năng vệ sinh tự động không?"
+    ],
+    "overflow": false,
+    "schema": [
+      "WebPage",
+      "Product",
+      "BreadcrumbList",
+      "Organization",
+      "WebSite"
+    ],
+    "differences": [],
+    "missingLinks": []
+  },
+  {
+    "path": "/san-pham/gia-nhuom-tieu-ban-25-lam-bio-optica-10-42",
+    "mobile": false,
+    "http": 200,
+    "compression": "none",
+    "h1": [
+      "Giá nhuộm tiêu bản 25 lam Bio-Optica 10-42"
+    ],
+    "canonical": "http://127.0.0.1:8294/san-pham/gia-nhuom-tieu-ban-25-lam-bio-optica-10-42",
+    "title": "Giá nhuộm tiêu bản 25 lam Bio-Optica 10-42 | Ecolink",
+    "faq": [
+      "Giá nhuộm tiêu bản 25 lam Bio-Optica 10-42 dùng để làm gì?",
+      "10-42 có chất liệu hoặc thành phần gì?",
+      "10-42 có quy cách cung cấp nào?",
+      "10-42 có sức chứa bao nhiêu?",
+      "10-42 có mã đặt hàng nào theo danh mục?"
+    ],
+    "overflow": false,
+    "schema": [
+      "WebPage",
+      "Product",
+      "BreadcrumbList",
+      "Organization",
+      "WebSite"
+    ],
+    "differences": [],
+    "missingLinks": []
+  },
+  {
+    "path": "/san-pham/may-dan-lamen-tu-dong-ipi-pathomat",
+    "mobile": false,
+    "http": 200,
+    "compression": "none",
+    "h1": [
+      "Máy dán lamen tự động IPI Pathomat"
+    ],
+    "canonical": "http://127.0.0.1:8294/san-pham/may-dan-lamen-tu-dong-ipi-pathomat",
+    "title": "Máy dán lamen phim tự động IPI Pathomat | Ecolink",
+    "faq": [
+      "IPI Pathomat phù hợp với phòng xét nghiệm nào?",
+      "IPI Pathomat sử dụng loại vật tư phủ lam nào?",
+      "IPI Pathomat xử lý được bao nhiêu khay lam trong một lượt?",
+      "IPI Pathomat hỗ trợ khay 20 hay 30 lam?",
+      "IPI Pathomat có hệ thống lọc hơi dung môi không?"
+    ],
+    "overflow": false,
+    "schema": [
+      "WebPage",
+      "Product",
+      "BreadcrumbList",
+      "Organization",
+      "WebSite"
+    ],
+    "differences": [],
+    "missingLinks": []
+  },
+  {
+    "path": "/san-pham/may-dan-lamen-tung-lam-ipi-pathoslide",
+    "mobile": false,
+    "http": 200,
+    "compression": "none",
+    "h1": [
+      "Máy dán lamen từng lam IPI Pathoslide"
+    ],
+    "canonical": "http://127.0.0.1:8294/san-pham/may-dan-lamen-tung-lam-ipi-pathoslide",
+    "title": "Máy dán lamen từng lam IPI Pathoslide Máy dán lam kính",
+    "faq": [
+      "IPI Pathoslide khác Pathomat ở điểm nào?"
+    ],
+    "overflow": false,
+    "schema": [
+      "WebPage",
+      "Product",
+      "BreadcrumbList",
+      "Organization",
+      "WebSite"
+    ],
+    "differences": [],
+    "missingLinks": []
+  },
+  {
+    "path": "/san-pham/may-quet-tieu-ban-tu-dong-tissuescope-le",
+    "mobile": false,
+    "http": 200,
+    "compression": "none",
+    "h1": [
+      "Máy quét tiêu bản tự động TissueScope LE – Huron Technologies"
+    ],
+    "canonical": "http://127.0.0.1:8294/san-pham/may-quet-tieu-ban-tu-dong-tissuescope-le",
+    "title": "TissueScope LE – Máy quét tiêu bản whole-mount | Ecolink",
+    "faq": [
+      "TissueScope LE quét được những cỡ lam nào?",
+      "TissueScope LE dùng chế độ quét sáng trường hay huỳnh quang?",
+      "TissueScope LE có hỗ trợ quét Z-Stack không?",
+      "TissueScope LE có đọc mã vạch trên lam không?",
+      "TissueScope LE xuất ảnh ở định dạng nào?"
+    ],
+    "overflow": false,
+    "schema": [
+      "WebPage",
+      "Product",
+      "BreadcrumbList",
+      "Organization",
+      "WebSite"
+    ],
+    "differences": [],
+    "missingLinks": []
+  },
+  {
+    "path": "/san-pham/may-quet-tieu-ban-tu-dong-tissuescope-le120",
+    "mobile": false,
+    "http": 200,
+    "compression": "none",
+    "h1": [
+      "Máy quét tiêu bản tự động TissueScope™ LE120 – Huron Technologies"
+    ],
+    "canonical": "http://127.0.0.1:8294/san-pham/may-quet-tieu-ban-tu-dong-tissuescope-le120",
+    "title": "TissueScope LE120 – Máy quét tiêu bản 120 lam | Ecolink",
+    "faq": [
+      "TissueScope LE120 quét liên tục được bao nhiêu lam?"
+    ],
+    "overflow": false,
+    "schema": [
+      "WebPage",
+      "Product",
+      "BreadcrumbList",
+      "Organization",
+      "WebSite"
+    ],
+    "differences": [],
+    "missingLinks": []
+  },
+  {
+    "path": "/san-pham/may-quet-tieu-ban-tu-dong-vx504",
+    "mobile": false,
+    "http": 200,
+    "compression": "none",
+    "h1": [
+      "Máy quét tiêu bản tự động VX504 – Huron Technologies"
+    ],
+    "canonical": "http://127.0.0.1:8294/san-pham/may-quet-tieu-ban-tu-dong-vx504",
+    "title": "Máy quét tiêu bản VX504 Huron | Ecolink",
+    "faq": [
+      "Máy quét tiêu bản tự động VX504 dùng để làm gì?",
+      "VX504 có tốc độ công bố bao nhiêu?",
+      "VX504 có thông số kích thước và khối lượng nào?",
+      "VX504 có sức chứa bao nhiêu?",
+      "VX504 của hãng nào?"
+    ],
+    "overflow": false,
+    "schema": [
+      "WebPage",
+      "Product",
+      "BreadcrumbList",
+      "Organization",
+      "WebSite"
+    ],
+    "differences": [],
+    "missingLinks": []
+  },
+  {
+    "path": "/san-pham/may-quet-tieu-ban-tu-dong-ht540",
+    "mobile": false,
+    "http": 200,
+    "compression": "none",
+    "h1": [
+      "Máy quét tiêu bản tự động HT540 – Huron Technologies"
+    ],
+    "canonical": "http://127.0.0.1:8294/san-pham/may-quet-tieu-ban-tu-dong-ht540",
+    "title": "Máy quét tiêu bản HT540 Huron | Ecolink",
+    "faq": [
+      "Máy quét tiêu bản tự động HT540 dùng để làm gì?",
+      "HT540 có tốc độ công bố bao nhiêu?",
+      "HT540 có sức chứa bao nhiêu?",
+      "HT540 có đặc điểm gì khi quét lam?",
+      "HT540 của hãng nào?"
+    ],
+    "overflow": false,
+    "schema": [
+      "WebPage",
+      "Product",
+      "BreadcrumbList",
+      "Organization",
+      "WebSite"
+    ],
+    "differences": [],
+    "missingLinks": []
+  },
+  {
+    "path": "/san-pham/may-in-ma-vach-cassette-uc-600",
+    "mobile": false,
+    "http": 200,
+    "compression": "none",
+    "h1": [
+      "Máy in mã vạch cassette UC-600 – Citotest"
+    ],
+    "canonical": "http://127.0.0.1:8294/san-pham/may-in-ma-vach-cassette-uc-600",
+    "title": "Máy in laser cassette UC-600 Citotest | Ecolink",
+    "faq": [
+      "Máy in mã vạch cassette UC-600 dùng để làm gì?",
+      "UC-600 sử dụng công nghệ in nào?",
+      "UC-600 có thể in những loại dữ liệu nào?",
+      "UC-600 có tốc độ công bố bao nhiêu?",
+      "UC-600 có những kết nối và tính năng tích hợp nào?",
+      "UC-600 có mã đặt hàng nào theo danh mục?"
+    ],
+    "overflow": false,
+    "schema": [
+      "WebPage",
+      "Product",
+      "BreadcrumbList",
+      "Organization",
+      "WebSite"
+    ],
+    "differences": [],
+    "missingLinks": []
+  },
+  {
+    "path": "/san-pham/may-in-ma-vach-cassette-uc-160",
+    "mobile": false,
+    "http": 200,
+    "compression": "none",
+    "h1": [
+      "Máy in mã vạch cassette UC-160 – Citotest"
+    ],
+    "canonical": "http://127.0.0.1:8294/san-pham/may-in-ma-vach-cassette-uc-160",
+    "title": "Máy in laser cassette UC-160 Citotest | Ecolink",
+    "faq": [
+      "Máy in mã vạch cassette UC-160 dùng để làm gì?",
+      "UC-160 sử dụng công nghệ in nào?",
+      "UC-160 có thể in những loại dữ liệu nào?",
+      "UC-160 có tốc độ công bố bao nhiêu?",
+      "UC-160 có những kết nối và tính năng tích hợp nào?",
+      "UC-160 có mã đặt hàng nào theo danh mục?"
+    ],
+    "overflow": false,
+    "schema": [
+      "WebPage",
+      "Product",
+      "BreadcrumbList",
+      "Organization",
+      "WebSite"
+    ],
+    "differences": [],
+    "missingLinks": []
+  },
+  {
+    "path": "/san-pham/may-in-ma-vach-lam-kinh-us-100",
+    "mobile": false,
+    "http": 200,
+    "compression": "none",
+    "h1": [
+      "Máy in mã vạch lam kính US-100 – Citotest"
+    ],
+    "canonical": "http://127.0.0.1:8294/san-pham/may-in-ma-vach-lam-kinh-us-100",
+    "title": "Máy in laser lam kính US-100 Citotest | Ecolink",
+    "faq": [
+      "Máy in lam kính US-100 dùng công nghệ in gì?",
+      "US-100 mất bao lâu để in một lam?",
+      "US-100 có in được mã vạch 1D và 2D không?",
+      "US-100 có hỗ trợ kết nối LIS/HIS không?",
+      "US-100 có đầu đọc mã vạch tích hợp không?"
+    ],
+    "overflow": false,
+    "schema": [
+      "WebPage",
+      "Product",
+      "BreadcrumbList",
+      "Organization",
+      "WebSite"
+    ],
+    "differences": [],
+    "missingLinks": []
+  },
+  {
+    "path": "/san-pham/may-quet-tieu-ban-tissuescope-iq-huron",
+    "mobile": false,
+    "http": 200,
+    "compression": "none",
+    "h1": [
+      "Máy quét tiêu bản TissueScope iQ – Huron Technologies"
+    ],
+    "canonical": "http://127.0.0.1:8294/san-pham/may-quet-tieu-ban-tissuescope-iq-huron",
+    "title": "Máy quét tiêu bản TissueScope iQ Huron | Ecolink",
+    "faq": [
+      "TissueScope iQ chứa được bao nhiêu lam kính?"
+    ],
+    "overflow": false,
+    "schema": [
+      "WebPage",
+      "Product",
+      "BreadcrumbList",
+      "Organization",
+      "WebSite"
+    ],
+    "differences": [],
+    "missingLinks": []
+  },
+  {
+    "path": "/san-pham/kinh-hien-vi-ky-thuat-so-dvm6-a",
+    "mobile": false,
+    "http": 200,
+    "compression": "none",
+    "h1": [
+      "Kính hiển vi kỹ thuật số DVM6 A – Leica Microsystems"
+    ],
+    "canonical": "http://127.0.0.1:8294/san-pham/kinh-hien-vi-ky-thuat-so-dvm6-a",
+    "title": "Kính hiển vi kỹ thuật số Leica DVM6 A | Ecolink",
+    "faq": [
+      "Kính hiển vi kỹ thuật số DVM6 A dùng để làm gì?",
+      "DVM6 A thuộc dòng kính nào?",
+      "DVM6 A có thông số quang học nào?",
+      "DVM6 A hỗ trợ quan sát và ghi ảnh như thế nào?",
+      "DVM6 A của hãng nào?"
+    ],
+    "overflow": false,
+    "schema": [
+      "WebPage",
+      "Product",
+      "BreadcrumbList",
+      "Organization",
+      "WebSite"
+    ],
+    "differences": [],
+    "missingLinks": []
+  },
+  {
+    "path": "/san-pham/kinh-hien-vi-thang-dung-dm500",
+    "mobile": false,
+    "http": 200,
+    "compression": "none",
+    "h1": [
+      "Kính hiển vi thẳng đứng DM500 – Leica Microsystems"
+    ],
+    "canonical": "http://127.0.0.1:8294/san-pham/kinh-hien-vi-thang-dung-dm500",
+    "title": "Kính hiển vi giáo dục Leica DM500 | Ecolink",
+    "faq": [
+      "Kính hiển vi thẳng đứng DM500 dùng để làm gì?",
+      "DM500 thuộc dòng kính nào?",
+      "DM500 có thông số quang học nào?",
+      "DM500 có đặc điểm gì về nguồn sáng hoặc phương pháp quan sát?",
+      "DM500 của hãng nào?"
+    ],
+    "overflow": false,
+    "schema": [
+      "WebPage",
+      "Product",
+      "BreadcrumbList",
+      "Organization",
+      "WebSite"
+    ],
+    "differences": [],
+    "missingLinks": []
+  },
+  {
+    "path": "/san-pham/kinh-hien-vi-thang-dung-dm4-b-dm6-b",
+    "mobile": false,
+    "http": 200,
+    "compression": "none",
+    "h1": [
+      "Kính hiển vi thẳng đứng DM4 B & DM6 B – Leica Microsystems"
+    ],
+    "canonical": "http://127.0.0.1:8294/san-pham/kinh-hien-vi-thang-dung-dm4-b-dm6-b",
+    "title": "Kính hiển vi Leica DM4 B và DM6 B | Ecolink",
+    "faq": [
+      "Kính hiển vi thẳng đứng DM4 B & DM6 B dùng để làm gì?",
+      "DM4 B & DM6 B thuộc dòng kính nào?",
+      "DM4 B & DM6 B hỗ trợ quan sát và ghi ảnh như thế nào?",
+      "DM4 B & DM6 B có đặc điểm gì về nguồn sáng hoặc phương pháp quan sát?",
+      "DM4 B & DM6 B có những khác biệt gì giữa các cấu hình?"
+    ],
+    "overflow": false,
+    "schema": [
+      "WebPage",
+      "Product",
+      "BreadcrumbList",
+      "Organization",
+      "WebSite"
+    ],
+    "differences": [],
+    "missingLinks": []
+  },
+  {
+    "path": "/san-pham/kinh-hien-vi-thang-dung-visoria-b",
+    "mobile": false,
+    "http": 200,
+    "compression": "none",
+    "h1": [
+      "Kính hiển vi thẳng đứng Visoria B – Leica Microsystems"
+    ],
+    "canonical": "http://127.0.0.1:8294/san-pham/kinh-hien-vi-thang-dung-visoria-b",
+    "title": "Kính hiển vi phòng xét nghiệm Leica Visoria B | Ecolink",
+    "faq": [
+      "Kính hiển vi thẳng đứng Visoria B dùng để làm gì?",
+      "Visoria B có thông số kích thước và khối lượng nào?",
+      "Visoria B thuộc dòng kính nào?",
+      "Visoria B có thông số quang học nào?",
+      "Visoria B có đặc điểm gì về nguồn sáng hoặc phương pháp quan sát?"
+    ],
+    "overflow": false,
+    "schema": [
+      "WebPage",
+      "Product",
+      "BreadcrumbList",
+      "Organization",
+      "WebSite"
+    ],
+    "differences": [],
+    "missingLinks": []
+  },
+  {
+    "path": "/san-pham/kinh-hien-vi-thang-dung-dm750",
+    "mobile": false,
+    "http": 200,
+    "compression": "none",
+    "h1": [
+      "Kính hiển vi thẳng đứng DM750 – Leica Microsystems"
+    ],
+    "canonical": "http://127.0.0.1:8294/san-pham/kinh-hien-vi-thang-dung-dm750",
+    "title": "Kính hiển vi giáo dục Leica DM750 | Ecolink",
+    "faq": [
+      "Kính hiển vi thẳng đứng DM750 dùng để làm gì?",
+      "DM750 thuộc dòng kính nào?",
+      "DM750 có thông số quang học nào?",
+      "DM750 có đặc điểm gì về nguồn sáng hoặc phương pháp quan sát?",
+      "DM750 của hãng nào?"
+    ],
+    "overflow": false,
+    "schema": [
+      "WebPage",
+      "Product",
+      "BreadcrumbList",
+      "Organization",
+      "WebSite"
+    ],
+    "differences": [],
+    "missingLinks": []
+  },
+  {
+    "path": "/san-pham/kinh-hien-vi-dao-nguoc-mateo",
+    "mobile": false,
+    "http": 200,
+    "compression": "none",
+    "h1": [
+      "Kính hiển vi đảo ngược MaTeo Fl, Mateo TL – Leica Microsystems"
+    ],
+    "canonical": "http://127.0.0.1:8294/san-pham/kinh-hien-vi-dao-nguoc-mateo",
+    "title": "Kính hiển vi đảo ngược Leica Mateo TL và FL | Ecolink",
+    "faq": [
+      "Kính hiển vi đảo ngược MaTeo dùng để làm gì?",
+      "Mateo Fl, Mateo TL có những kết nối và tính năng tích hợp nào?",
+      "Mateo Fl, Mateo TL thuộc dòng kính nào?",
+      "Mateo Fl, Mateo TL có những khác biệt gì giữa các cấu hình?",
+      "Mateo Fl, Mateo TL của hãng nào?"
+    ],
+    "overflow": false,
+    "schema": [
+      "WebPage",
+      "Product",
+      "BreadcrumbList",
+      "Organization",
+      "WebSite"
+    ],
+    "differences": [],
+    "missingLinks": []
+  },
+  {
+    "path": "/san-pham/kinh-hien-vi-dao-nguoc-thunder",
+    "mobile": false,
+    "http": 200,
+    "compression": "none",
+    "h1": [
+      "Kính hiển vi đảo ngược THUNDER – Leica Microsystems"
+    ],
+    "canonical": "http://127.0.0.1:8294/san-pham/kinh-hien-vi-dao-nguoc-thunder",
+    "title": "Leica THUNDER Imager Cell – Kính huỳnh quang | Ecolink",
+    "faq": [
+      "Kính hiển vi đảo ngược THUNDER dùng để làm gì?",
+      "THUNDER thuộc dòng kính nào?",
+      "THUNDER hỗ trợ quan sát và ghi ảnh như thế nào?",
+      "THUNDER của hãng nào?"
+    ],
+    "overflow": false,
+    "schema": [
+      "WebPage",
+      "Product",
+      "BreadcrumbList",
+      "Organization",
+      "WebSite"
+    ],
+    "differences": [],
+    "missingLinks": []
+  },
+  {
+    "path": "/san-pham/kinh-hien-vi-dao-nguoc-dm-il-led",
+    "mobile": false,
+    "http": 200,
+    "compression": "none",
+    "h1": [
+      "Kính hiển vi đảo ngược DM IL LED – Leica Microsystems"
+    ],
+    "canonical": "http://127.0.0.1:8294/san-pham/kinh-hien-vi-dao-nguoc-dm-il-led",
+    "title": "Kính hiển vi đảo ngược Leica DM IL LED | Ecolink",
+    "faq": [
+      "Kính hiển vi đảo ngược DM IL LED dùng để làm gì?",
+      "DM IL LED thuộc dòng kính nào?",
+      "DM IL LED có đặc điểm gì về nguồn sáng hoặc phương pháp quan sát?",
+      "DM IL LED của hãng nào?"
+    ],
+    "overflow": false,
+    "schema": [
+      "WebPage",
+      "Product",
+      "BreadcrumbList",
+      "Organization",
+      "WebSite"
+    ],
+    "differences": [],
+    "missingLinks": []
+  },
+  {
+    "path": "/san-pham/kinh-hien-vi-dao-nguoc-dmi8-m-c-a",
+    "mobile": false,
+    "http": 200,
+    "compression": "none",
+    "h1": [
+      "Kính hiển vi đảo ngược DMi8 M/C/A – Leica Microsystems"
+    ],
+    "canonical": "http://127.0.0.1:8294/san-pham/kinh-hien-vi-dao-nguoc-dmi8-m-c-a",
+    "title": "Kính hiển vi vật liệu Leica DMi8 M/C/A | Ecolink",
+    "faq": [
+      "Kính hiển vi đảo ngược DMi8 M/C/A dùng để làm gì?",
+      "DMi8 M/C/A thuộc dòng kính nào?",
+      "DMi8 M/C/A có đặc điểm gì về nguồn sáng hoặc phương pháp quan sát?",
+      "DMi8 M/C/A có những khác biệt gì giữa các cấu hình?",
+      "DMi8 M/C/A của hãng nào?"
+    ],
+    "overflow": false,
+    "schema": [
+      "WebPage",
+      "Product",
+      "BreadcrumbList",
+      "Organization",
+      "WebSite"
+    ],
+    "differences": [],
+    "missingLinks": []
+  },
+  {
+    "path": "/san-pham/kinh-hien-vi-dao-nguoc-dm-ilm",
+    "mobile": false,
+    "http": 200,
+    "compression": "none",
+    "h1": [
+      "Kính hiển vi đảo ngược DM ILM – Leica Microsystems"
+    ],
+    "canonical": "http://127.0.0.1:8294/san-pham/kinh-hien-vi-dao-nguoc-dm-ilm",
+    "title": "Kính hiển vi kim tương Leica DM ILM | Ecolink",
+    "faq": [
+      "Kính hiển vi đảo ngược DM ILM dùng để làm gì?",
+      "DM ILM thuộc dòng kính nào?",
+      "DM ILM có đặc điểm gì về nguồn sáng hoặc phương pháp quan sát?",
+      "DM ILM của hãng nào?"
+    ],
+    "overflow": false,
+    "schema": [
+      "WebPage",
+      "Product",
+      "BreadcrumbList",
+      "Organization",
+      "WebSite"
+    ],
+    "differences": [],
+    "missingLinks": []
+  },
+  {
+    "path": "/san-pham/kinh-hien-vi-dao-nguoc-dmi1",
+    "mobile": false,
+    "http": 200,
+    "compression": "none",
+    "h1": [
+      "Kính hiển vi đảo ngược DMi1 – Leica Microsystems"
+    ],
+    "canonical": "http://127.0.0.1:8294/san-pham/kinh-hien-vi-dao-nguoc-dmi1",
+    "title": "Kính hiển vi nuôi cấy tế bào Leica DMi1 | Ecolink",
+    "faq": [
+      "Kính hiển vi đảo ngược DMi1 dùng để làm gì?",
+      "DMi1 thuộc dòng kính nào?",
+      "DMi1 có đặc điểm gì về nguồn sáng hoặc phương pháp quan sát?",
+      "DMi1 của hãng nào?"
+    ],
+    "overflow": false,
+    "schema": [
+      "WebPage",
+      "Product",
+      "BreadcrumbList",
+      "Organization",
+      "WebSite"
+    ],
+    "differences": [],
+    "missingLinks": []
+  },
+  {
+    "path": "/san-pham/kinh-hien-vi-soi-noi-leica-ivesta-3",
+    "mobile": false,
+    "http": 200,
+    "compression": "none",
+    "h1": [
+      "Kính hiển vi soi nổi Leica Ivesta 3"
+    ],
+    "canonical": "http://127.0.0.1:8294/san-pham/kinh-hien-vi-soi-noi-leica-ivesta-3",
+    "title": "Kính hiển vi soi nổi Leica Ivesta 3 | Zoom 9:1 | Ecolink",
+    "faq": [
+      "Kính hiển vi soi nổi Leica Ivesta 3 dùng để làm gì?",
+      "Ivesta 3 thuộc dòng kính nào?",
+      "Ivesta 3 có thông số quang học nào?",
+      "Ivesta 3 của hãng nào?"
+    ],
+    "overflow": false,
+    "schema": [
+      "WebPage",
+      "Product",
+      "BreadcrumbList",
+      "Organization",
+      "WebSite"
+    ],
+    "differences": [],
+    "missingLinks": []
+  },
+  {
+    "path": "/san-pham/kinh-hien-vi-vi-phau-laser-leica-lmd6",
+    "mobile": false,
+    "http": 200,
+    "compression": "none",
+    "h1": [
+      "Kính hiển vi vi phẫu cắt laser Leica LMD6"
+    ],
+    "canonical": "http://127.0.0.1:8294/san-pham/kinh-hien-vi-vi-phau-laser-leica-lmd6",
+    "title": "Leica LMD6 - Kính hiển vi vi phẫu cắt laser | Ecolink",
+    "faq": [
+      "Kính hiển vi vi phẫu cắt laser Leica LMD6 dùng để làm gì?",
+      "LMD6 thuộc dòng kính nào?",
+      "LMD6 có đặc điểm gì về nguồn sáng hoặc phương pháp quan sát?",
+      "LMD6 của hãng nào?"
+    ],
+    "overflow": false,
+    "schema": [
+      "WebPage",
+      "Product",
+      "BreadcrumbList",
+      "Organization",
+      "WebSite"
+    ],
+    "differences": [],
+    "missingLinks": []
+  },
+  {
+    "path": "/tin-tuc/thong-bao-thu-hoi-ban-cong-bo-tieu-chuan-ap-dung-thiet-bi-y-te-loai-a",
+    "mobile": false,
+    "http": 200,
+    "compression": "none",
+    "h1": [
+      "Thông báo về việc thu hồi các Bản công bố tiêu chuẩn áp dụng đối với thiết bị y tế loại A"
+    ],
+    "canonical": "http://127.0.0.1:8294/tin-tuc/thong-bao-thu-hoi-ban-cong-bo-tieu-chuan-ap-dung-thiet-bi-y-te-loai-a",
+    "title": "Thông báo về việc thu hồi các Bản công bố tiêu chuẩn áp dụng đối với thiết bị y tế loại A | Ecolink",
+    "faq": [],
+    "overflow": false,
+    "schema": [
+      "Article",
+      "BreadcrumbList",
+      "WebPage",
+      "Organization",
+      "WebSite"
+    ],
+    "differences": [],
+    "missingLinks": []
+  },
+  {
+    "path": "/san-pham/kinh-hien-vi-vi-phau-laser-leica-lmd7",
+    "mobile": false,
+    "http": 200,
+    "compression": "none",
+    "h1": [
+      "Kính hiển vi vi phẫu cắt laser Leica LMD7"
+    ],
+    "canonical": "http://127.0.0.1:8294/san-pham/kinh-hien-vi-vi-phau-laser-leica-lmd7",
+    "title": "Leica LMD7 - Kính hiển vi vi phẫu cắt laser | Ecolink",
+    "faq": [
+      "Kính hiển vi vi phẫu cắt laser Leica LMD7 dùng để làm gì?",
+      "LMD7 thuộc dòng kính nào?",
+      "LMD7 có đặc điểm gì về nguồn sáng hoặc phương pháp quan sát?",
+      "LMD7 của hãng nào?"
+    ],
+    "overflow": false,
+    "schema": [
+      "WebPage",
+      "Product",
+      "BreadcrumbList",
+      "Organization",
+      "WebSite"
+    ],
+    "differences": [],
+    "missingLinks": []
+  },
+  {
+    "path": "/san-pham/kinh-hien-vi-so-sanh-fs-c-fs-m",
+    "mobile": false,
+    "http": 200,
+    "compression": "none",
+    "h1": [
+      "Kính hiển vi so sánh FS C & FS M – Leica Microsystems"
+    ],
+    "canonical": "http://127.0.0.1:8294/san-pham/kinh-hien-vi-so-sanh-fs-c-fs-m",
+    "title": "Kính hiển vi so sánh FS C & FS M – Leica Microsystems | Ecolink",
+    "faq": [
+      "Kính hiển vi so sánh FS C & FS M dùng để làm gì?",
+      "FS C & FS M có đặc điểm cấu tạo nào?",
+      "FS C & FS M của hãng nào?"
+    ],
+    "overflow": false,
+    "schema": [
+      "WebPage",
+      "Product",
+      "BreadcrumbList",
+      "Organization",
+      "WebSite"
+    ],
+    "differences": [],
+    "missingLinks": []
+  },
+  {
+    "path": "/tin-tuc/ecolink-hoan-thien-lap-dat-may-xu-ly-mo-b-pro450-bio-optica",
+    "mobile": false,
+    "http": 200,
+    "compression": "none",
+    "h1": [
+      "Ecolink hoàn thiện lắp đặt máy xử lý mô tự động Bio-Optica B-PRO450"
+    ],
+    "canonical": "http://127.0.0.1:8294/tin-tuc/ecolink-hoan-thien-lap-dat-may-xu-ly-mo-b-pro450-bio-optica",
+    "title": "Ecolink hoàn thiện lắp đặt máy xử lý mô tự động Bio-Optica B-PRO450 | Ecolink",
+    "faq": [],
+    "overflow": false,
+    "schema": [
+      "Article",
+      "BreadcrumbList",
+      "WebPage",
+      "Organization",
+      "WebSite"
+    ],
+    "differences": [],
+    "missingLinks": []
+  },
+  {
+    "path": "/tin-tuc/ecolink-ban-giao-lap-dat-kinh-hien-vi-so-sanh-leica-fs-c",
+    "mobile": false,
+    "http": 200,
+    "compression": "none",
+    "h1": [
+      "Ecolink bàn giao và hướng dẫn sử dụng kính hiển vi so sánh Leica FS C"
+    ],
+    "canonical": "http://127.0.0.1:8294/tin-tuc/ecolink-ban-giao-lap-dat-kinh-hien-vi-so-sanh-leica-fs-c",
+    "title": "Ecolink bàn giao và hướng dẫn sử dụng kính hiển vi so sánh Leica FS C | Ecolink",
+    "faq": [],
+    "overflow": false,
+    "schema": [
+      "Article",
+      "BreadcrumbList",
+      "WebPage",
+      "Organization",
+      "WebSite"
+    ],
+    "differences": [],
+    "missingLinks": []
+  },
+  {
+    "path": "/san-pham/healthport-minimax",
+    "mobile": false,
+    "http": 200,
+    "compression": "none",
+    "h1": [
+      "HEALTHPORT MINIMAX – Plan 1 Health"
+    ],
+    "canonical": "http://127.0.0.1:8294/san-pham/healthport-minimax",
+    "title": "HEALTHPORT MINIMAX – Plan 1 Health | Ecolink",
+    "faq": [
+      "HEALTHPORT MINIMAX dùng để làm gì?",
+      "MINIMAX có chất liệu hoặc thành phần gì?",
+      "MINIMAX có thông số kích thước và khối lượng nào?",
+      "MINIMAX có đặc điểm cấu tạo nào?",
+      "MINIMAX của hãng nào?"
+    ],
+    "overflow": false,
+    "schema": [
+      "WebPage",
+      "Product",
+      "BreadcrumbList",
+      "Organization",
+      "WebSite"
+    ],
+    "differences": [],
+    "missingLinks": []
+  },
+  {
+    "path": "/san-pham/healthport-lp",
+    "mobile": false,
+    "http": 200,
+    "compression": "none",
+    "h1": [
+      "HEALTHPORT LP – Plan 1 Health"
+    ],
+    "canonical": "http://127.0.0.1:8294/san-pham/healthport-lp",
+    "title": "HEALTHPORT LP – Plan 1 Health | Ecolink",
+    "faq": [
+      "HEALTHPORT LP dùng để làm gì?",
+      "LP có chất liệu hoặc thành phần gì?",
+      "LP có thông số kích thước và khối lượng nào?",
+      "LP có đặc điểm cấu tạo nào?",
+      "LP của hãng nào?"
+    ],
+    "overflow": false,
+    "schema": [
+      "WebPage",
+      "Product",
+      "BreadcrumbList",
+      "Organization",
+      "WebSite"
+    ],
+    "differences": [],
+    "missingLinks": []
+  },
+  {
+    "path": "/san-pham/healthport-plp",
+    "mobile": false,
+    "http": 200,
+    "compression": "none",
+    "h1": [
+      "HEALTHPORT PLP – Plan 1 Health"
+    ],
+    "canonical": "http://127.0.0.1:8294/san-pham/healthport-plp",
+    "title": "HEALTHPORT PLP – Plan 1 Health | Ecolink",
+    "faq": [
+      "HEALTHPORT PLP dùng để làm gì?",
+      "PLP có chất liệu hoặc thành phần gì?",
+      "PLP có thông số kích thước và khối lượng nào?",
+      "PLP có đặc điểm cấu tạo nào?",
+      "PLP của hãng nào?"
+    ],
+    "overflow": false,
+    "schema": [
+      "WebPage",
+      "Product",
+      "BreadcrumbList",
+      "Organization",
+      "WebSite"
+    ],
+    "differences": [],
+    "missingLinks": []
+  },
+  {
+    "path": "/san-pham/healthport-power-ti",
+    "mobile": false,
+    "http": 200,
+    "compression": "none",
+    "h1": [
+      "HEALTHPORT POWER TI – Plan 1 Health"
+    ],
+    "canonical": "http://127.0.0.1:8294/san-pham/healthport-power-ti",
+    "title": "HEALTHPORT POWER TI – Plan 1 Health | Ecolink",
+    "faq": [
+      "HEALTHPORT POWER TI dùng để làm gì?",
+      "POWER TI có chất liệu hoặc thành phần gì?",
+      "POWER TI có thông số kích thước và khối lượng nào?",
+      "POWER TI có đặc điểm cấu tạo nào?",
+      "POWER TI của hãng nào?"
+    ],
+    "overflow": false,
+    "schema": [
+      "WebPage",
+      "Product",
+      "BreadcrumbList",
+      "Organization",
+      "WebSite"
+    ],
+    "differences": [],
+    "missingLinks": []
+  },
+  {
+    "path": "/tin-tuc/leica-mateo-tl-kinh-hien-vi-dao-nguoc-nuoi-cay-te-bao",
+    "mobile": false,
+    "http": 200,
+    "compression": "none",
+    "h1": [
+      "Leica Mateo TL: kiểm tra nuôi cấy tế bào bằng kính hiển vi đảo ngược"
+    ],
+    "canonical": "http://127.0.0.1:8294/tin-tuc/leica-mateo-tl-kinh-hien-vi-dao-nguoc-nuoi-cay-te-bao",
+    "title": "Leica Mateo TL: kiểm tra nuôi cấy tế bào bằng kính hiển vi đảo ngược | Ecolink",
+    "faq": [],
+    "overflow": false,
+    "schema": [
+      "Article",
+      "BreadcrumbList",
+      "WebPage",
+      "Organization",
+      "WebSite"
+    ],
+    "differences": [],
+    "missingLinks": []
+  },
+  {
+    "path": "/tin-tuc/leica-mateo-fl-kinh-hien-vi-huynh-quang-nuoi-cay-te-bao",
+    "mobile": false,
+    "http": 200,
+    "compression": "none",
+    "h1": [
+      "Leica Mateo FL: kính hiển vi huỳnh quang cho nghiên cứu nuôi cấy tế bào"
+    ],
+    "canonical": "http://127.0.0.1:8294/tin-tuc/leica-mateo-fl-kinh-hien-vi-huynh-quang-nuoi-cay-te-bao",
+    "title": "Leica Mateo FL: kính hiển vi huỳnh quang cho nghiên cứu nuôi cấy tế bào | Ecolink",
+    "faq": [],
+    "overflow": false,
+    "schema": [
+      "Article",
+      "BreadcrumbList",
+      "WebPage",
+      "Organization",
+      "WebSite"
+    ],
+    "differences": [],
+    "missingLinks": []
+  },
+  {
+    "path": "/san-pham/healthport-power-lpt",
+    "mobile": false,
+    "http": 200,
+    "compression": "none",
+    "h1": [
+      "HEALTHPORT – POWER LPT – Plan 1 Health"
+    ],
+    "canonical": "http://127.0.0.1:8294/san-pham/healthport-power-lpt",
+    "title": "HEALTHPORT – POWER LPT – Plan 1 Health | Ecolink",
+    "faq": [
+      "HEALTHPORT – POWER LPT dùng để làm gì?",
+      "POWER LPT có chất liệu hoặc thành phần gì?",
+      "POWER LPT có thông số kích thước và khối lượng nào?",
+      "POWER LPT có đặc điểm cấu tạo nào?",
+      "POWER LPT của hãng nào?"
+    ],
+    "overflow": false,
+    "schema": [
+      "WebPage",
+      "Product",
+      "BreadcrumbList",
+      "Organization",
+      "WebSite"
+    ],
+    "differences": [],
+    "missingLinks": []
+  },
+  {
+    "path": "/tin-tuc/leica-visoria-b-kinh-hien-vi-dung-mo-benh-hoc",
+    "mobile": false,
+    "http": 200,
+    "compression": "none",
+    "h1": [
+      "Leica Visoria B: kính hiển vi đứng cho quan sát mô bệnh học thường quy"
+    ],
+    "canonical": "http://127.0.0.1:8294/tin-tuc/leica-visoria-b-kinh-hien-vi-dung-mo-benh-hoc",
+    "title": "Leica Visoria B: kính hiển vi đứng cho quan sát mô bệnh học thường quy | Ecolink",
+    "faq": [],
+    "overflow": false,
+    "schema": [
+      "Article",
+      "BreadcrumbList",
+      "WebPage",
+      "Organization",
+      "WebSite"
+    ],
+    "differences": [],
+    "missingLinks": []
+  },
+  {
+    "path": "/tin-tuc/tissuescope-le120-may-quet-tieu-ban-120-lam",
+    "mobile": false,
+    "http": 200,
+    "compression": "none",
+    "h1": [
+      "TissueScope LE120: máy quét tiêu bản 120 lam và mẫu whole-mount"
+    ],
+    "canonical": "http://127.0.0.1:8294/tin-tuc/tissuescope-le120-may-quet-tieu-ban-120-lam",
+    "title": "TissueScope LE120: máy quét tiêu bản 120 lam và mẫu whole-mount | Ecolink",
+    "faq": [],
+    "overflow": false,
+    "schema": [
+      "Article",
+      "BreadcrumbList",
+      "WebPage",
+      "Organization",
+      "WebSite"
+    ],
+    "differences": [],
+    "missingLinks": []
+  },
+  {
+    "path": "/tin-tuc/so-sanh-tissuescope-iq-le-le120-may-quet-tieu-ban",
+    "mobile": false,
+    "http": 200,
+    "compression": "none",
+    "h1": [
+      "So sánh TissueScope iQ, LE và LE120: chọn máy quét tiêu bản nào?"
+    ],
+    "canonical": "http://127.0.0.1:8294/tin-tuc/so-sanh-tissuescope-iq-le-le120-may-quet-tieu-ban",
+    "title": "So sánh TissueScope iQ, LE và LE120: chọn máy quét tiêu bản nào? | Ecolink",
+    "faq": [],
+    "overflow": false,
+    "schema": [
+      "Article",
+      "BreadcrumbList",
+      "WebPage",
+      "Organization",
+      "WebSite"
+    ],
+    "differences": [],
+    "missingLinks": []
+  },
+  {
+    "path": "/tin-tuc/tissuescope-le-may-quet-tieu-ban-whole-mount",
+    "mobile": false,
+    "http": 200,
+    "compression": "none",
+    "h1": [
+      "TissueScope LE: máy quét tiêu bản cho lam chuẩn và mẫu whole-mount"
+    ],
+    "canonical": "http://127.0.0.1:8294/tin-tuc/tissuescope-le-may-quet-tieu-ban-whole-mount",
+    "title": "TissueScope LE: máy quét tiêu bản cho lam chuẩn và mẫu whole-mount | Ecolink",
+    "faq": [],
+    "overflow": false,
+    "schema": [
+      "Article",
+      "BreadcrumbList",
+      "WebPage",
+      "Organization",
+      "WebSite"
+    ],
+    "differences": [],
+    "missingLinks": []
+  },
+  {
+    "path": "/tin-tuc/tissuescope-iq-may-quet-tieu-ban-400-lam",
+    "mobile": false,
+    "http": 200,
+    "compression": "none",
+    "h1": [
+      "TissueScope iQ: máy quét tiêu bản 400 lam cho giải phẫu bệnh số"
+    ],
+    "canonical": "http://127.0.0.1:8294/tin-tuc/tissuescope-iq-may-quet-tieu-ban-400-lam",
+    "title": "TissueScope iQ: máy quét tiêu bản 400 lam cho giải phẫu bệnh số | Ecolink",
+    "faq": [],
+    "overflow": false,
+    "schema": [
+      "Article",
+      "BreadcrumbList",
+      "WebPage",
+      "Organization",
+      "WebSite"
+    ],
+    "differences": [],
+    "missingLinks": []
+  },
+  {
+    "path": "/tin-tuc/he-phat-hien-ihc-vitro-hrp-ap-nhuom-kep",
+    "mobile": false,
+    "http": 200,
+    "compression": "none",
+    "h1": [
+      "Hệ phát hiện IHC của Vitro: phân biệt HRP, AP và nhuộm kép khi tra cứu sản phẩm"
+    ],
+    "canonical": "http://127.0.0.1:8294/tin-tuc/he-phat-hien-ihc-vitro-hrp-ap-nhuom-kep",
+    "title": "Hệ phát hiện IHC của Vitro: phân biệt HRP, AP và nhuộm kép khi tra cứu sản phẩm | Ecolink",
+    "faq": [],
+    "overflow": false,
+    "schema": [
+      "Article",
+      "BreadcrumbList",
+      "WebPage",
+      "Organization",
+      "WebSite"
+    ],
+    "differences": [],
+    "missingLinks": []
+  },
+  {
+    "path": "/tin-tuc/vitrostainer-42-may-nhuom-hoa-mo-mien-dich-tu-dong",
+    "mobile": false,
+    "http": 200,
+    "compression": "none",
+    "h1": [
+      "VitroStainer 42: những điểm cần xem khi chọn máy nhuộm hóa mô miễn dịch tự động"
+    ],
+    "canonical": "http://127.0.0.1:8294/tin-tuc/vitrostainer-42-may-nhuom-hoa-mo-mien-dich-tu-dong",
+    "title": "VitroStainer 42: những điểm cần xem khi chọn máy nhuộm hóa mô miễn dịch tự động | Ecolink",
+    "faq": [],
+    "overflow": false,
+    "schema": [
+      "Article",
+      "BreadcrumbList",
+      "WebPage",
+      "Organization",
+      "WebSite"
+    ],
+    "differences": [],
+    "missingLinks": []
+  },
+  {
+    "path": "/tin-tuc/khang-the-hoa-mo-mien-dich-vitro-tam-nhom-benh-ly",
+    "mobile": false,
+    "http": 200,
+    "compression": "none",
+    "h1": [
+      "Kháng thể hóa mô miễn dịch Vitro: tra cứu 8 nhóm theo lĩnh vực bệnh lý"
+    ],
+    "canonical": "http://127.0.0.1:8294/tin-tuc/khang-the-hoa-mo-mien-dich-vitro-tam-nhom-benh-ly",
+    "title": "Kháng thể hóa mô miễn dịch Vitro: tra cứu 8 nhóm theo lĩnh vực bệnh lý | Ecolink",
+    "faq": [],
+    "overflow": false,
+    "schema": [
+      "Article",
+      "BreadcrumbList",
+      "WebPage",
+      "Organization",
+      "WebSite"
+    ],
+    "differences": [],
+    "missingLinks": []
+  },
+  {
+    "path": "/tin-tuc/cassette-mo-hoc-citotest-co-nap-luu-y-khi-chon-cho-xu-ly-va-duc-mau",
+    "mobile": false,
+    "http": 200,
+    "compression": "none",
+    "h1": [
+      "Cassette mô học Citotest có nắp: lưu ý khi chọn cho xử lý và đúc mẫu"
+    ],
+    "canonical": "http://127.0.0.1:8294/tin-tuc/cassette-mo-hoc-citotest-co-nap-luu-y-khi-chon-cho-xu-ly-va-duc-mau",
+    "title": "Cassette mô học Citotest có nắp: lưu ý khi chọn cho xử lý và đúc mẫu | Ecolink",
+    "faq": [],
+    "overflow": false,
+    "schema": [
+      "Article",
+      "BreadcrumbList",
+      "WebPage",
+      "Organization",
+      "WebSite"
+    ],
+    "differences": [],
+    "missingLinks": []
+  },
+  {
+    "path": "/tin-tuc/lam-kinh-tich-dien-duong-pci-citotest-dung-cho-nhuom-ihc-nhu-the-nao",
+    "mobile": false,
+    "http": 200,
+    "compression": "none",
+    "h1": [
+      "Lam kính tích điện dương PCI Citotest dùng cho nhuộm IHC như thế nào?"
+    ],
+    "canonical": "http://127.0.0.1:8294/tin-tuc/lam-kinh-tich-dien-duong-pci-citotest-dung-cho-nhuom-ihc-nhu-the-nao",
+    "title": "Lam kính tích điện dương PCI Citotest dùng cho nhuộm IHC như thế nào? | Ecolink",
+    "faq": [],
+    "overflow": false,
+    "schema": [
+      "Article",
+      "BreadcrumbList",
+      "WebPage",
+      "Organization",
+      "WebSite"
+    ],
+    "differences": [],
+    "missingLinks": []
+  },
+  {
+    "path": "/tin-tuc/lam-kinh-hien-vi-citotest-chon-loai-phu-hop-cho-phong-xet-nghiem",
+    "mobile": false,
+    "http": 200,
+    "compression": "none",
+    "h1": [
+      "Lam kính hiển vi Citotest: chọn loại phù hợp cho phòng xét nghiệm"
+    ],
+    "canonical": "http://127.0.0.1:8294/tin-tuc/lam-kinh-hien-vi-citotest-chon-loai-phu-hop-cho-phong-xet-nghiem",
+    "title": "Lam kính hiển vi Citotest: chọn loại phù hợp cho phòng xét nghiệm | Ecolink",
+    "faq": [],
+    "overflow": false,
+    "schema": [
+      "Article",
+      "BreadcrumbList",
+      "WebPage",
+      "Organization",
+      "WebSite"
+    ],
+    "differences": [],
+    "missingLinks": []
+  },
+  {
+    "path": "/tin-tuc/trimming-tech-khong-gian-cat-dai-the-an-toan",
+    "mobile": false,
+    "http": 200,
+    "compression": "none",
+    "h1": [
+      "Trimming Tech: giải pháp cho khu vực cắt đại thể bệnh phẩm"
+    ],
+    "canonical": "http://127.0.0.1:8294/tin-tuc/trimming-tech-khong-gian-cat-dai-the-an-toan",
+    "title": "Trimming Tech: giải pháp cho khu vực cắt đại thể bệnh phẩm | Ecolink",
+    "faq": [],
+    "overflow": false,
+    "schema": [
+      "Article",
+      "BreadcrumbList",
+      "WebPage",
+      "Organization",
+      "WebSite"
+    ],
+    "differences": [],
+    "missingLinks": []
+  },
+  {
+    "path": "/tin-tuc/b-pro450-ket-noi-lis-truy-xuat-quy-trinh-xu-ly-mo",
+    "mobile": false,
+    "http": 200,
+    "compression": "none",
+    "h1": [
+      "B-PRO450 kết nối LIS: hỗ trợ truy xuất quy trình xử lý mô"
+    ],
+    "canonical": "http://127.0.0.1:8294/tin-tuc/b-pro450-ket-noi-lis-truy-xuat-quy-trinh-xu-ly-mo",
+    "title": "B-PRO450 kết nối LIS: hỗ trợ truy xuất quy trình xử lý mô | Ecolink",
+    "faq": [],
+    "overflow": false,
+    "schema": [
+      "Article",
+      "BreadcrumbList",
+      "WebPage",
+      "Organization",
+      "WebSite"
+    ],
+    "differences": [],
+    "missingLinks": []
+  },
+  {
+    "path": "/tin-tuc/may-in-cassette-laser-uv-b-print-c-ma-qr-ket-noi-lis",
+    "mobile": false,
+    "http": 200,
+    "compression": "none",
+    "h1": [
+      "Máy in cassette laser UV B-PRINT C: mã QR, tốc độ và kết nối LIS"
+    ],
+    "canonical": "http://127.0.0.1:8294/tin-tuc/may-in-cassette-laser-uv-b-print-c-ma-qr-ket-noi-lis",
+    "title": "Máy in cassette laser UV B-PRINT C: mã QR, tốc độ và kết nối LIS | Ecolink",
+    "faq": [],
+    "overflow": false,
+    "schema": [
+      "Article",
+      "BreadcrumbList",
+      "WebPage",
+      "Organization",
+      "WebSite"
+    ],
+    "differences": [],
+    "missingLinks": []
+  },
+  {
+    "path": "/tin-tuc/dung-dich-dan-lamen-b-mount-tieu-ban-mo-hoc",
+    "mobile": false,
+    "http": 200,
+    "compression": "none",
+    "h1": [
+      "Dung dịch dán lamen B-Mount: chọn môi trường gắn cho tiêu bản mô học"
+    ],
+    "canonical": "http://127.0.0.1:8294/tin-tuc/dung-dich-dan-lamen-b-mount-tieu-ban-mo-hoc",
+    "title": "Dung dịch dán lamen B-Mount: chọn môi trường gắn cho tiêu bản mô học | Ecolink",
+    "faq": [],
+    "overflow": false,
+    "schema": [
+      "Article",
+      "BreadcrumbList",
+      "WebPage",
+      "Organization",
+      "WebSite"
+    ],
+    "differences": [],
+    "missingLinks": []
+  },
+  {
+    "path": "/tin-tuc/bo-dung-cu-kham-nghiem-tu-thi-bio-optica-phap-y",
+    "mobile": false,
+    "http": 200,
+    "compression": "none",
+    "h1": [
+      "Bộ dụng cụ khám nghiệm tử thi Bio-Optica cho pháp y và giải phẫu bệnh"
+    ],
+    "canonical": "http://127.0.0.1:8294/tin-tuc/bo-dung-cu-kham-nghiem-tu-thi-bio-optica-phap-y",
+    "title": "Bộ dụng cụ khám nghiệm tử thi Bio-Optica cho pháp y và giải phẫu bệnh | Ecolink",
+    "faq": [],
+    "overflow": false,
+    "schema": [
+      "Article",
+      "BreadcrumbList",
+      "WebPage",
+      "Organization",
+      "WebSite"
+    ],
+    "differences": [],
+    "missingLinks": []
+  },
+  {
+    "path": "/tin-tuc/bo-xu-ly-su-co-tran-formalin-hoa-chat-phong-xet-nghiem",
+    "mobile": false,
+    "http": 200,
+    "compression": "none",
+    "h1": [
+      "Bộ xử lý sự cố tràn formalin và hóa chất trong phòng xét nghiệm"
+    ],
+    "canonical": "http://127.0.0.1:8294/tin-tuc/bo-xu-ly-su-co-tran-formalin-hoa-chat-phong-xet-nghiem",
+    "title": "Bộ xử lý sự cố tràn formalin và hóa chất trong phòng xét nghiệm | Ecolink",
+    "faq": [],
+    "overflow": false,
+    "schema": [
+      "Article",
+      "BreadcrumbList",
+      "WebPage",
+      "Organization",
+      "WebSite"
+    ],
+    "differences": [],
+    "missingLinks": []
+  },
+  {
+    "path": "/tin-tuc/tu-luu-tru-histocolor-lam-kinh-block-paraffin",
+    "mobile": false,
+    "http": 200,
+    "compression": "none",
+    "h1": [
+      "Tủ lưu trữ HISTOCOLOR: sắp xếp lam kính và block paraffin"
+    ],
+    "canonical": "http://127.0.0.1:8294/tin-tuc/tu-luu-tru-histocolor-lam-kinh-block-paraffin",
+    "title": "Tủ lưu trữ HISTOCOLOR: sắp xếp lam kính và block paraffin | Ecolink",
+    "faq": [],
+    "overflow": false,
+    "schema": [
+      "Article",
+      "BreadcrumbList",
+      "WebPage",
+      "Organization",
+      "WebSite"
+    ],
+    "differences": [],
+    "missingLinks": []
+  },
+  {
+    "path": "/tin-tuc/tram-duc-block-paraffin-bec150-bcp170-bcp230",
+    "mobile": false,
+    "http": 200,
+    "compression": "none",
+    "h1": [
+      "Trạm đúc block paraffin BEC150 và bàn lạnh BCP170, BCP230"
+    ],
+    "canonical": "http://127.0.0.1:8294/tin-tuc/tram-duc-block-paraffin-bec150-bcp170-bcp230",
+    "title": "Trạm đúc block paraffin BEC150 và bàn lạnh BCP170, BCP230 | Ecolink",
+    "faq": [],
+    "overflow": false,
+    "schema": [
+      "Article",
+      "BreadcrumbList",
+      "WebPage",
+      "Organization",
+      "WebSite"
+    ],
+    "differences": [],
+    "missingLinks": []
+  },
+  {
+    "path": "/tin-tuc/bo-nhuom-dac-biet-bio-optica-uk-neqas",
+    "mobile": false,
+    "http": 200,
+    "compression": "none",
+    "h1": [
+      "Bốn bộ nhuộm đặc biệt Bio-Optica được UK NEQAS đánh giá"
+    ],
+    "canonical": "http://127.0.0.1:8294/tin-tuc/bo-nhuom-dac-biet-bio-optica-uk-neqas",
+    "title": "Bốn bộ nhuộm đặc biệt Bio-Optica được UK NEQAS đánh giá | Ecolink",
+    "faq": [],
+    "overflow": false,
+    "schema": [
+      "Article",
+      "BreadcrumbList",
+      "WebPage",
+      "Organization",
+      "WebSite"
+    ],
+    "differences": [],
+    "missingLinks": []
+  },
+  {
+    "path": "/tin-tuc/lam-kinh-mo-hoc-dong-goi-50-chiec",
+    "mobile": false,
+    "http": 200,
+    "compression": "none",
+    "h1": [
+      "Lam kính mô học đóng gói 50 chiếc: lựa chọn cho phòng xét nghiệm quy mô nhỏ"
+    ],
+    "canonical": "http://127.0.0.1:8294/tin-tuc/lam-kinh-mo-hoc-dong-goi-50-chiec",
+    "title": "Lam kính mô học đóng gói 50 chiếc: lựa chọn cho phòng xét nghiệm quy mô nhỏ | Ecolink",
+    "faq": [],
+    "overflow": false,
+    "schema": [
+      "Article",
+      "BreadcrumbList",
+      "WebPage",
+      "Organization",
+      "WebSite"
+    ],
+    "differences": [],
+    "missingLinks": []
+  },
+  {
+    "path": "/tin-tuc/klessidra-20-emo-fix-co-dinh-mau-tuy-xuong",
+    "mobile": false,
+    "http": 200,
+    "compression": "none",
+    "h1": [
+      "Klessidra 20 Emo-Fix: cố định mẫu mô tạo máu không dùng muối thủy ngân"
+    ],
+    "canonical": "http://127.0.0.1:8294/tin-tuc/klessidra-20-emo-fix-co-dinh-mau-tuy-xuong",
+    "title": "Klessidra 20 Emo-Fix: cố định mẫu mô tạo máu không dùng muối thủy ngân | Ecolink",
+    "faq": [],
+    "overflow": false,
+    "schema": [
+      "Article",
+      "BreadcrumbList",
+      "WebPage",
+      "Organization",
+      "WebSite"
+    ],
+    "differences": [],
+    "missingLinks": []
+  },
+  {
+    "path": "/tin-tuc/emo-fix-dung-dich-co-dinh-mo-tao-mau",
+    "mobile": false,
+    "http": 200,
+    "compression": "none",
+    "h1": [
+      "EMO-FIX: dung dịch cố định mẫu mô tạo máu không chứa muối thủy ngân"
+    ],
+    "canonical": "http://127.0.0.1:8294/tin-tuc/emo-fix-dung-dich-co-dinh-mo-tao-mau",
+    "title": "EMO-FIX: dung dịch cố định mẫu mô tạo máu không chứa muối thủy ngân | Ecolink",
+    "faq": [],
+    "overflow": false,
+    "schema": [
+      "Article",
+      "BreadcrumbList",
+      "WebPage",
+      "Organization",
+      "WebSite"
+    ],
+    "differences": [],
+    "missingLinks": []
+  },
+  {
+    "path": "/tin-tuc/muc-danh-dau-dien-cat-bio-marking-dyes",
+    "mobile": false,
+    "http": 200,
+    "compression": "none",
+    "h1": [
+      "Mực đánh dấu diện cắt Bio Marking Dyes cho mẫu giải phẫu bệnh"
+    ],
+    "canonical": "http://127.0.0.1:8294/tin-tuc/muc-danh-dau-dien-cat-bio-marking-dyes",
+    "title": "Mực đánh dấu diện cắt Bio Marking Dyes cho mẫu giải phẫu bệnh | Ecolink",
+    "faq": [],
+    "overflow": false,
+    "schema": [
+      "Article",
+      "BreadcrumbList",
+      "WebPage",
+      "Organization",
+      "WebSite"
+    ],
+    "differences": [],
+    "missingLinks": []
+  },
+  {
+    "path": "/tin-tuc/myelodec-mercury-free-co-dinh-khu-voi-tuy-xuong",
+    "mobile": false,
+    "http": 200,
+    "compression": "none",
+    "h1": [
+      "MYELODEC Mercury Free: bộ cố định và khử vôi mẫu sinh thiết tủy xương"
+    ],
+    "canonical": "http://127.0.0.1:8294/tin-tuc/myelodec-mercury-free-co-dinh-khu-voi-tuy-xuong",
+    "title": "MYELODEC Mercury Free: bộ cố định và khử vôi mẫu sinh thiết tủy xương | Ecolink",
+    "faq": [],
+    "overflow": false,
+    "schema": [
+      "Article",
+      "BreadcrumbList",
+      "WebPage",
+      "Organization",
+      "WebSite"
+    ],
+    "differences": [],
+    "missingLinks": []
+  },
+  {
+    "path": "/tin-tuc/paraffin-rfid-cho-may-xu-ly-mo-b-pro450",
+    "mobile": false,
+    "http": 200,
+    "compression": "none",
+    "h1": [
+      "Paraffin RFID cho máy xử lý mô B-PRO450: theo dõi thuốc thử thuận tiện hơn"
+    ],
+    "canonical": "http://127.0.0.1:8294/tin-tuc/paraffin-rfid-cho-may-xu-ly-mo-b-pro450",
+    "title": "Paraffin RFID cho máy xử lý mô B-PRO450: theo dõi thuốc thử thuận tiện hơn | Ecolink",
+    "faq": [],
+    "overflow": false,
+    "schema": [
+      "Article",
+      "BreadcrumbList",
+      "WebPage",
+      "Organization",
+      "WebSite"
+    ],
+    "differences": [],
+    "missingLinks": []
+  },
+  {
+    "path": "/tin-tuc/khu-nuoc-mo-day-nong-do-con-b-pro450",
+    "mobile": false,
+    "http": 200,
+    "compression": "none",
+    "h1": [
+      "Khử nước mô bằng dãy nồng độ cồn: lưu ý khi xử lý mô tự động"
+    ],
+    "canonical": "http://127.0.0.1:8294/tin-tuc/khu-nuoc-mo-day-nong-do-con-b-pro450",
+    "title": "Khử nước mô bằng dãy nồng độ cồn: lưu ý khi xử lý mô tự động | Ecolink",
+    "faq": [],
+    "overflow": false,
+    "schema": [
+      "Article",
+      "BreadcrumbList",
+      "WebPage",
+      "Organization",
+      "WebSite"
+    ],
+    "differences": [],
+    "missingLinks": []
+  },
+  {
+    "path": "/tin-tuc/bo-nhuom-dac-biet-giai-phau-benh",
+    "mobile": false,
+    "http": 200,
+    "compression": "none",
+    "h1": [
+      "Bộ nhuộm đặc biệt cho giải phẫu bệnh: chuẩn hóa thuốc thử và thao tác"
+    ],
+    "canonical": "http://127.0.0.1:8294/tin-tuc/bo-nhuom-dac-biet-giai-phau-benh",
+    "title": "Bộ nhuộm đặc biệt cho giải phẫu bệnh: chuẩn hóa thuốc thử và thao tác | Ecolink",
+    "faq": [],
+    "overflow": false,
+    "schema": [
+      "Article",
+      "BreadcrumbList",
+      "WebPage",
+      "Organization",
+      "WebSite"
+    ],
+    "differences": [],
+    "missingLinks": []
+  },
+  {
+    "path": "/tin-tuc/mucicarmine-thuoc-nhuom-mucin-mo-hoc",
+    "mobile": false,
+    "http": 200,
+    "compression": "none",
+    "h1": [
+      "Mucicarmine: thuốc nhuộm đặc biệt làm nổi bật mucin trong mô học"
+    ],
+    "canonical": "http://127.0.0.1:8294/tin-tuc/mucicarmine-thuoc-nhuom-mucin-mo-hoc",
+    "title": "Mucicarmine: thuốc nhuộm đặc biệt làm nổi bật mucin trong mô học | Ecolink",
+    "faq": [],
+    "overflow": false,
+    "schema": [
+      "Article",
+      "BreadcrumbList",
+      "WebPage",
+      "Organization",
+      "WebSite"
+    ],
+    "differences": [],
+    "missingLinks": []
+  },
+  {
+    "path": "/tin-tuc/bo-nhuom-giemsa-hai-ung-dung-may-tu-dong",
+    "mobile": false,
+    "http": 200,
+    "compression": "none",
+    "h1": [
+      "Bộ nhuộm Giemsa hai ứng dụng cho máy nhuộm tự động"
+    ],
+    "canonical": "http://127.0.0.1:8294/tin-tuc/bo-nhuom-giemsa-hai-ung-dung-may-tu-dong",
+    "title": "Bộ nhuộm Giemsa hai ứng dụng cho máy nhuộm tự động | Ecolink",
+    "faq": [],
+    "overflow": false,
+    "schema": [
+      "Article",
+      "BreadcrumbList",
+      "WebPage",
+      "Organization",
+      "WebSite"
+    ],
+    "differences": [],
+    "missingLinks": []
+  },
+  {
+    "path": "/tin-tuc/ma-qr-nhan-bio-optica-tra-cuu-tai-lieu-ky-thuat",
+    "mobile": false,
+    "http": 200,
+    "compression": "none",
+    "h1": [
+      "Mã QR trên nhãn Bio-Optica: truy cập tài liệu kỹ thuật sản phẩm"
+    ],
+    "canonical": "http://127.0.0.1:8294/tin-tuc/ma-qr-nhan-bio-optica-tra-cuu-tai-lieu-ky-thuat",
+    "title": "Mã QR trên nhãn Bio-Optica: truy cập tài liệu kỹ thuật sản phẩm | Ecolink",
+    "faq": [],
+    "overflow": false,
+    "schema": [
+      "Article",
+      "BreadcrumbList",
+      "WebPage",
+      "Organization",
+      "WebSite"
+    ],
+    "differences": [],
+    "missingLinks": []
+  },
+  {
+    "path": "/tin-tuc/vat-tu-mau-dai-the-kich-thuoc-lon-macrosection",
+    "mobile": false,
+    "http": 200,
+    "compression": "none",
+    "h1": [
+      "Vật tư cho mẫu đại thể kích thước lớn: cassette, khuôn và lam kính"
+    ],
+    "canonical": "http://127.0.0.1:8294/tin-tuc/vat-tu-mau-dai-the-kich-thuoc-lon-macrosection",
+    "title": "Vật tư cho mẫu đại thể kích thước lớn: cassette, khuôn và lam kính | Ecolink",
+    "faq": [],
+    "overflow": false,
+    "schema": [
+      "Article",
+      "BreadcrumbList",
+      "WebPage",
+      "Organization",
+      "WebSite"
+    ],
+    "differences": [],
+    "missingLinks": []
+  },
+  {
+    "path": "/tin-tuc/tram-nhuom-dan-lam-tu-dong-aus240-cvr909-plus",
+    "mobile": false,
+    "http": 200,
+    "compression": "none",
+    "h1": [
+      "AUS240 Plus và CVR909 Plus: trạm nhuộm, dán lam tự động"
+    ],
+    "canonical": "http://127.0.0.1:8294/tin-tuc/tram-nhuom-dan-lam-tu-dong-aus240-cvr909-plus",
+    "title": "AUS240 Plus và CVR909 Plus: trạm nhuộm, dán lam tự động | Ecolink",
+    "faq": [],
+    "overflow": false,
+    "schema": [
+      "Article",
+      "BreadcrumbList",
+      "WebPage",
+      "Organization",
+      "WebSite"
+    ],
+    "differences": [],
+    "missingLinks": []
+  },
+  {
+    "path": "/tin-tuc/aus240-plus-giao-dien-theo-doi-khay-thuoc-thu",
+    "mobile": false,
+    "http": 200,
+    "compression": "none",
+    "h1": [
+      "AUS240 Plus: giao diện theo dõi khay thuốc thử và giỏ lam khi nhuộm"
+    ],
+    "canonical": "http://127.0.0.1:8294/tin-tuc/aus240-plus-giao-dien-theo-doi-khay-thuoc-thu",
+    "title": "AUS240 Plus: giao diện theo dõi khay thuốc thử và giỏ lam khi nhuộm | Ecolink",
+    "faq": [],
+    "overflow": false,
+    "schema": [
+      "Article",
+      "BreadcrumbList",
+      "WebPage",
+      "Organization",
+      "WebSite"
+    ],
+    "differences": [],
+    "missingLinks": []
+  },
+  {
+    "path": "/tin-tuc/be-trai-lat-cat-wb1770-phong-mo-hoc",
+    "mobile": false,
+    "http": 200,
+    "compression": "none",
+    "h1": [
+      "Thiết bị nhỏ cho phòng mô học Bio-Optica: bể trải lát cắt WB1770"
+    ],
+    "canonical": "http://127.0.0.1:8294/tin-tuc/be-trai-lat-cat-wb1770-phong-mo-hoc",
+    "title": "Thiết bị nhỏ cho phòng mô học Bio-Optica: bể trải lát cắt WB1770 | Ecolink",
+    "faq": [],
+    "overflow": false,
+    "schema": [
+      "Article",
+      "BreadcrumbList",
+      "WebPage",
+      "Organization",
+      "WebSite"
+    ],
+    "differences": [],
+    "missingLinks": []
+  },
+  {
+    "path": "/tin-tuc/dung-dich-vat-tu-te-bao-hoc-nhuom-pap",
+    "mobile": false,
+    "http": 200,
+    "compression": "none",
+    "h1": [
+      "Dung dịch và vật tư tế bào học: lựa chọn cho quy trình nhuộm Pap"
+    ],
+    "canonical": "http://127.0.0.1:8294/tin-tuc/dung-dich-vat-tu-te-bao-hoc-nhuom-pap",
+    "title": "Dung dịch và vật tư tế bào học: lựa chọn cho quy trình nhuộm Pap | Ecolink",
+    "faq": [],
+    "overflow": false,
+    "schema": [
+      "Article",
+      "BreadcrumbList",
+      "WebPage",
+      "Organization",
+      "WebSite"
+    ],
+    "differences": [],
+    "missingLinks": []
+  },
+  {
+    "path": "/tin-tuc/dung-dich-nhuom-he-pha-san-mo-hoc",
+    "mobile": false,
+    "http": 200,
+    "compression": "none",
+    "h1": [
+      "Dung dịch nhuộm H&E pha sẵn cho tiêu bản mô học thường quy"
+    ],
+    "canonical": "http://127.0.0.1:8294/tin-tuc/dung-dich-nhuom-he-pha-san-mo-hoc",
+    "title": "Dung dịch nhuộm H&E pha sẵn cho tiêu bản mô học thường quy | Ecolink",
+    "faq": [],
+    "overflow": false,
+    "schema": [
+      "Article",
+      "BreadcrumbList",
+      "WebPage",
+      "Organization",
+      "WebSite"
+    ],
+    "differences": [],
+    "missingLinks": []
+  },
+  {
+    "path": "/tin-tuc?page=2",
+    "mobile": false,
+    "http": 200,
+    "compression": "none",
+    "h1": [
+      "Tin tức và cập nhật từ Ecolink - Trang 2"
+    ],
+    "canonical": "http://127.0.0.1:8294/tin-tuc?page=2",
+    "title": "Tin tức và cập nhật - Trang 2 | Ecolink",
+    "faq": [],
+    "overflow": false,
+    "schema": [
+      "Organization",
+      "WebSite"
+    ],
+    "differences": []
+  },
+  {
+    "path": "/tin-tuc?page=3",
+    "mobile": false,
+    "http": 200,
+    "compression": "none",
+    "h1": [
+      "Tin tức và cập nhật từ Ecolink - Trang 3"
+    ],
+    "canonical": "http://127.0.0.1:8294/tin-tuc?page=3",
+    "title": "Tin tức và cập nhật - Trang 3 | Ecolink",
+    "faq": [],
+    "overflow": false,
+    "schema": [
+      "Organization",
+      "WebSite"
+    ],
+    "differences": []
+  },
+  {
+    "path": "/tin-tuc?page=4",
+    "mobile": false,
+    "http": 200,
+    "compression": "none",
+    "h1": [
+      "Tin tức và cập nhật từ Ecolink - Trang 4"
+    ],
+    "canonical": "http://127.0.0.1:8294/tin-tuc?page=4",
+    "title": "Tin tức và cập nhật - Trang 4 | Ecolink",
+    "faq": [],
+    "overflow": false,
+    "schema": [
+      "Organization",
+      "WebSite"
+    ],
+    "differences": []
+  },
+  {
+    "path": "/tin-tuc?page=5",
+    "mobile": false,
+    "http": 200,
+    "compression": "none",
+    "h1": [
+      "Tin tức và cập nhật từ Ecolink - Trang 5"
+    ],
+    "canonical": "http://127.0.0.1:8294/tin-tuc?page=5",
+    "title": "Tin tức và cập nhật - Trang 5 | Ecolink",
+    "faq": [],
+    "overflow": false,
+    "schema": [
+      "Organization",
+      "WebSite"
+    ],
+    "differences": []
+  },
+  {
+    "path": "/tin-tuc?page=6",
+    "mobile": false,
+    "http": 200,
+    "compression": "none",
+    "h1": [
+      "Tin tức và cập nhật từ Ecolink - Trang 6"
+    ],
+    "canonical": "http://127.0.0.1:8294/tin-tuc?page=6",
+    "title": "Tin tức và cập nhật - Trang 6 | Ecolink",
+    "faq": [],
+    "overflow": false,
+    "schema": [
+      "Organization",
+      "WebSite"
+    ],
+    "differences": []
+  },
+  {
+    "path": "/tin-tuc?page=7",
+    "mobile": false,
+    "http": 200,
+    "compression": "none",
+    "h1": [
+      "Tin tức và cập nhật từ Ecolink - Trang 7"
+    ],
+    "canonical": "http://127.0.0.1:8294/tin-tuc?page=7",
+    "title": "Tin tức và cập nhật - Trang 7 | Ecolink",
+    "faq": [],
+    "overflow": false,
+    "schema": [
+      "Organization",
+      "WebSite"
+    ],
+    "differences": []
+  }
+]
