@@ -1,0 +1,1000 @@
+{
+  "base": "http://127.0.0.1:5199",
+  "generatedAt": "2026-12-25T04:58:53.700Z",
+  "summary": {
+    "sitemapUrls": 58,
+    "pagesChecked": 58,
+    "findings": 6,
+    "bySeverity": {
+      "Critical": 0,
+      "High": 0,
+      "Medium": 6,
+      "Low": 0
+    }
+  },
+  "findings": [
+    {
+      "url": "http://127.0.0.1:5199/tin-tuc/p16-ki67-nhuom-mien-dich-da-kenh",
+      "type": "article",
+      "issue": "thin_initial_html",
+      "severity": "Medium",
+      "recommendation": "Bổ sung nội dung đã xác minh vào HTML phía server.",
+      "details": "characters=106",
+      "status": "open"
+    },
+    {
+      "url": "http://127.0.0.1:5199/tin-tuc/p16-ink4a-bc42-khang-the-don-dong",
+      "type": "article",
+      "issue": "thin_initial_html",
+      "severity": "Medium",
+      "recommendation": "Bổ sung nội dung đã xác minh vào HTML phía server.",
+      "details": "characters=102",
+      "status": "open"
+    },
+    {
+      "url": "http://127.0.0.1:5199/tin-tuc/bo-nhuom-tu-dong-giemsa",
+      "type": "article",
+      "issue": "thin_initial_html",
+      "severity": "Medium",
+      "recommendation": "Bổ sung nội dung đã xác minh vào HTML phía server.",
+      "details": "characters=83",
+      "status": "open"
+    },
+    {
+      "url": "http://127.0.0.1:5199/tin-tuc/so-hoa-tieu-ban-trong-giai-phau-benh",
+      "type": "article",
+      "issue": "thin_initial_html",
+      "severity": "Medium",
+      "recommendation": "Bổ sung nội dung đã xác minh vào HTML phía server.",
+      "details": "characters=107",
+      "status": "open"
+    },
+    {
+      "url": "http://127.0.0.1:5199/tin-tuc/toi-uu-quy-trinh-xu-ly-mo-tu-dong",
+      "type": "article",
+      "issue": "thin_initial_html",
+      "severity": "Medium",
+      "recommendation": "Bổ sung nội dung đã xác minh vào HTML phía server.",
+      "details": "characters=90",
+      "status": "open"
+    },
+    {
+      "url": "http://127.0.0.1:5199/tin-tuc/dong-hanh-ky-thuat-sau-trien-khai",
+      "type": "article",
+      "issue": "thin_initial_html",
+      "severity": "Medium",
+      "recommendation": "Bổ sung nội dung đã xác minh vào HTML phía server.",
+      "details": "characters=99",
+      "status": "open"
+    }
+  ],
+  "pages": [
+    {
+      "url": "http://127.0.0.1:5199/",
+      "path": "/",
+      "type": "core",
+      "title": "Ecolink | Thiết bị khoa học, y tế và an ninh",
+      "description": "Ecolink cung cấp thiết bị và giải pháp cho khoa học, y tế và an ninh. Xem danh mục sản phẩm và liên hệ tư vấn.",
+      "h1": "ECOLINK - Giải pháp công nghệ cho khoa học, y tế và an ninh",
+      "links": [
+        "http://127.0.0.1:5199/",
+        "http://127.0.0.1:5199/giai-phau-benh",
+        "http://127.0.0.1:5199/kinh-hien-vi",
+        "http://127.0.0.1:5199/giam-dinh-hinh-su",
+        "http://127.0.0.1:5199/vat-tu-tieu-hao",
+        "http://127.0.0.1:5199/hoa-chat",
+        "http://127.0.0.1:5199/khang-the",
+        "http://127.0.0.1:5199/hoi-suc-tich-cuc",
+        "http://127.0.0.1:5199/gioi-thieu",
+        "http://127.0.0.1:5199/hang-dai-dien",
+        "http://127.0.0.1:5199/dich-vu-ho-tro",
+        "http://127.0.0.1:5199/tin-tuc",
+        "http://127.0.0.1:5199/chinh-sach",
+        "http://127.0.0.1:5199/chinh-sach-bao-mat",
+        "http://127.0.0.1:5199/san-pham/ban-phau-tich-benh-pham",
+        "http://127.0.0.1:5199/san-pham/may-xu-ly-mo",
+        "http://127.0.0.1:5199/san-pham/mica",
+        "http://127.0.0.1:5199/san-pham/dm1000-led",
+        "http://127.0.0.1:5199/san-pham/fs4000-led",
+        "http://127.0.0.1:5199/san-pham/dm3000-led",
+        "http://127.0.0.1:5199/san-pham/dm500",
+        "http://127.0.0.1:5199/san-pham/visoria-p",
+        "http://127.0.0.1:5199/san-pham/dm750",
+        "http://127.0.0.1:5199/san-pham/dvm6",
+        "http://127.0.0.1:5199/san-pham/emspira-3",
+        "http://127.0.0.1:5199/tin-tuc/b-pro450-ket-noi-lis-truy-xuat-quy-trinh-xu-ly-mo",
+        "http://127.0.0.1:5199/tin-tuc/trimming-tech-khong-gian-cat-dai-the-an-toan",
+        "http://127.0.0.1:5199/tin-tuc/klessidra-thu-nhan-va-van-chuyen-mau-mo-trong-he-thong-kin",
+        "http://127.0.0.1:5199/tin-tuc/p16-ki67-nhuom-mien-dich-da-kenh",
+        "http://127.0.0.1:5199/tin-tuc/p16-ink4a-bc42-khang-the-don-dong",
+        "http://127.0.0.1:5199/tin-tuc/bo-nhuom-tu-dong-giemsa",
+        "http://127.0.0.1:5199/lien-he"
+      ],
+      "images": []
+    },
+    {
+      "url": "http://127.0.0.1:5199/gioi-thieu",
+      "path": "/gioi-thieu",
+      "type": "core",
+      "title": "Giới thiệu Ecolink | Thiết bị và giải pháp khoa học",
+      "description": "Tìm hiểu Ecolink và các lĩnh vực thiết bị giải phẫu bệnh, giám định, an ninh và nghiên cứu khoa học.",
+      "h1": "Giới thiệu Ecolink | Thiết bị và giải pháp khoa học",
+      "links": [
+        "http://127.0.0.1:5199/",
+        "http://127.0.0.1:5199/lien-he"
+      ],
+      "images": []
+    },
+    {
+      "url": "http://127.0.0.1:5199/tin-tuc",
+      "path": "/tin-tuc",
+      "type": "news-index",
+      "title": "Tin tức và cập nhật | Ecolink",
+      "description": "Tin tức về sản phẩm, thiết bị và giải pháp được Ecolink giới thiệu trong lĩnh vực khoa học và y tế.",
+      "h1": "Tin tức và cập nhật từ Ecolink",
+      "links": [
+        "http://127.0.0.1:5199/",
+        "http://127.0.0.1:5199/tin-tuc/b-pro450-ket-noi-lis-truy-xuat-quy-trinh-xu-ly-mo",
+        "http://127.0.0.1:5199/tin-tuc/trimming-tech-khong-gian-cat-dai-the-an-toan",
+        "http://127.0.0.1:5199/tin-tuc/klessidra-thu-nhan-va-van-chuyen-mau-mo-trong-he-thong-kin",
+        "http://127.0.0.1:5199/tin-tuc/p16-ki67-nhuom-mien-dich-da-kenh",
+        "http://127.0.0.1:5199/tin-tuc/p16-ink4a-bc42-khang-the-don-dong",
+        "http://127.0.0.1:5199/tin-tuc/bo-nhuom-tu-dong-giemsa",
+        "http://127.0.0.1:5199/tin-tuc?page=2"
+      ],
+      "images": []
+    },
+    {
+      "url": "http://127.0.0.1:5199/san-pham",
+      "path": "/san-pham",
+      "type": "category-or-static",
+      "title": "Sản phẩm | Ecolink",
+      "description": "Sản phẩm Ecolink theo nhóm: giải phẫu bệnh, giám định hình sự, kính hiển vi, vật tư tiêu hao, hóa chất, kháng thể và đường tiếp cận mạch máu.",
+      "h1": "Sản phẩm",
+      "links": [
+        "http://127.0.0.1:5199/",
+        "http://127.0.0.1:5199/san-pham",
+        "http://127.0.0.1:5199/giai-phau-benh",
+        "http://127.0.0.1:5199/vat-tu-tieu-hao",
+        "http://127.0.0.1:5199/hoa-chat",
+        "http://127.0.0.1:5199/khang-the",
+        "http://127.0.0.1:5199/giam-dinh-hinh-su",
+        "http://127.0.0.1:5199/hoi-suc-tich-cuc",
+        "http://127.0.0.1:5199/kinh-hien-vi",
+        "http://127.0.0.1:5199/san-pham/ban-phau-tich-benh-pham",
+        "http://127.0.0.1:5199/san-pham/may-xu-ly-mo",
+        "http://127.0.0.1:5199/san-pham/mica",
+        "http://127.0.0.1:5199/san-pham/dm1000-led",
+        "http://127.0.0.1:5199/san-pham/fs4000-led",
+        "http://127.0.0.1:5199/san-pham/dm3000-led",
+        "http://127.0.0.1:5199/san-pham/dm500",
+        "http://127.0.0.1:5199/san-pham/visoria-p",
+        "http://127.0.0.1:5199/san-pham/dm750",
+        "http://127.0.0.1:5199/san-pham/dvm6",
+        "http://127.0.0.1:5199/san-pham/emspira-3"
+      ],
+      "images": []
+    },
+    {
+      "url": "http://127.0.0.1:5199/giai-phau-benh",
+      "path": "/giai-phau-benh",
+      "type": "category-or-static",
+      "title": "Thiết bị giải phẫu bệnh: xử lý mô, nhuộm và quét tiêu bản | Ecolink",
+      "description": "Khám phá thiết bị giải phẫu bệnh tại Ecolink: máy xử lý mô, nhuộm hóa mô miễn dịch, in mã vạch lam kính và quét tiêu bản. Xem model và yêu cầu báo giá.",
+      "h1": "Thiết bị giải phẫu bệnh",
+      "links": [
+        "http://127.0.0.1:5199/",
+        "http://127.0.0.1:5199/san-pham",
+        "http://127.0.0.1:5199/giai-phau-benh/trimmingtech",
+        "http://127.0.0.1:5199/giai-phau-benh/tissue-processing",
+        "http://127.0.0.1:5199/san-pham/ban-phau-tich-benh-pham",
+        "http://127.0.0.1:5199/san-pham/may-xu-ly-mo"
+      ],
+      "images": []
+    },
+    {
+      "url": "http://127.0.0.1:5199/vat-tu-tieu-hao",
+      "path": "/vat-tu-tieu-hao",
+      "type": "category-or-static",
+      "title": "Vật tư tiêu hao mô học: lam kính, cassette, lamen | Ecolink",
+      "description": "Xem lam kính, cassette mô, lamen và vật tư tiêu hao phục vụ giải phẫu bệnh tại Ecolink. Kiểm tra model, tính tương thích và gửi yêu cầu báo giá.",
+      "h1": "Vật tư tiêu hao mô học: lam kính, cassette, lamen",
+      "links": [
+        "http://127.0.0.1:5199/",
+        "http://127.0.0.1:5199/san-pham"
+      ],
+      "images": []
+    },
+    {
+      "url": "http://127.0.0.1:5199/hoa-chat",
+      "path": "/hoa-chat",
+      "type": "category-or-static",
+      "title": "Hóa chất mô học và tế bào học: H&E, PAP, PAS | Ecolink",
+      "description": "Tìm hóa chất cho mô học và tế bào học tại Ecolink, gồm Hematoxylin, Eosin, PAP và thuốc thử PAS. Đối chiếu quy cách, tài liệu hãng và yêu cầu báo giá.",
+      "h1": "Hóa chất mô học và tế bào học: H&E, PAP, PAS",
+      "links": [
+        "http://127.0.0.1:5199/",
+        "http://127.0.0.1:5199/san-pham"
+      ],
+      "images": []
+    },
+    {
+      "url": "http://127.0.0.1:5199/khang-the",
+      "path": "/khang-the",
+      "type": "category-or-static",
+      "title": "Kháng thể hóa mô miễn dịch Vitro theo nhóm bệnh lý | Ecolink",
+      "description": "Tra cứu nhóm kháng thể hóa mô miễn dịch Vitro theo marker, clone và nhóm bệnh lý tại Ecolink. Đối chiếu tài liệu hãng và yêu cầu tư vấn từng kháng thể.",
+      "h1": "Kháng thể hóa mô miễn dịch Vitro theo nhóm bệnh lý",
+      "links": [
+        "http://127.0.0.1:5199/",
+        "http://127.0.0.1:5199/san-pham",
+        "http://127.0.0.1:5199/khang-the/khang-the-vitro"
+      ],
+      "images": []
+    },
+    {
+      "url": "http://127.0.0.1:5199/kinh-hien-vi",
+      "path": "/kinh-hien-vi",
+      "type": "category-or-static",
+      "title": "Kính hiển vi quang học, kỹ thuật số và soi nổi | Ecolink",
+      "description": "Xem các dòng kính hiển vi quang học, kỹ thuật số và soi nổi tại Ecolink. So sánh model, ứng dụng và cấu hình trước khi gửi yêu cầu tư vấn.",
+      "h1": "Kính hiển vi quang học, kỹ thuật số và soi nổi",
+      "links": [
+        "http://127.0.0.1:5199/",
+        "http://127.0.0.1:5199/san-pham",
+        "http://127.0.0.1:5199/kinh-hien-vi/light-microscopes",
+        "http://127.0.0.1:5199/kinh-hien-vi/digital-microscopes",
+        "http://127.0.0.1:5199/san-pham/mica",
+        "http://127.0.0.1:5199/san-pham/dm1000-led",
+        "http://127.0.0.1:5199/san-pham/fs4000-led",
+        "http://127.0.0.1:5199/san-pham/dm3000-led",
+        "http://127.0.0.1:5199/san-pham/dm500",
+        "http://127.0.0.1:5199/san-pham/visoria-p",
+        "http://127.0.0.1:5199/san-pham/dm750",
+        "http://127.0.0.1:5199/san-pham/dvm6",
+        "http://127.0.0.1:5199/san-pham/emspira-3"
+      ],
+      "images": []
+    },
+    {
+      "url": "http://127.0.0.1:5199/hoi-suc-tich-cuc",
+      "path": "/hoi-suc-tich-cuc",
+      "type": "category-or-static",
+      "title": "Đường tiếp cận mạch máu | Ecolink",
+      "description": "Xem các sản phẩm đường tiếp cận mạch máu đang được giới thiệu tại Ecolink.",
+      "h1": "Đường tiếp cận mạch máu",
+      "links": [
+        "http://127.0.0.1:5199/",
+        "http://127.0.0.1:5199/san-pham"
+      ],
+      "images": []
+    },
+    {
+      "url": "http://127.0.0.1:5199/giam-dinh-hinh-su",
+      "path": "/giam-dinh-hinh-su",
+      "type": "category-or-static",
+      "title": "Giám định hình sự | Ecolink",
+      "description": "Xem các sản phẩm giám định hình sự đang được giới thiệu tại Ecolink.",
+      "h1": "Giám định hình sự",
+      "links": [
+        "http://127.0.0.1:5199/",
+        "http://127.0.0.1:5199/san-pham"
+      ],
+      "images": []
+    },
+    {
+      "url": "http://127.0.0.1:5199/lien-he",
+      "path": "/lien-he",
+      "type": "core",
+      "title": "Liên hệ Ecolink | Tư vấn thiết bị",
+      "description": "Liên hệ Ecolink để được tư vấn về thiết bị, vật tư và giải pháp khoa học, y tế. Gửi yêu cầu qua biểu mẫu liên hệ.",
+      "h1": "Liên hệ Ecolink | Tư vấn thiết bị",
+      "links": [
+        "http://127.0.0.1:5199/"
+      ],
+      "images": []
+    },
+    {
+      "url": "http://127.0.0.1:5199/chinh-sach",
+      "path": "/chinh-sach",
+      "type": "category-or-static",
+      "title": "Chính sách và điều khoản | Ecolink",
+      "description": "Xem điều khoản sử dụng, chính sách giá, thanh toán, giao nhận, đổi trả, bảo mật và hỗ trợ khách hàng của Ecolink.",
+      "h1": "Chính sách và điều khoản",
+      "links": [
+        "http://127.0.0.1:5199/",
+        "http://127.0.0.1:5199/chinh-sach/dieu-khoan-su-dung",
+        "http://127.0.0.1:5199/chinh-sach/chinh-sach-noi-dung",
+        "http://127.0.0.1:5199/chinh-sach/tiep-nhan-va-giai-quyet-khieu-nai",
+        "http://127.0.0.1:5199/chinh-sach/chinh-sach-gia",
+        "http://127.0.0.1:5199/chinh-sach/chinh-sach-thanh-toan",
+        "http://127.0.0.1:5199/chinh-sach/dieu-kien-cung-cap",
+        "http://127.0.0.1:5199/chinh-sach/giao-hang-doi-tra-hoan-tien",
+        "http://127.0.0.1:5199/chinh-sach/ho-tro-truc-tuyen",
+        "http://127.0.0.1:5199/lien-he"
+      ],
+      "images": []
+    },
+    {
+      "url": "http://127.0.0.1:5199/chinh-sach-bao-mat",
+      "path": "/chinh-sach-bao-mat",
+      "type": "category-or-static",
+      "title": "Chính sách bảo mật thông tin khách hàng | Ecolink",
+      "description": "Tìm hiểu Ecolink thu thập, sử dụng, lưu giữ và bảo vệ thông tin khách hàng khi truy cập website, gửi yêu cầu tư vấn hoặc báo giá.",
+      "h1": "Chính sách bảo mật thông tin khách hàng",
+      "links": [
+        "http://127.0.0.1:5199/",
+        "http://127.0.0.1:5199/lien-he"
+      ],
+      "images": []
+    },
+    {
+      "url": "http://127.0.0.1:5199/hang-dai-dien",
+      "path": "/hang-dai-dien",
+      "type": "category-or-static",
+      "title": "Hãng đại diện | Ecolink",
+      "description": "Xem các hãng và đối tác đang được giới thiệu trên website Ecolink, cùng thông tin về lĩnh vực sản phẩm của từng hãng.",
+      "h1": "Hãng đại diện",
+      "links": [
+        "http://127.0.0.1:5199/",
+        "http://127.0.0.1:5199/lien-he"
+      ],
+      "images": []
+    },
+    {
+      "url": "http://127.0.0.1:5199/dich-vu-ho-tro",
+      "path": "/dich-vu-ho-tro",
+      "type": "category-or-static",
+      "title": "Dịch vụ hỗ trợ | Ecolink",
+      "description": "Tìm hiểu dịch vụ tư vấn, lắp đặt, vận hành và bảo trì thiết bị của Ecolink. Liên hệ để gửi yêu cầu hỗ trợ.",
+      "h1": "Dịch vụ hỗ trợ",
+      "links": [
+        "http://127.0.0.1:5199/",
+        "http://127.0.0.1:5199/lien-he"
+      ],
+      "images": []
+    },
+    {
+      "url": "http://127.0.0.1:5199/chinh-sach/dieu-khoan-su-dung",
+      "path": "/chinh-sach/dieu-khoan-su-dung",
+      "type": "category-or-static",
+      "title": "Điều khoản sử dụng | Ecolink",
+      "description": "Phạm vi sử dụng website, thông tin sản phẩm và cách hình thành giao dịch với Ecolink.",
+      "h1": "Điều khoản sử dụng",
+      "links": [
+        "http://127.0.0.1:5199/",
+        "http://127.0.0.1:5199/lien-he"
+      ],
+      "images": []
+    },
+    {
+      "url": "http://127.0.0.1:5199/chinh-sach/chinh-sach-noi-dung",
+      "path": "/chinh-sach/chinh-sach-noi-dung",
+      "type": "category-or-static",
+      "title": "Chính sách nội dung | Ecolink",
+      "description": "Nguồn nội dung, cách sử dụng hình ảnh và giới hạn của thông tin kỹ thuật trên website Ecolink.",
+      "h1": "Chính sách nội dung",
+      "links": [
+        "http://127.0.0.1:5199/",
+        "http://127.0.0.1:5199/lien-he"
+      ],
+      "images": []
+    },
+    {
+      "url": "http://127.0.0.1:5199/chinh-sach/tiep-nhan-va-giai-quyet-khieu-nai",
+      "path": "/chinh-sach/tiep-nhan-va-giai-quyet-khieu-nai",
+      "type": "category-or-static",
+      "title": "Tiếp nhận và giải quyết phản ánh, yêu cầu, khiếu nại | Ecolink",
+      "description": "Kênh liên hệ và các bước Ecolink xử lý phản ánh về sản phẩm, giao nhận hoặc dịch vụ.",
+      "h1": "Tiếp nhận và giải quyết phản ánh, yêu cầu, khiếu nại",
+      "links": [
+        "http://127.0.0.1:5199/",
+        "http://127.0.0.1:5199/lien-he"
+      ],
+      "images": []
+    },
+    {
+      "url": "http://127.0.0.1:5199/chinh-sach/chinh-sach-gia",
+      "path": "/chinh-sach/chinh-sach-gia",
+      "type": "category-or-static",
+      "title": "Chính sách giá và báo giá | Ecolink",
+      "description": "Cách Ecolink xác nhận giá, cấu hình và các chi phí liên quan trước khi khách hàng đặt mua.",
+      "h1": "Chính sách giá và báo giá",
+      "links": [
+        "http://127.0.0.1:5199/",
+        "http://127.0.0.1:5199/lien-he"
+      ],
+      "images": []
+    },
+    {
+      "url": "http://127.0.0.1:5199/chinh-sach/chinh-sach-thanh-toan",
+      "path": "/chinh-sach/chinh-sach-thanh-toan",
+      "type": "category-or-static",
+      "title": "Chính sách thanh toán | Ecolink",
+      "description": "Thanh toán theo thông tin trong báo giá hoặc hợp đồng; website Ecolink không thu tiền trực tuyến.",
+      "h1": "Chính sách thanh toán",
+      "links": [
+        "http://127.0.0.1:5199/",
+        "http://127.0.0.1:5199/lien-he"
+      ],
+      "images": []
+    },
+    {
+      "url": "http://127.0.0.1:5199/chinh-sach/dieu-kien-cung-cap",
+      "path": "/chinh-sach/dieu-kien-cung-cap",
+      "type": "category-or-static",
+      "title": "Điều kiện và hạn chế cung cấp | Ecolink",
+      "description": "Thông tin về khả năng cung cấp, cấu hình, phạm vi giao hàng và điều kiện sử dụng sản phẩm Ecolink.",
+      "h1": "Điều kiện và hạn chế cung cấp",
+      "links": [
+        "http://127.0.0.1:5199/",
+        "http://127.0.0.1:5199/lien-he"
+      ],
+      "images": []
+    },
+    {
+      "url": "http://127.0.0.1:5199/chinh-sach/giao-hang-doi-tra-hoan-tien",
+      "path": "/chinh-sach/giao-hang-doi-tra-hoan-tien",
+      "type": "category-or-static",
+      "title": "Giao hàng, kiểm hàng, đổi trả và hoàn tiền | Ecolink",
+      "description": "Cách xác nhận giao nhận, kiểm tra hàng và xử lý trường hợp sai lệch hoặc hư hỏng.",
+      "h1": "Giao hàng, kiểm hàng, đổi trả và hoàn tiền",
+      "links": [
+        "http://127.0.0.1:5199/",
+        "http://127.0.0.1:5199/lien-he"
+      ],
+      "images": []
+    },
+    {
+      "url": "http://127.0.0.1:5199/chinh-sach/ho-tro-truc-tuyen",
+      "path": "/chinh-sach/ho-tro-truc-tuyen",
+      "type": "category-or-static",
+      "title": "Hình thức hỗ trợ trực tuyến | Ecolink",
+      "description": "Các kênh tư vấn sản phẩm, hướng dẫn sử dụng và tiếp nhận yêu cầu kỹ thuật tại Ecolink.",
+      "h1": "Hình thức hỗ trợ trực tuyến",
+      "links": [
+        "http://127.0.0.1:5199/",
+        "http://127.0.0.1:5199/lien-he"
+      ],
+      "images": []
+    },
+    {
+      "url": "http://127.0.0.1:5199/khang-the/khang-the-vitro",
+      "path": "/khang-the/khang-the-vitro",
+      "type": "category-or-static",
+      "title": "Kháng thể Vitro | Ecolink",
+      "description": "Tìm hiểu tám nhóm kháng thể hóa mô miễn dịch được Vitro giới thiệu, xem tài liệu nhà sản xuất và các sản phẩm hiện có tại Ecolink.",
+      "h1": "Kháng thể Vitro",
+      "links": [
+        "http://127.0.0.1:5199/",
+        "http://127.0.0.1:5199/san-pham",
+        "http://127.0.0.1:5199/khang-the/khang-the-vitro/benh-ly-than-kinh",
+        "http://127.0.0.1:5199/khang-the/khang-the-vitro/benh-truyen-nhiem",
+        "http://127.0.0.1:5199/khang-the/khang-the-vitro/benh-ly-mo-mem",
+        "http://127.0.0.1:5199/khang-the/khang-the-vitro/benh-ly-tuyen-yen",
+        "http://127.0.0.1:5199/khang-the/khang-the-vitro/benh-ly-mo-lympho",
+        "http://127.0.0.1:5199/khang-the/khang-the-vitro/benh-ly-tiet-nieu",
+        "http://127.0.0.1:5199/khang-the/khang-the-vitro/benh-ly-phoi-mang-phoi",
+        "http://127.0.0.1:5199/khang-the/khang-the-vitro/benh-ly-tuyen-giap"
+      ],
+      "images": []
+    },
+    {
+      "url": "http://127.0.0.1:5199/khang-the/khang-the-vitro/benh-ly-than-kinh",
+      "path": "/khang-the/khang-the-vitro/benh-ly-than-kinh",
+      "type": "category-or-static",
+      "title": "Kháng thể Vitro – Bệnh lý thần kinh | Ecolink",
+      "description": "Xem danh sách kháng thể bệnh lý thần kinh theo tài liệu Vitro và gửi yêu cầu báo giá từng kháng thể tại Ecolink.",
+      "h1": "Kháng thể Vitro – Bệnh lý thần kinh",
+      "links": [
+        "http://127.0.0.1:5199/",
+        "http://127.0.0.1:5199/lien-he"
+      ],
+      "images": []
+    },
+    {
+      "url": "http://127.0.0.1:5199/khang-the/khang-the-vitro/benh-truyen-nhiem",
+      "path": "/khang-the/khang-the-vitro/benh-truyen-nhiem",
+      "type": "category-or-static",
+      "title": "Kháng thể Vitro – Bệnh truyền nhiễm | Ecolink",
+      "description": "Tìm hiểu nhóm kháng thể bệnh truyền nhiễm của Vitro và gửi yêu cầu tư vấn tại Ecolink.",
+      "h1": "Kháng thể Vitro – Bệnh truyền nhiễm",
+      "links": [
+        "http://127.0.0.1:5199/",
+        "http://127.0.0.1:5199/lien-he"
+      ],
+      "images": []
+    },
+    {
+      "url": "http://127.0.0.1:5199/khang-the/khang-the-vitro/benh-ly-mo-mem",
+      "path": "/khang-the/khang-the-vitro/benh-ly-mo-mem",
+      "type": "category-or-static",
+      "title": "Kháng thể Vitro – Bệnh lý mô mềm | Ecolink",
+      "description": "Xem danh sách kháng thể bệnh lý mô mềm theo tài liệu Vitro và gửi yêu cầu báo giá từng kháng thể tại Ecolink.",
+      "h1": "Kháng thể Vitro – Bệnh lý mô mềm",
+      "links": [
+        "http://127.0.0.1:5199/",
+        "http://127.0.0.1:5199/lien-he"
+      ],
+      "images": []
+    },
+    {
+      "url": "http://127.0.0.1:5199/khang-the/khang-the-vitro/benh-ly-tuyen-yen",
+      "path": "/khang-the/khang-the-vitro/benh-ly-tuyen-yen",
+      "type": "category-or-static",
+      "title": "Kháng thể Vitro – Bệnh lý tuyến yên | Ecolink",
+      "description": "Xem danh sách kháng thể bệnh lý tuyến yên theo tài liệu Vitro và gửi yêu cầu báo giá từng kháng thể tại Ecolink.",
+      "h1": "Kháng thể Vitro – Bệnh lý tuyến yên",
+      "links": [
+        "http://127.0.0.1:5199/",
+        "http://127.0.0.1:5199/lien-he"
+      ],
+      "images": []
+    },
+    {
+      "url": "http://127.0.0.1:5199/khang-the/khang-the-vitro/benh-ly-mo-lympho",
+      "path": "/khang-the/khang-the-vitro/benh-ly-mo-lympho",
+      "type": "category-or-static",
+      "title": "Kháng thể Vitro – Bệnh lý mô lympho | Ecolink",
+      "description": "Xem danh sách kháng thể bệnh lý mô lympho theo tài liệu Vitro và gửi yêu cầu báo giá từng kháng thể tại Ecolink.",
+      "h1": "Kháng thể Vitro – Bệnh lý mô lympho",
+      "links": [
+        "http://127.0.0.1:5199/",
+        "http://127.0.0.1:5199/lien-he"
+      ],
+      "images": []
+    },
+    {
+      "url": "http://127.0.0.1:5199/khang-the/khang-the-vitro/benh-ly-tiet-nieu",
+      "path": "/khang-the/khang-the-vitro/benh-ly-tiet-nieu",
+      "type": "category-or-static",
+      "title": "Kháng thể Vitro – Bệnh lý tiết niệu | Ecolink",
+      "description": "Xem danh sách kháng thể bệnh lý tiết niệu theo tài liệu Vitro và gửi yêu cầu báo giá từng kháng thể tại Ecolink.",
+      "h1": "Kháng thể Vitro – Bệnh lý tiết niệu",
+      "links": [
+        "http://127.0.0.1:5199/",
+        "http://127.0.0.1:5199/lien-he"
+      ],
+      "images": []
+    },
+    {
+      "url": "http://127.0.0.1:5199/khang-the/khang-the-vitro/benh-ly-phoi-mang-phoi",
+      "path": "/khang-the/khang-the-vitro/benh-ly-phoi-mang-phoi",
+      "type": "category-or-static",
+      "title": "Kháng thể Vitro – Bệnh lý phổi và màng phổi | Ecolink",
+      "description": "Xem danh sách kháng thể bệnh lý phổi và màng phổi theo tài liệu Vitro và gửi yêu cầu báo giá từng kháng thể tại Ecolink.",
+      "h1": "Kháng thể Vitro – Bệnh lý phổi và màng phổi",
+      "links": [
+        "http://127.0.0.1:5199/",
+        "http://127.0.0.1:5199/lien-he"
+      ],
+      "images": []
+    },
+    {
+      "url": "http://127.0.0.1:5199/khang-the/khang-the-vitro/benh-ly-tuyen-giap",
+      "path": "/khang-the/khang-the-vitro/benh-ly-tuyen-giap",
+      "type": "category-or-static",
+      "title": "Kháng thể Vitro – Bệnh lý tuyến giáp | Ecolink",
+      "description": "Xem danh sách kháng thể bệnh lý tuyến giáp theo tài liệu Vitro và gửi yêu cầu báo giá từng kháng thể tại Ecolink.",
+      "h1": "Kháng thể Vitro – Bệnh lý tuyến giáp",
+      "links": [
+        "http://127.0.0.1:5199/",
+        "http://127.0.0.1:5199/lien-he"
+      ],
+      "images": []
+    },
+    {
+      "url": "http://127.0.0.1:5199/giai-phau-benh/trimmingtech",
+      "path": "/giai-phau-benh/trimmingtech",
+      "type": "category-or-static",
+      "title": "Bàn phẫu tích bệnh phẩm | Ecolink",
+      "description": "Danh mục Bàn phẫu tích bệnh phẩm tại Ecolink. Xem các sản phẩm đang được giới thiệu.",
+      "h1": "Bàn phẫu tích bệnh phẩm",
+      "links": [
+        "http://127.0.0.1:5199/",
+        "http://127.0.0.1:5199/san-pham",
+        "http://127.0.0.1:5199/san-pham/ban-phau-tich-benh-pham"
+      ],
+      "images": []
+    },
+    {
+      "url": "http://127.0.0.1:5199/giai-phau-benh/tissue-processing",
+      "path": "/giai-phau-benh/tissue-processing",
+      "type": "category-or-static",
+      "title": "Máy xử lý mô bệnh phẩm | Ecolink",
+      "description": "Danh mục Máy xử lý mô bệnh phẩm tại Ecolink. Xem các sản phẩm đang được giới thiệu.",
+      "h1": "Máy xử lý mô bệnh phẩm",
+      "links": [
+        "http://127.0.0.1:5199/",
+        "http://127.0.0.1:5199/san-pham",
+        "http://127.0.0.1:5199/san-pham/may-xu-ly-mo"
+      ],
+      "images": []
+    },
+    {
+      "url": "http://127.0.0.1:5199/kinh-hien-vi/light-microscopes",
+      "path": "/kinh-hien-vi/light-microscopes",
+      "type": "category-or-static",
+      "title": "Kính hiển vi quang học | Ecolink",
+      "description": "Danh mục Kính hiển vi quang học tại Ecolink. Xem các sản phẩm đang được giới thiệu.",
+      "h1": "Kính hiển vi quang học",
+      "links": [
+        "http://127.0.0.1:5199/",
+        "http://127.0.0.1:5199/san-pham",
+        "http://127.0.0.1:5199/san-pham/dm1000-led",
+        "http://127.0.0.1:5199/san-pham/fs4000-led",
+        "http://127.0.0.1:5199/san-pham/dm3000-led",
+        "http://127.0.0.1:5199/san-pham/dm500",
+        "http://127.0.0.1:5199/san-pham/visoria-p",
+        "http://127.0.0.1:5199/san-pham/dm750"
+      ],
+      "images": []
+    },
+    {
+      "url": "http://127.0.0.1:5199/kinh-hien-vi/digital-microscopes",
+      "path": "/kinh-hien-vi/digital-microscopes",
+      "type": "category-or-static",
+      "title": "Kính hiển vi kỹ thuật số | Ecolink",
+      "description": "Danh mục Kính hiển vi kỹ thuật số tại Ecolink. Xem các sản phẩm đang được giới thiệu.",
+      "h1": "Kính hiển vi kỹ thuật số",
+      "links": [
+        "http://127.0.0.1:5199/",
+        "http://127.0.0.1:5199/san-pham",
+        "http://127.0.0.1:5199/san-pham/mica",
+        "http://127.0.0.1:5199/san-pham/dvm6",
+        "http://127.0.0.1:5199/san-pham/emspira-3"
+      ],
+      "images": []
+    },
+    {
+      "url": "http://127.0.0.1:5199/san-pham/ban-phau-tich-benh-pham",
+      "path": "/san-pham/ban-phau-tich-benh-pham",
+      "type": "product",
+      "title": "Bàn phẫu tích bệnh phẩm TrimmingTech130 – Bio-optica | Ecolink",
+      "description": "Bàn phẫu tích bệnh phẩm Trimming Tech của Bio-Optica được thiết kế chuyên dụng cho quá trình tiếp nhận, quan sát, cắt và xử lý đại thể mẫu bệnh phẩm trong phòng",
+      "h1": "Bàn phẫu tích bệnh phẩm TrimmingTech130 – Bio-optica",
+      "links": [
+        "http://127.0.0.1:5199/",
+        "http://127.0.0.1:5199/san-pham",
+        "http://127.0.0.1:5199/san-pham/may-xu-ly-mo",
+        "http://127.0.0.1:5199/lien-he"
+      ],
+      "images": [
+        "http://127.0.0.1:5199/uploads/products/1789616687644_TrimmingTech.jpg",
+        "http://127.0.0.1:5199/uploads/products/1795170138055_1794219109086_2200164040665844537_2490684267748978465_2e29e30f799a211fd0bc8b6fa31e350c.jpg"
+      ]
+    },
+    {
+      "url": "http://127.0.0.1:5199/san-pham/may-xu-ly-mo",
+      "path": "/san-pham/may-xu-ly-mo",
+      "type": "product",
+      "title": "Máy xử lý mô B-PRO450 – Bio-optica | Ecolink",
+      "description": "Máy xử lý mô tự động B-PRO450 của Bio-Optica được thiết kế để thực hiện các công đoạn cố định, khử nước, làm trong và thấm paraffin cho mẫu mô bệnh học. Thiết b",
+      "h1": "Máy xử lý mô B-PRO450 – Bio-optica",
+      "links": [
+        "http://127.0.0.1:5199/",
+        "http://127.0.0.1:5199/san-pham",
+        "http://127.0.0.1:5199/san-pham/ban-phau-tich-benh-pham",
+        "http://127.0.0.1:5199/lien-he"
+      ],
+      "images": [
+        "http://127.0.0.1:5199/uploads/products/1789617327144_BPRO450.jpg"
+      ]
+    },
+    {
+      "url": "http://127.0.0.1:5199/san-pham/mica",
+      "path": "/san-pham/mica",
+      "type": "product",
+      "title": "Mica | Ecolink",
+      "description": "Mica - Microhub đầu tiên trên thế giới. Mọi thứ bạn cần để thúc đẩy khám phá, được hợp nhất trong một hệ thống dễ sử dụng. Phân tích đồng thời 4 màu trường rộng",
+      "h1": "Mica",
+      "links": [
+        "http://127.0.0.1:5199/",
+        "http://127.0.0.1:5199/san-pham",
+        "http://127.0.0.1:5199/san-pham/dvm6",
+        "http://127.0.0.1:5199/san-pham/emspira-3",
+        "http://127.0.0.1:5199/lien-he"
+      ],
+      "images": [
+        "http://127.0.0.1:5199/uploads/1783302600660_Mica.webp"
+      ]
+    },
+    {
+      "url": "http://127.0.0.1:5199/san-pham/dm1000-led",
+      "path": "/san-pham/dm1000-led",
+      "type": "product",
+      "title": "DM1000 LED | Ecolink",
+      "description": "Kính hiển vi DM1000 LED hệ thống có thiết kế công thái học độc đáo với đèn LED chiếu sáng",
+      "h1": "DM1000 LED",
+      "links": [
+        "http://127.0.0.1:5199/",
+        "http://127.0.0.1:5199/san-pham",
+        "http://127.0.0.1:5199/san-pham/fs4000-led",
+        "http://127.0.0.1:5199/san-pham/dm3000-led",
+        "http://127.0.0.1:5199/san-pham/dm500",
+        "http://127.0.0.1:5199/san-pham/visoria-p",
+        "http://127.0.0.1:5199/san-pham/dm750",
+        "http://127.0.0.1:5199/lien-he"
+      ],
+      "images": [
+        "http://127.0.0.1:5199/uploads/1783302370107_DM1000LED.webp"
+      ]
+    },
+    {
+      "url": "http://127.0.0.1:5199/san-pham/fs4000-led",
+      "path": "/san-pham/fs4000-led",
+      "type": "product",
+      "title": "FS4000 LED | Ecolink",
+      "description": "FS4000 LED: Kính hiển vi so sánh pháp y với đèn LED chiếu sáng",
+      "h1": "FS4000 LED",
+      "links": [
+        "http://127.0.0.1:5199/",
+        "http://127.0.0.1:5199/san-pham",
+        "http://127.0.0.1:5199/san-pham/dm1000-led",
+        "http://127.0.0.1:5199/san-pham/dm3000-led",
+        "http://127.0.0.1:5199/san-pham/dm500",
+        "http://127.0.0.1:5199/san-pham/visoria-p",
+        "http://127.0.0.1:5199/san-pham/dm750",
+        "http://127.0.0.1:5199/lien-he"
+      ],
+      "images": [
+        "http://127.0.0.1:5199/uploads/1783302416649_FS4000LED.webp"
+      ]
+    },
+    {
+      "url": "http://127.0.0.1:5199/san-pham/dm3000-led",
+      "path": "/san-pham/dm3000-led",
+      "type": "product",
+      "title": "DM3000 LED | Ecolink",
+      "description": "DM3000 LED: Kính hiển vi hệ thống có thiết kế công thái học độc đáo với tự động hóa thông minh",
+      "h1": "DM3000 LED",
+      "links": [
+        "http://127.0.0.1:5199/",
+        "http://127.0.0.1:5199/san-pham",
+        "http://127.0.0.1:5199/san-pham/dm1000-led",
+        "http://127.0.0.1:5199/san-pham/fs4000-led",
+        "http://127.0.0.1:5199/san-pham/dm500",
+        "http://127.0.0.1:5199/san-pham/visoria-p",
+        "http://127.0.0.1:5199/san-pham/dm750",
+        "http://127.0.0.1:5199/lien-he"
+      ],
+      "images": [
+        "http://127.0.0.1:5199/uploads/1783302454068_DM3000LED.webp"
+      ]
+    },
+    {
+      "url": "http://127.0.0.1:5199/san-pham/dm500",
+      "path": "/san-pham/dm500",
+      "type": "product",
+      "title": "DM500 | Ecolink",
+      "description": "DM500: Kính hiển vi hai mắt dùng trong giảng dạy, dành cho sinh viên ngành khoa học sự sống, trang bị 4 thấu kính phẳng tiêu sắc có khả năng hiệu chỉnh vô cực v",
+      "h1": "DM500",
+      "links": [
+        "http://127.0.0.1:5199/",
+        "http://127.0.0.1:5199/san-pham",
+        "http://127.0.0.1:5199/san-pham/dm1000-led",
+        "http://127.0.0.1:5199/san-pham/fs4000-led",
+        "http://127.0.0.1:5199/san-pham/dm3000-led",
+        "http://127.0.0.1:5199/san-pham/visoria-p",
+        "http://127.0.0.1:5199/san-pham/dm750",
+        "http://127.0.0.1:5199/lien-he"
+      ],
+      "images": [
+        "http://127.0.0.1:5199/uploads/1783302484067_DM500.webp"
+      ]
+    },
+    {
+      "url": "http://127.0.0.1:5199/san-pham/visoria-p",
+      "path": "/san-pham/visoria-p",
+      "type": "product",
+      "title": "Visoria P | Ecolink",
+      "description": "Trải nghiệm hiệu quả và sự thoải mái được nâng cao trong công việc soi kính hiển vi hàng ngày của bạn. Kính hiển vi phân cực Visoria P sử dụng ánh sáng phân cực",
+      "h1": "Visoria P",
+      "links": [
+        "http://127.0.0.1:5199/",
+        "http://127.0.0.1:5199/san-pham",
+        "http://127.0.0.1:5199/san-pham/dm1000-led",
+        "http://127.0.0.1:5199/san-pham/fs4000-led",
+        "http://127.0.0.1:5199/san-pham/dm3000-led",
+        "http://127.0.0.1:5199/san-pham/dm500",
+        "http://127.0.0.1:5199/san-pham/dm750",
+        "http://127.0.0.1:5199/lien-he"
+      ],
+      "images": [
+        "http://127.0.0.1:5199/uploads/1783302517507_Visoria_B.webp"
+      ]
+    },
+    {
+      "url": "http://127.0.0.1:5199/san-pham/dm750",
+      "path": "/san-pham/dm750",
+      "type": "product",
+      "title": "DM750 | Ecolink",
+      "description": "DM750: Kính hiển vi hai mắt dùng trong giảng dạy, dành cho nghiên cứu sinh sau tiến sĩ ngành khoa học sự sống, trang bị 4 hoặc 5 thấu kính hiệu chỉnh vô cực hoặ",
+      "h1": "DM750",
+      "links": [
+        "http://127.0.0.1:5199/",
+        "http://127.0.0.1:5199/san-pham",
+        "http://127.0.0.1:5199/san-pham/dm1000-led",
+        "http://127.0.0.1:5199/san-pham/fs4000-led",
+        "http://127.0.0.1:5199/san-pham/dm3000-led",
+        "http://127.0.0.1:5199/san-pham/dm500",
+        "http://127.0.0.1:5199/san-pham/visoria-p",
+        "http://127.0.0.1:5199/lien-he"
+      ],
+      "images": [
+        "http://127.0.0.1:5199/uploads/1783302540026_DM750.webp"
+      ]
+    },
+    {
+      "url": "http://127.0.0.1:5199/san-pham/dvm6",
+      "path": "/san-pham/dvm6",
+      "type": "product",
+      "title": "DVM6 | Ecolink",
+      "description": "DVM6: Kính hiển vi kỹ thuật số dùng để chụp ảnh và phân tích 2D và 3D.",
+      "h1": "DVM6",
+      "links": [
+        "http://127.0.0.1:5199/",
+        "http://127.0.0.1:5199/san-pham",
+        "http://127.0.0.1:5199/san-pham/mica",
+        "http://127.0.0.1:5199/san-pham/emspira-3",
+        "http://127.0.0.1:5199/lien-he"
+      ],
+      "images": [
+        "http://127.0.0.1:5199/uploads/1783302627421_DVM6.webp"
+      ]
+    },
+    {
+      "url": "http://127.0.0.1:5199/san-pham/emspira-3",
+      "path": "/san-pham/emspira-3",
+      "type": "product",
+      "title": "Emspira 3 | Ecolink",
+      "description": "Emspira 3: Hệ thống này kết hợp khả năng kiểm tra tối ưu và khả năng thích ứng với nhu cầu của bạn trong một hệ thống duy nhất.",
+      "h1": "Emspira 3",
+      "links": [
+        "http://127.0.0.1:5199/",
+        "http://127.0.0.1:5199/san-pham",
+        "http://127.0.0.1:5199/san-pham/mica",
+        "http://127.0.0.1:5199/san-pham/dvm6",
+        "http://127.0.0.1:5199/lien-he"
+      ],
+      "images": [
+        "http://127.0.0.1:5199/uploads/1783302579898_Emspira_3.webp"
+      ]
+    },
+    {
+      "url": "http://127.0.0.1:5199/tin-tuc/b-pro450-ket-noi-lis-truy-xuat-quy-trinh-xu-ly-mo",
+      "path": "/tin-tuc/b-pro450-ket-noi-lis-truy-xuat-quy-trinh-xu-ly-mo",
+      "type": "article",
+      "title": "B-PRO450 kết nối LIS: hỗ trợ truy xuất quy trình xử lý mô | Ecolink",
+      "description": "Bio-Optica giới thiệu khả năng kết nối máy xử lý mô B-PRO450 với hệ thống quản lý thông tin xét nghiệm LIS, giúp phòng xét nghiệm theo dõi và lưu vết chu trình xử lý mô.",
+      "h1": "B-PRO450 kết nối LIS: hỗ trợ truy xuất quy trình xử lý mô",
+      "links": [
+        "http://127.0.0.1:5199/",
+        "http://127.0.0.1:5199/tin-tuc",
+        "http://127.0.0.1:5199/giai-phau-benh/tissue-processing"
+      ],
+      "images": []
+    },
+    {
+      "url": "http://127.0.0.1:5199/tin-tuc/trimming-tech-khong-gian-cat-dai-the-an-toan",
+      "path": "/tin-tuc/trimming-tech-khong-gian-cat-dai-the-an-toan",
+      "type": "article",
+      "title": "Trimming Tech: giải pháp cho khu vực cắt đại thể bệnh phẩm | Ecolink",
+      "description": "Tìm hiểu thiết kế hút hơi nhiều vị trí, kết cấu thép không gỉ và các lựa chọn kích thước của bàn cắt đại thể Trimming Tech từ Bio-Optica.",
+      "h1": "Trimming Tech: giải pháp cho khu vực cắt đại thể bệnh phẩm",
+      "links": [
+        "http://127.0.0.1:5199/",
+        "http://127.0.0.1:5199/tin-tuc",
+        "http://127.0.0.1:5199/giai-phau-benh/trimmingtech"
+      ],
+      "images": []
+    },
+    {
+      "url": "http://127.0.0.1:5199/tin-tuc/klessidra-thu-nhan-va-van-chuyen-mau-mo-trong-he-thong-kin",
+      "path": "/tin-tuc/klessidra-thu-nhan-va-van-chuyen-mau-mo-trong-he-thong-kin",
+      "type": "article",
+      "title": "KLESSIDRA: thu nhận và vận chuyển mẫu mô trong hệ thống kín | Ecolink",
+      "description": "Hệ thống KLESSIDRA của Bio-Optica hỗ trợ cố định và vận chuyển bệnh phẩm mô, hạn chế tiếp xúc trực tiếp với formalin trong các bước thao tác.",
+      "h1": "KLESSIDRA: thu nhận và vận chuyển mẫu mô trong hệ thống kín",
+      "links": [
+        "http://127.0.0.1:5199/",
+        "http://127.0.0.1:5199/tin-tuc"
+      ],
+      "images": []
+    },
+    {
+      "url": "http://127.0.0.1:5199/tin-tuc/p16-ki67-nhuom-mien-dich-da-kenh",
+      "path": "/tin-tuc/p16-ki67-nhuom-mien-dich-da-kenh",
+      "type": "article",
+      "title": "P16 + Ki-67 Nhuộm miễn dịch đa kênh | Ecolink",
+      "description": "Thông tin về nhuộm miễn dịch đa kênh P16 và Ki-67.",
+      "h1": "P16 + Ki-67 Nhuộm miễn dịch đa kênh",
+      "links": [
+        "http://127.0.0.1:5199/",
+        "http://127.0.0.1:5199/tin-tuc"
+      ],
+      "images": []
+    },
+    {
+      "url": "http://127.0.0.1:5199/tin-tuc/p16-ink4a-bc42-khang-the-don-dong",
+      "path": "/tin-tuc/p16-ink4a-bc42-khang-the-don-dong",
+      "type": "article",
+      "title": "p16 INK4a [BC42] Kháng thể đơn dòng chuột | Ecolink",
+      "description": "Thông tin về kháng thể p16 INK4a [BC42].",
+      "h1": "p16 INK4a [BC42] Kháng thể đơn dòng chuột",
+      "links": [
+        "http://127.0.0.1:5199/",
+        "http://127.0.0.1:5199/tin-tuc"
+      ],
+      "images": []
+    },
+    {
+      "url": "http://127.0.0.1:5199/tin-tuc/bo-nhuom-tu-dong-giemsa",
+      "path": "/tin-tuc/bo-nhuom-tu-dong-giemsa",
+      "type": "article",
+      "title": "Bộ nhuộm tự động GIEMSA mới | Ecolink",
+      "description": "Giới thiệu bộ nhuộm tự động GIEMSA.",
+      "h1": "Bộ nhuộm tự động GIEMSA mới",
+      "links": [
+        "http://127.0.0.1:5199/",
+        "http://127.0.0.1:5199/tin-tuc"
+      ],
+      "images": []
+    },
+    {
+      "url": "http://127.0.0.1:5199/tin-tuc/so-hoa-tieu-ban-trong-giai-phau-benh",
+      "path": "/tin-tuc/so-hoa-tieu-ban-trong-giai-phau-benh",
+      "type": "article",
+      "title": "Số hóa tiêu bản trong giải phẫu bệnh | Ecolink",
+      "description": "Tìm hiểu giải pháp số hóa tiêu bản giải phẫu bệnh.",
+      "h1": "Số hóa tiêu bản trong giải phẫu bệnh",
+      "links": [
+        "http://127.0.0.1:5199/",
+        "http://127.0.0.1:5199/tin-tuc"
+      ],
+      "images": []
+    },
+    {
+      "url": "http://127.0.0.1:5199/tin-tuc/toi-uu-quy-trinh-xu-ly-mo-tu-dong",
+      "path": "/tin-tuc/toi-uu-quy-trinh-xu-ly-mo-tu-dong",
+      "type": "article",
+      "title": "Tối ưu quy trình xử lý mô tự động | Ecolink",
+      "description": "Tìm hiểu giải pháp xử lý mô tự động.",
+      "h1": "Tối ưu quy trình xử lý mô tự động",
+      "links": [
+        "http://127.0.0.1:5199/",
+        "http://127.0.0.1:5199/tin-tuc"
+      ],
+      "images": []
+    },
+    {
+      "url": "http://127.0.0.1:5199/tin-tuc/dong-hanh-ky-thuat-sau-trien-khai",
+      "path": "/tin-tuc/dong-hanh-ky-thuat-sau-trien-khai",
+      "type": "article",
+      "title": "Đồng hành kỹ thuật sau triển khai | Ecolink",
+      "description": "Tìm hiểu dịch vụ hỗ trợ kỹ thuật của Ecolink.",
+      "h1": "Đồng hành kỹ thuật sau triển khai",
+      "links": [
+        "http://127.0.0.1:5199/",
+        "http://127.0.0.1:5199/tin-tuc"
+      ],
+      "images": []
+    },
+    {
+      "url": "http://127.0.0.1:5199/tin-tuc?page=2",
+      "path": "/tin-tuc?page=2",
+      "type": "news-index",
+      "title": "Tin tức và cập nhật - Trang 2 | Ecolink",
+      "description": "Trang 2 của mục tin tức Ecolink: thông tin về thiết bị, sản phẩm và giải pháp khoa học, y tế.",
+      "h1": "Tin tức và cập nhật từ Ecolink - Trang 2",
+      "links": [
+        "http://127.0.0.1:5199/",
+        "http://127.0.0.1:5199/tin-tuc/so-hoa-tieu-ban-trong-giai-phau-benh",
+        "http://127.0.0.1:5199/tin-tuc/toi-uu-quy-trinh-xu-ly-mo-tu-dong",
+        "http://127.0.0.1:5199/tin-tuc/dong-hanh-ky-thuat-sau-trien-khai",
+        "http://127.0.0.1:5199/tin-tuc"
+      ],
+      "images": []
+    }
+  ]
+}

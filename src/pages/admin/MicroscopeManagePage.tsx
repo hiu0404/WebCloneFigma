@@ -48,6 +48,7 @@ type FormValues = {
   youtubeUrl: string
   slug: string
   seoTitle: string
+  seoName: string
   seoDescription: string
   status: Microscope['status']
   sortOrder: number | ''
@@ -74,6 +75,7 @@ function emptyForm(categorySlug = ''): FormValues {
     youtubeUrl: '',
     slug: '',
     seoTitle: '',
+    seoName: '',
     seoDescription: '',
     status: 'active',
     sortOrder: '',
@@ -179,6 +181,7 @@ export function MicroscopeManagePage() {
         youtubeUrl: values.youtubeUrl.trim() || undefined,
         slug: values.slug.trim() || undefined,
         seoTitle: values.seoTitle.trim() || undefined,
+        seoName: values.seoName.trim() || undefined,
         seoDescription: values.seoDescription.trim() || undefined,
         sortOrder: Number(values.sortOrder) || undefined,
         status: values.status,
@@ -230,6 +233,7 @@ export function MicroscopeManagePage() {
       youtubeUrl: microscope.youtubeUrl ?? '',
       slug: microscope.slug ?? '',
       seoTitle: microscope.seoTitle ?? '',
+      seoName: microscope.seoName ?? '',
       seoDescription: microscope.seoDescription ?? '',
       status: microscope.status,
       sortOrder: microscope.sortOrder ?? '',
@@ -400,6 +404,10 @@ export function MicroscopeManagePage() {
               <label className={styles.field}>
                 <span className={styles.label}>Slug SEO</span>
                 <input className={styles.input} placeholder="Tự tạo từ tên nếu để trống" {...register('slug')} />
+              </label>
+              <label className={styles.field}>
+                <span className={styles.label}>Tên SEO / H1 (để trống để tự tạo)</span>
+                <input className={styles.input} placeholder="Tên sản phẩm đã duyệt" {...register('seoName')} />
               </label>
               <label className={styles.field}>
                 <span className={styles.label}>SEO Title</span>

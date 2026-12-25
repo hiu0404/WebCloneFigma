@@ -13,8 +13,8 @@ export function makeSeoSlug(value: string): string {
     .replace(/^-+|-+$/g, '')
 }
 
-export function productSeoTitle(name: string, value?: string, sku?: string, brand?: string): string {
-  return buildProductSeoTitle(name, value, sku, brand)
+export function productSeoTitle(name: string, value?: string, sku?: string, brand?: string, seoName?: string): string {
+  return buildProductSeoTitle(name, value, sku, brand, seoName)
 }
 
 export function productSeoDescription(name: string, description?: string, value?: string): string {

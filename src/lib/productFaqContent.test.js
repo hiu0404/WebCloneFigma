@@ -21,3 +21,12 @@ test('products without custom FAQ use catalog-derived answers only', () => {
   assert.ok(faqs.some((item) => item.answer.includes('Bio-Optica')))
   assert.ok(faqs.every((item) => !item.answer.includes('lam/giờ')))
 })
+
+test('FAQ source URLs are kept for editorial review but unsafe URLs are dropped', () => {
+  const items = normalizeProductFaqs([
+    { question: 'Công suất?', answer: 'Theo tài liệu hãng.', sourceUrl: 'https://example.com/catalog.pdf' },
+    { question: 'LIS?', answer: 'Cần xác minh.', sourceUrl: 'javascript:alert(1)', enabled: false },
+  ])
+  assert.equal(items[0].sourceUrl, 'https://example.com/catalog.pdf')
+  assert.equal(items[1].sourceUrl, undefined)
+})

@@ -11,7 +11,7 @@ import { legacyPublicRedirect } from './public-route-redirects.js'
 import { renderCategoryInitialHtml, renderNewsIndexInitialHtml, renderNewsInitialHtml, renderProductInitialHtml, renderStaticInitialHtml, resolvePublicCategorySeo } from './public-seo.js'
 import { withVerifiedProductContent } from './verified-product-content.js'
 import { createTranslationService } from './translation.js'
-import { buildProductSeoDescription, buildProductSeoSchema, buildProductSeoTitle, productSeoImageUrls } from '../src/lib/productSeoSchema.js'
+import { buildProductHeading, buildProductSeoDescription, buildProductSeoSchema, buildProductSeoTitle, productSeoImageUrls } from '../src/lib/productSeoSchema.js'
 import { buildArticleSeoSchema } from '../src/lib/articleSeoSchema.js'
 import { buildOrganizationSeoSchema, buildWebsiteSeoSchema } from '../src/lib/organizationSeoSchema.js'
 import { normalizeProductFaqs } from '../src/lib/productFaqContent.js'
@@ -571,6 +571,7 @@ function normalizeMicroscope(item) {
     youtubeUrl: String(item?.youtubeUrl || '').trim() || undefined,
     slug: String(item?.slug || '').trim() || undefined,
     seoTitle: String(item?.seoTitle || '').trim() || undefined,
+    seoName: String(item?.seoName || '').trim() || undefined,
     seoDescription: String(item?.seoDescription || '').trim() || undefined,
     legacySlugs: Array.isArray(item?.legacySlugs) ? item.legacySlugs.filter((value) => typeof value === 'string') : undefined,
     status: item?.status === 'hidden' ? 'hidden' : 'active',
@@ -612,6 +613,7 @@ function normalizeForensicProduct(item) {
     pdfUrl: String(item?.pdfUrl || '').trim() || undefined,
     slug: String(item?.slug || '').trim() || undefined,
     seoTitle: String(item?.seoTitle || '').trim() || undefined,
+    seoName: String(item?.seoName || '').trim() || undefined,
     seoDescription: String(item?.seoDescription || '').trim() || undefined,
     legacySlugs: Array.isArray(item?.legacySlugs) ? item.legacySlugs.filter((value) => typeof value === 'string') : undefined,
     specs: String(item?.specs || '').trim() || undefined,
@@ -654,6 +656,7 @@ function normalizePiccProduct(item) {
     pdfUrl: String(item?.pdfUrl || '').trim() || undefined,
     slug: String(item?.slug || '').trim() || undefined,
     seoTitle: String(item?.seoTitle || '').trim() || undefined,
+    seoName: String(item?.seoName || '').trim() || undefined,
     seoDescription: String(item?.seoDescription || '').trim() || undefined,
     legacySlugs: Array.isArray(item?.legacySlugs) ? item.legacySlugs.filter((value) => typeof value === 'string') : undefined,
     specs: String(item?.specs || '').trim() || undefined,
@@ -1046,7 +1049,8 @@ function seoProduct(type, item, categories = [], microscopeCategories = []) {
     name,
     parentCategorySlug: parentSlug,
     slug,
-    seoTitle: buildProductSeoTitle(name, item.seoTitle, item.sku || item.model, item.brand),
+    seoName: String(item.seoName || '').trim() || undefined,
+    seoTitle: buildProductSeoTitle(name, item.seoTitle, item.sku || item.model, item.brand, item.seoName),
     seoDescription: seoDescription(item),
     canonicalPath: `/san-pham/${encodeURIComponent(slug)}`,
     categoryLabel: microscopeCategory?.label || child?.label || parent?.label || (type === 'microscope' ? 'Kính hiển vi' : ''),
@@ -1088,6 +1092,25 @@ function findSeoProductBySlug(slug) {
   // Redirect it only when it identifies exactly one product.
   const legacyMatches = products.filter((item) => makeSeoSlug(item.name) === slug)
   return legacyMatches.length === 1 ? legacyMatches[0] : null
+}
+
+function canonicalRelatedProductUrl(article) {
+  const raw = String(article.relatedProductUrl || '').trim()
+  let pathname
+  try {
+    const url = new URL(raw, SITE_URL)
+    if (url.origin !== SITE_URL) return raw
+    pathname = url.pathname
+  } catch { return raw }
+  const match = pathname.match(/^\/san-pham\/([^/]+)$/)
+  if (!match) return raw
+  const product = findSeoProductBySlug(decodeURIComponent(match[1]))
+  if (!product) return raw
+  return product.status === 'active' ? product.canonicalPath : ''
+}
+
+function publicNewsArticle(article) {
+  return { ...article, relatedProductUrl: canonicalRelatedProductUrl(article) }
 }
 
 function findSeoProductByLegacyId(id) {
@@ -1495,7 +1518,7 @@ function productSeoBreadcrumbs(product) {
   return [
     { name: 'Trang chủ', path: '/' },
     ...(parentPath ? [{ name: product.parentCategoryLabel || 'Sản phẩm', path: parentPath }] : [{ name: 'Sản phẩm', path: '/san-pham' }]),
-    { name: product.name, path: product.canonicalPath },
+    { name: buildProductHeading(product.name, product.model || product.sku, product.brand, product.seoName), path: product.canonicalPath },
   ]
 }
 
@@ -1744,6 +1767,7 @@ app.post('/api/products', requireAdminApi, (req, res) => {
     youtubeUrl,
     slug,
     seoTitle,
+    seoName,
     seoDescription,
     status,
     featured,
@@ -1805,6 +1829,7 @@ app.post('/api/products', requireAdminApi, (req, res) => {
       slug: resolvedSlug,
       legacySlugs,
       seoTitle: String(seoTitle || '').trim() || undefined,
+      seoName: seoName === undefined ? list[idx].seoName : String(seoName || '').trim() || undefined,
       seoDescription: String(seoDescription || '').trim() || undefined,
       status: normalizedStatus,
       featured: Boolean(featured),
@@ -1837,6 +1862,7 @@ app.post('/api/products', requireAdminApi, (req, res) => {
     youtubeUrl,
     slug: resolvedSlug,
     seoTitle: String(seoTitle || '').trim() || undefined,
+    seoName: String(seoName || '').trim() || undefined,
     seoDescription: String(seoDescription || '').trim() || undefined,
     status: normalizedStatus,
     featured: Boolean(featured),
@@ -1896,13 +1922,13 @@ app.delete('/api/brands/:id', requireAdminApi, (req, res) => {
 })
 
 app.get('/api/news', (_req, res) => {
-  res.json(newsStore.published())
+  res.json(newsStore.published().map(publicNewsArticle))
 })
 
 app.get('/api/news/:slug', (req, res) => {
   const article = newsStore.findPublished(req.params.slug)
   if (!article) return res.status(404).json({ error: 'Không tìm thấy bài viết' })
-  return res.json(article)
+  return res.json(publicNewsArticle(article))
 })
 
 app.get('/api/admin/news', requireAdminApi, (_req, res) => {
@@ -2052,6 +2078,7 @@ app.post('/api/microscopes', requireAdminApi, (req, res) => {
     slug,
     legacySlugs,
     seoTitle: String(req.body?.seoTitle || '').trim() || undefined,
+    seoName: req.body?.seoName === undefined ? previous?.seoName : String(req.body.seoName || '').trim() || undefined,
     seoDescription: String(req.body?.seoDescription || '').trim() || undefined,
     status,
     sortOrder,
@@ -2129,6 +2156,7 @@ app.post('/api/forensic-products', requireAdminApi, (req, res) => {
     slug,
     legacySlugs,
     seoTitle: String(req.body?.seoTitle || '').trim() || undefined,
+    seoName: req.body?.seoName === undefined ? list[index]?.seoName : String(req.body.seoName || '').trim() || undefined,
     seoDescription: String(req.body?.seoDescription || '').trim() || undefined,
     specs,
     status,
@@ -2207,6 +2235,7 @@ app.post('/api/picc-products', requireAdminApi, (req, res) => {
     slug,
     legacySlugs,
     seoTitle: String(req.body?.seoTitle || '').trim() || undefined,
+    seoName: req.body?.seoName === undefined ? list[index]?.seoName : String(req.body.seoName || '').trim() || undefined,
     seoDescription: String(req.body?.seoDescription || '').trim() || undefined,
     specs,
     status,
@@ -2360,10 +2389,12 @@ if (isProd && fs.existsSync(path.join(distDir, 'index.html'))) {
       html = html.replace('</head>', `${head}</head>`)
       const relatedProducts = allSeoProducts({ activeOnly: true })
         .filter((item) => item.slug !== product.slug && item.parentCategorySlug === product.parentCategorySlug && !antibodyPanelPath(item))
+        .filter((item) => (Boolean(product.categorySlug) && item.categorySlug === product.categorySlug)
+          || (Boolean(product.brand) && item.brand?.toLocaleLowerCase('vi') === product.brand.toLocaleLowerCase('vi')))
         .sort((a, b) => Number(b.categorySlug === product.categorySlug) - Number(a.categorySlug === product.categorySlug))
         .slice(0, 5)
         .map((item) => ({ name: item.name, href: item.canonicalPath }))
-      const relatedArticles = newsStore.published()
+      const relatedArticles = newsStore.published().map(publicNewsArticle)
         .filter((item) => item.relatedProductUrl === product.canonicalPath || item.relatedProductUrl === `${SITE_URL}${product.canonicalPath}`)
         .slice(0, 5)
         .map((item) => ({ name: item.title, href: `/tin-tuc/${encodeURIComponent(item.slug)}` }))
@@ -2376,7 +2407,7 @@ if (isProd && fs.existsSync(path.join(distDir, 'index.html'))) {
       const head = `<meta name="description" content="${escapeHtml(article.excerpt)}"><link rel="canonical" href="${escapeHtml(canonical)}"><meta property="og:type" content="article"><meta property="og:title" content="${escapeHtml(title)}"><meta property="og:description" content="${escapeHtml(article.excerpt)}"><meta property="og:url" content="${escapeHtml(canonical)}">${image ? `<meta property="og:image" content="${escapeHtml(image)}">` : ''}<script type="application/ld+json" data-ecolink-seo="true">${JSON.stringify(schema).replace(/</g, '\\u003c')}</script>`
       html = html.replace('<title>Ecolink</title>', `<title>${escapeHtml(title)}</title>`)
       html = html.replace('</head>', `${head}</head>`)
-      html = html.replace('<div id="root"></div>', `<div id="root">${renderNewsInitialHtml(article)}</div>`)
+      html = html.replace('<div id="root"></div>', `<div id="root">${renderNewsInitialHtml(publicNewsArticle(article))}</div>`)
     } else if (categorySeo && !categorySeo.redirect) {
       const { title, description } = categorySeo
       const canonical = `${SITE_URL}${req.path}`

@@ -9,10 +9,11 @@ export type SeoProductInput = {
   brand?: string
   sku?: string
   model?: string
+  seoName?: string
 }
 
-export function buildProductSeoTitle(name: string, customTitle?: string, sku?: string, brand?: string): string
-export function buildProductHeading(name: string, model?: string, brand?: string): string
+export function buildProductSeoTitle(name: string, customTitle?: string, sku?: string, brand?: string, customName?: string): string
+export function buildProductHeading(name: string, model?: string, brand?: string, customName?: string): string
 export function buildProductSeoDescription(name: string, description?: string, customDescription?: string): string
 export function productSeoImageUrls(product: Pick<SeoProductInput, 'imageUrl' | 'imageUrls' | 'installationPhotos'>, siteUrl: string): string[]
 export function buildProductSeoSchema(

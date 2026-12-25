@@ -1,0 +1,9 @@
+device,path,http_status,ttfb_seconds,total_seconds,response_bytes
+desktop,/,200,0.137879,0.137984,6750
+mobile,/,200,0.067246,0.067361,6750
+desktop,/giai-phau-benh,200,0.087873,0.088023,6238
+mobile,/giai-phau-benh,200,0.067316,0.067420,6238
+desktop,/san-pham/may-xu-ly-mo,200,0.076235,0.076381,10982
+mobile,/san-pham/may-xu-ly-mo,200,0.073008,0.073122,10982
+desktop,/tin-tuc/thong-bao-thu-hoi-ban-cong-bo-tieu-chuan-ap-dung-thiet-bi-y-te-loai-a,200,0.065827,0.065922,6429
+mobile,/tin-tuc/thong-bao-thu-hoi-ban-cong-bo-tieu-chuan-ap-dung-thiet-bi-y-te-loai-a,200,0.058220,0.058354,6429

@@ -1,23 +1,47 @@
 // Keep the schema used in server-rendered HTML and client navigation identical.
 // Prices are not displayed on the detail page, so this page is not a public offer.
 
-export function buildProductSeoTitle(name, customTitle, sku, brand) {
+export function buildProductSeoTitle(name, customTitle, sku, brand, customName) {
   if (String(customTitle ?? '').trim()) return String(customTitle).trim()
-  const parts = [String(name ?? '').trim()]
-  for (const value of [sku, brand]) {
-    const text = String(value ?? '').trim()
-    if (text && !parts.join(' ').toLocaleLowerCase('vi').includes(text.toLocaleLowerCase('vi'))) parts.push(text)
-  }
-  return `${parts.filter(Boolean).join(' ')} | Ecolink`
+  return `${buildProductHeading(name, sku, brand, customName)} | Ecolink`
 }
 
-export function buildProductHeading(name, model, brand) {
+function tokens(value) {
+  return [...String(value || '').replace(/[®™]/g, '').normalize('NFKC').toLocaleLowerCase('vi').matchAll(/[\p{L}\p{N}]+/gu)]
+    .map((match) => ({ text: match[0], start: match.index }))
+}
+
+function containsTokens(haystack, needle) {
+  if (!needle.length) return false
+  return haystack.some((_, index) => needle.every((part, offset) => haystack[index + offset]?.text === part.text))
+}
+
+export function buildProductHeading(name, model, brand, customName) {
+  if (String(customName || '').trim()) return String(customName).trim()
   const heading = String(name || '').trim()
   const identifier = String(model || '').trim()
   const maker = String(brand || '').trim()
-  const has = (value, text) => text.toLocaleLowerCase('vi').includes(value.toLocaleLowerCase('vi'))
-  const withModel = identifier && !has(identifier, heading) ? `${heading} ${identifier}` : heading
-  return maker && !has(maker, withModel) ? `${withModel} – ${maker}` : withModel
+  const nameTokens = tokens(heading)
+  const modelTokens = tokens(identifier)
+  let withModel = heading
+  if (modelTokens.length && !containsTokens(nameTokens, modelTokens)) {
+    let shared = 0
+    for (let count = Math.min(nameTokens.length, modelTokens.length); count > 0; count -= 1) {
+      if (nameTokens.slice(-count).every((part, index) => part.text === modelTokens[index].text)) {
+        shared = count
+        break
+      }
+    }
+    const suffix = shared ? identifier.slice(modelTokens[shared].start) : identifier
+    withModel = `${heading} ${suffix}`.trim()
+  }
+  const headingTokens = tokens(withModel)
+  const makerTokens = tokens(maker)
+  const brandWord = makerTokens[0]?.text || ''
+  const brandWordIsDistinctive = brandWord.length >= 4 || /^[A-Z]{2,4}\b/.test(maker)
+  const alreadyNamed = containsTokens(headingTokens, makerTokens)
+    || (brandWordIsDistinctive && containsTokens(headingTokens, makerTokens.slice(0, 1)))
+  return maker && !alreadyNamed ? `${withModel} – ${maker}` : withModel
 }
 
 export function buildProductSeoDescription(name, description, customDescription) {
@@ -51,7 +75,7 @@ export function productSeoImageUrls(product, siteUrl) {
 
 export function buildProductSeoSchema(product, siteUrl, breadcrumbs = []) {
   const canonical = new URL(product.canonicalPath || `/san-pham/${encodeURIComponent(product.slug)}`, siteUrl).href
-  const heading = buildProductHeading(product.name, product.model || product.sku, product.brand)
+  const heading = buildProductHeading(product.name, product.model || product.sku, product.brand, product.seoName)
   const images = productSeoImageUrls(product, siteUrl)
   const image = images[0]
   const page = {

@@ -2,6 +2,7 @@
 // node scripts/audit_public_seo.mjs [base URL] [--json path] [--csv path]
 import { mkdir, writeFile } from 'node:fs/promises'
 import { dirname } from 'node:path'
+import { buildProductHeading } from '../src/lib/productSeoSchema.js'
 
 const args = process.argv.slice(2)
 const base = (args[0]?.startsWith('http') ? args.shift() : 'https://eco-link.vn').replace(/\/$/, '')
@@ -9,7 +10,6 @@ const output = (flag) => { const index = args.indexOf(flag); return index < 0 ? 
 const jsonPath = output('--json')
 const csvPath = output('--csv')
 const origin = new URL(base).origin
-const publicOrigin = 'https://eco-link.vn'
 const headers = { 'User-Agent': 'EcolinkSeoAudit/2.0' }
 const findings = []
 const pages = []
@@ -39,13 +39,13 @@ function localUrl(raw, pageUrl) {
   try { const url = new URL(raw, pageUrl); url.hash = ''; return url.origin === origin ? url.href : '' }
   catch { return '' }
 }
-function schemaTypes(html, url, type) {
-  const types = []
+function schemaEntities(html, url, type) {
+  const entities = []
   for (const match of html.matchAll(/<script\b[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)) {
-    try { const data = JSON.parse(match[1]); for (const item of data['@graph'] || [data]) types.push(item['@type']) }
+    try { const data = JSON.parse(match[1]); entities.push(...(data['@graph'] || [data])) }
     catch { issue(url, type, 'invalid_json_ld', 'High', 'Sửa cú pháp JSON-LD trong HTML phía server.') }
   }
-  return types
+  return entities
 }
 
 async function inspect(path) {
@@ -64,7 +64,8 @@ async function inspect(path) {
   const description = attr(tagWith(html, 'meta', 'name', 'description'), 'content').trim()
   const headings = [...html.matchAll(/<h1(?:\s[^>]*)?>([\s\S]*?)<\/h1>/gi)].map((match) => plain(match[1]))
   const robots = [response.headers.get('x-robots-tag') || '', attr(tagWith(html, 'meta', 'name', 'robots'), 'content')].join(',').toLowerCase()
-  const schema = schemaTypes(html, url, type)
+  const entities = schemaEntities(html, url, type)
+  const schema = entities.map((item) => item['@type'])
   const links = [...html.matchAll(/<a\b[^>]*>/gi)].map((match) => localUrl(attr(match[0], 'href'), url)).filter(Boolean)
   const images = [...html.matchAll(/<img\b[^>]*>/gi)].map((match) => ({
     src: localUrl(attr(match[0], 'src'), url), alt: attr(match[0], 'alt'),
@@ -72,7 +73,7 @@ async function inspect(path) {
   const main = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i)?.[1] || ''
   if (!title) issue(url, type, 'missing_title', 'High', 'Đặt SEO Title riêng cho trang.')
   if (!description) issue(url, type, 'missing_description', 'Medium', 'Đặt Meta Description riêng cho trang.')
-  if (canonical !== `${publicOrigin}${path}`) issue(url, type, 'canonical_mismatch', 'High', 'Đặt canonical đúng URL chính thức.', canonical || 'missing')
+  if (canonical !== `${origin}${path}`) issue(url, type, 'canonical_mismatch', 'High', 'Đặt canonical đúng URL chính thức.', canonical || 'missing')
   if (!headings[0]) issue(url, type, 'missing_h1', 'High', 'Đưa H1 chủ đề vào HTML ban đầu.')
   if (headings.length > 1) issue(url, type, 'multiple_h1', 'Low', 'Kiểm tra cấu trúc tiêu đề.', String(headings.length))
   if (/noindex|nosnippet|none/.test(robots)) issue(url, type, 'blocked_index_or_snippet', 'High', 'Gỡ chỉ thị chặn trên URL cần lập chỉ mục.', robots)
@@ -80,6 +81,22 @@ async function inspect(path) {
   if (type === 'product' && !schema.includes('Product')) issue(url, type, 'missing_product_schema', 'High', 'Bổ sung Product JSON-LD từ dữ liệu thật.')
   if (type === 'article' && !schema.includes('Article')) issue(url, type, 'missing_article_schema', 'High', 'Bổ sung Article JSON-LD.')
   if (['product', 'article'].includes(type) && !schema.includes('BreadcrumbList')) issue(url, type, 'missing_breadcrumb_schema', 'Medium', 'Bổ sung BreadcrumbList.')
+  if (type === 'product') {
+    const product = entities.find((item) => item['@type'] === 'Product')
+    const page = entities.find((item) => item['@type'] === 'WebPage')
+    const crumb = entities.find((item) => item['@type'] === 'BreadcrumbList')?.itemListElement?.at(-1)
+    if (product?.name && product.name !== headings[0]) issue(url, type, 'product_name_h1_mismatch', 'Medium', 'Đồng nhất Product name và H1.', `${product.name} <> ${headings[0]}`)
+    if (page?.name && page.name !== headings[0]) issue(url, type, 'webpage_name_h1_mismatch', 'Medium', 'Đồng nhất WebPage name và H1.', `${page.name} <> ${headings[0]}`)
+    if (crumb?.name && crumb.name !== headings[0]) issue(url, type, 'breadcrumb_name_h1_mismatch', 'Low', 'Đồng nhất tên sản phẩm trong breadcrumb.', `${crumb.name} <> ${headings[0]}`)
+    try {
+      const productResponse = await fetch(`${base}/api/public/products/${encodeURIComponent(path.split('/').at(-1))}`, { headers, signal: AbortSignal.timeout(20000) })
+      if (productResponse.ok) {
+        const item = await productResponse.json()
+        const expected = buildProductHeading(item.name || item.title, item.model || item.sku, item.brand, item.seoName)
+        if (expected !== headings[0]) issue(url, type, 'product_heading_inconsistent', 'Medium', 'Kiểm tra tên, model, hãng và H1 phía server.', `${expected} <> ${headings[0]}`)
+      }
+    } catch { issue(url, type, 'product_api_unavailable', 'Low', 'Kiểm tra API sản phẩm công khai.') }
+  }
   if (plain(main).length < (['product', 'article'].includes(type) ? 180 : 70)) {
     issue(url, type, 'thin_initial_html', 'Medium', 'Bổ sung nội dung đã xác minh vào HTML phía server.', `characters=${plain(main).length}`)
   }
@@ -101,7 +118,7 @@ async function inspectTechnicalRoutes() {
   try {
     const robotsResponse = await fetch(robotsUrl, { redirect: 'manual', headers, signal: AbortSignal.timeout(20000) })
     const robots = await robotsResponse.text()
-    if (robotsResponse.status !== 200 || !/^Sitemap:\s*https:\/\/eco-link\.vn\/sitemap\.xml\s*$/im.test(robots)) {
+    if (robotsResponse.status !== 200 || !robots.split(/\r?\n/).some((line) => line.trim() === `Sitemap: ${origin}/sitemap.xml`)) {
       issue(robotsUrl, 'technical', 'robots_or_sitemap_discovery', 'High', 'Trả robots.txt hợp lệ và khai báo sitemap chính thức.', `HTTP ${robotsResponse.status}`)
     }
     if (/^Disallow:\s*\/\s*$/im.test(robots)) issue(robotsUrl, 'technical', 'site_blocked_by_robots', 'Critical', 'Gỡ lệnh chặn toàn bộ website khỏi robots.txt.')
@@ -142,7 +159,7 @@ async function main() {
   const paths = []
   for (const location of locations) {
     let path
-    try { const url = new URL(location); if (url.origin !== publicOrigin) throw new Error(); path = url.pathname + url.search }
+    try { const url = new URL(location); if (url.origin !== origin) throw new Error(); path = url.pathname + url.search }
     catch { issue(location, 'sitemap', 'invalid_sitemap_url', 'High', 'Chỉ dùng URL tuyệt đối thuộc eco-link.vn.'); continue }
     if (seen.has(path)) issue(location, 'sitemap', 'duplicate_sitemap_url', 'Medium', 'Gỡ URL trùng khỏi sitemap.')
     else { seen.add(path); paths.push(path) }

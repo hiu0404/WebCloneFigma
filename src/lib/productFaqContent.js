@@ -5,6 +5,8 @@ export function normalizeProductFaqs(value) {
     question: String(item?.question || '').replace(/\s+/g, ' ').trim().slice(0, 240),
     answer: String(item?.answer || '').trim().slice(0, 4000),
     enabled: item?.enabled !== false,
+    ...(typeof item?.sourceUrl === 'string' && /^https:\/\/[^\s]+$/i.test(item.sourceUrl.trim())
+      ? { sourceUrl: item.sourceUrl.trim().slice(0, 1000) } : {}),
   })).filter((item) => item.question && item.answer)
 }
 

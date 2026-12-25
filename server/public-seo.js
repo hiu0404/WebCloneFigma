@@ -96,7 +96,7 @@ export function renderNewsIndexInitialHtml(articles, requestedPage = 1, pageSize
 // The client replaces this public content after loading. It keeps the model and
 // description available to crawlers before JavaScript or API requests complete.
 export function renderProductInitialHtml(product, siteUrl = 'https://eco-link.vn', related = {}) {
-  const title = escapeSeoHtml(buildProductHeading(product.name, product.model || product.sku, product.brand))
+  const title = escapeSeoHtml(buildProductHeading(product.name, product.model || product.sku, product.brand, product.seoName))
   const summary = escapeSeoHtml(product.shortDescription || product.seoDescription || '')
   const description = newsContentHtml(product.description || '')
   const model = product.sku || product.model

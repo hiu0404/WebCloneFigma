@@ -4,6 +4,7 @@ import { Link, Navigate, useParams, useSearchParams } from 'react-router-dom'
 import { FiArrowRight, FiChevronLeft, FiChevronRight, FiDatabase, FiDownload, FiDroplet, FiFileText, FiImage, FiMonitor, FiPlayCircle, FiRadio, FiStar, FiX, FiZoomIn } from 'react-icons/fi'
 import styles from './ProductDetailPage.module.css'
 import type { Product } from '../lib/adminStore'
+import type { NewsArticle } from '../data/news'
 import { apiGetProducts } from '../services/productService'
 import { apiGetMicroscopes } from '../services/microscopeService'
 import { apiGetForensicProducts } from '../services/forensicProductService'
@@ -129,6 +130,7 @@ export function ProductDetailPage() {
   const id = useMemo(() => search.get('id'), [search])
   const [catalog, setCatalog] = useState<Product[]>([])
   const [categories, setCategories] = useState<AdminCategory[]>([])
+  const [newsArticles, setNewsArticles] = useState<NewsArticle[]>([])
   const [selectedImage, setSelectedImage] = useState<{ productId: string; url: string } | null>(null)
   const [resolvedKey, setResolvedKey] = useState<string | null>(null)
   const [tabSelection, setTabSelection] = useState<{ key: string; tab: 'description' | 'specs' }>({ key: '', tab: 'description' })
@@ -138,6 +140,14 @@ export function ProductDetailPage() {
   const loading = resolvedKey !== requestKey
   const activeTab = tabSelection.key === requestKey ? tabSelection.tab : 'description'
   const quoteOpen = quoteFor === requestKey
+
+  useEffect(() => {
+    let alive = true
+    fetch(apiUrl('/api/news')).then((response) => response.ok ? response.json() : [])
+      .then((items: NewsArticle[]) => { if (alive) setNewsArticles(Array.isArray(items) ? items : []) })
+      .catch(() => { if (alive) setNewsArticles([]) })
+    return () => { alive = false }
+  }, [])
 
   useEffect(() => {
     let alive = true
@@ -225,18 +235,25 @@ export function ProductDetailPage() {
       ...(resolvedChildLabel && resolvedChildLabel.trim().localeCompare(product.title.trim(), 'vi', { sensitivity: 'base' }) !== 0
         ? [{ label: resolvedChildLabel, to: subcategoryPageUrl(parentSlug, childSlug, product.categoryParentSlug) }]
         : []),
-      { label: product.title },
+      { label: buildProductHeading(product.title, product.model || product.sku, product.brand, product.seoName) },
     ]
   }, [product, categories, parentSlug, childSlug, childLabel, nestedParent])
 
   const relatedProducts = useMemo(() => {
     if (!product) return []
+    const brand = product.brand?.toLocaleLowerCase('vi')
     return catalog
       .filter((item) => item.id !== product.id && (item.status ?? 'active') === 'active')
       .filter((item) => getProductParentCategorySlug(item) === parentSlug)
+      .filter((item) => (Boolean(childSlug) && getProductChildCategorySlug(item) === childSlug)
+        || (Boolean(brand) && item.brand?.toLocaleLowerCase('vi') === brand))
       .sort((a, b) => Number(getProductChildCategorySlug(b) === childSlug) - Number(getProductChildCategorySlug(a) === childSlug))
       .slice(0, 5)
   }, [catalog, parentSlug, childSlug, product])
+  const relatedArticles = product ? newsArticles
+    .filter((item) => item.relatedProductUrl === productUrl(product)
+      || item.relatedProductUrl === `${window.location.origin}${productUrl(product)}`)
+    .slice(0, 5) : []
 
   // The server redirects full page requests. Client-side visits to old links
   // need the same redirect because React Router does not request the server.
@@ -246,7 +263,7 @@ export function ProductDetailPage() {
   return (
     <div className={styles.page}>
       {product ? <SeoHead
-        title={productSeoTitle(product.title, product.seoTitle, product.sku || product.model, product.brand)}
+        title={productSeoTitle(product.title, product.seoTitle, product.sku || product.model, product.brand, product.seoName)}
         description={productSeoDescription(product.title, product.shortDescription || product.description, product.seoDescription)}
         canonical={productUrl(product)}
         image={productSeoImageUrls(product, window.location.origin)[0]}
@@ -261,6 +278,7 @@ export function ProductDetailPage() {
           brand: product.brand,
           sku: product.sku,
           model: product.model,
+          seoName: product.seoName,
         }, window.location.origin, breadcrumbs.map((item) => ({ name: item.label, path: item.to || productUrl(product) })))}
       /> : null}
 
@@ -302,7 +320,7 @@ export function ProductDetailPage() {
                   </div>
 
                   <div className={styles.summary}>
-                    <h1>{buildProductHeading(product.title, product.model || product.sku, product.brand)}</h1>
+                    <h1>{buildProductHeading(product.title, product.model || product.sku, product.brand, product.seoName)}</h1>
                     {product.brand || product.origin ? <div className={styles.brandOrigin}>
                       {[product.brand, product.origin].filter(Boolean).join(' | ')}
                     </div> : null}
@@ -400,6 +418,10 @@ export function ProductDetailPage() {
                   <div className={styles.relatedEmpty}>Chưa có sản phẩm liên quan.</div>
                 )}
               </section>
+              {relatedArticles.length > 0 ? <section className={styles.relatedSection} aria-labelledby="related-articles-title">
+                <h2 id="related-articles-title"><FiFileText aria-hidden="true" /> BÀI VIẾT LIÊN QUAN</h2>
+                <div className={styles.relatedList}>{relatedArticles.map((item) => <Link className={styles.relatedArticleCard} key={item.id} to={`/tin-tuc/${encodeURIComponent(item.slug)}`}>{item.title}</Link>)}</div>
+              </section> : null}
             </div>
 
             <ProductFaqSection key={product.id} product={product} />

@@ -27,6 +27,7 @@ export function ProductFaqEditor({ value = [], onChange }: Props) {
       </div>
       <label>Câu hỏi<input value={item.question} maxLength={240} onChange={(event) => update(index, { question: event.target.value })} /></label>
       <label>Câu trả lời<textarea value={item.answer} rows={3} maxLength={4000} onChange={(event) => update(index, { answer: event.target.value })} /></label>
+      <label>Nguồn kiểm chứng (HTTPS)<input type="url" value={item.sourceUrl || ''} placeholder="https://trang-hang/..." onChange={(event) => update(index, { sourceUrl: event.target.value })} /></label>
     </div>)}
     <button type="button" className={styles.add} onClick={() => onChange([...items, { question: '', answer: '', enabled: true }])} disabled={items.length >= 20}>Thêm câu hỏi</button>
     <p className={styles.hint}>Các mục chưa đủ câu hỏi và câu trả lời sẽ không được lưu.</p>

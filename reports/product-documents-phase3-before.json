@@ -1,0 +1,482 @@
+{
+  "base": "https://eco-link.vn",
+  "generatedAt": "2026-12-25T04:53:53.252Z",
+  "summary": {
+    "products": 52,
+    "missingDocuments": 25,
+    "inaccessibleByHead": 3
+  },
+  "records": [
+    {
+      "productUrl": "https://eco-link.vn/san-pham/ban-phau-tich-benh-pham",
+      "name": "Bàn phẫu tích bệnh phẩm",
+      "model": "TrimmingTech130",
+      "documentUrl": "https://bio-optica.it/ftp/Sito/technical_datasheet/Trimmingtech130_en.pdf",
+      "status": 200,
+      "finalUrl": "https://bio-optica.it/ftp/Sito/technical_datasheet/Trimmingtech130_en.pdf",
+      "contentType": "application/pdf",
+      "note": ""
+    },
+    {
+      "productUrl": "https://eco-link.vn/san-pham/ban-say-tieu-ban",
+      "name": "Bàn sấy tiêu bản",
+      "model": "PC800",
+      "documentUrl": "https://bio-optica.it/ftp/Sito/technical_datasheet/PiastraCalda_en.pdf",
+      "status": 200,
+      "finalUrl": "https://bio-optica.it/ftp/Sito/technical_datasheet/PiastraCalda_en.pdf",
+      "contentType": "application/pdf",
+      "note": ""
+    },
+    {
+      "productUrl": "https://eco-link.vn/san-pham/be-cang-mo",
+      "name": "Bể căng mô",
+      "model": "WB1770",
+      "documentUrl": "https://bio-optica.it/ftp/Sito/Manuali/eng/Bagno1770.pdf",
+      "status": 200,
+      "finalUrl": "https://bio-optica.it/ftp/Sito/Manuali/eng/Bagno1770.pdf",
+      "contentType": "application/pdf",
+      "note": ""
+    },
+    {
+      "productUrl": "https://eco-link.vn/san-pham/be-nhuom-tieu-ban-300ml-bio-optica-10-30",
+      "name": "Bể nhuộm tiêu bản 300 ml Bio-Optica 10-30",
+      "model": "10-30",
+      "documentUrl": "https://bio-optica.it/ftp/Sito/technical_datasheet/Set10-10_en.pdf",
+      "status": 200,
+      "finalUrl": "https://bio-optica.it/ftp/Sito/technical_datasheet/Set10-10_en.pdf",
+      "contentType": "application/pdf",
+      "note": ""
+    },
+    {
+      "productUrl": "https://eco-link.vn/san-pham/bo-be-nhuom-lien-hoan-12-be-bio-optica-10-10",
+      "name": "Bộ bể nhuộm liên hoàn 12 bể Bio-Optica 10-10",
+      "model": "10-10",
+      "documentUrl": "https://bio-optica.it/ftp/Sito/technical_datasheet/Set10-10_en.pdf",
+      "status": 200,
+      "finalUrl": "https://bio-optica.it/ftp/Sito/technical_datasheet/Set10-10_en.pdf",
+      "contentType": "application/pdf",
+      "note": ""
+    },
+    {
+      "productUrl": "https://eco-link.vn/san-pham/casette-co-nap",
+      "name": "Casette có nắp",
+      "model": "",
+      "documentUrl": "",
+      "status": "",
+      "note": "Chưa có tài liệu; cần đối chiếu với hãng"
+    },
+    {
+      "productUrl": "https://eco-link.vn/san-pham/cassette-khong-co-nap",
+      "name": "Cassette không có nắp",
+      "model": "",
+      "documentUrl": "",
+      "status": "",
+      "note": "Chưa có tài liệu; cần đối chiếu với hãng"
+    },
+    {
+      "productUrl": "https://eco-link.vn/san-pham/dung-dich-periodic-acid-1",
+      "name": "Dung dịch Periodic Acid 1%",
+      "model": "",
+      "documentUrl": "",
+      "status": "",
+      "note": "Chưa có tài liệu; cần đối chiếu với hãng"
+    },
+    {
+      "productUrl": "https://eco-link.vn/san-pham/eosin-y-alcoholic-solution-0-5",
+      "name": "Eosin Y Alcoholic Solution 0,5%",
+      "model": "",
+      "documentUrl": "",
+      "status": "",
+      "note": "Chưa có tài liệu; cần đối chiếu với hãng"
+    },
+    {
+      "productUrl": "https://eco-link.vn/san-pham/gia-nhuom-tieu-ban-25-lam-bio-optica-10-42",
+      "name": "Giá nhuộm tiêu bản 25 lam Bio-Optica 10-42",
+      "model": "10-42",
+      "documentUrl": "https://bio-optica.it/ftp/Sito/technical_datasheet/Set10-10_en.pdf",
+      "status": 200,
+      "finalUrl": "https://bio-optica.it/ftp/Sito/technical_datasheet/Set10-10_en.pdf",
+      "contentType": "application/pdf",
+      "note": ""
+    },
+    {
+      "productUrl": "https://eco-link.vn/san-pham/harris-hematoxylin",
+      "name": "Harris Hematoxylin",
+      "model": "",
+      "documentUrl": "",
+      "status": "",
+      "note": "Chưa có tài liệu; cần đối chiếu với hãng"
+    },
+    {
+      "productUrl": "https://eco-link.vn/san-pham/healthport-lp",
+      "name": "HEALTHPORT LP",
+      "model": "LP",
+      "documentUrl": "",
+      "status": "",
+      "note": "Chưa có tài liệu; cần đối chiếu với hãng"
+    },
+    {
+      "productUrl": "https://eco-link.vn/san-pham/healthport-minimax",
+      "name": "HEALTHPORT MINIMAX",
+      "model": "MINIMAX",
+      "documentUrl": "",
+      "status": "",
+      "note": "Chưa có tài liệu; cần đối chiếu với hãng"
+    },
+    {
+      "productUrl": "https://eco-link.vn/san-pham/healthport-plp",
+      "name": "HEALTHPORT PLP",
+      "model": "PLP",
+      "documentUrl": "",
+      "status": "",
+      "note": "Chưa có tài liệu; cần đối chiếu với hãng"
+    },
+    {
+      "productUrl": "https://eco-link.vn/san-pham/healthport-power-lpt",
+      "name": "HEALTHPORT – POWER LPT",
+      "model": "POWER LPT",
+      "documentUrl": "",
+      "status": "",
+      "note": "Chưa có tài liệu; cần đối chiếu với hãng"
+    },
+    {
+      "productUrl": "https://eco-link.vn/san-pham/healthport-power-ti",
+      "name": "HEALTHPORT POWER TI",
+      "model": "POWER TI",
+      "documentUrl": "",
+      "status": "",
+      "note": "Chưa có tài liệu; cần đối chiếu với hãng"
+    },
+    {
+      "productUrl": "https://eco-link.vn/san-pham/khuon-duc-inox-co-the-tai-su-dung",
+      "name": "Khuôn đúc Inox có thể tái sử dụng",
+      "model": "",
+      "documentUrl": "",
+      "status": "",
+      "note": "Chưa có tài liệu; cần đối chiếu với hãng"
+    },
+    {
+      "productUrl": "https://eco-link.vn/san-pham/kinh-hien-vi-dao-nguoc-dm-il-led",
+      "name": "Kính hiển vi đảo ngược DM IL LED",
+      "model": "DM IL LED",
+      "documentUrl": "https://downloads.leica-microsystems.com/DM%20IL%20LED/Brochure%20or%20Flyer/Leica_DM_IL_LED-Technical_Data_en.pdf",
+      "status": 200,
+      "finalUrl": "https://downloads.leica-microsystems.com/DM%20IL%20LED/Brochure%20or%20Flyer/Leica_DM_IL_LED-Technical_Data_en.pdf",
+      "contentType": "application/pdf",
+      "note": ""
+    },
+    {
+      "productUrl": "https://eco-link.vn/san-pham/kinh-hien-vi-dao-nguoc-dm-ilm",
+      "name": "Kính hiển vi đảo ngược DM ILM",
+      "model": "DM ILM",
+      "documentUrl": "",
+      "status": "",
+      "note": "Chưa có tài liệu; cần đối chiếu với hãng"
+    },
+    {
+      "productUrl": "https://eco-link.vn/san-pham/kinh-hien-vi-dao-nguoc-dmi1",
+      "name": "Kính hiển vi đảo ngược DMi1",
+      "model": "DMi1",
+      "documentUrl": "https://downloads.leica-microsystems.com/DMi1/Brochure%20or%20Flyer/20211021_Leica_DMi1_Flyer_English.pdf",
+      "status": 403,
+      "finalUrl": "https://downloads.leica-microsystems.com/DMi1/Brochure%20or%20Flyer/20211021_Leica_DMi1_Flyer_English.pdf",
+      "contentType": "application/xml",
+      "note": "HEAD bị chặn; cần mở thủ công"
+    },
+    {
+      "productUrl": "https://eco-link.vn/san-pham/kinh-hien-vi-dao-nguoc-dmi8-m-c-a",
+      "name": "Kính hiển vi đảo ngược DMi8 M/C/A",
+      "model": "DMi8 M/C/A",
+      "documentUrl": "https://downloads.leica-microsystems.com/DMi8%20ID/Brochure%20or%20Flyer/Leica_DMi8_Ind-Brochure_en.pdf",
+      "status": 200,
+      "finalUrl": "https://downloads.leica-microsystems.com/DMi8%20ID/Brochure%20or%20Flyer/Leica_DMi8_Ind-Brochure_en.pdf",
+      "contentType": "application/pdf",
+      "note": ""
+    },
+    {
+      "productUrl": "https://eco-link.vn/san-pham/kinh-hien-vi-dao-nguoc-mateo",
+      "name": "Kính hiển vi đảo ngược MaTeo",
+      "model": "Mateo Fl, Mateo TL",
+      "documentUrl": "https://downloads.leica-microsystems.com/Mateo%20FL/Brochure%20or%20Flyer/Mateo%20FL%20Flyer_MC-0010839_EN.pdf",
+      "status": 200,
+      "finalUrl": "https://downloads.leica-microsystems.com/Mateo%20FL/Brochure%20or%20Flyer/Mateo%20FL%20Flyer_MC-0010839_EN.pdf",
+      "contentType": "application/pdf",
+      "note": ""
+    },
+    {
+      "productUrl": "https://eco-link.vn/san-pham/kinh-hien-vi-dao-nguoc-thunder",
+      "name": "Kính hiển vi đảo ngược THUNDER",
+      "model": "THUNDER",
+      "documentUrl": "https://downloads.leica-microsystems.com/THUNDER%20Imager%20Cell/Brochure%20or%20Flyer/THUNDER_Imagers_Overview_Leaflet_EN.pdf",
+      "status": 200,
+      "finalUrl": "https://downloads.leica-microsystems.com/THUNDER%20Imager%20Cell/Brochure%20or%20Flyer/THUNDER_Imagers_Overview_Leaflet_EN.pdf",
+      "contentType": "application/pdf",
+      "note": ""
+    },
+    {
+      "productUrl": "https://eco-link.vn/san-pham/kinh-hien-vi-ky-thuat-so-dvm6-a",
+      "name": "Kính hiển vi kỹ thuật số DVM6 A",
+      "model": "DVM6 A",
+      "documentUrl": "https://downloads.leica-microsystems.com/DVM6/Brochure%20or%20Flyer/DVM6_brochure_EN.pdf",
+      "status": 200,
+      "finalUrl": "https://downloads.leica-microsystems.com/DVM6/Brochure%20or%20Flyer/DVM6_brochure_EN.pdf",
+      "contentType": "application/pdf",
+      "note": ""
+    },
+    {
+      "productUrl": "https://eco-link.vn/san-pham/kinh-hien-vi-so-sanh-fs-c-fs-m",
+      "name": "Kính hiển vi so sánh FS C & FS M",
+      "model": "FS C & FS M",
+      "documentUrl": "",
+      "status": "",
+      "note": "Chưa có tài liệu; cần đối chiếu với hãng"
+    },
+    {
+      "productUrl": "https://eco-link.vn/san-pham/kinh-hien-vi-soi-noi-leica-ivesta-3",
+      "name": "Kính hiển vi soi nổi Leica Ivesta 3",
+      "model": "Ivesta 3",
+      "documentUrl": "https://downloads.leica-microsystems.com/Ivesta%203/Brochure%20or%20Flyer/Ivesta%203_Industry_brochure_EN.pdf",
+      "status": 200,
+      "finalUrl": "https://downloads.leica-microsystems.com/Ivesta%203/Brochure%20or%20Flyer/Ivesta%203_Industry_brochure_EN.pdf",
+      "contentType": "application/pdf",
+      "note": ""
+    },
+    {
+      "productUrl": "https://eco-link.vn/san-pham/kinh-hien-vi-thang-dung-dm4-b-dm6-b",
+      "name": "Kính hiển vi thẳng đứng DM4 B & DM6 B",
+      "model": "DM4 B & DM6 B",
+      "documentUrl": "https://downloads.leica-microsystems.com/DM6%20B/Brochure%20or%20Flyer/Leica_DM4_6_B-Brochure_en.pdf",
+      "status": 403,
+      "finalUrl": "https://downloads.leica-microsystems.com/DM6%20B/Brochure%20or%20Flyer/Leica_DM4_6_B-Brochure_en.pdf",
+      "contentType": "application/xml",
+      "note": "HEAD bị chặn; cần mở thủ công"
+    },
+    {
+      "productUrl": "https://eco-link.vn/san-pham/kinh-hien-vi-thang-dung-dm500",
+      "name": "Kính hiển vi thẳng đứng DM500",
+      "model": "DM500",
+      "documentUrl": "https://downloads.leica-microsystems.com/DM500/Brochure%20or%20Flyer/Leica_DM500_DM750_brochure_EN.pdf",
+      "status": 200,
+      "finalUrl": "https://downloads.leica-microsystems.com/DM500/Brochure%20or%20Flyer/Leica_DM500_DM750_brochure_EN.pdf",
+      "contentType": "application/pdf",
+      "note": ""
+    },
+    {
+      "productUrl": "https://eco-link.vn/san-pham/kinh-hien-vi-thang-dung-dm750",
+      "name": "Kính hiển vi thẳng đứng DM750",
+      "model": "DM750",
+      "documentUrl": "https://downloads.leica-microsystems.com/DM750/Brochure%20or%20Flyer/Leica_DM500_DM750_brochure_EN.pdf",
+      "status": 200,
+      "finalUrl": "https://downloads.leica-microsystems.com/DM750/Brochure%20or%20Flyer/Leica_DM500_DM750_brochure_EN.pdf",
+      "contentType": "application/pdf",
+      "note": ""
+    },
+    {
+      "productUrl": "https://eco-link.vn/san-pham/kinh-hien-vi-thang-dung-visoria-b",
+      "name": "Kính hiển vi thẳng đứng Visoria B",
+      "model": "Visoria B",
+      "documentUrl": "https://downloads.leica-microsystems.com/Visoria%20B/User%20Manual/Instructions%20Visoria%20B_en.pdf",
+      "status": 200,
+      "finalUrl": "https://downloads.leica-microsystems.com/Visoria%20B/User%20Manual/Instructions%20Visoria%20B_en.pdf",
+      "contentType": "application/pdf",
+      "note": ""
+    },
+    {
+      "productUrl": "https://eco-link.vn/san-pham/kinh-hien-vi-vi-phau-laser-leica-lmd6",
+      "name": "Kính hiển vi vi phẫu cắt laser Leica LMD6",
+      "model": "LMD6",
+      "documentUrl": "https://downloads.leica-microsystems.com/LMD6/Brochure%20or%20Flyer/Leica_LMD6-7-Brochure_en.pdf",
+      "status": 200,
+      "finalUrl": "https://downloads.leica-microsystems.com/LMD6/Brochure%20or%20Flyer/Leica_LMD6-7-Brochure_en.pdf",
+      "contentType": "application/pdf",
+      "note": ""
+    },
+    {
+      "productUrl": "https://eco-link.vn/san-pham/kinh-hien-vi-vi-phau-laser-leica-lmd7",
+      "name": "Kính hiển vi vi phẫu cắt laser Leica LMD7",
+      "model": "LMD7",
+      "documentUrl": "https://downloads.leica-microsystems.com/LMD6/Brochure%20or%20Flyer/Leica_LMD6-7-Brochure_en.pdf",
+      "status": 200,
+      "finalUrl": "https://downloads.leica-microsystems.com/LMD6/Brochure%20or%20Flyer/Leica_LMD6-7-Brochure_en.pdf",
+      "contentType": "application/pdf",
+      "note": ""
+    },
+    {
+      "productUrl": "https://eco-link.vn/san-pham/lam-kinh-tich-dien-duong-pci",
+      "name": "Lam kính tích điện dương PCI",
+      "model": "",
+      "documentUrl": "",
+      "status": "",
+      "note": "Chưa có tài liệu; cần đối chiếu với hãng"
+    },
+    {
+      "productUrl": "https://eco-link.vn/san-pham/lamen-phu-lam-kinh",
+      "name": "Lamen phủ lam kính",
+      "model": "",
+      "documentUrl": "",
+      "status": "",
+      "note": "Chưa có tài liệu; cần đối chiếu với hãng"
+    },
+    {
+      "productUrl": "https://eco-link.vn/san-pham/may-dan-lamen-tu-dong-ipi-pathomat",
+      "name": "Máy dán lamen tự động IPI Pathomat",
+      "model": "IPI Pathomat",
+      "documentUrl": "https://casaalvarez.com/wp-content/uploads/2025/04/IPI-Pathomat-brochure-English_.pdf",
+      "status": 0,
+      "finalUrl": "",
+      "contentType": "",
+      "note": "TypeError: fetch failed"
+    },
+    {
+      "productUrl": "https://eco-link.vn/san-pham/may-dan-lamen-tung-lam-ipi-pathoslide",
+      "name": "Máy dán lamen từng lam IPI Pathoslide",
+      "model": "IPI Pathoslide",
+      "documentUrl": "https://bazar.lifem.cz/_soubory/produkty_dokumenty/IPI_Pathoslide_Flyer_English_Rev_22_02.pdf",
+      "status": 200,
+      "finalUrl": "https://bazar.lifem.cz/_soubory/produkty_dokumenty/IPI_Pathoslide_Flyer_English_Rev_22_02.pdf",
+      "contentType": "application/pdf",
+      "note": ""
+    },
+    {
+      "productUrl": "https://eco-link.vn/san-pham/may-duc-benh-pham",
+      "name": "Máy đúc bệnh phẩm",
+      "model": "BEC150-170",
+      "documentUrl": "https://bio-optica.it/ftp/Sito/technical_datasheet/Centralina_en.pdf",
+      "status": 200,
+      "finalUrl": "https://bio-optica.it/ftp/Sito/technical_datasheet/Centralina_en.pdf",
+      "contentType": "application/pdf",
+      "note": ""
+    },
+    {
+      "productUrl": "https://eco-link.vn/san-pham/may-in-ma-vach-cassette-uc-160",
+      "name": "Máy in mã vạch cassette UC-160",
+      "model": "UC-160",
+      "documentUrl": "",
+      "status": "",
+      "note": "Chưa có tài liệu; cần đối chiếu với hãng"
+    },
+    {
+      "productUrl": "https://eco-link.vn/san-pham/may-in-ma-vach-cassette-uc-600",
+      "name": "Máy in mã vạch cassette UC-600",
+      "model": "UC-600",
+      "documentUrl": "",
+      "status": "",
+      "note": "Chưa có tài liệu; cần đối chiếu với hãng"
+    },
+    {
+      "productUrl": "https://eco-link.vn/san-pham/may-in-ma-vach-lam-kinh-us-100",
+      "name": "Máy in mã vạch lam kính US-100",
+      "model": "US-100",
+      "documentUrl": "",
+      "status": "",
+      "note": "Chưa có tài liệu; cần đối chiếu với hãng"
+    },
+    {
+      "productUrl": "https://eco-link.vn/san-pham/may-nhuom-hoa-mo-mien-dich-tu-dong-vitrostainer",
+      "name": "Máy nhuộm hóa mô miễn dịch tự động VitroStainer",
+      "model": "VitroStainer 42",
+      "documentUrl": "https://vitro.bio/wp-content/uploads/2026/07/VITROSTAINER-BROCHURE-EN.pdf",
+      "status": 200,
+      "finalUrl": "https://vitro.bio/wp-content/uploads/2026/07/VITROSTAINER-BROCHURE-EN.pdf",
+      "contentType": "application/pdf",
+      "note": ""
+    },
+    {
+      "productUrl": "https://eco-link.vn/san-pham/may-quet-tieu-ban-tissuescope-iq-huron",
+      "name": "Máy quét tiêu bản TissueScope iQ",
+      "model": "TissueScope iQ",
+      "documentUrl": "https://www.hurontechnologies.com/wp-content/uploads/2025/12/2025_iQ_Brochure_RUO.pdf",
+      "status": 200,
+      "finalUrl": "https://www.hurontechnologies.com/wp-content/uploads/2025/12/2025_iQ_Brochure_RUO.pdf",
+      "contentType": "application/pdf",
+      "note": ""
+    },
+    {
+      "productUrl": "https://eco-link.vn/san-pham/may-quet-tieu-ban-tu-dong-ht540",
+      "name": "Máy quét tiêu bản tự động HT540",
+      "model": "HT540",
+      "documentUrl": "",
+      "status": "",
+      "note": "Chưa có tài liệu; cần đối chiếu với hãng"
+    },
+    {
+      "productUrl": "https://eco-link.vn/san-pham/may-quet-tieu-ban-tu-dong-tissuescope-le",
+      "name": "Máy quét tiêu bản tự động TissueScope LE",
+      "model": "TissueScope LE",
+      "documentUrl": "https://www.hurontechnologies.com/wp-content/uploads/2025/12/2025_LE_Brochure_RUO.pdf",
+      "status": 200,
+      "finalUrl": "https://www.hurontechnologies.com/wp-content/uploads/2025/12/2025_LE_Brochure_RUO.pdf",
+      "contentType": "application/pdf",
+      "note": ""
+    },
+    {
+      "productUrl": "https://eco-link.vn/san-pham/may-quet-tieu-ban-tu-dong-tissuescope-le120",
+      "name": "Máy quét tiêu bản tự động TissueScope™ LE120",
+      "model": "TissueScope LE120",
+      "documentUrl": "https://www.hurontechnologies.com/wp-content/uploads/2025/12/2025_LE120_Brochure_RUO.pdf",
+      "status": 200,
+      "finalUrl": "https://www.hurontechnologies.com/wp-content/uploads/2025/12/2025_LE120_Brochure_RUO.pdf",
+      "contentType": "application/pdf",
+      "note": ""
+    },
+    {
+      "productUrl": "https://eco-link.vn/san-pham/may-quet-tieu-ban-tu-dong-vx504",
+      "name": "Máy quét tiêu bản tự động VX504",
+      "model": "VX504",
+      "documentUrl": "",
+      "status": "",
+      "note": "Chưa có tài liệu; cần đối chiếu với hãng"
+    },
+    {
+      "productUrl": "https://eco-link.vn/san-pham/may-xu-ly-mo",
+      "name": "Máy xử lý mô",
+      "model": "B-PRO450",
+      "documentUrl": "https://bio-optica.it/ftp/Sito/technical_datasheet/BPRO450_en.pdf",
+      "status": 200,
+      "finalUrl": "https://bio-optica.it/ftp/Sito/technical_datasheet/BPRO450_en.pdf",
+      "contentType": "application/pdf",
+      "note": ""
+    },
+    {
+      "productUrl": "https://eco-link.vn/san-pham/mayer-hematoxylin",
+      "name": "Mayer hematoxylin",
+      "model": "",
+      "documentUrl": "",
+      "status": "",
+      "note": "Chưa có tài liệu; cần đối chiếu với hãng"
+    },
+    {
+      "productUrl": "https://eco-link.vn/san-pham/papanicolaou-ea50",
+      "name": "Papanicolaou EA50",
+      "model": "",
+      "documentUrl": "",
+      "status": "",
+      "note": "Chưa có tài liệu; cần đối chiếu với hãng"
+    },
+    {
+      "productUrl": "https://eco-link.vn/san-pham/papanicolaou-og6",
+      "name": "Papanicolaou OG6",
+      "model": "",
+      "documentUrl": "",
+      "status": "",
+      "note": "Chưa có tài liệu; cần đối chiếu với hãng"
+    },
+    {
+      "productUrl": "https://eco-link.vn/san-pham/sap-parafin",
+      "name": "Sáp parafin",
+      "model": "",
+      "documentUrl": "",
+      "status": "",
+      "note": "Chưa có tài liệu; cần đối chiếu với hãng"
+    },
+    {
+      "productUrl": "https://eco-link.vn/san-pham/thuoc-thu-schiff-reagent-hotchkiss-mcmanus",
+      "name": "Thuốc thử Schiff Reagent Hotchkiss McManus",
+      "model": "",
+      "documentUrl": "",
+      "status": "",
+      "note": "Chưa có tài liệu; cần đối chiếu với hãng"
+    }
+  ],
+  "limitation": "HTTP HEAD không xác minh được model, phiên bản, bản quyền hoặc khả năng tải bằng trình duyệt. Những mục này cần kiểm tra thủ công."
+}

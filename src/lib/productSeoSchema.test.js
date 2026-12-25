@@ -62,7 +62,7 @@ test('a stored price does not become an offer when the page does not show a pric
 })
 
 test('fallback metadata names the product and preserves explicitly entered SEO copy', () => {
-  assert.equal(buildProductSeoTitle('Máy xử lý mô', '', 'B-PRO450', 'Bio-Optica'), 'Máy xử lý mô B-PRO450 Bio-Optica | Ecolink')
+  assert.equal(buildProductSeoTitle('Máy xử lý mô', '', 'B-PRO450', 'Bio-Optica'), 'Máy xử lý mô B-PRO450 – Bio-Optica | Ecolink')
   assert.equal(buildProductSeoDescription('Lam kính PCI', 'Ứng dụng trong nhuộm IHC.', ''), 'Lam kính PCI: Ứng dụng trong nhuộm IHC.')
   assert.equal(buildProductSeoDescription('Lam kính PCI', 'Ứng dụng trong nhuộm IHC.', 'Mô tả SEO riêng'), 'Mô tả SEO riêng')
 })
@@ -72,5 +72,22 @@ test('product heading uses verified model and brand without repeating them', () 
   assert.equal(buildProductHeading('Máy xử lý mô B-PRO450 Bio-Optica', 'B-PRO450', 'Bio-Optica'), 'Máy xử lý mô B-PRO450 Bio-Optica')
   const graph = buildProductSeoSchema({ ...baseProduct, model: 'B-PRO450' }, 'https://eco-link.vn')['@graph']
   assert.equal(graph[0].name, 'Máy xử lý mô B-PRO450 – Bio-Optica')
+  assert.equal(graph[1].name, graph[0].name)
+})
+
+test('product naming handles partial models, punctuation, case and explicit SEO names', () => {
+  const name = 'Máy nhuộm hóa mô miễn dịch tự động VitroStainer'
+  const expected = 'Máy nhuộm hóa mô miễn dịch tự động VitroStainer 42 – Vitro Master Diagnóstica'
+  assert.equal(buildProductHeading(name, 'VitroStainer 42', 'Vitro Master Diagnóstica'), expected)
+  assert.equal(buildProductSeoTitle(name, '', 'VitroStainer 42', 'Vitro Master Diagnóstica'), `${expected} | Ecolink`)
+  assert.equal(buildProductHeading('Máy quét TissueScope™ LE120', 'tissuescope LE120', 'Huron Technologies'), 'Máy quét TissueScope™ LE120 – Huron Technologies')
+  assert.equal(buildProductHeading('Máy xử lý mô B-PRO450', 'B PRO450', 'BIO–OPTICA'), 'Máy xử lý mô B-PRO450 – BIO–OPTICA')
+  assert.equal(buildProductHeading('Máy in US-100 – CITOTEST®', 'US-100', 'Citotest'), 'Máy in US-100 – CITOTEST®')
+  assert.equal(buildProductHeading('Kính hiển vi Leica LMD7', 'LMD7', 'Leica Microsystems'), 'Kính hiển vi Leica LMD7')
+  assert.equal(buildProductHeading('Máy dán lamen IPI Pathomat', 'IPI Pathomat', 'IPI – Island Polymer Industries'), 'Máy dán lamen IPI Pathomat')
+  assert.equal(buildProductHeading(name, 'VitroStainer 42', 'Vitro Master Diagnóstica', 'Tên SEO đã duyệt'), 'Tên SEO đã duyệt')
+  assert.equal(buildProductSeoTitle(name, '', 'VitroStainer 42', 'Vitro Master Diagnóstica', 'Tên SEO đã duyệt'), 'Tên SEO đã duyệt | Ecolink')
+  const graph = buildProductSeoSchema({ ...baseProduct, seoName: 'Máy xử lý mô Bio-Optica B-PRO450' }, 'https://eco-link.vn')['@graph']
+  assert.equal(graph[0].name, 'Máy xử lý mô Bio-Optica B-PRO450')
   assert.equal(graph[1].name, graph[0].name)
 })

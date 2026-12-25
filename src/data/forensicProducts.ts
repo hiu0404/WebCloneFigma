@@ -16,6 +16,7 @@ export type ForensicProduct = {
   shortDescription: string
   slug?: string
   seoTitle?: string
+  seoName?: string
   seoDescription?: string
   legacySlugs?: string[]
   specs?: string
@@ -42,6 +43,7 @@ export type ForensicProductInput = {
   shortDescription: string
   slug?: string
   seoTitle?: string
+  seoName?: string
   seoDescription?: string
   legacySlugs?: string[]
   specs?: string

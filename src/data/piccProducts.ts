@@ -16,6 +16,7 @@ export type PiccProduct = {
   shortDescription: string
   slug?: string
   seoTitle?: string
+  seoName?: string
   seoDescription?: string
   legacySlugs?: string[]
   specs?: string
@@ -42,6 +43,7 @@ export type PiccProductInput = {
   shortDescription: string
   slug?: string
   seoTitle?: string
+  seoName?: string
   seoDescription?: string
   legacySlugs?: string[]
   specs?: string

@@ -45,6 +45,7 @@ type FormValues = {
   pdfUrl: string
   slug: string
   seoTitle: string
+  seoName: string
   seoDescription: string
   specs: string
   status: PiccProduct['status']
@@ -69,6 +70,7 @@ function emptyForm(categorySlug = ''): FormValues {
     pdfUrl: '',
     slug: '',
     seoTitle: '',
+    seoName: '',
     seoDescription: '',
     specs: '',
     status: 'active',
@@ -148,6 +150,7 @@ export function PiccProductManagePage() {
         pdfUrl: values.pdfUrl.trim() || undefined,
         slug: values.slug.trim() || undefined,
         seoTitle: values.seoTitle.trim() || undefined,
+        seoName: values.seoName.trim() || undefined,
         seoDescription: values.seoDescription.trim() || undefined,
         specs: values.specs.trim() || undefined,
         sortOrder: Number(values.sortOrder) || undefined,
@@ -188,6 +191,7 @@ export function PiccProductManagePage() {
       pdfUrl: product.pdfUrl ?? '',
       slug: product.slug ?? '',
       seoTitle: product.seoTitle ?? '',
+      seoName: product.seoName ?? '',
       seoDescription: product.seoDescription ?? '',
       specs: product.specs ?? '',
       status: product.status,
@@ -318,6 +322,7 @@ export function PiccProductManagePage() {
               <label className={`${styles.field} ${styles.full}`}><span className={styles.label}>Tài liệu kỹ thuật PDF</span><input className={styles.input} placeholder="https://... hoặc /uploads/..." {...register('pdfUrl')} /></label>
               <label className={styles.field}><span className={styles.label}>Slug SEO</span><input className={styles.input} placeholder="Tự tạo từ tên nếu để trống" {...register('slug')} /></label>
               <label className={styles.field}><span className={styles.label}>SEO Title</span><input className={styles.input} placeholder="Tự tạo nếu để trống" {...register('seoTitle')} /></label>
+              <label className={styles.field}><span className={styles.label}>Tên SEO / H1 (để trống để tự tạo)</span><input className={styles.input} placeholder="Tên sản phẩm đã duyệt" {...register('seoName')} /></label>
               <label className={`${styles.field} ${styles.full}`}><span className={styles.label}>SEO Description</span><textarea className={styles.textarea} rows={3} placeholder="Tự tạo từ mô tả nếu để trống" {...register('seoDescription')} /></label>
               <label className={styles.field}><span className={styles.label}>Trạng thái</span><select className={styles.select} {...register('status')}><option value="active">Đang hiển thị</option><option value="hidden">Ẩn</option></select></label>
               <div className={styles.full}>

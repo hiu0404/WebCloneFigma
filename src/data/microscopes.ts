@@ -32,6 +32,7 @@ export type Microscope = {
   youtubeUrl?: string
   slug?: string
   seoTitle?: string
+  seoName?: string
   seoDescription?: string
   legacySlugs?: string[]
   status: MicroscopeCategoryStatus
@@ -68,6 +69,7 @@ export type MicroscopeInput = {
   youtubeUrl?: string
   slug?: string
   seoTitle?: string
+  seoName?: string
   seoDescription?: string
   legacySlugs?: string[]
   sortOrder?: number

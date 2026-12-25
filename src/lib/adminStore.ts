@@ -29,6 +29,7 @@ export type Product = {
   youtubeUrl?: string
   slug?: string
   seoTitle?: string
+  seoName?: string
   seoDescription?: string
   legacySlugs?: string[]
   type?: 'product' | 'microscope' | 'forensic' | 'picc'

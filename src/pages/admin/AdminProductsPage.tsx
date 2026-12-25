@@ -39,6 +39,7 @@ type AdminProductFormValues = {
   youtubeUrl: string
   slug: string
   seoTitle: string
+  seoName: string
   seoDescription: string
   status: NonNullable<Product['status']>
   featured: boolean
@@ -82,6 +83,7 @@ function emptyForm(): AdminProductFormValues {
     youtubeUrl: '',
     slug: '',
     seoTitle: '',
+    seoName: '',
     seoDescription: '',
     status: 'active',
     featured: false,
@@ -127,6 +129,7 @@ function toFormValues(product: Product): AdminProductFormValues {
     youtubeUrl: normalized.youtubeUrl ?? '',
     slug: normalized.slug ?? '',
     seoTitle: normalized.seoTitle ?? '',
+    seoName: normalized.seoName ?? '',
     seoDescription: normalized.seoDescription ?? '',
     status: normalized.status ?? 'active',
     featured: Boolean(normalized.featured),
@@ -319,6 +322,7 @@ export function AdminProductsPage() {
         youtubeUrl: values.youtubeUrl.trim() || undefined,
         slug: values.slug.trim() || undefined,
         seoTitle: values.seoTitle.trim() || undefined,
+        seoName: values.seoName.trim() || undefined,
         seoDescription: values.seoDescription.trim() || undefined,
         status: values.status,
         featured: values.featured,
@@ -638,6 +642,11 @@ export function AdminProductsPage() {
               <label className={styles.field}>
                 <span className={styles.label}>Slug SEO</span>
                 <input className={styles.input} placeholder="Tự tạo từ tên sản phẩm nếu để trống" {...register('slug')} />
+              </label>
+
+              <label className={styles.field}>
+                <span className={styles.label}>Tên SEO / H1 (để trống để tự tạo)</span>
+                <input className={styles.input} placeholder="Tên sản phẩm đã duyệt" {...register('seoName')} />
               </label>
 
               <label className={styles.field}>

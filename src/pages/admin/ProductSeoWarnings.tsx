@@ -1,8 +1,8 @@
-import { buildProductSeoTitle } from '../../lib/productSeoSchema.js'
+import { buildProductHeading, buildProductSeoTitle } from '../../lib/productSeoSchema.js'
 import styles from './ProductSeoWarnings.module.css'
 
-type Item = { id: string; name?: string; title?: string; slug?: string; seoTitle?: string; sku?: string; model?: string; brand?: string }
-type Value = { id: string; name?: string; title?: string; slug?: string; seoTitle?: string; sku?: string; model?: string; brand?: string;
+type Item = { id: string; name?: string; title?: string; slug?: string; seoTitle?: string; seoName?: string; sku?: string; model?: string; brand?: string }
+type Value = { id: string; name?: string; title?: string; slug?: string; seoTitle?: string; seoName?: string; sku?: string; model?: string; brand?: string;
   imageUrl?: string; shortDescription?: string; specs?: string; manufacturerUrl?: string; pdfUrl?: string;
   faqs?: { question?: string; answer?: string; enabled?: boolean }[] }
 
@@ -15,10 +15,15 @@ export function ProductSeoWarnings({ value, items }: { value: Value; items: Item
   if (!value.specs?.trim()) warnings.push('Chưa có thông số kỹ thuật được xác minh.')
   if (!value.pdfUrl?.trim() && !value.manufacturerUrl?.trim()) warnings.push('Chưa có tài liệu hoặc nguồn hãng.')
   if (!value.faqs?.some((faq) => faq.enabled !== false && faq.question?.trim() && faq.answer?.trim())) warnings.push('FAQ sẽ dùng câu hỏi mặc định.')
-  const normalizedTitle = buildProductSeoTitle(title, value.seoTitle, value.sku || value.model, value.brand).toLocaleLowerCase('vi')
+  const normalizedTitle = buildProductSeoTitle(title, value.seoTitle, value.sku || value.model, value.brand, value.seoName).toLocaleLowerCase('vi')
   if (normalizedTitle && items.some((item) => item.id !== value.id
-    && buildProductSeoTitle(item.title || item.name || '', item.seoTitle, item.sku || item.model, item.brand).toLocaleLowerCase('vi') === normalizedTitle)) {
+    && buildProductSeoTitle(item.title || item.name || '', item.seoTitle, item.sku || item.model, item.brand, item.seoName).toLocaleLowerCase('vi') === normalizedTitle)) {
     warnings.push('SEO Title trùng với sản phẩm khác trong nhóm này.')
+  }
+  const heading = buildProductHeading(title, value.model || value.sku, value.brand, value.seoName).toLocaleLowerCase('vi')
+  if (heading && items.some((item) => item.id !== value.id
+    && buildProductHeading(item.title || item.name || '', item.model || item.sku, item.brand, item.seoName).toLocaleLowerCase('vi') === heading)) {
+    warnings.push('Tên SEO / H1 trùng với sản phẩm khác trong nhóm này.')
   }
   const slug = value.slug?.trim().toLowerCase()
   if (slug && items.some((item) => item.id !== value.id && item.slug?.trim().toLowerCase() === slug)) {

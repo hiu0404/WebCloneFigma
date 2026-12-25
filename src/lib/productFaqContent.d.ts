@@ -1,5 +1,5 @@
 export type FaqItem = { question: string; answer: string }
-export type ProductFaq = FaqItem & { enabled: boolean }
+export type ProductFaq = FaqItem & { enabled: boolean; sourceUrl?: string }
 export function normalizeProductFaqs(value: unknown): ProductFaq[]
 export function productFaqs(product: {
   title?: string
