@@ -1467,6 +1467,7 @@ app.get('/sitemap.xml', (_req, res) => {
   for (const article of newsStore.published()) {
     add(`/tin-tuc/${encodeURIComponent(article.slug)}`, article.updatedAt || article.createdAt || article.publishedAt)
   }
+  for (let page = 2; page <= Math.ceil(newsStore.published().length / 6); page += 1) add(`/tin-tuc?page=${page}`)
   const body = [...urls.entries()].map(([pathName, lastmod]) => {
     const pageImages = images.get(pathName) || []
     return `  <url><loc>${escapeHtml(`${SITE_URL}${pathName}`)}</loc>${lastmod ? `<lastmod>${lastmod}</lastmod>` : ''}${pageImages.map((image) => `<image:image><image:loc>${escapeHtml(image)}</image:loc></image:image>`).join('')}</url>`
@@ -2233,13 +2234,19 @@ if (isProd && fs.existsSync(path.join(distDir, 'index.html'))) {
       html = html.replace('</head>', `${head}</head>`)
       html = html.replace('<div id="root"></div>', `<div id="root">${renderCategoryInitialHtml(title.split(' | ')[0], description)}</div>`)
     } else if (staticSeo[req.path]) {
-      const [title, description] = staticSeo[req.path]
-      const canonical = `${SITE_URL}${req.path}`
+      const [baseTitle, baseDescription] = staticSeo[req.path]
+      const requestedNewsPage = Number(req.query.page)
+      const totalNewsPages = Math.max(1, Math.ceil(newsStore.published().length / 6))
+      const newsPage = req.path === '/tin-tuc' && !req.query.q && !req.query.category && Number.isInteger(requestedNewsPage) && requestedNewsPage > 1
+        ? Math.min(requestedNewsPage, totalNewsPages) : 1
+      const title = newsPage > 1 ? `Tin tức và cập nhật - Trang ${newsPage} | Ecolink` : baseTitle
+      const description = newsPage > 1 ? `Trang ${newsPage} của mục tin tức Ecolink: thông tin về thiết bị, sản phẩm và giải pháp khoa học, y tế.` : baseDescription
+      const canonical = `${SITE_URL}${req.path}${newsPage > 1 ? `?page=${newsPage}` : ''}`
       const head = `<meta name="description" content="${escapeHtml(description)}"><link rel="canonical" href="${escapeHtml(canonical)}"><meta property="og:title" content="${escapeHtml(title)}"><meta property="og:description" content="${escapeHtml(description)}"><meta property="og:url" content="${escapeHtml(canonical)}">`
       html = html.replace('<title>Ecolink</title>', `<title>${escapeHtml(title)}</title>`)
       html = html.replace('</head>', `${head}</head>`)
       if (req.path === '/tin-tuc') {
-        html = html.replace('<div id="root"></div>', `<div id="root">${renderNewsIndexInitialHtml(newsStore.published())}</div>`)
+        html = html.replace('<div id="root"></div>', `<div id="root">${renderNewsIndexInitialHtml(newsStore.published(), newsPage)}</div>`)
       } else if (Object.values(publicCategoryBases).includes(req.path) || req.path === '/kinh-hien-vi') {
         html = html.replace('<div id="root"></div>', `<div id="root">${renderCategoryInitialHtml(title.split(' | ')[0], description)}</div>`)
       }

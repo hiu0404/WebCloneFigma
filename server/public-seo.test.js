@@ -58,6 +58,21 @@ test('news index HTML exposes published article links and escapes titles', () =>
   assert.doesNotMatch(html, /Bản nháp/)
 })
 
+test('news pagination exposes different article links and crawlable navigation', () => {
+  const articles = Array.from({ length: 13 }, (_, index) => ({
+    status: 'published', slug: `bai-${index + 1}`, title: `Bài ${index + 1}`, excerpt: `Nội dung ${index + 1}`,
+  }))
+  const first = renderNewsIndexInitialHtml(articles)
+  const second = renderNewsIndexInitialHtml(articles, 2)
+  const third = renderNewsIndexInitialHtml(articles, 3)
+  assert.match(first, /href="\/tin-tuc\?page=2"/)
+  assert.doesNotMatch(first, /href="\/tin-tuc\/bai-7"/)
+  assert.match(second, /href="\/tin-tuc\/bai-7"/)
+  assert.match(second, /href="\/tin-tuc\?page=3"/)
+  assert.match(third, /href="\/tin-tuc\/bai-13"/)
+  assert.doesNotMatch(third, /href="\/tin-tuc\?page=4"/)
+})
+
 test('notice HTML exposes the original PDF link safely', () => {
   const html = renderNewsInitialHtml({
     title: 'Thông báo thu hồi',

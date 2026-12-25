@@ -73,13 +73,18 @@ export function renderNewsInitialHtml(article) {
   return `<main class="seo-initial-article" style="max-width:960px;margin:32px auto;padding:0 24px;line-height:1.7"><nav><a href="/">Trang chủ</a> › <a href="/tin-tuc">Tin tức</a></nav><article><h1>${escapeSeoHtml(article.title)}</h1><p>${escapeSeoHtml(article.excerpt)}</p>${newsContentHtml(article.content)}${attachment}</article></main>`
 }
 
-export function renderNewsIndexInitialHtml(articles) {
-  const cards = (Array.isArray(articles) ? articles : [])
+export function renderNewsIndexInitialHtml(articles, requestedPage = 1, pageSize = 6) {
+  const published = (Array.isArray(articles) ? articles : [])
     .filter((article) => article?.status === 'published' && article?.slug && article?.title)
-    .slice(0, 6)
+  const totalPages = Math.max(1, Math.ceil(published.length / pageSize))
+  const page = Math.min(Math.max(Number(requestedPage) || 1, 1), totalPages)
+  const cards = published.slice((page - 1) * pageSize, page * pageSize)
     .map((article) => `<article style="padding:20px 0;border-bottom:1px solid #dbe7ed"><p>${escapeSeoHtml(article.category || 'Tin tức')} · ${escapeSeoHtml(article.publishedAt || '')}</p><h2><a href="/tin-tuc/${encodeURIComponent(article.slug)}">${escapeSeoHtml(article.title)}</a></h2><p>${escapeSeoHtml(article.excerpt || '')}</p></article>`)
     .join('')
-  return `<main class="seo-initial-news" style="max-width:1100px;margin:32px auto;padding:0 24px;line-height:1.7"><nav><a href="/">Trang chủ</a> › Tin tức</nav><h1>Tin tức và cập nhật từ Ecolink</h1><p>Thông tin về thiết bị, sản phẩm và giải pháp do Ecolink giới thiệu.</p><section aria-label="Bài viết mới nhất">${cards}</section></main>`
+  const pageHref = (value) => value === 1 ? '/tin-tuc' : `/tin-tuc?page=${value}`
+  const pagination = totalPages > 1
+    ? `<nav aria-label="Phân trang tin tức" style="display:flex;gap:20px;margin-top:24px">${page > 1 ? `<a href="${pageHref(page - 1)}">Trang trước</a>` : ''}${page < totalPages ? `<a href="${pageHref(page + 1)}">Trang sau</a>` : ''}</nav>` : ''
+  return `<main class="seo-initial-news" style="max-width:1100px;margin:32px auto;padding:0 24px;line-height:1.7"><nav><a href="/">Trang chủ</a> › Tin tức</nav><h1>Tin tức và cập nhật từ Ecolink${page > 1 ? ` - Trang ${page}` : ''}</h1><p>Thông tin về thiết bị, sản phẩm và giải pháp do Ecolink giới thiệu.</p><section aria-label="Bài viết trang ${page}">${cards}</section>${pagination}</main>`
 }
 
 // The client replaces this public content after loading. It keeps the model and

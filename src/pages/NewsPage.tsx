@@ -58,6 +58,7 @@ export default function NewsPage() {
   const totalPages = Math.max(1, Math.ceil(visible.length / ARTICLES_PER_PAGE))
   const pageParam = Number(searchParams.get('page'))
   const currentPage = Math.min(Number.isInteger(pageParam) && pageParam > 0 ? pageParam : 1, totalPages)
+  const seoPage = loading && Number.isInteger(pageParam) && pageParam > 1 ? pageParam : currentPage
   const pageItems = visible.slice((currentPage - 1) * ARTICLES_PER_PAGE, currentPage * ARTICLES_PER_PAGE)
 
   function changeCategory(category: string) {
@@ -70,14 +71,12 @@ export default function NewsPage() {
     })
   }
 
-  function changePage(page: number) {
-    setSearchParams((previous) => {
-      const next = new URLSearchParams(previous)
-      if (page === 1) next.delete('page')
-      else next.set('page', String(page))
-      return next
-    })
-    window.scrollTo({ top: 0, behavior: 'auto' })
+  function pageHref(page: number) {
+    const next = new URLSearchParams(searchParams)
+    if (page === 1) next.delete('page')
+    else next.set('page', String(page))
+    const queryString = next.toString()
+    return `/tin-tuc${queryString ? `?${queryString}` : ''}`
   }
 
   function changeQuery(value: string) {
@@ -91,7 +90,7 @@ export default function NewsPage() {
   }
 
   return <div className={styles.page}>
-    <SeoHead title="Tin tức và cập nhật | Ecolink" description="Tin tức về sản phẩm, thiết bị và giải pháp được Ecolink giới thiệu trong lĩnh vực khoa học và y tế." canonical="/tin-tuc" />
+    <SeoHead title={seoPage > 1 ? `Tin tức và cập nhật - Trang ${seoPage} | Ecolink` : 'Tin tức và cập nhật | Ecolink'} description={seoPage > 1 ? `Trang ${seoPage} của mục tin tức Ecolink: thông tin về thiết bị, sản phẩm và giải pháp khoa học, y tế.` : 'Tin tức về sản phẩm, thiết bị và giải pháp được Ecolink giới thiệu trong lĩnh vực khoa học và y tế.'} canonical={normalizedQuery || selectedCategory !== 'Tất cả' || seoPage === 1 ? '/tin-tuc' : pageHref(seoPage)} />
     <main className={styles.content}>
       <nav className={styles.breadcrumb} aria-label="Đường dẫn trang">
         <Link to="/">Trang chủ</Link><span aria-hidden="true">›</span><span aria-current="page">Tin tức</span>
@@ -121,13 +120,13 @@ export default function NewsPage() {
               {pageItems.map((article) => <NewsCard article={article} key={article.id} />)}
             </section>
             {totalPages > 1 && <nav className={styles.pagination} aria-label="Phân trang tin tức">
-              <button type="button" onClick={() => changePage(currentPage - 1)} disabled={currentPage === 1} aria-label="Trang trước">‹</button>
+              {currentPage === 1 ? <span aria-disabled="true" aria-label="Trang trước">‹</span> : <Link to={pageHref(currentPage - 1)} onClick={() => window.scrollTo({ top: 0, behavior: 'auto' })} aria-label="Trang trước">‹</Link>}
               {Array.from({ length: totalPages }, (_, index) => index + 1).map((page) =>
-                <button key={page} type="button" onClick={() => changePage(page)} aria-label={`Trang ${page}`}
+                <Link key={page} to={pageHref(page)} onClick={() => window.scrollTo({ top: 0, behavior: 'auto' })} aria-label={`Trang ${page}`}
                   aria-current={page === currentPage ? 'page' : undefined} className={page === currentPage ? styles.activePage : undefined}>
                   {page}
-                </button>)}
-              <button type="button" onClick={() => changePage(currentPage + 1)} disabled={currentPage === totalPages} aria-label="Trang sau">›</button>
+                </Link>)}
+              {currentPage === totalPages ? <span aria-disabled="true" aria-label="Trang sau">›</span> : <Link to={pageHref(currentPage + 1)} onClick={() => window.scrollTo({ top: 0, behavior: 'auto' })} aria-label="Trang sau">›</Link>}
             </nav>}
           </>}
     </main>
