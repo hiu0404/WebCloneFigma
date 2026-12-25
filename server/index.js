@@ -1,3 +1,4 @@
+import { createPublicImages, withCatalogAdditions } from './catalog-additions.js'
 import { editorialFields, articleRelations, productRelations, collectionSchema } from './editorial.js'
 import cors from 'cors'
 import crypto from 'node:crypto'
@@ -30,6 +31,7 @@ import {
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const root = path.join(__dirname, '..')
+const publicImages = createPublicImages(root)
 const dataDir = path.join(root, 'server', 'data')
 const dataExampleDir = path.join(root, 'server', 'data-example')
 const uploadsDir = path.join(root, 'public', 'uploads')
@@ -1116,7 +1118,7 @@ function publicCatalog() {
   const all = allSeoProducts()
   const products = all.filter(p=>p.status === 'active' && !antibodyPanelPath(p))
   const articles = newsStore.published().map(article => ({
-    ...article, relatedProductUrl: canonicalRelatedProductUrl(article, all),
+    ...publicImages(article), relatedProductUrl: canonicalRelatedProductUrl(article, all),
   }))
   return { products, articles }
 }
@@ -1133,7 +1135,8 @@ function publicProductDetail(product) {
   return { ...visible, breadcrumbs: productSeoBreadcrumbs(product), related: productRelations(product, products, articles) }
 }
 
-function publicCatalogItem(item) {
+function publicCatalogItem(record) {
+  const item = publicImages(withCatalogAdditions(record, { publicView: true }))
   const faqs = normalizeProductFaqs(item.faqs).filter(f=>f.enabled)
   const suppressFaq = Boolean(item.editorial?.suppressFaq || (item.faqs?.length && !faqs.length))
   return { ...item, faqs, editorial: { ...item.editorial, suppressFaq } }
@@ -1141,7 +1144,7 @@ function publicCatalogItem(item) {
 
 function catalogResponse(req, res, items) {
   res.set('Cache-Control', 'private, no-store')
-  res.json(readAdminSession(req) ? items : items.filter(p=>p.status === 'active').map(publicCatalogItem))
+  res.json(readAdminSession(req) ? items.map(item => withCatalogAdditions(item)) : items.filter(p=>p.status === 'active').map(publicCatalogItem))
 }
 
 app.get('/api/admin/editorial-options', requireAdminApi, (_req, res) => {
@@ -1656,7 +1659,7 @@ app.get('/sitemap.xml', (_req, res) => {
     // Group cards have dedicated panel pages, listed above in this sitemap.
     if (!antibodyPanelPath(product) && !product.editorial?.noindex) {
       add(product.canonicalPath, product.updatedAt)
-      const productImages = productSeoImageUrls(product, SITE_URL)
+      const productImages = productSeoImageUrls(publicImages(product), SITE_URL)
       if (productImages.length) images.set(product.canonicalPath, productImages)
     }
   }
@@ -1664,7 +1667,7 @@ app.get('/sitemap.xml', (_req, res) => {
     if (article.editorial?.noindex) continue
     const articlePath = `/tin-tuc/${encodeURIComponent(article.slug)}`
     add(articlePath, article.updatedAt || article.createdAt || article.publishedAt)
-    const image = buildArticleSeoSchema(article, SITE_URL)['@graph'][0].image
+    const image = buildArticleSeoSchema(publicImages(article), SITE_URL)['@graph'][0].image
     if (image) images.set(articlePath, [image])
   }
   for (let page = 2; page <= Math.ceil(newsStore.published().length / 6); page += 1) add(`/tin-tuc?page=${page}`)
@@ -2458,6 +2461,9 @@ if (isProd && fs.existsSync(path.join(distDir, 'index.html'))) {
   app.use(express.static(distDir, {
     index: false,
     setHeaders(res, filePath) {
+      if (/^[a-f0-9]{64}\.webp$/.test(path.basename(filePath)) && path.dirname(filePath) === path.join(distDir, 'webp')) {
+        res.setHeader('Cache-Control', 'public, max-age=31536000, immutable')
+      }
       if (filePath.startsWith(`${path.join(distDir, 'assets')}${path.sep}`)
         && /-[A-Za-z0-9_-]{8,}\.[A-Za-z0-9]+$/.test(path.basename(filePath))) {
         res.setHeader('Cache-Control', 'public, max-age=31536000, immutable')
@@ -2489,12 +2495,12 @@ if (isProd && fs.existsSync(path.join(distDir, 'index.html'))) {
     }
     if (product) {
       const canonical = `${SITE_URL}${product.canonicalPath}`
-      const image = product.editorial?.ogImage ? new URL(product.editorial.ogImage, SITE_URL).href : productSeoImageUrls(product, SITE_URL)[0] || ''
-      const schema = buildProductSeoSchema(product, SITE_URL, productSeoBreadcrumbs(product))
+      const detail = publicProductDetail(product)
+      const image = product.editorial?.ogImage ? new URL(product.editorial.ogImage, SITE_URL).href : productSeoImageUrls(detail, SITE_URL)[0] || ''
+      const schema = buildProductSeoSchema(detail, SITE_URL, detail.breadcrumbs)
       const head = `<meta name="description" content="${escapeHtml(product.seoDescription)}"><link rel="canonical" href="${escapeHtml(canonical)}"><meta property="og:title" content="${escapeHtml(product.seoTitle)}"><meta property="og:description" content="${escapeHtml(product.seoDescription)}"><meta property="og:url" content="${escapeHtml(canonical)}">${image ? `<meta property="og:image" content="${escapeHtml(image)}">` : ''}<script type="application/ld+json" data-ecolink-seo="true">${JSON.stringify(schema).replace(/</g, '\\u003c')}</script>`
       html = html.replace('<title>Ecolink</title>', () => `<title>${escapeHtml(product.seoTitle)}</title>`)
       html = html.replace('</head>', () => `${head}</head>`)
-      const detail = publicProductDetail(product)
       html = withInitialDetail(html, 'product', detail)
       html = html.replace('<div id="root"></div>', () => `<div id="root">${renderProductInitialHtml(detail, SITE_URL, detail.related)}</div>`)
     } else if (article) {
@@ -2502,7 +2508,7 @@ if (isProd && fs.existsSync(path.join(distDir, 'index.html'))) {
       html = withInitialDetail(html, 'article', currentArticle)
       const title = article.editorial?.seoTitle || `${article.editorial?.heading || article.title} | Ecolink`
       const canonical = `${SITE_URL}/tin-tuc/${article.slug}`
-      const schema = buildArticleSeoSchema(article, SITE_URL)
+      const schema = buildArticleSeoSchema(currentArticle, SITE_URL)
       const image = article.editorial?.ogImage ? new URL(article.editorial.ogImage, SITE_URL).href : schema['@graph'][0].image || ''
       const head = `<meta name="description" content="${escapeHtml(article.editorial?.seoDescription || article.excerpt)}"><link rel="canonical" href="${escapeHtml(canonical)}"><meta property="og:type" content="article"><meta property="og:title" content="${escapeHtml(title)}"><meta property="og:description" content="${escapeHtml(article.editorial?.seoDescription || article.excerpt)}"><meta property="og:url" content="${escapeHtml(canonical)}">${image ? `<meta property="og:image" content="${escapeHtml(image)}">` : ''}<script type="application/ld+json" data-ecolink-seo="true">${JSON.stringify(schema).replace(/</g, '\\u003c')}</script>`
       html = html.replace('<title>Ecolink</title>', () => `<title>${escapeHtml(title)}</title>`)

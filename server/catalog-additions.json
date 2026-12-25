@@ -1,0 +1,1101 @@
+{
+  "mkkxn56lp8qp": {
+    "name": "Bàn phẫu tích bệnh phẩm",
+    "brand": "Bio-Optica",
+    "model": "TrimmingTech130",
+    "sourceUrl": "https://bio-optica.it/ftp/Sito/technical_datasheet/Trimmingtech130_en.pdf",
+    "faqs": [
+      {
+        "question": "TrimmingTech 130 có phiên bản bồn rửa bên trái và bên phải không?",
+        "answer": "Có. Bio-Optica dùng mã 50-130-001 cho bồn bên trái và 50-130-002 cho bồn bên phải."
+      },
+      {
+        "question": "Bàn phẫu tích TrimmingTech 130 chiếm bao nhiêu diện tích?",
+        "answer": "Kích thước tổng thể rộng 1.300 mm, sâu 750 mm và cao 2.330 mm. Đây là kích thước thiết bị, chưa tính khoảng trống lắp đặt."
+      },
+      {
+        "question": "Phần mặt bàn có thể thao tác rộng bao nhiêu?",
+        "answer": "Vùng làm việc hữu dụng rộng 1.260 mm, sâu 640 mm. Mặt bàn cao 900 mm."
+      },
+      {
+        "question": "Khối lượng bàn TrimmingTech 130 là bao nhiêu?",
+        "answer": "Hãng công bố khối lượng xấp xỉ 140 kg."
+      },
+      {
+        "question": "TrimmingTech 130 có hút hơi ở mặt bàn không?",
+        "answer": "Có. Hệ thống hút hơi được bố trí tại vùng thao tác trên mặt bàn."
+      }
+    ]
+  },
+  "6ee8xhiah749": {
+    "name": "Bàn sấy tiêu bản",
+    "brand": "Bio-Optica",
+    "model": "PC800",
+    "sourceUrl": "https://bio-optica.it/ftp/Sito/technical_datasheet/PiastraCalda_en.pdf",
+    "faqs": [
+      {
+        "question": "Mã đặt hàng của bàn sấy PC800 là gì?",
+        "answer": "Bio-Optica ghi mã 40-300-301 trên phiếu thông số PC800."
+      },
+      {
+        "question": "Mặt sấy PC800 làm bằng vật liệu gì?",
+        "answer": "Mặt sấy là tấm nhôm anod hóa màu đen, dày 8 mm."
+      },
+      {
+        "question": "Cần bao nhiêu chỗ trên bàn cho PC800?",
+        "answer": "Thân máy rộng 150 mm, sâu 380 mm và cao 100 mm. Khối lượng khoảng 4 kg."
+      },
+      {
+        "question": "PC800 điều khiển nhiệt độ bằng cách nào?",
+        "answer": "Máy sử dụng bộ điều nhiệt có vi xử lý. Dải cài đặt do hãng công bố là +20 đến +90 °C."
+      }
+    ]
+  },
+  "7jmcy66xtmse": {
+    "name": "Bể căng mô",
+    "brand": "Bio-Optica",
+    "model": "WB1770",
+    "sourceUrl": "https://bio-optica.it/ftp/Sito/Manuali/eng/Bagno1770.pdf",
+    "faqs": [
+      {
+        "question": "WB1770 có tích hợp mặt sấy lam kính không?",
+        "answer": "Có. Ngoài bể nước, WB1770 có mặt sấy lam rộng 350 mm, sâu 100 mm."
+      },
+      {
+        "question": "Khay nước WB1770 có tháo rời được không?",
+        "answer": "Có. Hãng mô tả khay thủy tinh Pyrex tháo rời với dung tích khoảng 1,2 lít."
+      },
+      {
+        "question": "Kích thước và trọng lượng của bể căng mô WB1770 là bao nhiêu?",
+        "answer": "Máy rộng 350 mm, sâu 365 mm, cao 155 mm và nặng 8 kg."
+      },
+      {
+        "question": "Mã của WB1770 và mã khay Pyrex có giống nhau không?",
+        "answer": "Mã máy là 40-300-000. Danh mục phụ tùng ghi riêng khay Pyrex với mã 40-300-050.0."
+      }
+    ]
+  },
+  "nadf5ia2f5eu": {
+    "name": "Bể nhuộm tiêu bản 300 ml Bio-Optica 10-30",
+    "brand": "Bio-Optica",
+    "model": "10-30",
+    "sourceUrl": "https://bio-optica.it/ftp/Sito/technical_datasheet/Set10-10_en.pdf",
+    "faqs": [
+      {
+        "question": "Một gói bể nhuộm 10-30 có bao nhiêu chiếc?",
+        "answer": "Một gói gồm 12 bể, mỗi bể có dung tích 300 ml."
+      },
+      {
+        "question": "Mã 10-30 khác 10-33 ở điểm nào?",
+        "answer": "Cả hai đều là bể 300 ml. Bio-Optica ghi rõ phiên bản có nắp rời là 10-33."
+      },
+      {
+        "question": "Bể nhuộm 10-30 được làm từ gì?",
+        "answer": "Tài liệu bộ bể nhuộm mô tả bể bằng nhựa PET gia cường sợi thủy tinh."
+      },
+      {
+        "question": "Đặt 12 bể mã 10-30 có kèm khung inox không?",
+        "answer": "Mã 10-30 là quy cách bể rời. Bộ 12 bể có khung kim loại và giá đựng lam mang mã 10-10."
+      }
+    ]
+  },
+  "rlxp45qtnhur": {
+    "name": "Bộ bể nhuộm liên hoàn 12 bể Bio-Optica 10-10",
+    "brand": "Bio-Optica",
+    "model": "10-10",
+    "sourceUrl": "https://bio-optica.it/ftp/Sito/technical_datasheet/Set10-10_en.pdf",
+    "faqs": [
+      {
+        "question": "Bộ bể nhuộm 10-10 của Bio-Optica gồm những gì?",
+        "answer": "Bộ gồm khung thép không gỉ, 12 bể dung tích 300 ml mỗi bể và một giá nhựa đựng 25 lam kính."
+      },
+      {
+        "question": "Kích thước bộ 12 bể khi bố trí trên bàn là bao nhiêu?",
+        "answer": "Hãng công bố kích thước bộ 10-10 là 73,5 × 12,5 cm."
+      },
+      {
+        "question": "Phân biệt bộ 10-10 và bộ 10-20 thế nào?",
+        "answer": "Bộ 10-10 có 12 bể cho mô học và tế bào học. Bộ 10-20 có 3 bể cho huyết học."
+      },
+      {
+        "question": "Có thể đối chiếu mã nào khi cần thêm giá đựng 25 lam cho bộ 10-10?",
+        "answer": "Trong cùng tài liệu, Bio-Optica liệt kê giá nhựa 25 lam mã 10-42, đóng gói 6 chiếc."
+      }
+    ]
+  },
+  "u4apz8mzvuqd": {
+    "name": "Casette có nắp",
+    "brand": "Citotest",
+    "model": "",
+    "sourceUrl": "https://www.citotest.com/EM-102-Tissue-Processing-Embedding-Cassettes-pd42170927.html",
+    "faqs": [
+      {
+        "question": "Nắp cassette Citotest EM102 có liền với thân không?",
+        "answer": "Có. EM102 dùng thiết kế liền khối với chốt gài nắp."
+      },
+      {
+        "question": "Thân EM102 làm bằng gì và có kiểu lỗ nào?",
+        "answer": "Thân bằng nhựa POM với các lỗ hình chữ nhật."
+      },
+      {
+        "question": "Mặt ghi thông tin trên EM102 nghiêng bao nhiêu độ?",
+        "answer": "Citotest công bố góc nghiêng của mặt ghi là 45°."
+      },
+      {
+        "question": "Các kiểu đóng gói EM102 có cùng số lượng không?",
+        "answer": "Hộp cấp rời có 250 chiếc. Dạng xếp chồng có 40 chiếc mỗi chồng, 200 chiếc mỗi hộp trong."
+      }
+    ]
+  },
+  "5wbg1qw73wml": {
+    "name": "Cassette không có nắp",
+    "brand": "Citotest",
+    "model": "",
+    "sourceUrl": "https://www.citotest.com/EM-109-Tissue-Processing-Embedding-Cassettes-pd46409927.html",
+    "faqs": [
+      {
+        "question": "Cassette Citotest EM109 có lỗ vuông hay chữ nhật?",
+        "answer": "EM109 có lỗ vuông trên thân nhựa POM. Đây là dấu hiệu nhận biết khi đối chiếu mẫu cassette."
+      },
+      {
+        "question": "EM109 dạng hộp cấp rời có bao nhiêu chiếc?",
+        "answer": "Quy cách hộp cấp rời của EM109 là 500 chiếc."
+      },
+      {
+        "question": "EM109 dạng ống và dạng xếp chồng khác nhau thế nào?",
+        "answer": "Hãng liệt kê 75 chiếc mỗi ống và 40 chiếc mỗi chồng. Dạng xếp chồng có 400 chiếc mỗi hộp trong."
+      }
+    ]
+  },
+  "10ht9nuddidr": {
+    "name": "Dung dịch Periodic Acid 1%",
+    "brand": "Bio-optica",
+    "model": "",
+    "sourceUrl": "https://bio-optica.it/ftp/Sito/technical_datasheet/05030_en.pdf",
+    "documentUrl": "https://bio-optica.it/ftp/Sito/technical_datasheet/05030_en.pdf",
+    "faqs": [
+      {
+        "question": "Mã 05-05030/L tương ứng với dung dịch nào?",
+        "answer": "Đây là dung dịch Periodic Acid 1% của Bio-Optica, quy cách 1 lít."
+      },
+      {
+        "question": "Chai Periodic Acid 1% của Bio-Optica có đặc điểm gì?",
+        "answer": "Chai màu trắng bằng HDPE, có nắp HDPE với dấu hiệu nhận biết khi đã mở."
+      },
+      {
+        "question": "Số UDI-DI nào dùng để đối chiếu chai Periodic Acid 1 lít?",
+        "answer": "Phiếu dữ liệu ghi UDI-DI 08033976232184 cho mã 05-05030/L."
+      }
+    ]
+  },
+  "t03d173qc7so": {
+    "name": "Eosin Y Alcoholic Solution 0,5%",
+    "brand": "Bio-optica",
+    "model": "",
+    "sourceUrl": "https://bio-optica.it/ftp/Sito/technical_datasheet/10009_en.pdf",
+    "documentUrl": "https://bio-optica.it/ftp/Sito/technical_datasheet/10009_en.pdf",
+    "faqs": [
+      {
+        "question": "Eosin Y nền cồn của Bio-Optica có những mã dung tích nào?",
+        "answer": "Mã 05-10009/L tương ứng 1 lít, còn 05-10009E tương ứng 2,5 lít."
+      },
+      {
+        "question": "Cách nhận biết đúng dòng Eosin Y nền cồn trên tài liệu hãng?",
+        "answer": "Tên ghi trên phiếu dữ liệu là Eosin Y alcoholic solution, thuộc nhóm thuốc nhuộm bào tương. Hai mã quy cách đều có phần số 10009."
+      },
+      {
+        "question": "Hai dung tích Eosin Y có dùng chung mã UDI-DI không?",
+        "answer": "Chai 1 lít có UDI-DI 08034120278324. Chai 2,5 lít có UDI-DI 08034120278317."
+      }
+    ]
+  },
+  "67k4r3zk9a23": {
+    "name": "Giá nhuộm tiêu bản 25 lam Bio-Optica 10-42",
+    "brand": "Bio-Optica",
+    "model": "10-42",
+    "sourceUrl": "https://bio-optica.it/ftp/Sito/technical_datasheet/Set10-10_en.pdf",
+    "faqs": [
+      {
+        "question": "Giá nhuộm 10-42 có sức chứa bao nhiêu lam kính?",
+        "answer": "Mỗi giá bằng nhựa chứa 25 lam kính."
+      },
+      {
+        "question": "Một gói giá Bio-Optica 10-42 có bao nhiêu giá?",
+        "answer": "Hãng đóng gói 6 giá. Con số 25 trên tên sản phẩm là số lam mỗi giá."
+      },
+      {
+        "question": "Mã 10-42 có bao gồm bể nhuộm 300 ml không?",
+        "answer": "Mã 10-42 chỉ định giá lam. Bể 300 ml được liệt kê riêng dưới mã 10-30 và phiên bản có nắp rời dưới mã 10-33."
+      }
+    ]
+  },
+  "sn5f1w9dscvm": {
+    "name": "Harris Hematoxylin",
+    "brand": "Bio-optica",
+    "model": "",
+    "sourceUrl": "https://bio-optica.it/ftp/Sito/technical_datasheet/12011_en.pdf",
+    "documentUrl": "https://bio-optica.it/ftp/Sito/technical_datasheet/12011_en.pdf",
+    "faqs": [
+      {
+        "question": "Phiếu thông số mã 05-12011 của Bio-Optica là loại Harris nào?",
+        "answer": "Tên đầy đủ trên phiếu là Papanicolaou Harris hematoxylin, thuộc nhóm thuốc nhuộm nhân."
+      },
+      {
+        "question": "Harris Hematoxylin dòng 05-12011 có những dung tích nào?",
+        "answer": "Mã 05-12011/L là chai 1 lít. Mã 05-12011E là chai 2,5 lít."
+      },
+      {
+        "question": "Bao bì hai quy cách Harris 05-12011 có khác nhau không?",
+        "answer": "Hãng mô tả chai 1 lít bằng HDPE màu trắng và chai 2,5 lít bằng PET trong suốt."
+      }
+    ]
+  },
+  "yulpuptwkc3g": {
+    "name": "HEALTHPORT LP",
+    "brand": "Plan 1 Health",
+    "model": "LP",
+    "sourceUrl": "https://www.p1h.it/en/2022/05/23/healthport-lp/",
+    "faqs": [
+      {
+        "question": "HEALTHPORT LP có đáy hình gì?",
+        "answer": "Buồng dạng thấp với đáy tròn đường kính 26 mm, cao 10,2 mm."
+      },
+      {
+        "question": "Buồng và vách ngăn của HEALTHPORT LP có cùng vật liệu không?",
+        "answer": "Phần buồng làm bằng titan, còn vách ngăn bằng silicone."
+      },
+      {
+        "question": "Khối lượng 8,5 g của LP có phải khối lượng cả bộ không?",
+        "answer": "Đó là khối lượng hãng công bố cho buồng LP. Thành phần của bộ phụ thuộc mã cấu hình."
+      },
+      {
+        "question": "Thể tích trong của buồng LP là bao nhiêu?",
+        "answer": "Plan 1 Health ghi thể tích trong của buồng LP là 0,53 ml."
+      }
+    ]
+  },
+  "i7cozpddj7xf": {
+    "name": "HEALTHPORT MINIMAX",
+    "brand": "Plan 1 Health",
+    "model": "MINIMAX",
+    "sourceUrl": "https://www.p1h.it/en/2022/05/20/healthport-minimax-2/",
+    "faqs": [
+      {
+        "question": "Vì sao HEALTHPORT MINIMAX ghi hai kích thước đáy?",
+        "answer": "Buồng có dạng nêm, đáy 21 × 16 mm. Chiều cao buồng là 8,6 mm."
+      },
+      {
+        "question": "Buồng MINIMAX nặng bao nhiêu?",
+        "answer": "Khối lượng của phần buồng là 6 g theo thông số Plan 1 Health."
+      },
+      {
+        "question": "Thể tích trong của MINIMAX là bao nhiêu?",
+        "answer": "Thể tích trong của buồng là 0,2 ml."
+      },
+      {
+        "question": "MINIMAX có cấu tạo bằng titan hay nhựa?",
+        "answer": "Thân buồng bằng titan, vách ngăn bằng silicone."
+      }
+    ]
+  },
+  "sasxwg5q4mls": {
+    "name": "HEALTHPORT PLP",
+    "brand": "Plan 1 Health",
+    "model": "PLP",
+    "sourceUrl": "https://www.p1h.it/en/2022/06/14/healthport-plp/",
+    "faqs": [
+      {
+        "question": "Khoang bên trong HEALTHPORT PLP làm bằng vật liệu gì?",
+        "answer": "Buồng PLP kết hợp polysulfone và titan. Riêng khoang trong làm bằng titan."
+      },
+      {
+        "question": "Đường kính đáy và chiều cao PLP là bao nhiêu?",
+        "answer": "Đáy tròn đường kính 27 mm, chiều cao buồng 10,6 mm."
+      },
+      {
+        "question": "Thông số 5,9 g và 0,36 ml của PLP chỉ gì?",
+        "answer": "5,9 g là khối lượng buồng và 0,36 ml là thể tích bên trong buồng."
+      },
+      {
+        "question": "Vách ngăn của PLP có làm bằng polysulfone không?",
+        "answer": "Vách ngăn làm bằng silicone. Polysulfone là một trong các vật liệu cấu tạo thân buồng."
+      }
+    ]
+  },
+  "i67szgdtbsqj": {
+    "name": "HEALTHPORT – POWER LPT",
+    "brand": "Plan 1 Health",
+    "model": "POWER LPT",
+    "sourceUrl": "https://www.p1h.it/en/2022/05/23/healthport-power-lpt-2/",
+    "faqs": [
+      {
+        "question": "Nhận biết HEALTHPORT POWER LPT qua hình dạng nào?",
+        "answer": "POWER LPT là buồng thấp bằng titan, có đáy tròn và vách ngăn dạng vòm."
+      },
+      {
+        "question": "Kích thước buồng POWER LPT là bao nhiêu?",
+        "answer": "Đường kính đáy 25 mm, chiều cao buồng 10 mm."
+      },
+      {
+        "question": "Vách ngăn dạng vòm của POWER LPT làm bằng gì?",
+        "answer": "Plan 1 Health mô tả vách ngăn bằng silicone."
+      },
+      {
+        "question": "Buồng POWER LPT nặng bao nhiêu và có thể tích trong bao nhiêu?",
+        "answer": "Hãng công bố khối lượng buồng 10,3 g và thể tích trong 0,6 ml."
+      }
+    ]
+  },
+  "3qse96487cxq": {
+    "name": "HEALTHPORT POWER TI",
+    "brand": "Plan 1 Health",
+    "model": "POWER TI",
+    "sourceUrl": "https://www.p1h.it/en/2022/05/23/healthport-power-ti-2/",
+    "faqs": [
+      {
+        "question": "HEALTHPORT POWER TI thuộc kiểu buồng nào?",
+        "answer": "POWER TI là buồng titan dạng nêm, dạng cao, có vách ngăn silicone."
+      },
+      {
+        "question": "Kích thước 22 × 26 mm trên POWER TI có bao gồm chiều cao không?",
+        "answer": "Đó là hai kích thước đáy. Chiều cao buồng được hãng ghi riêng là 13 mm."
+      },
+      {
+        "question": "Thể tích 0,82 ml trên tài liệu POWER TI là thông số gì?",
+        "answer": "Đây là thể tích bên trong buồng POWER TI."
+      },
+      {
+        "question": "Khối lượng buồng titan POWER TI là bao nhiêu?",
+        "answer": "Plan 1 Health công bố khối lượng buồng 12 g."
+      }
+    ]
+  },
+  "bl9oudmlze4w": {
+    "name": "Khuôn đúc Inox có thể tái sử dụng",
+    "brand": "Citotest",
+    "model": "",
+    "sourceUrl": "https://www.citotest.com/Reusable-Base-Molds-pd43945817.html",
+    "faqs": [
+      {
+        "question": "Các cỡ khuôn đúc Citotest có cùng kích thước ngoài không?",
+        "answer": "Các mẫu trong bảng hãng có cùng kích thước ngoài 52 × 35 × 11 mm, khác nhau ở lòng khuôn."
+      },
+      {
+        "question": "Có những kích thước lòng khuôn inox nào?",
+        "answer": "Hãng liệt kê các cỡ 7 × 7, 15 × 15, 24 × 24, 30 × 24 và 37 × 24 mm."
+      },
+      {
+        "question": "Lòng khuôn 7 × 7 mm có mấy độ sâu?",
+        "answer": "Mã 0203-0001 sâu 7 mm. Mã 0203-1001 sâu 9 mm dù cùng có lòng khuôn 7 × 7 mm."
+      },
+      {
+        "question": "Khuôn tái sử dụng được đóng gói theo chiếc hay theo gói?",
+        "answer": "Citotest ghi quy cách 10 khuôn mỗi gói."
+      }
+    ]
+  },
+  "gwbrx2mer5l7": {
+    "name": "Kính hiển vi đảo ngược DM IL LED",
+    "brand": "Leica Microsystems",
+    "model": "DM IL LED",
+    "sourceUrl": "https://www.leica-microsystems.com/en/products/microscopes/family/leica-dm-il-led",
+    "faqs": [
+      {
+        "question": "DM IL LED có những phương pháp tương phản nào?",
+        "answer": "Tùy cấu hình, Leica hỗ trợ trường sáng, tương phản pha, tương phản điều biến tích hợp (IMC) và huỳnh quang."
+      },
+      {
+        "question": "Tương phản điều biến IMC trên DM IL LED có cần vật kính chuyên dụng không?",
+        "answer": "Theo Leica, hệ thống IMC có thể dùng mà không cần vật kính đặc biệt dành riêng cho phương pháp này."
+      },
+      {
+        "question": "DM IL LED có khoảng trống cho bình nhiều tầng không?",
+        "answer": "Leica mô tả cấu hình có tay đỡ chiếu sáng truyền qua cao 480 mm, với khoảng trống cho bình nhiều tầng tới 10 ngăn."
+      },
+      {
+        "question": "Có thể bổ sung chức năng ghi ảnh cho DM IL LED không?",
+        "answer": "Leica giới thiệu các lựa chọn camera kỹ thuật số và phần mềm LAS X để ghi hình. Camera đi kèm tùy cấu hình đặt hàng."
+      }
+    ]
+  },
+  "ifrrmf8nzzx8": {
+    "name": "Kính hiển vi đảo ngược DM ILM",
+    "brand": "Leica Microsystems",
+    "model": "DM ILM",
+    "sourceUrl": "https://www.leica-microsystems.com/en/products/microscopes/family/leica-dm-ilm",
+    "faqs": [
+      {
+        "question": "DM ILM được Leica thiết kế cho nhóm công việc nào?",
+        "answer": "Đây là kính đảo ngược dạng mô-đun phục vụ kiểm tra và đo lường trong công nghiệp."
+      },
+      {
+        "question": "DM ILM có phù hợp với vật mẫu kích thước lớn không?",
+        "answer": "Leica thiết kế hệ kính để chứa vật mẫu lớn và hỗ trợ kiểm tra nhiều mẫu nối tiếp."
+      },
+      {
+        "question": "DM ILM có hỗ trợ tương phản phân cực không?",
+        "answer": "Có. Hãng liệt kê tùy chọn phân cực bên cạnh trường sáng và huỳnh quang trên hệ kính chiếu sáng phản xạ."
+      },
+      {
+        "question": "Phần mềm nào được Leica giới thiệu cùng DM ILM cho phân tích thép?",
+        "answer": "Leica liệt kê LAS X Steel Expert trong nhóm phần mềm liên quan. Cần đối chiếu giấy phép phần mềm trong báo giá."
+      }
+    ]
+  },
+  "t9y0kvytexku": {
+    "name": "Kính hiển vi đảo ngược DMi1",
+    "brand": "Leica Microsystems",
+    "model": "DMi1",
+    "sourceUrl": "https://www.leica-microsystems.com/en/products/microscopes/family/leica-dmi1",
+    "documentUrl": "https://danaherls.scene7.com/is/content/danaher/DMi1_Flyer_EN-kid15260807pdf",
+    "replacesUrl": "https://downloads.leica-microsystems.com/DMi1/Brochure%20or%20Flyer/20211021_Leica_DMi1_Flyer_English.pdf",
+    "faqs": [
+      {
+        "question": "DMi1 dùng nguồn chiếu sáng công suất bao nhiêu?",
+        "answer": "Leica công bố nguồn LED 5 W cho dòng DMi1."
+      },
+      {
+        "question": "Hai tụ quang S40 và S80 của DMi1 khác nhau thế nào?",
+        "answer": "S40 có khoảng cách làm việc 40–50 mm, còn S80 có khoảng cách làm việc 80 mm."
+      },
+      {
+        "question": "DMi1 hỗ trợ tương phản pha ở các mức vật kính nào?",
+        "answer": "Hãng mô tả tính năng chuyển tương phản pha giữa các mức 10×, 20× và 40×."
+      },
+      {
+        "question": "DMi1 có thể hiển thị hình trên màn hình HDMI không?",
+        "answer": "Có với cấu hình dùng camera Flexacam C5. Leica giới thiệu camera 12 megapixel có thể kết nối trực tiếp với màn hình HDMI."
+      },
+      {
+        "question": "Cấu hình Flexacam C5 trên DMi1 có thể lưu ảnh ở đâu?",
+        "answer": "Hãng nêu hai đích lưu ảnh trực tiếp là thiết bị lưu trữ USB và mạng nội bộ."
+      }
+    ]
+  },
+  "hafusi3x0lmj": {
+    "name": "Kính hiển vi đảo ngược DMi8 M/C/A",
+    "brand": "Leica Microsystems",
+    "model": "DMi8 M/C/A",
+    "sourceUrl": "https://www.leica-microsystems.com/en/products/microscopes/family/leica-dmi8-id",
+    "faqs": [
+      {
+        "question": "DMi8 M, C và A có gì khác nhau khi chọn kính kiểm tra công nghiệp?",
+        "answer": "DMi8 M điều khiển thủ công. DMi8 C dùng các bộ phận có mã hóa để nhận biết thiết lập. DMi8 A có các chức năng tự động hóa bằng động cơ."
+      },
+      {
+        "question": "DMi8 C hỗ trợ việc hiệu chuẩn hình ảnh ra sao?",
+        "answer": "Các bộ phận có mã hóa giúp hệ thống ghi nhận cấu hình quang học để hiệu chuẩn hình ảnh cho phép đo."
+      },
+      {
+        "question": "DMi8 C có lựa chọn mâm vật kính nào?",
+        "answer": "Leica liệt kê mâm 6 vị trí có mã hóa, với hai lựa chọn ren M32 hoặc M25."
+      },
+      {
+        "question": "Vật kính của DMi8 công nghiệp nằm ở đâu so với bàn mẫu?",
+        "answer": "Vật kính đặt bên dưới bàn mẫu. Kiểu bố trí đảo ngược này giúp giảm nguy cơ va chạm với vật mẫu từ phía trên."
+      },
+      {
+        "question": "Dòng DMi8 M/C/A có thể quan sát tổng thể vùng rộng bao nhiêu?",
+        "answer": "Với vật kính macro ở độ phóng đại 0,7×, Leica nêu trường quan sát rộng 35,7 mm."
+      }
+    ]
+  },
+  "jopto8gur3t4": {
+    "name": "Kính hiển vi đảo ngược MaTeo",
+    "brand": "Leica Microsystems",
+    "model": "Mateo Fl, Mateo TL",
+    "sourceUrl": "https://www.leica-microsystems.com/en/products/microscopes/family/mateo",
+    "faqs": [
+      {
+        "question": "Mateo FL và TL có cùng hỗ trợ ánh sáng truyền qua không?",
+        "answer": "Có. Cả hai là kính đảo ngược kỹ thuật số hỗ trợ ánh sáng truyền qua."
+      },
+      {
+        "question": "Phiên bản Mateo nào có huỳnh quang?",
+        "answer": "Bảng so sánh của Leica chỉ ghi chức năng huỳnh quang cho Mateo FL."
+      },
+      {
+        "question": "Mateo TL có đo được độ phủ tế bào như Mateo FL không?",
+        "answer": "Có. Cả hai phiên bản đều có chức năng đo độ phủ tế bào (confluency)."
+      },
+      {
+        "question": "Tính năng đếm tế bào có trên cả hai phiên bản Mateo không?",
+        "answer": "Leica liệt kê tính năng đếm tế bào và đánh giá hiệu suất chuyển nạp trên bản FL. Bản TL không có hai tính năng này."
+      },
+      {
+        "question": "Cần cổng xuất video thì đối chiếu phiên bản Mateo nào?",
+        "answer": "Theo bảng so sánh của hãng, Mateo FL có đầu ra video, còn Mateo TL không có."
+      }
+    ]
+  },
+  "fcjckll1dnjy": {
+    "name": "Kính hiển vi đảo ngược THUNDER",
+    "brand": "Leica Microsystems",
+    "model": "THUNDER",
+    "sourceUrl": "https://www.leica-microsystems.com/en/products/microscopes/family/thunder-imager-cell",
+    "faqs": [
+      {
+        "question": "THUNDER Imager Cell xử lý vùng ảnh ngoài tiêu cự như thế nào?",
+        "answer": "Công nghệ Computational Clearing của Leica giảm phần mờ ngoài tiêu cự theo thời gian thực trên ảnh huỳnh quang."
+      },
+      {
+        "question": "Cấu hình THUNDER Imager Cell dựa trên thân kính nào?",
+        "answer": "Hệ thống hãng giới thiệu sử dụng thân kính đảo ngược DMi8 điều khiển bằng động cơ."
+      },
+      {
+        "question": "Leica giới thiệu camera và bàn mẫu nào cho THUNDER Imager Cell?",
+        "answer": "Cấu hình được mô tả kết hợp camera K8 độ nhạy cao với bàn mẫu Quantum Stage."
+      },
+      {
+        "question": "Nguồn sáng huỳnh quang của THUNDER Imager Cell là loại gì?",
+        "answer": "Leica mô tả bộ chiếu sáng LED huỳnh quang cường độ cao với nhiều dải bước sóng."
+      }
+    ]
+  },
+  "scc5k2eny7zc": {
+    "name": "Kính hiển vi kỹ thuật số DVM6 A",
+    "brand": "Leica Microsystems",
+    "model": "DVM6 A",
+    "sourceUrl": "https://www.leica-microsystems.com/en/products/microscopes/family/leica-dvm6",
+    "faqs": [
+      {
+        "question": "Cụm quang học của DVM6 A có thể nghiêng được không?",
+        "answer": "Có. Cụm quang học nghiêng cho phép quan sát chi tiết từ những góc khác nhau."
+      },
+      {
+        "question": "Hệ thống zoom DVM6 có tỷ số bao nhiêu?",
+        "answer": "Tỷ số zoom là 16:1. Leica giới thiệu ba vật kính PlanApo đồng tiêu cho dòng này."
+      },
+      {
+        "question": "Khi cần quan sát tổng thể, trường nhìn lớn nhất của DVM6 là bao nhiêu?",
+        "answer": "Với vật kính độ phóng đại thấp, trường nhìn tối đa là 43,75 mm và khoảng cách làm việc có thể đạt 60 mm."
+      },
+      {
+        "question": "Vật kính trung bình của DVM6 cho khoảng cách làm việc bao nhiêu?",
+        "answer": "Hãng công bố khoảng cách làm việc tới 33 mm, với trường nhìn tối đa 12,55 mm."
+      },
+      {
+        "question": "Mức phóng đại 2.350× có áp dụng cho mọi vật kính DVM6 không?",
+        "answer": "Đây là mức tối đa Leica nêu cho vật kính độ phóng đại cao. Vật kính này có trường nhìn tối đa 3,60 mm."
+      }
+    ]
+  },
+  "7yje5e70ep7d": {
+    "name": "Kính hiển vi so sánh FS C & FS M",
+    "brand": "Leica Microsystems",
+    "model": "FS C & FS M",
+    "sourceUrl": "https://www.leica-microsystems.com/products/light-microscopes/p/leica-fs-c/",
+    "documentUrl": "https://downloads.leica-microsystems.com/FS%20M/Brochure%20or%20Flyer/Leica_FS_C-FS_M_Brochure_210x280_en_MC-0000810_2020.05.11.pdf",
+    "faqs": [
+      {
+        "question": "Kính so sánh Leica FS C khác FS M ở điểm nào?",
+        "answer": "FS C là phiên bản điều khiển bằng động cơ. FS M là phiên bản điều khiển thủ công. Các chức năng đồng bộ bằng động cơ cần đối chiếu theo cấu hình FS C.",
+        "sourceUrl": "https://downloads.leica-microsystems.com/FS%20M/Brochure%20or%20Flyer/Leica_FS_C-FS_M_Brochure_210x280_en_MC-0000810_2020.05.11.pdf"
+      },
+      {
+        "question": "Leica giới thiệu hệ kính so sánh FS cho những loại dấu vết nào?",
+        "answer": "Hãng nêu các ví dụ gồm dấu vết trên đầu đạn, vỏ đạn, dấu dụng cụ và tài liệu cần đối chiếu."
+      },
+      {
+        "question": "Vật kính macro Apo trên hệ kính so sánh có đặc điểm gì?",
+        "answer": "Leica mô tả vật kính macro Apo đồng tiêu và viễn tâm, hỗ trợ so sánh chi tiết giữa hai hình ảnh."
+      },
+      {
+        "question": "Leica FS C có thể đồng bộ chuyển động hai bên không?",
+        "answer": "Cấu hình có điều khiển đồng bộ cho phép dịch chuyển theo ba trục X, Y và Z. Leica cũng giới thiệu bộ điều khiển rời SmartMove và STP8000."
+      },
+      {
+        "question": "Hệ kính so sánh có thể lắp những loại bàn mẫu nào?",
+        "answer": "Các lựa chọn hãng liệt kê gồm bàn xoay, bàn nghiêng và bàn cho vật mẫu lớn. Phụ kiện cụ thể phụ thuộc cấu hình."
+      }
+    ]
+  },
+  "x0h36rlvfabz": {
+    "name": "Kính hiển vi soi nổi Leica Ivesta 3",
+    "brand": "Leica Microsystems",
+    "model": "Ivesta 3",
+    "sourceUrl": "https://www.leica-microsystems.com/en/products/microscopes/family/ivesta-3",
+    "faqs": [
+      {
+        "question": "Kính soi nổi Ivesta 3 có tỷ số zoom và độ phóng đại bao nhiêu?",
+        "answer": "Hệ zoom có tỷ số 9:1. Leica công bố mức phóng đại tới 55× tùy cấu hình quang học."
+      },
+      {
+        "question": "Ivesta 3 chừa bao nhiêu khoảng trống dưới vật kính?",
+        "answer": "Khoảng cách làm việc tối đa là 122 mm, tạo khoảng trống để thao tác với dụng cụ dưới kính."
+      },
+      {
+        "question": "Ivesta 3 có phiên bản tích hợp camera không?",
+        "answer": "Có. Leica giới thiệu phiên bản tích hợp camera để ghi hình và lập báo cáo. Cần đối chiếu phiên bản trong báo giá."
+      },
+      {
+        "question": "Hệ quang Ivesta 3 có hiệu chỉnh sắc sai không?",
+        "answer": "Leica sử dụng hệ quang hiệu chỉnh sắc sai kiểu apochromatic cho dòng kính này."
+      }
+    ]
+  },
+  "8b2hc2r3cgc8": {
+    "name": "Kính hiển vi thẳng đứng DM4 B & DM6 B",
+    "brand": "Leica Microsystems",
+    "model": "DM4 B & DM6 B",
+    "sourceUrl": "https://www.leica-microsystems.com/en/products/microscopes/family/dm4-b-and-dm6-b-upright-microscopes",
+    "documentUrl": "https://downloads.leica-microsystems.com/DM4%20B/Brochure%20or%20Flyer/DM4%20B-DM6%20B%20Brochure_EN.pdf",
+    "replacesUrl": "https://downloads.leica-microsystems.com/DM6%20B/Brochure%20or%20Flyer/Leica_DM4_6_B-Brochure_en.pdf",
+    "faqs": [
+      {
+        "question": "DM4 B và DM6 B khác nhau về mức độ tự động hóa thế nào?",
+        "answer": "DM4 B kết hợp các bộ phận có mã hóa và tùy chọn động cơ. DM6 B là hệ kính tự động hóa toàn phần bằng động cơ."
+      },
+      {
+        "question": "DM4 B có lấy nét bằng động cơ như DM6 B không?",
+        "answer": "Bảng so sánh ghi DM4 B lấy nét cơ học. DM6 B có lựa chọn lấy nét cơ học hoặc bằng động cơ."
+      },
+      {
+        "question": "Màn hình trên DM6 B khác DM4 B ở điểm nào?",
+        "answer": "DM4 B hiển thị các thiết lập. Màn hình DM6 B còn cho phép điều khiển các chức năng của kính."
+      },
+      {
+        "question": "LAS X điều khiển hai hệ kính ở mức nào?",
+        "answer": "DM4 B hỗ trợ tự động hóa một phần. Leica mô tả khả năng tự động hóa toàn phần trên DM6 B khi trang bị lấy nét bằng động cơ."
+      },
+      {
+        "question": "Phần mềm nào hỗ trợ ghép ảnh vùng rộng trên dòng DM4 B và DM6 B?",
+        "answer": "Leica giới thiệu LAS X Navigator cho chức năng tạo ảnh ghép. Khả năng tự động quét phụ thuộc cấu hình bàn mẫu và lấy nét."
+      }
+    ]
+  },
+  "5t4hm1henq5d": {
+    "name": "Kính hiển vi thẳng đứng DM500",
+    "brand": "Leica Microsystems",
+    "model": "DM500",
+    "sourceUrl": "https://www.leica-microsystems.com/en/products/microscopes/family/leica-dm500",
+    "faqs": [
+      {
+        "question": "Leica DM500 hướng tới môi trường sử dụng nào?",
+        "answer": "DM500 là kính hiển vi phục vụ giảng dạy, với các bộ phận được đặt sẵn để thuận tiện cho lớp học."
+      },
+      {
+        "question": "Tụ quang DM500 có được căn chỉnh sẵn không?",
+        "answer": "Có. Hãng mô tả tụ quang đã được định tâm và chỉnh tiêu trước."
+      },
+      {
+        "question": "EZTube trên DM500 có tác dụng gì?",
+        "answer": "Ống quan sát EZTube có các thiết lập đặt sẵn để giảm số thao tác điều chỉnh khi đổi người dùng."
+      },
+      {
+        "question": "DM500 dùng bóng halogen hay LED?",
+        "answer": "Cấu hình DM500 trên trang hãng sử dụng chiếu sáng LED."
+      },
+      {
+        "question": "DM500 có lựa chọn ghi ảnh không dây cho lớp học không?",
+        "answer": "Có phiên bản tích hợp camera không dây. Khi đặt máy cần phân biệt phiên bản này với cấu hình chỉ quan sát qua thị kính."
+      }
+    ]
+  },
+  "0ok72w94hi9r": {
+    "name": "Kính hiển vi thẳng đứng DM750",
+    "brand": "Leica Microsystems",
+    "model": "DM750",
+    "sourceUrl": "https://www.leica-microsystems.com/en/products/microscopes/family/leica-dm750",
+    "faqs": [
+      {
+        "question": "DM750 hỗ trợ những dòng vật kính nào?",
+        "answer": "Leica liệt kê cấu hình 4 hoặc 5 vật kính, có lựa chọn hiệu chỉnh vô cực hoặc HI plan-achromat."
+      },
+      {
+        "question": "Có thể chọn cấu hình DM750 với huỳnh quang không?",
+        "answer": "Có. Hãng liệt kê khả năng trang bị huỳnh quang trên dòng DM750. Bộ chiếu sáng cụ thể phụ thuộc phiên bản."
+      },
+      {
+        "question": "DM750 có cấu hình vừa có camera vừa có kim chỉ thị không?",
+        "answer": "Có. Leica giới thiệu phiên bản kết hợp camera không dây tích hợp và kim chỉ thị trong thị kính để phục vụ giảng dạy."
+      },
+      {
+        "question": "Nguồn sáng cơ bản của DM750 là loại nào?",
+        "answer": "DM750 sử dụng hệ thống chiếu sáng LED cho quan sát thông thường."
+      }
+    ]
+  },
+  "2h8mq1ca68s4": {
+    "name": "Kính hiển vi thẳng đứng Visoria B",
+    "brand": "Leica Microsystems",
+    "model": "Visoria B",
+    "sourceUrl": "https://www.leica-microsystems.com/en/products/microscopes/family/visoria-b",
+    "faqs": [
+      {
+        "question": "Visoria B có tự điều chỉnh độ sáng khi đổi vật kính không?",
+        "answer": "Có. Hệ thống quản lý ánh sáng của kính giúp giảm thao tác chỉnh độ sáng bằng tay khi thay vật kính."
+      },
+      {
+        "question": "Ống quan sát VarioTube của Visoria B nghiêng được bao nhiêu độ?",
+        "answer": "Tùy chọn VarioTube có góc nghiêng điều chỉnh từ 0° đến 35°."
+      },
+      {
+        "question": "Có thể ghép ảnh trên Visoria B với bàn mẫu cơ không?",
+        "answer": "Có. Leica giới thiệu chức năng XY Stitching with Manual Stage để ghép các trường ảnh khi dùng bàn mẫu điều khiển bằng tay."
+      },
+      {
+        "question": "Kích thước Visoria B có thay đổi khi lắp bộ đèn huỳnh quang không?",
+        "answer": "Chiều dài tăng từ 410 mm lên 456 mm khi có hộp đèn huỳnh quang. Hãng ghi chiều rộng 331 mm và chiều cao 505 mm."
+      },
+      {
+        "question": "Visoria B nặng khoảng bao nhiêu?",
+        "answer": "Khối lượng tham khảo là 18 kg và có thể thay đổi theo cấu hình."
+      }
+    ]
+  },
+  "dtx4e3j4g9ac": {
+    "name": "Kính hiển vi vi phẫu cắt laser Leica LMD6",
+    "brand": "Leica Microsystems",
+    "model": "LMD6",
+    "sourceUrl": "https://www.leica-microsystems.com/en/products/microscopes/family/leica-lmd7",
+    "faqs": [
+      {
+        "question": "LMD6 và LMD7 khác nhau chủ yếu ở bộ phận nào?",
+        "answer": "Leica phân biệt hai hệ theo nguồn laser. LMD6 là lựa chọn tiêu chuẩn, còn LMD7 có nhiều tùy chọn điều khiển laser hơn."
+      },
+      {
+        "question": "Nguồn laser trên LMD6 có bước sóng danh định bao nhiêu?",
+        "answer": "Bảng thông số của Leica ghi bước sóng 355 nm cho LMD6."
+      },
+      {
+        "question": "LMD6 có dùng chung dòng vật kính chuyên dụng của hệ Leica LMD không?",
+        "answer": "Hãng giới thiệu dòng vật kính khô SmartCut chuyên cho hệ LMD, với khả năng truyền tia tử ngoại cao."
+      },
+      {
+        "question": "Hệ quang LMD6 điều hướng chùm laser bằng bộ phận nào?",
+        "answer": "Hệ Leica LMD sử dụng lăng kính trong đường quang để điều hướng chùm laser."
+      }
+    ]
+  },
+  "xmce1a8vtedd": {
+    "name": "Kính hiển vi vi phẫu cắt laser Leica LMD7",
+    "brand": "Leica Microsystems",
+    "model": "LMD7",
+    "sourceUrl": "https://www.leica-microsystems.com/en/products/microscopes/family/leica-lmd7",
+    "faqs": [
+      {
+        "question": "LMD7 có đặc điểm gì khác bản LMD6 về nguồn laser?",
+        "answer": "Nguồn laser LMD7 có công suất cao hơn và nhiều tùy chọn điều khiển hơn so với LMD6."
+      },
+      {
+        "question": "Có thể nhận biết LMD7 qua bước sóng trong bảng cấu hình không?",
+        "answer": "Có. Leica ghi 349 nm cho LMD7 và 355 nm cho LMD6."
+      },
+      {
+        "question": "LMD7 dùng hệ điều hướng quang học nào?",
+        "answer": "Hệ thống dùng lăng kính để điều hướng chùm laser theo đường đã chọn."
+      },
+      {
+        "question": "Dải vật kính SmartCut được giới thiệu cùng LMD7 là bao nhiêu?",
+        "answer": "Danh mục SmartCut cho hệ Leica LMD trải từ 5× đến 150×. Số lượng và mức phóng đại đi kèm tùy cấu hình."
+      }
+    ]
+  },
+  "9n3eil6kr1hd": {
+    "name": "Lam kính tích điện dương PCI",
+    "brand": "Citotest",
+    "model": "",
+    "sourceUrl": "https://www.citotest.com/PCI-Microscope-Slides-NEWLY-UPGRADED-SLIDE-pd526927768.html",
+    "faqs": [
+      {
+        "question": "Lam PCI của Citotest có kích thước và độ dày bao nhiêu?",
+        "answer": "Lam có kích thước 25 × 75 mm, độ dày 1–1,2 mm."
+      },
+      {
+        "question": "Phần ghi thông tin trên lam PCI nằm ở đâu?",
+        "answer": "Một đầu lam có vùng phủ để ghi thông tin. Với dòng Super White Glass trong bảng mã, vùng này có màu trắng."
+      },
+      {
+        "question": "Hộp 50 lam PCI Super White Glass có những kiểu góc nào?",
+        "answer": "Mã 0313-7761-16 có góc 90° và mã 0312-7761-16 có góc 45°. Cả hai đều có cạnh mài."
+      },
+      {
+        "question": "Lam PCI Super White Glass hộp 72 chiếc dùng mã nào?",
+        "answer": "Hộp 72 chiếc có mã 0313-7771-16 cho góc 90° hoặc 0312-7771-16 cho góc 45°."
+      }
+    ]
+  },
+  "ptgc9syjril7": {
+    "name": "Lamen phủ lam kính",
+    "brand": "Citotest",
+    "model": "",
+    "sourceUrl": "https://www.citotest.com/EstaGlas-Microscope-Cover-Glass-pd48926927.html",
+    "faqs": [
+      {
+        "question": "Số 1,0 hay 1,5 trên hộp lamen EstaGlas có phải độ dày tính bằng mm không?",
+        "answer": "Đó là ký hiệu cấp độ dày. Loại số 1,0 dày 0,13–0,16 mm, còn số 1,5 dày 0,16–0,19 mm."
+      },
+      {
+        "question": "Lamen EstaGlas số 2,0 dày bao nhiêu?",
+        "answer": "Citotest ghi khoảng độ dày 0,19–0,22 mm cho loại số 2,0."
+      },
+      {
+        "question": "Lamen vuông có những kích thước nào trong danh mục EstaGlas?",
+        "answer": "Các cỡ vuông gồm 18 × 18, 20 × 20, 22 × 22 và 24 × 24 mm."
+      },
+      {
+        "question": "Có lamen chữ nhật rộng 24 mm và dài 50 hoặc 60 mm không?",
+        "answer": "Có. Cả 24 × 50 mm và 24 × 60 mm đều xuất hiện trong bảng kích thước EstaGlas. Cần ghi thêm cấp độ dày khi đối chiếu mã."
+      }
+    ]
+  },
+  "hteisb71v0nc": {
+    "name": "Máy đúc bệnh phẩm",
+    "brand": "Bio-Optica",
+    "model": "BEC150-170",
+    "sourceUrl": "https://bio-optica.it/ftp/Sito/technical_datasheet/Centralina_en.pdf",
+    "faqs": [
+      {
+        "question": "Cấu hình máy đúc BEC150-170 gồm những mô-đun nào?",
+        "answer": "Cấu hình này ghép mô-đun phân phối paraffin BEC150 với mô-đun làm lạnh BCP170."
+      },
+      {
+        "question": "Có thể đặt bàn lạnh bên trái hoặc bên phải máy đúc không?",
+        "answer": "Có. Hai mô-đun độc lập có cùng chiều cao mặt làm việc, nên có thể đổi vị trí trái và phải."
+      },
+      {
+        "question": "Bồn chứa paraffin của BEC150 có dung tích bao nhiêu?",
+        "answer": "Dung tích bồn của mô-đun BEC150 là 4 lít."
+      },
+      {
+        "question": "Kích thước 560 × 605 × 405 mm có phải kích thước cả trạm không?",
+        "answer": "Đây là kích thước rộng × sâu × cao của riêng mô-đun BEC150, nặng 18 kg. Cần tính thêm diện tích của bàn lạnh."
+      },
+      {
+        "question": "Đối chiếu mã đặt hàng BEC150 và hai loại bàn lạnh thế nào?",
+        "answer": "BEC150 mang mã 40-200-002. BCP170 có mã 40-300-202, còn BCP230 là 40-300-203."
+      }
+    ]
+  },
+  "2i1pwglz90ka": {
+    "name": "Máy in mã vạch cassette UC-160",
+    "brand": "Citotest",
+    "model": "UC-160",
+    "sourceUrl": "https://www.citotest.com/Laser-Cassette-Printer-pd756833098.html",
+    "faqs": [
+      {
+        "question": "Mã sản phẩm của máy in cassette UC-160 là gì?",
+        "answer": "Citotest ghi mã 8004-0201 cho UC-160."
+      },
+      {
+        "question": "UC-160 có dùng đầu in tiếp xúc với cassette không?",
+        "answer": "Máy sử dụng công nghệ laser UV không tiếp xúc."
+      },
+      {
+        "question": "UC-160 in một cassette mất bao lâu?",
+        "answer": "Thời gian hãng công bố là 2,5–4 giây cho mỗi cassette."
+      },
+      {
+        "question": "UC-160 có thể in mã vạch hai chiều không?",
+        "answer": "Có. Máy hỗ trợ mã 1D, 2D, chữ, số và hình đồ họa."
+      },
+      {
+        "question": "UC-160 có cần máy tính ngoài để điều khiển không?",
+        "answer": "Máy có phần mềm tích hợp và màn hình cảm ứng LED 10 inch. Hãng cũng hỗ trợ kết nối với máy tính ngoài."
+      },
+      {
+        "question": "UC-160 có hỗ trợ LIS và HIS không?",
+        "answer": "Citotest công bố khả năng kết nối LIS/HIS. Khi lập cấu hình cần đối chiếu giao diện kết nối của hệ thống tại đơn vị."
+      }
+    ]
+  },
+  "x5naegdv6pws": {
+    "name": "Máy in mã vạch cassette UC-600",
+    "brand": "Citotest",
+    "model": "UC-600",
+    "sourceUrl": "https://www.citotest.com/Laser-Cassette-Printer-pd795833098.html",
+    "faqs": [
+      {
+        "question": "Làm sao phân biệt UC-600 với UC-160 trên báo giá?",
+        "answer": "Citotest ghi rõ tên UC-600 và mã đặt hàng 8004-0202 trên trang thiết bị. Cần đối chiếu cả hai thông tin vì hai máy cùng có tên tiếng Anh Laser Cassette Printer."
+      },
+      {
+        "question": "UC-600 sử dụng công nghệ in gì và tốc độ bao nhiêu?",
+        "answer": "Máy dùng laser UV không tiếp xúc. Citotest công bố thời gian in 2,5–4 giây mỗi cassette."
+      },
+      {
+        "question": "UC-600 có đầu đọc mã vạch tích hợp không?",
+        "answer": "Có. Hãng còn liệt kê khả năng kết nối đầu đọc mã vạch bên ngoài."
+      },
+      {
+        "question": "Có thể in đồ họa cùng với mã vạch trên UC-600 không?",
+        "answer": "Các loại nội dung UC-600 hỗ trợ gồm đồ họa, chữ, số, mã 1D và mã 2D."
+      },
+      {
+        "question": "UC-600 có màn hình cảm ứng hay điều khiển từ máy tính?",
+        "answer": "Máy có màn hình cảm ứng LED 10 inch với phần mềm tích hợp và hỗ trợ kết nối máy tính ngoài."
+      },
+      {
+        "question": "UC-600 có thể tích hợp vào hệ thống thông tin của bệnh viện không?",
+        "answer": "Hãng liệt kê khả năng tương thích LIS/HIS. Phạm vi tích hợp thực tế phụ thuộc hệ thống của đơn vị."
+      }
+    ]
+  },
+  "c9lrs814ek2f": {
+    "name": "Máy quét tiêu bản tự động HT540",
+    "brand": "Huron Technologies",
+    "model": "HT540",
+    "sourceUrl": "https://www.hurontechnologies.com/wp-content/uploads/2026/03/HT540_Brochure_Digital.pdf",
+    "documentUrl": "https://www.hurontechnologies.com/wp-content/uploads/2026/03/HT540_Brochure_Digital.pdf",
+    "faqs": [
+      {
+        "question": "HT540 có nạp được 540 lam ở mọi kích thước không?",
+        "answer": "Sức chứa 540 lam áp dụng cho khổ 25 × 75 mm. Với lam 50 × 75 mm, hãng công bố sức chứa 180 lam."
+      },
+      {
+        "question": "Tốc độ 360 lam mỗi giờ của HT540 được công bố trong điều kiện nào?",
+        "answer": "Đây là mức tối đa Huron công bố cho vùng quét 15 × 15 mm ở độ phóng đại 40×. Tốc độ thực tế có thể khác khi đổi vùng quét."
+      },
+      {
+        "question": "Có thể nạp thêm lam liên tục trên HT540 không?",
+        "answer": "Có. Tài liệu Huron ghi nhận tính năng nạp liên tục và kiến trúc xử lý song song dùng cơ cấu bánh sao."
+      },
+      {
+        "question": "HT540 hỗ trợ khay lam loại nào?",
+        "answer": "Brochure liệt kê cassette tiêu chuẩn loại 20 hoặc 30 lam."
+      },
+      {
+        "question": "HT540 có sẵn ba vật kính trong cấu hình mặc định không?",
+        "answer": "Hệ thống hỗ trợ tối đa ba vật kính. Huron liệt kê 20× là mặc định, 10× và 40× là tùy chọn."
+      },
+      {
+        "question": "Tài liệu HT540 có xác nhận máy đang có sẵn để giao không?",
+        "answer": "Huron ghi “Coming soon” và “For research use only” trong tài liệu SMB-0014-00. Tài liệu này chưa xác nhận thời điểm giao hàng."
+      }
+    ]
+  },
+  "6pgnovr83cvu": {
+    "name": "Máy quét tiêu bản tự động VX504",
+    "brand": "Huron Technologies",
+    "model": "VX504",
+    "sourceUrl": "https://www.hurontechnologies.com/wp-content/uploads/2026/03/VX504_Brochure_Digital.pdf",
+    "documentUrl": "https://www.hurontechnologies.com/wp-content/uploads/2026/03/VX504_Brochure_Digital.pdf",
+    "faqs": [
+      {
+        "question": "Sức chứa của VX504 thay đổi thế nào theo khổ lam?",
+        "answer": "Huron ghi 504 lam đối với khổ 25 × 75 mm và 252 lam đối với khổ 50 × 75 mm."
+      },
+      {
+        "question": "VX504 có hỗ trợ lam khổ lớn hơn 50 × 75 mm không?",
+        "answer": "Có. Hãng nêu kích thước lam lớn nhất là 150 × 200 mm. Sức chứa 504 lam chỉ áp dụng cho khổ 25 × 75 mm."
+      },
+      {
+        "question": "Thông số 200 lam mỗi giờ của VX504 áp dụng cho vùng quét nào?",
+        "answer": "Huron công bố tốc độ tới 200 lam mỗi giờ ở độ phóng đại 40× với vùng quét 15 × 15 mm."
+      },
+      {
+        "question": "Vật kính mặc định của VX504 là loại nào?",
+        "answer": "Hãng ghi vật kính 20× với khẩu độ số 0,75 là cấu hình mặc định. Các vật kính khác phụ thuộc lựa chọn đặt hàng."
+      },
+      {
+        "question": "Huron công bố phạm vi sử dụng nào cho VX504?",
+        "answer": "Trong brochure SMB-0013-00, Huron ghi “For research use only”, nghĩa là chỉ dành cho nghiên cứu."
+      }
+    ]
+  },
+  "hb7dhxb3cotn": {
+    "name": "Mayer hematoxylin",
+    "brand": "Bio-optica",
+    "model": "",
+    "sourceUrl": "https://bio-optica.it/ftp/Sito/technical_datasheet/06002_en.pdf",
+    "documentUrl": "https://bio-optica.it/ftp/Sito/technical_datasheet/06002_en.pdf",
+    "faqs": [
+      {
+        "question": "Tên Mayer Hematoxylin trên phiếu Bio-Optica được ghi thế nào?",
+        "answer": "Phiếu ghi Mayer’s Hematoxylin, thuộc nhóm thuốc nhuộm nhân, với phần mã chung 05-06002."
+      },
+      {
+        "question": "Hai mã 05-06002/L và 05-06002E khác nhau ở điểm nào?",
+        "answer": "Mã có đuôi /L là chai 1 lít. Mã có đuôi E là chai 2,5 lít bằng PET trong suốt."
+      },
+      {
+        "question": "UDI-DI của hai quy cách Mayer Hematoxylin là gì?",
+        "answer": "Chai 1 lít có UDI-DI 08033976232214. Chai 2,5 lít có UDI-DI 08033976234218."
+      }
+    ]
+  },
+  "vsgqfr2txkb5": {
+    "name": "Papanicolaou EA50",
+    "brand": "Bio-optica",
+    "model": "",
+    "sourceUrl": "https://bio-optica.it/ftp/Sito/technical_datasheet/12019_en.pdf",
+    "documentUrl": "https://bio-optica.it/ftp/Sito/technical_datasheet/12019_en.pdf",
+    "faqs": [
+      {
+        "question": "Papanicolaou EA50 thuộc nhóm thuốc nhuộm nào của Bio-Optica?",
+        "answer": "Hãng xếp EA50 vào nhóm thuốc nhuộm bào tương, với mã dòng 05-12019."
+      },
+      {
+        "question": "EA50 có phiên bản 2,5 lít không?",
+        "answer": "Có. Mã 05-12019E là chai PET trong suốt 2,5 lít. Chai 1 lít có mã 05-12019/L."
+      },
+      {
+        "question": "Có thể đối chiếu EA50 theo mã UDI-DI nào?",
+        "answer": "Hãng ghi 08033976232825 cho chai 1 lít và 08033976232832 cho chai 2,5 lít."
+      }
+    ]
+  },
+  "7x7nztsispg8": {
+    "name": "Papanicolaou OG6",
+    "brand": "Bio-optica",
+    "model": "",
+    "sourceUrl": "https://bio-optica.it/ftp/Sito/technical_datasheet/12013_en.pdf",
+    "documentUrl": "https://bio-optica.it/ftp/Sito/technical_datasheet/12013_en.pdf",
+    "faqs": [
+      {
+        "question": "Mã nào dùng để nhận biết đúng Papanicolaou OG6 của Bio-Optica?",
+        "answer": "Dòng thuốc nhuộm bào tương OG6 có mã 05-12013/L cho 1 lít và 05-12013E cho 2,5 lít."
+      },
+      {
+        "question": "Chai OG6 có cùng vật liệu ở cả hai dung tích không?",
+        "answer": "Phiếu dữ liệu mô tả chai 1 lít bằng HDPE, còn chai 2,5 lít bằng PET."
+      },
+      {
+        "question": "Số UDI-DI của OG6 thay đổi thế nào theo dung tích?",
+        "answer": "Chai 1 lít có UDI-DI 08033976232719. Chai 2,5 lít có UDI-DI 08033976232726."
+      }
+    ]
+  },
+  "ghcqeiar20qw": {
+    "name": "Sáp parafin",
+    "brand": "Citotest",
+    "model": "",
+    "sourceUrl": "https://www.citotest.com/Paraffin-Wax-pd49535817.html",
+    "faqs": [
+      {
+        "question": "Sáp paraffin Citotest có dạng hạt hay dạng khối?",
+        "answer": "Hãng mô tả sáp dạng hạt tròn, đóng túi 1 kg."
+      },
+      {
+        "question": "Một thùng sáp paraffin Citotest chứa bao nhiêu túi?",
+        "answer": "Quy cách là 10 túi mỗi thùng, tổng khối lượng sáp 10 kg."
+      },
+      {
+        "question": "Phân biệt các mã 0200-0007, 0200-0008 và 0200-0009 như thế nào?",
+        "answer": "Ba mã có khoảng nóng chảy lần lượt là 56–58 °C, 58–60 °C và 60–62 °C."
+      }
+    ]
+  },
+  "qe9eeg59vmor": {
+    "name": "Thuốc thử Schiff Reagent Hotchkiss McManus",
+    "brand": "Bio-optica",
+    "model": "",
+    "sourceUrl": "https://bio-optica.it/ftp/Sito/technical_datasheet/20001_en.pdf",
+    "documentUrl": "https://bio-optica.it/ftp/Sito/technical_datasheet/20001_en.pdf",
+    "faqs": [
+      {
+        "question": "Schiff Reagent Hotchkiss McManus được đóng chai bao nhiêu ml?",
+        "answer": "Mã 05-20001/250 trong phiếu dữ liệu Bio-Optica tương ứng chai 250 ml."
+      },
+      {
+        "question": "Bao bì của thuốc thử Schiff 05-20001/250 là loại nào?",
+        "answer": "Hãng mô tả chai HDPE trắng, nắp HDPE có dấu hiệu nhận biết khi đã mở."
+      },
+      {
+        "question": "Mã UDI-DI của Schiff Reagent 250 ml là gì?",
+        "answer": "UDI-DI cho mã 05-20001/250 là 08052597870216."
+      }
+    ]
+  }
+}

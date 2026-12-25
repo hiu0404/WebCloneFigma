@@ -1,0 +1,43 @@
+import fs from 'node:fs'
+import path from 'node:path'
+import { createHash } from 'node:crypto'
+
+const additions = JSON.parse(fs.readFileSync(new URL('./catalog-additions.json', import.meta.url)))
+const sources = JSON.parse(fs.readFileSync(new URL('./media-sources.json', import.meta.url)))
+
+// Read-time defaults only. A reused ID or a different model must never inherit the old answers.
+export function withCatalogAdditions(item, { publicView = false } = {}) {
+  const entry = additions[item.id]
+  if (!entry || entry.name !== (item.title || item.name) || entry.brand !== item.brand ||
+      entry.model !== (item.model || item.sku || '')) return item
+  const useAnswers = !item.faqs?.length && !item.editorial?.suppressFaq
+  // Only substitute a previously verified broken URL on the public surface.
+  const useDocument = entry.documentUrl && (!item.pdfUrl || (publicView && item.pdfUrl === entry.replacesUrl))
+  if (!useAnswers && !useDocument) return item
+  return {
+    ...item,
+    ...(useAnswers ? { faqs: entry.faqs.map(faq => ({ sourceUrl: entry.sourceUrl, ...faq, enabled: true })) } : {}),
+    ...(useDocument ? { pdfUrl: entry.documentUrl } : {}),
+  }
+}
+
+// Vite can also run without the optional media build. Fall back to CMS URLs in that case.
+export function createPublicImages(root) {
+  const variants = new Map()
+  for (const [url, hash] of Object.entries(sources)) {
+    const web = '/webp/' + hash + '.webp'
+    const file = path.join(root, 'public', url)
+    if (fs.existsSync(path.join(root, 'dist', web)) && fs.existsSync(file) &&
+        createHash('sha256').update(fs.readFileSync(file)).digest('hex') === hash) {
+      variants.set(url, web)
+    }
+  }
+  const optimized = url => variants.get(url) || url
+  return item => ({
+    ...item,
+    ...(item.imageUrl && { imageUrl: optimized(item.imageUrl) }),
+    ...(item.imageUrls && Array.isArray(item.imageUrls) && { imageUrls: item.imageUrls.map(optimized) }),
+    ...(Array.isArray(item.installationPhotos) && { installationPhotos: item.installationPhotos.map(photo =>
+      typeof photo === 'string' ? optimized(photo) : { ...photo, url: optimized(photo?.url) }) }),
+  })
+}
