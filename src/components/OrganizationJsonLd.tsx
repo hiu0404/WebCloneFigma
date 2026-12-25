@@ -1,16 +1,16 @@
 import { useEffect } from 'react'
+import { buildOrganizationSeoSchema } from '../lib/organizationSeoSchema'
 
 export function OrganizationJsonLd() {
   useEffect(() => {
-    const node = document.createElement('script')
-    node.type = 'application/ld+json'
-    node.dataset.ecolinkOrganization = 'true'
-    node.text = JSON.stringify({
-      '@context': 'https://schema.org', '@type': 'Organization', name: 'Ecolink', url: window.location.origin,
-      logo: `${window.location.origin}/assetsFull/logo-trang%203.png`, email: 'info.ecolinkvn@gmail.com', telephone: '+84812119668',
-    })
-    document.head.appendChild(node)
-    return () => node.remove()
+    let node = document.head.querySelector('script[data-ecolink-organization]') as HTMLScriptElement | null
+    if (!node) {
+      node = document.createElement('script')
+      node.type = 'application/ld+json'
+      node.dataset.ecolinkOrganization = 'true'
+      node.text = JSON.stringify(buildOrganizationSeoSchema(window.location.origin))
+      document.head.appendChild(node)
+    }
   }, [])
   return null
 }

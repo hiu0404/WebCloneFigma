@@ -1,55 +1,61 @@
+import { lazy, Suspense } from 'react'
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import { FigmaScaledLayout } from './layouts/FigmaScaledLayout'
 import { HomePage } from './pages/HomePage'
-import { ContactPage } from './pages/ContactPage'
-import { AboutPage } from './pages/AboutPage'
-import { ProductDetailPage } from './pages/ProductDetailPage'
-import { ProductsOverviewPage } from './pages/ProductsOverviewPage'
-import { EquipmentCatalogPage } from './pages/EquipmentCatalogPage'
-import { VatTuTieuHaoPage } from './pages/VatTuTieuHaoPage'
-import { ChemicalsPage } from './pages/ChemicalsPage'
-import { AntibodiesPage } from './pages/AntibodiesPage'
-import { VitroAntibodiesStandalonePage } from './pages/VitroAntibodiesStandalonePage'
-import { VitroAntibodyPanelPage } from './pages/VitroAntibodyPanelPage'
-import { AdminLoginPage } from './pages/admin/AdminLoginPage'
-import { ProductManagePage } from './pages/admin/ProductManagePage'
 import { RequireAdmin } from './pages/admin/RequireAdmin'
-import { AdminLayout } from './components/admin/AdminLayout'
-import { DashboardPage } from './pages/admin/DashboardPage'
-import { CategoryManagePage } from './pages/admin/CategoryManagePage'
-import { AdminSecurityPage } from './pages/admin/AdminSecurityPage'
-import { AdminSimplePage } from './pages/admin/AdminSimplePage'
-import { AdminConsumablesPage } from './pages/admin/AdminConsumablesPage'
-import { ConsumableCategoryManagePage } from './pages/admin/ConsumableCategoryManagePage'
-import { ChemicalCategoryManagePage } from './pages/admin/ChemicalCategoryManagePage'
-import { AntibodyCategoryManagePage } from './pages/admin/AntibodyCategoryManagePage'
-import { ForensicCategoryManagePage } from './pages/admin/ForensicCategoryManagePage'
-import { ForensicProductManagePage } from './pages/admin/ForensicProductManagePage'
-import { PiccCategoryManagePage } from './pages/admin/PiccCategoryManagePage'
-import { PiccProductManagePage } from './pages/admin/PiccProductManagePage'
-import { MicroscopeCategoryManagePage } from './pages/admin/MicroscopeCategoryManagePage'
-import { MicroscopeManagePage } from './pages/admin/MicroscopeManagePage'
-import MicroscopePage from './pages/MicroscopePage'
-import LaserSlide from './pages/LaserSlide'
-import SupportService from './pages/SupportService'
-import BrandPage from './pages/BrandPage'
-import NewsPage from './pages/NewsPage'
-import NewsDetailPage from './pages/NewsDetailPage'
-import PICC from './pages/PICC'
-import ForensicPage from './pages/ForensicPage'
 import { ScrollToTop } from './components/ScrollToTop'
-import { EquipmentCategoryManagePage } from './pages/admin/EquipmentCategoryManagePage'
-import { AdminBrandsPage } from './pages/admin/AdminBrandsPage'
-import { AdminNewsPage } from './pages/admin/AdminNewsPage'
-import { AdminContactMessagesPage } from './pages/admin/AdminContactMessagesPage'
 import { OrganizationJsonLd } from './components/OrganizationJsonLd'
 import { GoogleAnalytics } from './components/GoogleAnalytics'
 import { FloatingHotline } from './components/FloatingHotline'
 import { LanguageProvider } from './i18n/LanguageProvider'
 import { DocumentTranslator } from './i18n/DocumentTranslator'
-import { SearchPage } from './pages/SearchPage'
-import { PrivacyPolicyPage } from './pages/PrivacyPolicyPage'
-import { SitePoliciesIndexPage, SitePolicyDetailPage } from './pages/SitePoliciesPage'
+
+const ContactPage = lazy(() => import('./pages/ContactPage').then((module) => ({ default: module.ContactPage })))
+const AboutPage = lazy(() => import('./pages/AboutPage').then((module) => ({ default: module.AboutPage })))
+const ProductDetailPage = lazy(() => import('./pages/ProductDetailPage').then((module) => ({ default: module.ProductDetailPage })))
+const ProductsOverviewPage = lazy(() => import('./pages/ProductsOverviewPage').then((module) => ({ default: module.ProductsOverviewPage })))
+const EquipmentCatalogPage = lazy(() => import('./pages/EquipmentCatalogPage').then((module) => ({ default: module.EquipmentCatalogPage })))
+const VatTuTieuHaoPage = lazy(() => import('./pages/VatTuTieuHaoPage').then((module) => ({ default: module.VatTuTieuHaoPage })))
+const ChemicalsPage = lazy(() => import('./pages/ChemicalsPage').then((module) => ({ default: module.ChemicalsPage })))
+const AntibodiesPage = lazy(() => import('./pages/AntibodiesPage').then((module) => ({ default: module.AntibodiesPage })))
+const VitroAntibodiesStandalonePage = lazy(() => import('./pages/VitroAntibodiesStandalonePage').then((module) => ({ default: module.VitroAntibodiesStandalonePage })))
+const VitroAntibodyPanelPage = lazy(() => import('./pages/VitroAntibodyPanelPage').then((module) => ({ default: module.VitroAntibodyPanelPage })))
+const MicroscopePage = lazy(() => import('./pages/MicroscopePage'))
+const LaserSlide = lazy(() => import('./pages/LaserSlide'))
+const SupportService = lazy(() => import('./pages/SupportService'))
+const BrandPage = lazy(() => import('./pages/BrandPage'))
+const NewsPage = lazy(() => import('./pages/NewsPage'))
+const NewsDetailPage = lazy(() => import('./pages/NewsDetailPage'))
+const PICC = lazy(() => import('./pages/PICC'))
+const ForensicPage = lazy(() => import('./pages/ForensicPage'))
+const SearchPage = lazy(() => import('./pages/SearchPage').then((module) => ({ default: module.SearchPage })))
+const PrivacyPolicyPage = lazy(() => import('./pages/PrivacyPolicyPage').then((module) => ({ default: module.PrivacyPolicyPage })))
+const SitePoliciesIndexPage = lazy(() => import('./pages/SitePoliciesPage').then((module) => ({ default: module.SitePoliciesIndexPage })))
+const SitePolicyDetailPage = lazy(() => import('./pages/SitePoliciesPage').then((module) => ({ default: module.SitePolicyDetailPage })))
+
+// Admin screens are requested only after entering /admin, keeping their forms
+// and editor code out of the public site's first download.
+const AdminLoginPage = lazy(() => import('./pages/admin/AdminLoginPage').then((module) => ({ default: module.AdminLoginPage })))
+const ProductManagePage = lazy(() => import('./pages/admin/ProductManagePage').then((module) => ({ default: module.ProductManagePage })))
+const AdminLayout = lazy(() => import('./components/admin/AdminLayout').then((module) => ({ default: module.AdminLayout })))
+const DashboardPage = lazy(() => import('./pages/admin/DashboardPage').then((module) => ({ default: module.DashboardPage })))
+const CategoryManagePage = lazy(() => import('./pages/admin/CategoryManagePage').then((module) => ({ default: module.CategoryManagePage })))
+const AdminSecurityPage = lazy(() => import('./pages/admin/AdminSecurityPage').then((module) => ({ default: module.AdminSecurityPage })))
+const AdminSimplePage = lazy(() => import('./pages/admin/AdminSimplePage').then((module) => ({ default: module.AdminSimplePage })))
+const AdminConsumablesPage = lazy(() => import('./pages/admin/AdminConsumablesPage').then((module) => ({ default: module.AdminConsumablesPage })))
+const ConsumableCategoryManagePage = lazy(() => import('./pages/admin/ConsumableCategoryManagePage').then((module) => ({ default: module.ConsumableCategoryManagePage })))
+const ChemicalCategoryManagePage = lazy(() => import('./pages/admin/ChemicalCategoryManagePage').then((module) => ({ default: module.ChemicalCategoryManagePage })))
+const AntibodyCategoryManagePage = lazy(() => import('./pages/admin/AntibodyCategoryManagePage').then((module) => ({ default: module.AntibodyCategoryManagePage })))
+const ForensicCategoryManagePage = lazy(() => import('./pages/admin/ForensicCategoryManagePage').then((module) => ({ default: module.ForensicCategoryManagePage })))
+const ForensicProductManagePage = lazy(() => import('./pages/admin/ForensicProductManagePage').then((module) => ({ default: module.ForensicProductManagePage })))
+const PiccCategoryManagePage = lazy(() => import('./pages/admin/PiccCategoryManagePage').then((module) => ({ default: module.PiccCategoryManagePage })))
+const PiccProductManagePage = lazy(() => import('./pages/admin/PiccProductManagePage').then((module) => ({ default: module.PiccProductManagePage })))
+const MicroscopeCategoryManagePage = lazy(() => import('./pages/admin/MicroscopeCategoryManagePage').then((module) => ({ default: module.MicroscopeCategoryManagePage })))
+const MicroscopeManagePage = lazy(() => import('./pages/admin/MicroscopeManagePage').then((module) => ({ default: module.MicroscopeManagePage })))
+const EquipmentCategoryManagePage = lazy(() => import('./pages/admin/EquipmentCategoryManagePage').then((module) => ({ default: module.EquipmentCategoryManagePage })))
+const AdminBrandsPage = lazy(() => import('./pages/admin/AdminBrandsPage').then((module) => ({ default: module.AdminBrandsPage })))
+const AdminNewsPage = lazy(() => import('./pages/admin/AdminNewsPage').then((module) => ({ default: module.AdminNewsPage })))
+const AdminContactMessagesPage = lazy(() => import('./pages/admin/AdminContactMessagesPage').then((module) => ({ default: module.AdminContactMessagesPage })))
 
 const legacyCategoryPaths = [
   ['/EquipmentPage', '/giai-phau-benh'],
@@ -81,7 +87,7 @@ export default function App() {
       <ScrollToTop />
       <GoogleAnalytics />
       <FloatingHotline />
-      <Routes>
+      <Suspense fallback={<div role="status">Đang tải trang...</div>}><Routes>
         <Route element={<FigmaScaledLayout />}>
           <Route path="/khang-the/khang-the-vitro" element={<VitroAntibodiesStandalonePage />} />
           <Route path="/khang-the/khang-the-vitro/:panelSlug" element={<VitroAntibodyPanelPage />} />
@@ -163,7 +169,7 @@ export default function App() {
           </Route>
         </Route>
         <Route path="*" element={<Navigate to="/" replace />} />
-      </Routes>
+      </Routes></Suspense>
       </LanguageProvider>
     </BrowserRouter>
   )

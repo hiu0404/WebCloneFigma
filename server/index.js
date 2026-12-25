@@ -8,10 +8,12 @@ import multer from 'multer'
 import { createContactMessageStore, validateContactMessage } from './contact-messages.js'
 import { createNewsStore, NewsError } from './news.js'
 import { legacyPublicRedirect } from './public-route-redirects.js'
-import { renderCategoryInitialHtml, renderNewsIndexInitialHtml, renderNewsInitialHtml, renderProductInitialHtml, resolvePublicCategorySeo } from './public-seo.js'
+import { renderCategoryInitialHtml, renderNewsIndexInitialHtml, renderNewsInitialHtml, renderProductInitialHtml, renderStaticInitialHtml, resolvePublicCategorySeo } from './public-seo.js'
 import { withVerifiedProductContent } from './verified-product-content.js'
 import { createTranslationService } from './translation.js'
 import { buildProductSeoDescription, buildProductSeoSchema, buildProductSeoTitle, productSeoImageUrls } from '../src/lib/productSeoSchema.js'
+import { buildArticleSeoSchema } from '../src/lib/articleSeoSchema.js'
+import { buildOrganizationSeoSchema } from '../src/lib/organizationSeoSchema.js'
 import {
   decryptString,
   encryptString,
@@ -43,6 +45,8 @@ const adminRateLimitFile = path.join(dataDir, 'admin-rate-limit.json')
 const adminAuditLogFile = path.join(dataDir, 'admin-auth.log')
 const contactMessagesFile = path.join(dataDir, 'contact-messages.json')
 const distDir = path.join(root, 'dist')
+const vitroAntibodyNamesFile = path.join(root, 'src', 'data', 'vitroAntibodyNames.json')
+const sitePoliciesFile = path.join(root, 'src', 'data', 'sitePolicies.json')
 
 const runtimeJsonFiles = [
   'products.json',
@@ -1430,6 +1434,16 @@ function publicProductLinksForPath(pathName) {
   return [...links.values()]
 }
 
+function productSeoBreadcrumbs(product) {
+  const parentPath = product.parentCategorySlug === 'microscopes'
+    ? '/kinh-hien-vi' : Object.entries(publicCategoryBases).find(([slug]) => slug === product.parentCategorySlug)?.[1]
+  return [
+    { name: 'Trang chủ', path: '/' },
+    ...(parentPath ? [{ name: product.parentCategoryLabel || 'Sản phẩm', path: parentPath }] : [{ name: 'Sản phẩm', path: '/san-pham' }]),
+    { name: product.name, path: product.canonicalPath },
+  ]
+}
+
 const vitroPanelNames = {
   'benh-ly-than-kinh': 'Bệnh lý thần kinh',
   'benh-truyen-nhiem': 'Bệnh truyền nhiễm',
@@ -2205,9 +2219,18 @@ const staticSeo = {
   '/hoi-suc-tich-cuc': ['Đường tiếp cận mạch máu | Ecolink', 'Xem các sản phẩm đường tiếp cận mạch máu đang được giới thiệu tại Ecolink.'],
   '/hang-dai-dien': ['Hãng đại diện | Ecolink', 'Xem các hãng và đối tác đang được giới thiệu trên website Ecolink, cùng thông tin về lĩnh vực sản phẩm của từng hãng.'],
   '/tin-tuc': ['Tin tức và cập nhật | Ecolink', 'Tin tức về sản phẩm, thiết bị và giải pháp được Ecolink giới thiệu trong lĩnh vực khoa học và y tế.'],
+  '/tim-kiem': ['Tìm kiếm | Ecolink', 'Tìm thiết bị, vật tư tiêu hao, hóa chất, kháng thể và bài viết giải pháp tại Ecolink.'],
 }
 if (isProd && fs.existsSync(path.join(distDir, 'index.html'))) {
-  app.use(express.static(distDir, { index: false }))
+  app.use(express.static(distDir, {
+    index: false,
+    setHeaders(res, filePath) {
+      if (filePath.startsWith(`${path.join(distDir, 'assets')}${path.sep}`)
+        && /-[A-Za-z0-9_-]{8,}\.[A-Za-z0-9]+$/.test(path.basename(filePath))) {
+        res.setHeader('Cache-Control', 'public, max-age=31536000, immutable')
+      }
+    },
+  }))
   app.use((req, res, next) => {
     if (req.method !== 'GET' && req.method !== 'HEAD') return next()
     if (req.path.startsWith('/api') || req.path.startsWith('/uploads')) return next()
@@ -2223,26 +2246,26 @@ if (isProd && fs.existsSync(path.join(distDir, 'index.html'))) {
     if (product) {
       const canonical = `${SITE_URL}${product.canonicalPath}`
       const image = productSeoImageUrls(product, SITE_URL)[0] || ''
-      const schema = buildProductSeoSchema(product, SITE_URL)
+      const schema = buildProductSeoSchema(product, SITE_URL, productSeoBreadcrumbs(product))
       const head = `<meta name="description" content="${escapeHtml(product.seoDescription)}"><link rel="canonical" href="${escapeHtml(canonical)}"><meta property="og:title" content="${escapeHtml(product.seoTitle)}"><meta property="og:description" content="${escapeHtml(product.seoDescription)}"><meta property="og:url" content="${escapeHtml(canonical)}">${image ? `<meta property="og:image" content="${escapeHtml(image)}">` : ''}<script type="application/ld+json" data-ecolink-seo="true">${JSON.stringify(schema).replace(/</g, '\\u003c')}</script>`
       html = html.replace('<title>Ecolink</title>', `<title>${escapeHtml(product.seoTitle)}</title>`)
       html = html.replace('</head>', `${head}</head>`)
-      html = html.replace('<div id="root"></div>', `<div id="root">${renderProductInitialHtml(product, SITE_URL)}</div>`)
+      const relatedProducts = allSeoProducts({ activeOnly: true })
+        .filter((item) => item.slug !== product.slug && item.parentCategorySlug === product.parentCategorySlug && !antibodyPanelPath(item))
+        .sort((a, b) => Number(b.categorySlug === product.categorySlug) - Number(a.categorySlug === product.categorySlug))
+        .slice(0, 5)
+        .map((item) => ({ name: item.name, href: item.canonicalPath }))
+      const relatedArticles = newsStore.published()
+        .filter((item) => item.relatedProductUrl === product.canonicalPath || item.relatedProductUrl === `${SITE_URL}${product.canonicalPath}`)
+        .slice(0, 5)
+        .map((item) => ({ name: item.title, href: `/tin-tuc/${encodeURIComponent(item.slug)}` }))
+      html = html.replace('<div id="root"></div>', `<div id="root">${renderProductInitialHtml(product, SITE_URL, { products: relatedProducts, articles: relatedArticles })}</div>`)
     } else if (article) {
       const title = `${article.title} | Ecolink`
       const canonical = `${SITE_URL}/tin-tuc/${article.slug}`
-      const image = article.imageUrl ? new URL(article.imageUrl, SITE_URL).href : ''
-      const schema = {
-        '@context': 'https://schema.org', '@type': 'Article',
-        headline: article.title, description: article.excerpt,
-        datePublished: `${article.publishedAt}T00:00:00+07:00`, dateModified: new Date(article.updatedAt || article.createdAt).toISOString(),
-        mainEntityOfPage: canonical, url: canonical, inLanguage: 'vi-VN', articleSection: article.category,
-        author: { '@type': 'Organization', name: 'Ecolink', url: SITE_URL },
-        publisher: { '@type': 'Organization', name: 'Ecolink', url: SITE_URL },
-        ...(image ? { image } : {}),
-        ...(article.sourceUrl ? { citation: article.sourceUrl } : {}),
-      }
-      const head = `<meta name="description" content="${escapeHtml(article.excerpt)}"><link rel="canonical" href="${escapeHtml(canonical)}"><meta property="og:type" content="article"><meta property="og:title" content="${escapeHtml(title)}"><meta property="og:description" content="${escapeHtml(article.excerpt)}"><meta property="og:url" content="${escapeHtml(canonical)}">${image ? `<meta property="og:image" content="${escapeHtml(image)}">` : ''}<script type="application/ld+json">${JSON.stringify(schema).replace(/</g, '\\u003c')}</script>`
+      const schema = buildArticleSeoSchema(article, SITE_URL)
+      const image = schema['@graph'][0].image || ''
+      const head = `<meta name="description" content="${escapeHtml(article.excerpt)}"><link rel="canonical" href="${escapeHtml(canonical)}"><meta property="og:type" content="article"><meta property="og:title" content="${escapeHtml(title)}"><meta property="og:description" content="${escapeHtml(article.excerpt)}"><meta property="og:url" content="${escapeHtml(canonical)}">${image ? `<meta property="og:image" content="${escapeHtml(image)}">` : ''}<script type="application/ld+json" data-ecolink-seo="true">${JSON.stringify(schema).replace(/</g, '\\u003c')}</script>`
       html = html.replace('<title>Ecolink</title>', `<title>${escapeHtml(title)}</title>`)
       html = html.replace('</head>', `${head}</head>`)
       html = html.replace('<div id="root"></div>', `<div id="root">${renderNewsInitialHtml(article)}</div>`)
@@ -2257,6 +2280,8 @@ if (isProd && fs.existsSync(path.join(distDir, 'index.html'))) {
       html = html.replace('<div id="root"></div>', `<div id="root">${renderCategoryInitialHtml(title.split(' | ')[0], description, publicProductLinksForPath(req.path))}</div>`)
     } else if (staticSeo[req.path]) {
       const [baseTitle, baseDescription] = staticSeo[req.path]
+      const searchPage = req.path === '/tim-kiem'
+      if (searchPage) res.set('X-Robots-Tag', 'noindex, follow')
       const requestedNewsPage = Number(req.query.page)
       const totalNewsPages = Math.max(1, Math.ceil(newsStore.published().length / 6))
       const newsPage = req.path === '/tin-tuc' && !req.query.q && !req.query.category && Number.isInteger(requestedNewsPage) && requestedNewsPage > 1
@@ -2264,15 +2289,34 @@ if (isProd && fs.existsSync(path.join(distDir, 'index.html'))) {
       const title = newsPage > 1 ? `Tin tức và cập nhật - Trang ${newsPage} | Ecolink` : baseTitle
       const description = newsPage > 1 ? `Trang ${newsPage} của mục tin tức Ecolink: thông tin về thiết bị, sản phẩm và giải pháp khoa học, y tế.` : baseDescription
       const canonical = `${SITE_URL}${req.path}${newsPage > 1 ? `?page=${newsPage}` : ''}`
-      const head = `<meta name="description" content="${escapeHtml(description)}"><link rel="canonical" href="${escapeHtml(canonical)}"><meta property="og:title" content="${escapeHtml(title)}"><meta property="og:description" content="${escapeHtml(description)}"><meta property="og:url" content="${escapeHtml(canonical)}">`
+      const head = `<meta name="description" content="${escapeHtml(description)}">${searchPage ? '<meta name="robots" content="noindex,follow">' : ''}<link rel="canonical" href="${escapeHtml(canonical)}"><meta property="og:title" content="${escapeHtml(title)}"><meta property="og:description" content="${escapeHtml(description)}"><meta property="og:url" content="${escapeHtml(canonical)}">`
       html = html.replace('<title>Ecolink</title>', `<title>${escapeHtml(title)}</title>`)
       html = html.replace('</head>', `${head}</head>`)
       if (req.path === '/tin-tuc') {
         html = html.replace('<div id="root"></div>', `<div id="root">${renderNewsIndexInitialHtml(newsStore.published(), newsPage)}</div>`)
       } else if (req.path === '/san-pham' || Object.values(publicCategoryBases).includes(req.path) || req.path === '/kinh-hien-vi' || req.path === '/khang-the/khang-the-vitro') {
         html = html.replace('<div id="root"></div>', `<div id="root">${renderCategoryInitialHtml(title.split(' | ')[0], description, publicProductLinksForPath(req.path))}</div>`)
+      } else {
+        const panelSlug = req.path.startsWith('/khang-the/khang-the-vitro/') ? req.path.split('/').at(-1) : ''
+        const names = panelSlug ? readJsonFile(vitroAntibodyNamesFile, {})[panelSlug] || [] : []
+        const policies = req.path.startsWith('/chinh-sach') ? readJsonFile(sitePoliciesFile, []) : []
+        const policySlug = req.path.startsWith('/chinh-sach/') ? req.path.split('/').at(-1) : ''
+        html = html.replace('<div id="root"></div>', `<div id="root">${renderStaticInitialHtml(req.path, title, description, {
+          products: req.path === '/' ? publicProductLinksForPath('/san-pham') : [],
+          articles: req.path === '/' ? newsStore.published().map((article) => ({ name: article.title, href: `/tin-tuc/${encodeURIComponent(article.slug)}` })) : [],
+          brands: req.path === '/hang-dai-dien' ? readBrands().filter((brand) => brand.status === 'active') : [],
+          policies: req.path === '/chinh-sach' ? policies.map((policy) => ({ name: policy.title, href: `/chinh-sach/${policy.slug}` })) : [],
+          policy: policySlug ? policies.find((policy) => policy.slug === policySlug) : null,
+          panelLinks: req.path === '/khang-the/khang-the-vitro' ? Object.entries(vitroPanelNames).map(([slug, name]) => ({ name, href: `/khang-the/khang-the-vitro/${slug}` })) : [],
+          antibodyNames: Array.isArray(names) ? names : [],
+        })}</div>`)
       }
     }
+    if (req.path.startsWith('/admin/') || req.path === '/admin' || req.path === '/san-pham-chi-tiet') {
+      res.set('X-Robots-Tag', 'noindex, follow')
+      html = html.replace('</head>', '<meta name="robots" content="noindex,follow"></head>')
+    }
+    html = html.replace('</head>', `<script type="application/ld+json" data-ecolink-organization="true">${JSON.stringify(buildOrganizationSeoSchema(SITE_URL)).replace(/</g, '\\u003c')}</script></head>`)
     res.type('html').send(html)
   })
 }

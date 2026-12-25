@@ -188,7 +188,7 @@ export function SearchPage() {
   }
 
   return <div className={styles.page}>
-    <SeoHead title={query ? `Kết quả tìm kiếm “${query}” | Ecolink` : 'Tìm kiếm | Ecolink'} description="Tìm thiết bị, vật tư tiêu hao, hóa chất, kháng thể và bài viết giải pháp tại Ecolink." canonical="/tim-kiem" />
+    <SeoHead title={query ? `Kết quả tìm kiếm “${query}” | Ecolink` : 'Tìm kiếm | Ecolink'} description="Tìm thiết bị, vật tư tiêu hao, hóa chất, kháng thể và bài viết giải pháp tại Ecolink." canonical="/tim-kiem" robots="noindex,follow" />
     <main className={styles.content}>
       <nav className={styles.breadcrumb} aria-label="Đường dẫn trang"><Link to="/">Trang chủ</Link><span>›</span><span>Tìm kiếm</span></nav>
       <h1>Tìm kiếm sản phẩm và giải pháp</h1>

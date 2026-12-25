@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { renderCategoryInitialHtml, renderNewsIndexInitialHtml, renderNewsInitialHtml, renderProductInitialHtml, resolvePublicCategorySeo } from './public-seo.js'
+import { renderCategoryInitialHtml, renderNewsIndexInitialHtml, renderNewsInitialHtml, renderProductInitialHtml, renderStaticInitialHtml, resolvePublicCategorySeo } from './public-seo.js'
 import { verifiedProductContent, withVerifiedProductContent } from './verified-product-content.js'
 
 const categories = [
@@ -43,6 +43,22 @@ test('category initial HTML links to active product pages and escapes catalog te
   assert.match(html, /href="\/san-pham\/kinh-hien-vi-dao-nguoc-dm-ilm"/)
   assert.match(html, /Kính &lt;DM ILM&gt;/)
   assert.doesNotMatch(html, /example\.com/)
+})
+
+test('static fallback exposes public content without JavaScript and escapes names', () => {
+  const home = renderStaticInitialHtml('/', 'Ecolink | Ecolink', 'Thiết bị khoa học', {
+    products: [{ href: '/san-pham/may-xu-ly-mo', name: 'Máy <B-PRO450>' }],
+    articles: [{ href: '/tin-tuc/bai-viet', name: 'Bài viết mới' }],
+  })
+  assert.match(home, /<h1>ECOLINK - Giải pháp công nghệ/)
+  assert.match(home, /href="\/san-pham\/may-xu-ly-mo"/)
+  assert.match(home, /Máy &lt;B-PRO450&gt;/)
+  assert.match(home, /href="\/tin-tuc\/bai-viet"/)
+  const panel = renderStaticInitialHtml('/khang-the/khang-the-vitro/benh-ly-than-kinh', 'Bệnh lý thần kinh | Ecolink', 'Dấu ấn thần kinh', {
+    antibodyNames: ['CD56/NCAM-1 (123C3)', '<script>alert(1)</script>'],
+  })
+  assert.match(panel, /CD56\/NCAM-1 \(123C3\)/)
+  assert.doesNotMatch(panel, /<script>/)
 })
 
 test('initial article HTML exposes unique content without rendering admin HTML', () => {
@@ -118,6 +134,18 @@ test('initial product HTML exposes the installed product photo selected for sear
   assert.match(html, /src="https:\/\/eco-link\.vn\/uploads\/products\/trimming-installed\.png"/)
   assert.match(html, /fetchpriority="high"/)
   assert.match(html, /loading="lazy"/)
+})
+
+test('product fallback exposes factual FAQ and relevant internal links', () => {
+  const html = renderProductInitialHtml({ name: 'Máy xử lý mô', brand: 'Bio-Optica', description: 'Xử lý mẫu mô.', pdfUrl: '' }, 'https://eco-link.vn', {
+    products: [{ href: '/san-pham/ban-phau-tich-benh-pham', name: 'Bàn phẫu tích bệnh phẩm' }],
+    articles: [{ href: '/tin-tuc/lap-dat-may-xu-ly-mo', name: 'Lắp đặt máy xử lý mô' }],
+  })
+  assert.match(html, /Máy xử lý mô dùng để làm gì\?/)
+  assert.match(html, /Xử lý mẫu mô\./)
+  assert.match(html, /href="\/san-pham\/ban-phau-tich-benh-pham"/)
+  assert.match(html, /href="\/tin-tuc\/lap-dat-may-xu-ly-mo"/)
+  assert.doesNotMatch(html, /price|aggregateRating|reviewCount/)
 })
 
 test('manufacturer fallbacks have usable source links and never replace catalog edits', () => {
