@@ -160,6 +160,11 @@ test('product fallback exposes factual FAQ and relevant internal links', () => {
   assert.doesNotMatch(html, /price|aggregateRating|reviewCount/)
 })
 
+test('initial product heading includes verified model and brand', () => {
+  const html = renderProductInitialHtml({ name: 'Máy xử lý mô', model: 'B-PRO450', brand: 'Bio-Optica' })
+  assert.match(html, /<h1>Máy xử lý mô B-PRO450 – Bio-Optica<\/h1>/)
+})
+
 test('custom product FAQ appears in initial HTML and hidden answers do not', () => {
   const html = renderProductInitialHtml({ name: 'Máy in lam US-100', faqs: [
     { question: 'Có kết nối LIS?', answer: 'Vui lòng đối chiếu cấu hình được cung cấp.', enabled: true },
@@ -182,4 +187,14 @@ test('manufacturer fallbacks have usable source links and never replace catalog 
     assert.equal(merged.specs, original.specs)
     assert.equal(merged.highlights, original.highlights)
   }
+})
+
+test('manufacturer product sources fill only missing model and source fields', () => {
+  const catalog = withVerifiedProductContent({ id: 'esa97g9i6in7', name: 'Máy xử lý mô', brand: 'Bio-Optica' })
+  assert.equal(catalog.model, 'B-PRO450')
+  assert.match(catalog.manufacturerUrl, /^https:\/\/landing\.bio-optica\.it\//)
+  assert.match(renderProductInitialHtml(catalog), /B-PRO450 có theo dõi thuốc thử không\?/)
+  const edited = withVerifiedProductContent({ id: 'esa97g9i6in7', model: 'Model do Ecolink xác nhận', manufacturerUrl: 'https://example.com/manual' })
+  assert.equal(edited.model, 'Model do Ecolink xác nhận')
+  assert.equal(edited.manufacturerUrl, 'https://example.com/manual')
 })

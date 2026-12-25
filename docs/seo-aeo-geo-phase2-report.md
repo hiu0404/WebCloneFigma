@@ -15,16 +15,17 @@ Ngày kiểm tra: 25/12/2026. Phạm vi: mã nguồn hiện tại, website công
 | --- | --- |
 | Crawl/index | URL công khai không tồn tại trả HTTP 404 thật và `noindex`; URL có dấu `/` cuối chuyển 301 về URL chính. Admin và tìm kiếm nội bộ tiếp tục `noindex`. |
 | HTML ban đầu | Trang danh mục có liên kết đến danh mục con; trang chủ có liên kết đến các khu vực chính; bài viết có liên kết đến sản phẩm liên quan. Không cần đưa thêm một tầng SSR mới vì Express đã trả nội dung chính của sản phẩm, danh mục và bài viết trước khi chạy JavaScript. |
-| On-page | H1 `/giai-phau-benh` đổi thành “Thiết bị giải phẫu bệnh” ở HTML máy chủ và React. URL sản phẩm hiện có được giữ nguyên; đổi slug qua Admin lưu alias cũ để chuyển hướng. |
+| On-page | H1 `/giai-phau-benh` đổi thành “Thiết bị giải phẫu bệnh” ở HTML máy chủ và React. H1 sản phẩm tự nối model và hãng đã xác minh nếu tên hiện tại chưa có, đồng nhất trong HTML ban đầu, React và schema. URL sản phẩm hiện có được giữ nguyên; đổi slug qua Admin lưu alias cũ để chuyển hướng. |
 | Dữ liệu có cấu trúc | Bổ sung `WebSite` liên kết `Organization` bằng `@id`, liên kết `WebPage` sản phẩm về website, thêm model khi có dữ liệu. Không thêm Offer, giá bán hoặc đánh giá giả. |
-| Nội dung/FAQ | Admin của 4 nhóm sản phẩm có thể thêm, sửa, xóa, đổi thứ tự và bật/tắt FAQ riêng; câu trả lời không đầy đủ không được công khai. Khi chưa có FAQ riêng, trang dùng câu hỏi tạo từ các trường danh mục đã có, không tự tạo thông số mới. |
+| Nội dung/FAQ | Admin của 4 nhóm sản phẩm có thể thêm, sửa, xóa, đổi thứ tự và bật/tắt FAQ riêng; câu trả lời không đầy đủ không được công khai. Khi chưa có FAQ riêng, trang dùng câu hỏi tạo từ các trường danh mục đã có, không tự tạo thông số mới. Đã đối chiếu nguồn hãng và chuẩn bị FAQ riêng cho 5 model thiết bị ưu tiên. |
+| Nguồn sản phẩm | Đã đối chiếu 27/27 URL nguồn hãng thiếu trong baseline và thêm nguồn dự phòng theo ID sản phẩm, gồm 7 hồ sơ Bio-Optica, 13 kính Leica và 7 thiết bị Bio-Optica/IPI/Huron/Vitro. Đã bổ sung model dự phòng cho 6 sản phẩm khi tên/model được nguồn hãng xác nhận. Dữ liệu Admin hiện có luôn được ưu tiên; bản sửa không ghi vào `server/data`. |
 | Quản trị | Thêm cảnh báo dữ liệu quan trọng còn thiếu và SEO Title/slug trùng trong nhóm. Bổ sung khả năng nhập nguồn hãng; hai nhóm pháp y và đường tiếp cận mạch máu có thêm trường mô tả, hãng, xuất xứ, PDF, slug, SEO Title/Description và trạng thái; API lưu các trường này. |
 | Ảnh/hiệu suất | Ảnh chính của trang sản phẩm được ưu tiên tải; ảnh phụ và ảnh lắp đặt tải trễ. Không thay đổi ảnh nguồn hoặc dữ liệu tải lên. |
 | Audit định kỳ | `scripts/audit_public_seo.mjs` kiểm tra sitemap, status, canonical, title/meta/H1, JSON-LD, robots, nội dung HTML đầu, liên kết, ảnh, trùng metadata, orphan và soft 404; xuất CSV/JSON. `scripts/audit_product_content.mjs` liệt kê các trường sản phẩm cần biên tập. |
 
 ## 3. Kiểm thử và đối chiếu
 
-- `npm run build`: đạt. `npm run lint`: đạt. `node --test server/*.test.js src/lib/*.test.js`: 30/30 đạt.
+- `npm run build`: đạt. `npm run lint`: đạt. `node --test server/*.test.js src/lib/*.test.js`: 33/33 đạt.
 - Trang thử nghiệm cục bộ: `/giai-phau-benh` trả 200 với H1 mới; `/tim-kiem` và `/admin` có `noindex`; URL ngẫu nhiên trả 404 và `noindex`; `/gioi-thieu/` chuyển 301; sitemap và robots trả 200.
 - Audit bản sửa trên **dữ liệu cục bộ**: 58/58 URL sitemap trả 200, 0 Critical, 0 High, 6 Medium. Cả 6 là bài tin ngắn có phần nội dung HTML ban đầu dưới ngưỡng cảnh báo. Chi tiết: [`reports/seo-phase2-local.json`](../reports/seo-phase2-local.json), [`reports/seo-phase2-local.csv`](../reports/seo-phase2-local.csv).
 - Ảnh chụp DOM tại chiều rộng 390px: trang sản phẩm, danh mục, bài tin không tràn ngang; nội dung React của sản phẩm có H1, FAQ và ảnh chính. Sau kiểm tra đã sửa chênh lệch H1 giữa máy chủ và React ở trang giải phẫu bệnh.
@@ -33,9 +34,9 @@ Ngày kiểm tra: 25/12/2026. Phạm vi: mã nguồn hiện tại, website công
 
 ## 4. Nội dung và dữ liệu Ecolink cần xác nhận
 
-1. Đối chiếu 13 sản phẩm thiếu model/SKU với catalogue hoặc hồ sơ sản phẩm. Không suy đoán model từ tên.
-2. Cung cấp hoặc duyệt 25 tài liệu PDF và 27 URL nguồn chính hãng còn thiếu; chỉ sử dụng tài liệu được phép công bố.
-3. Duyệt FAQ riêng theo model cho 52 sản phẩm đang dùng câu hỏi mặc định. Câu trả lời về công suất, kết nối LIS/HIS, vật tư tương thích, điều kiện lắp đặt cần dẫn chứng từ tài liệu hãng.
+1. Đối chiếu 7 sản phẩm vẫn thiếu model/SKU trong nhóm baseline. Không suy đoán model từ tên chung.
+2. Cung cấp hoặc duyệt 25 tài liệu PDF còn thiếu; 27 URL nguồn hãng đã có bản bổ sung trong mã nhưng cần kiểm tra sau triển khai và Ecolink duyệt quyền công bố từng tài liệu.
+3. Duyệt FAQ riêng cho 5 model đã soạn và bổ sung FAQ theo model cho 47 sản phẩm còn dùng câu hỏi mặc định. Câu trả lời về công suất, kết nối LIS/HIS, vật tư tương thích, điều kiện lắp đặt cần dẫn chứng từ tài liệu hãng.
 4. Xác nhận các model được nhắc trong bài viết nhưng chưa chắc đang kinh doanh (ví dụ CVR909 Plus, AUS240 Plus) trước khi tạo trang sản phẩm. Cần dữ liệu thực và quyền công bố.
 5. Cung cấp tên tác giả, người kiểm duyệt kỹ thuật, hình ảnh lắp đặt được phép công bố và thông tin dịch vụ đã duyệt nếu muốn hiển thị các tín hiệu tin cậy này.
 
@@ -44,6 +45,7 @@ Ngày kiểm tra: 25/12/2026. Phạm vi: mã nguồn hiện tại, website công
 - Chưa tự tạo hàng loạt nội dung cho toàn bộ danh mục vì thiếu dữ liệu đã xác minh. Hệ thống đã sẵn biểu mẫu và báo cáo thiếu dữ liệu để biên tập tuần tự.
 - Chưa tự động nén/chuyển đổi toàn bộ ảnh nguồn sang WebP/AVIF hoặc tạo `srcset`, do cần kiểm tra chất lượng ảnh thiết bị và các ảnh trong `public/uploads` trước khi thay đổi pipeline tải lên.
 - Chưa đo Core Web Vitals hoặc số liệu Search Console; cần dữ liệu thực tế mới đánh giá được hiệu quả SEO/GEO và các URL Google đã lập chỉ mục.
+- Chưa thể mở Search Console trong phiên làm việc này vì không có kết nối trình duyệt/tài khoản; cần đối chiếu báo cáo Indexing, URL Inspection và Performance sau khi được cấp quyền. Nguồn hãng là dữ liệu dự phòng khi API đọc sản phẩm; chưa có thay đổi nào trên production.
 - Không thể bảo đảm xuất hiện trong Google AI Overviews, AI Mode hay công cụ AI khác. Theo [hướng dẫn Google về AI Search](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide), nội dung hữu ích, có thể truy cập và được xác minh là nền tảng; structured data không phải cam kết hiển thị.
 
 ## 6. Triển khai và phục hồi an toàn

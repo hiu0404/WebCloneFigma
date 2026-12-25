@@ -23,7 +23,7 @@ import { productSeoDescription, productSeoTitle, type ProductKind } from '../lib
 import { apiUrl } from '../lib/apiClient'
 import { Breadcrumb, type BreadcrumbItem } from '../components/Breadcrumb'
 import { productUrl } from '../lib/seo'
-import { buildProductSeoSchema, productSeoImageUrls } from '../lib/productSeoSchema.js'
+import { buildProductHeading, buildProductSeoSchema, productSeoImageUrls } from '../lib/productSeoSchema.js'
 import { QuoteRequestModal } from '../components/QuoteRequestModal'
 import { ProductFaqSection } from '../components/ProductFaqSection'
 import { normalizeInstallationPhotos } from '../lib/installationPhotos'
@@ -259,7 +259,8 @@ export function ProductDetailPage() {
           imageUrls: product.imageUrls,
           installationPhotos: product.installationPhotos,
           brand: product.brand,
-          sku: product.sku || product.model,
+          sku: product.sku,
+          model: product.model,
         }, window.location.origin, breadcrumbs.map((item) => ({ name: item.label, path: item.to || productUrl(product) })))}
       /> : null}
 
@@ -301,7 +302,7 @@ export function ProductDetailPage() {
                   </div>
 
                   <div className={styles.summary}>
-                    <h1>{product.title}</h1>
+                    <h1>{buildProductHeading(product.title, product.model || product.sku, product.brand)}</h1>
                     {product.brand || product.origin ? <div className={styles.brandOrigin}>
                       {[product.brand, product.origin].filter(Boolean).join(' | ')}
                     </div> : null}

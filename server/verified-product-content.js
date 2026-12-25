@@ -2,6 +2,109 @@
 // These are family-level specifications. Catheter, kit and ordering codes vary by configuration.
 // Existing admin-entered values take precedence over these fallbacks.
 export const verifiedProductContent = {
+  'mkkxn56lp8qp': {
+    manufacturerUrl: 'https://bio-optica.it/ftp/Sito/technical_datasheet/Trimmingtech130_en.pdf',
+  },
+  '6ee8xhiah749': {
+    manufacturerUrl: 'https://bio-optica.it/ftp/Sito/technical_datasheet/PiastraCalda_en.pdf',
+  },
+  '7jmcy66xtmse': {
+    manufacturerUrl: 'https://bio-optica.it/ftp/Sito/Manuali/eng/Bagno1770.pdf',
+  },
+  'nadf5ia2f5eu': {
+    manufacturerUrl: 'https://bio-optica.it/ftp/Sito/technical_datasheet/Set10-10_en.pdf',
+  },
+  'rlxp45qtnhur': {
+    manufacturerUrl: 'https://bio-optica.it/ftp/Sito/technical_datasheet/Set10-10_en.pdf',
+  },
+  '67k4r3zk9a23': {
+    manufacturerUrl: 'https://bio-optica.it/ftp/Sito/technical_datasheet/Set10-10_en.pdf',
+  },
+  'hteisb71v0nc': {
+    manufacturerUrl: 'https://bio-optica.it/ftp/Sito/technical_datasheet/Centralina_en.pdf',
+  },
+  'esa97g9i6in7': {
+    model: 'B-PRO450',
+    manufacturerUrl: 'https://landing.bio-optica.it/tissue-processor-b-pro450/',
+    faqs: [
+      { question: 'Máy xử lý mô B-PRO450 dùng trong công đoạn nào?', answer: 'Theo Bio-Optica, B-PRO450 là hệ thống xử lý mẫu mô học tự động, phục vụ các bước khử nước và thấm paraffin trước khi đúc khối mô.' },
+      { question: 'B-PRO450 có theo dõi thuốc thử không?', answer: 'Nhà sản xuất công bố hệ thống nhận diện bình thuốc thử bằng RFID để hỗ trợ theo dõi thuốc thử và quy trình xử lý. Cấu hình triển khai cần được xác nhận theo tài liệu của model.' },
+    ],
+  },
+  'beuvhzwx91j1': {
+    model: 'IPI Pathomat',
+    manufacturerUrl: 'https://www.islandpolymer.com/copy-of-patho-products',
+    faqs: [
+      { question: 'IPI Pathomat phù hợp với phòng xét nghiệm nào?', answer: 'Island Polymer giới thiệu Pathomat là máy dán màng phủ tiêu bản tự động cho phòng mô bệnh học có khối lượng tiêu bản lớn. Cần đối chiếu khay lam và quy trình vận hành với cấu hình dự kiến.' },
+    ],
+  },
+  'qz22b9zwuw5h': {
+    model: 'IPI Pathoslide',
+    manufacturerUrl: 'https://www.islandpolymer.com/copy-of-patho-products',
+    faqs: [
+      { question: 'IPI Pathoslide khác Pathomat ở điểm nào?', answer: 'Theo Island Polymer, Pathoslide xử lý từng lam và phù hợp nơi có lượng mẫu thấp hoặc cần xử lý lát cắt tức thì; Pathomat là hệ thống tự động cho lượng tiêu bản lớn hơn.' },
+    ],
+  },
+  'o25wyg9e0pjy': {
+    model: 'TissueScope iQ',
+    manufacturerUrl: 'https://www.hurontechnologies.com/tissuescope-iq/',
+    faqs: [
+      { question: 'TissueScope iQ chứa được bao nhiêu lam kính?', answer: 'Huron công bố sức chứa tối đa 400 lam tiêu chuẩn hoặc 200 lam khổ rộng trong năm cartridge. Sức chứa thực tế phụ thuộc cách phối hợp định dạng lam.' },
+    ],
+  },
+  'kbog7oe1kd5r': {
+    model: 'TissueScope LE',
+    manufacturerUrl: 'https://www.hurontechnologies.com/tissuescope-le/',
+  },
+  'ia7ccxoa03z3': {
+    model: 'TissueScope LE120',
+    manufacturerUrl: 'https://www.hurontechnologies.com/solutions/tissuescope-le120/',
+    faqs: [
+      { question: 'TissueScope LE120 quét liên tục được bao nhiêu lam?', answer: 'Huron công bố hệ thống có thể nạp để quét liên tục tối đa 120 lam sáng trường tiêu chuẩn; các khổ lam lớn hơn dùng cấu hình giá đỡ khác.' },
+    ],
+  },
+  'kvns9yu4lmqy': {
+    manufacturerUrl: 'https://vitro.bio/en/instrumentacion-anatomia-patologica/',
+  },
+  'gwbrx2mer5l7': {
+    manufacturerUrl: 'https://www.leica-microsystems.com/en/products/microscopes/family/leica-dm-il-led',
+  },
+  't9y0kvytexku': {
+    manufacturerUrl: 'https://www.leica-microsystems.com/en/products/microscopes/family/leica-dmi1',
+  },
+  'hafusi3x0lmj': {
+    manufacturerUrl: 'https://www.leica-microsystems.com/en/products/microscopes/family/dmi8',
+  },
+  'jopto8gur3t4': {
+    manufacturerUrl: 'https://www.leica-microsystems.com/en/products/microscopes/family/mateo',
+  },
+  'fcjckll1dnjy': {
+    manufacturerUrl: 'https://www.leica-microsystems.com/en/products/microscopes/family/thunder-imager-cell',
+  },
+  'scc5k2eny7zc': {
+    manufacturerUrl: 'https://www.leica-microsystems.com/en/products/microscopes/family/leica-dvm6',
+  },
+  'x0h36rlvfabz': {
+    manufacturerUrl: 'https://www.leica-microsystems.com/en/products/microscopes/family/ivesta-3',
+  },
+  '8b2hc2r3cgc8': {
+    manufacturerUrl: 'https://www.leica-microsystems.com/en/products/microscopes/family/dm4-b-and-dm6-b-upright-microscopes',
+  },
+  '5t4hm1henq5d': {
+    manufacturerUrl: 'https://www.leica-microsystems.com/en/products/microscopes/family/leica-dm500',
+  },
+  '0ok72w94hi9r': {
+    manufacturerUrl: 'https://www.leica-microsystems.com/en/products/microscopes/family/leica-dm750',
+  },
+  '2h8mq1ca68s4': {
+    manufacturerUrl: 'https://www.leica-microsystems.com/en/products/microscopes/family/visoria-b',
+  },
+  'dtx4e3j4g9ac': {
+    manufacturerUrl: 'https://www.leica-microsystems.com/en/products/microscopes/family/leica-lmd7',
+  },
+  'xmce1a8vtedd': {
+    manufacturerUrl: 'https://www.leica-microsystems.com/en/products/microscopes/family/leica-lmd7',
+  },
   'ifrrmf8nzzx8': {
     manufacturerUrl: 'https://www.leica-microsystems.com/en/products/microscopes/family/leica-dm-ilm',
   },
@@ -133,6 +236,6 @@ export function withVerifiedProductContent(item) {
   if (!verified) return item
   return Object.fromEntries([
     ...Object.entries(item),
-    ...Object.entries(verified).filter(([key]) => !item[key]),
+    ...Object.entries(verified).filter(([key]) => !item[key] || (key === 'faqs' && Array.isArray(item[key]) && item[key].length === 0)),
   ])
 }

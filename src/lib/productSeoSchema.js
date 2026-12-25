@@ -11,6 +11,15 @@ export function buildProductSeoTitle(name, customTitle, sku, brand) {
   return `${parts.filter(Boolean).join(' ')} | Ecolink`
 }
 
+export function buildProductHeading(name, model, brand) {
+  const heading = String(name || '').trim()
+  const identifier = String(model || '').trim()
+  const maker = String(brand || '').trim()
+  const has = (value, text) => text.toLocaleLowerCase('vi').includes(value.toLocaleLowerCase('vi'))
+  const withModel = identifier && !has(identifier, heading) ? `${heading} ${identifier}` : heading
+  return maker && !has(maker, withModel) ? `${withModel} – ${maker}` : withModel
+}
+
 export function buildProductSeoDescription(name, description, customDescription) {
   const custom = String(customDescription || '').replace(/\s+/g, ' ').trim()
   if (custom) return custom.slice(0, 160)
@@ -42,12 +51,13 @@ export function productSeoImageUrls(product, siteUrl) {
 
 export function buildProductSeoSchema(product, siteUrl, breadcrumbs = []) {
   const canonical = new URL(product.canonicalPath || `/san-pham/${encodeURIComponent(product.slug)}`, siteUrl).href
+  const heading = buildProductHeading(product.name, product.model || product.sku, product.brand)
   const images = productSeoImageUrls(product, siteUrl)
   const image = images[0]
   const page = {
     '@type': 'WebPage',
     '@id': canonical,
-    name: product.name,
+    name: heading,
     description: product.seoDescription,
     url: canonical,
     mainEntity: { '@id': `${canonical}#product` },
@@ -57,7 +67,7 @@ export function buildProductSeoSchema(product, siteUrl, breadcrumbs = []) {
   const productEntity = {
     '@type': 'Product',
     '@id': `${canonical}#product`,
-    name: product.name,
+    name: heading,
     description: product.seoDescription,
     url: canonical,
     mainEntityOfPage: { '@id': canonical },

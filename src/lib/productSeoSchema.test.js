@@ -5,6 +5,7 @@ import {
   productSeoImageUrls,
   buildProductSeoSchema,
   buildProductSeoTitle,
+  buildProductHeading,
 } from './productSeoSchema.js'
 
 const baseProduct = {
@@ -64,4 +65,12 @@ test('fallback metadata names the product and preserves explicitly entered SEO c
   assert.equal(buildProductSeoTitle('Máy xử lý mô', '', 'B-PRO450', 'Bio-Optica'), 'Máy xử lý mô B-PRO450 Bio-Optica | Ecolink')
   assert.equal(buildProductSeoDescription('Lam kính PCI', 'Ứng dụng trong nhuộm IHC.', ''), 'Lam kính PCI: Ứng dụng trong nhuộm IHC.')
   assert.equal(buildProductSeoDescription('Lam kính PCI', 'Ứng dụng trong nhuộm IHC.', 'Mô tả SEO riêng'), 'Mô tả SEO riêng')
+})
+
+test('product heading uses verified model and brand without repeating them', () => {
+  assert.equal(buildProductHeading('Máy xử lý mô', 'B-PRO450', 'Bio-Optica'), 'Máy xử lý mô B-PRO450 – Bio-Optica')
+  assert.equal(buildProductHeading('Máy xử lý mô B-PRO450 Bio-Optica', 'B-PRO450', 'Bio-Optica'), 'Máy xử lý mô B-PRO450 Bio-Optica')
+  const graph = buildProductSeoSchema({ ...baseProduct, model: 'B-PRO450' }, 'https://eco-link.vn')['@graph']
+  assert.equal(graph[0].name, 'Máy xử lý mô B-PRO450 – Bio-Optica')
+  assert.equal(graph[1].name, graph[0].name)
 })
