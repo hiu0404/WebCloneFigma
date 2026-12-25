@@ -1,3 +1,5 @@
+import { resolveBuyingGuide, buyingGuides } from '../src/data/category-buying-guides.js'
+import { correctPublicCatalog } from './phase4-catalog.js'
 import { createPublicImages, withCatalogAdditions } from './catalog-additions.js'
 import { editorialFields, articleRelations, productRelations, collectionSchema } from './editorial.js'
 import cors from 'cors'
@@ -1036,7 +1038,13 @@ function fallbackSeoSlug(type, item) {
   return `${makeSeoSlug(item.title || item.name) || 'san-pham'}-${type}-${makeSeoSlug(item.id) || 'item'}`
 }
 
-function seoProduct(type, item, categories = [], microscopeCategories = []) {
+function publicCatalogRecord(record) {
+  return correctPublicCatalog(publicImages(withCatalogAdditions(record, { publicView: true })),
+    url => fs.existsSync(path.join(root, 'public', url)))
+}
+
+function seoProduct(type, record, categories = [], microscopeCategories = []) {
+  const item = publicCatalogRecord(record)
   const name = String(item.title || item.name || '').trim()
   // Legacy records without a saved slug get a deterministic, collision-resistant URL.
   // This does not write to runtime product data.
@@ -1116,8 +1124,8 @@ function canonicalRelatedProductUrl(article, products) {
 
 function publicCatalog() {
   const all = allSeoProducts()
-  const products = all.filter(p=>p.status === 'active' && !antibodyPanelPath(p))
-  const articles = newsStore.published().map(article => ({
+  const products = all.filter(p=>p.status === 'active' && !p.editorial?.noindex && !antibodyPanelPath(p))
+  const articles = newsStore.published().filter(article => !article.editorial?.noindex).map(article => ({
     ...publicImages(article), relatedProductUrl: canonicalRelatedProductUrl(article, all),
   }))
   return { products, articles }
@@ -1125,7 +1133,7 @@ function publicCatalog() {
 
 function publicNewsArticle(article) {
   const { products, articles } = publicCatalog()
-  const current = articles.find(a=>a.id === article.id) || article
+  const current = articles.find(a=>a.id === article.id) || publicImages(article)
   return { ...current, related: articleRelations(current, products, articles) }
 }
 
@@ -1136,7 +1144,7 @@ function publicProductDetail(product) {
 }
 
 function publicCatalogItem(record) {
-  const item = publicImages(withCatalogAdditions(record, { publicView: true }))
+  const item = record.canonicalPath ? record : publicCatalogRecord(record)
   const faqs = normalizeProductFaqs(item.faqs).filter(f=>f.enabled)
   const suppressFaq = Boolean(item.editorial?.suppressFaq || (item.faqs?.length && !faqs.length))
   return { ...item, faqs, editorial: { ...item.editorial, suppressFaq } }
@@ -1574,11 +1582,28 @@ const categoryHeadings = {
   '/kinh-hien-vi': 'Kính hiển vi',
 }
 
-function categoryHtml(path, title, description, products, categories) {
+function categoryGuide(path) {
+  if (!Object.hasOwn(buyingGuides, path)) return null
+  const { products, articles } = publicCatalog()
+  const [base, slug] = path.slice(1).split('/')
+  const group = { 'giai-phau-benh': 'equipment', 'hoa-chat': 'chemicals', 'vat-tu-tieu-hao': 'consumables' }[base]
+  const category = group && readCategories().find(item => item.slug === group && item.status === 'active')
+    ?.children.find(item => item.slug === slug && item.status === 'active')
+  return resolveBuyingGuide(path, products.filter(p => !p.editorial?.noindex),
+    articles.filter(a => !a.editorial?.noindex), category?.description)
+}
+
+app.get('/api/public/category-guide', (req, res) => {
+  const guide = typeof req.query.path === 'string' && categoryGuide(req.query.path)
+  if (!guide) return res.status(404).json({ error: 'Guide not found' })
+  return res.json(guide)
+})
+
+function categoryHtml(path, title, description, products, categories, guide = categoryGuide(path)) {
   title = categoryHeadings[path] || title
   const schema = collectionSchema(SITE_URL, path, title, products)
   const json = JSON.stringify(schema).replace(/</g, '\\u003c')
-  return renderCategoryInitialHtml(title, description, products, categories) +
+  return renderCategoryInitialHtml(title, description, products, categories, guide) +
     '<script type="application/ld+json" id="ecolink-collection">' + json + '</script>'
 }
 
@@ -1680,6 +1705,9 @@ app.get('/sitemap.xml', (_req, res) => {
 
 app.use((req, res, next) => {
   if (req.method !== 'GET' && req.method !== 'HEAD') return next()
+  if (/^\/cassette-nhua-co-nap-lo-nho\/?$/.test(req.path)) {
+    return res.set('X-Robots-Tag', 'noindex').sendStatus(404)
+  }
   if (req.path.length > 1 && req.path.endsWith('/') && !req.path.startsWith('/api/') && !req.path.startsWith('/uploads/')) {
     const query = req.originalUrl.includes('?') ? req.originalUrl.slice(req.originalUrl.indexOf('?')) : ''
     const clean = req.path.replace(/\/+$/, '').replace(/^\/+/, '/')
@@ -1733,7 +1761,6 @@ app.post('/api/categories', requireAdminApi, (req, res) => {
   const id = String(req.body?.id || req.body?.slug || '').trim()
   const slug = String(req.body?.slug || '').trim()
   const label = String(req.body?.label || '').trim()
-  const description = String(req.body?.description || '').trim()
   const imageUrl = String(req.body?.imageUrl || '').trim()
   const sortOrder = Number.isFinite(Number(req.body?.sortOrder)) ? Number(req.body.sortOrder) : undefined
   const status = req.body?.status === 'hidden' ? 'hidden' : 'active'
@@ -1747,6 +1774,7 @@ app.post('/api/categories', requireAdminApi, (req, res) => {
   }
 
   const previous = findCategoryNode(categories, categoryId)
+  const description = String(req.body?.description ?? previous?.category.description ?? '').trim().slice(0,1200)
   const previousParentSlug = previous?.type === 'parent' ? previous.category.slug : previous?.parent.slug
   const previousSlug = previous?.category.slug
   const previousChildren = previous?.type === 'parent' || previous?.type === 'child'
@@ -1857,6 +1885,7 @@ app.post('/api/products', requireAdminApi, (req, res) => {
     shortDescription,
     price,
     sku,
+    model,
     brand,
     origin,
     description,
@@ -1919,6 +1948,7 @@ app.post('/api/products', requireAdminApi, (req, res) => {
       shortDescription,
       price,
       sku,
+      model: model === undefined ? list[idx].model : String(model || '').trim().slice(0, 180) || undefined,
       brand,
       origin,
       description,
@@ -1954,6 +1984,7 @@ app.post('/api/products', requireAdminApi, (req, res) => {
     shortDescription,
     price,
     sku,
+    model: String(model || '').trim().slice(0, 180) || undefined,
     brand,
     origin,
     description,
@@ -2522,7 +2553,9 @@ if (isProd && fs.existsSync(path.join(distDir, 'index.html'))) {
       const head = `<meta name="description" content="${escapeHtml(description)}">${emptyCategory ? '<meta name="robots" content="noindex,follow">' : ''}<link rel="canonical" href="${escapeHtml(canonical)}"><meta property="og:title" content="${escapeHtml(title)}"><meta property="og:description" content="${escapeHtml(description)}"><meta property="og:url" content="${escapeHtml(canonical)}">`
       html = html.replace('<title>Ecolink</title>', () => `<title>${escapeHtml(title)}</title>`)
       html = html.replace('</head>', () => `${head}</head>`)
-      html = html.replace('<div id="root"></div>', () => `<div id="root">${categoryHtml(req.path, title.split(' | ')[0], description, publicProductLinksForPath(req.path), publicCategoryLinksForPath(req.path))}</div>`)
+      const guide = categoryGuide(req.path)
+      if (guide) html = withInitialDetail(html, 'category-guide', { slug: req.path, guide })
+      html = html.replace('<div id="root"></div>', () => `<div id="root">${categoryHtml(req.path, title.split(' | ')[0], description, publicProductLinksForPath(req.path), publicCategoryLinksForPath(req.path), guide)}</div>`)
     } else if (staticSeo[req.path]) {
       const [baseTitle, baseDescription] = staticSeo[req.path]
       const searchPage = req.path === '/tim-kiem'
@@ -2574,7 +2607,8 @@ if (isProd && fs.existsSync(path.join(distDir, 'index.html'))) {
 }
 
 const port = Number(process.env.API_PORT) || 5175
-app.listen(port, '0.0.0.0', () => {
+const bindHost = process.env.API_HOST || '0.0.0.0'
+app.listen(port, bindHost, () => {
   console.log(`API server running on http://0.0.0.0:${port}`)
   logAdminAuthStartup()
   if (isProd && fs.existsSync(path.join(distDir, 'index.html'))) {

@@ -32,6 +32,7 @@ type AdminProductFormValues = {
   shortDescription: string
   price: string
   sku: string
+  model: string
   brand: string
   origin: string
   description: string
@@ -77,6 +78,7 @@ function emptyForm(): AdminProductFormValues {
     shortDescription: '',
     price: '',
     sku: '',
+    model: '',
     brand: '',
     origin: '',
     description: '',
@@ -124,6 +126,7 @@ function toFormValues(product: Product): AdminProductFormValues {
     shortDescription: normalized.shortDescription ?? '',
     price: normalized.price ?? '',
     sku: normalized.sku ?? '',
+    model: normalized.model ?? '',
     brand: normalized.brand ?? '',
     origin: normalized.origin ?? '',
     description: normalized.description ?? '',
@@ -318,6 +321,7 @@ export function AdminProductsPage() {
         shortDescription: values.shortDescription.trim() || undefined,
         price: values.price.trim() || undefined,
         sku: values.sku.trim() || undefined,
+        model: values.model.trim(),
         brand: values.brand.trim() || undefined,
         origin: values.origin.trim() || undefined,
         description: values.description.trim() || undefined,
@@ -609,6 +613,11 @@ export function AdminProductsPage() {
               <label className={styles.field}>
                 <span className={styles.label}>Mã sản phẩm</span>
                 <input className={styles.input} {...register('sku')} />
+              </label>
+
+              <label className={styles.field}>
+                <span className={styles.label}>Model do hãng công bố</span>
+                <input className={styles.input} {...register('model', { maxLength: 180 })} />
               </label>
 
               <label className={styles.field}>

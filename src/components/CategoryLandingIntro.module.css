@@ -8,3 +8,9 @@
 .guide ul { margin: 0; padding-left: 22px; line-height: 1.65; }
 .guide li + li { margin-top: 8px; }
 @media (max-width: 600px) { .intro { order: 2; margin-bottom: 0; padding: 18px; } .intro p { font-size: 15px; } .intro nav { display: grid; } .intro a { min-height: 44px; } }
+
+.tableScroll { overflow-x: auto; max-width: 100%; }
+.tableScroll table { width: 100%; border-collapse: collapse; }
+.tableScroll caption { text-align: left; font-weight: 700; margin-bottom: .5rem; }
+.tableScroll :is(th, td) { border: 1px solid #d4e3ea; text-align: left; padding: .55rem; overflow-wrap: anywhere; }
+.intro summary { cursor: pointer; margin-block: .65rem; }

@@ -311,7 +311,7 @@ export function ProductDetailPage() {
                           <FiDownload aria-hidden="true" /> Tải tài liệu kỹ thuật
                         </a>
                       ) : <Link className={styles.secondaryButton} to="/lien-he"><FiFileText aria-hidden="true" /> Yêu cầu tài liệu</Link>}
-                      {product.manufacturerUrl?.startsWith('https://') ? <a className={styles.secondaryButton} href={product.manufacturerUrl} target="_blank" rel="noopener noreferrer"><FiFileText aria-hidden="true" /> Thông tin từ nhà sản xuất</a> : null}
+                      {product.manufacturerUrl !== product.pdfUrl && product.manufacturerUrl?.startsWith('https://') ? <a className={styles.secondaryButton} href={product.manufacturerUrl} target="_blank" rel="noopener noreferrer"><FiFileText aria-hidden="true" /> Thông tin từ nhà sản xuất</a> : null}
                     </div>
                   </div>
                 </section>

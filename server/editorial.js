@@ -52,11 +52,20 @@ const readingCategories = [
   [/Giemsa|nhuộm H&E|dung dịch và vật tư tế bào/i, 'nhuom-thuong-quy', '/hoa-chat/nhuom-thuong-quy', 'Hóa chất nhuộm thường quy'],
   [/CVR909/i, 'laminating-machine', '/giai-phau-benh/laminating-machine', 'Máy dán lamen'],
 ]
+const articleProducts = {
+  'c67180c1-0329-4a6d-952c-345805a01722': ['sn5f1w9dscvm', 'vsgqfr2txkb5', '7x7nztsispg8'],
+  'e62f68b8-ff89-4848-ae25-3e2f97555bee': ['hb7dhxb3cotn', 't03d173qc7so'],
+  'ebe65379-f2ef-438f-9c13-2539126e9627': ['u4apz8mzvuqd'],
+  'e330e441-1765-4339-8ba2-f3cf55b526b9': ['9n3eil6kr1hd'],
+  '1f22b4c3-027d-4927-9aec-f2ff618903c7': ['jopto8gur3t4'],
+  '80870d70-5a96-4f57-8560-f3b08a424350': ['jopto8gur3t4'],
+  '0034f7c1-d154-4535-a410-11916694078d': ['o25wyg9e0pjy','ia7ccxoa03z3','kbog7oe1kd5r'],
+}
 function matches(product, article) {
   return selected(product, 'articleIds', article) || selected(article, 'productIds', product)
     || article.relatedProductUrl === product.canonicalPath
     || (!article.editorial?.disableSuggestions && !product.editorial?.disableSuggestions
-      && productMentions[product.id]?.test(article.title))
+      && (articleProducts[article.id]?.includes(product.id) || productMentions[product.id]?.test(article.title)))
 }
 const articleLink = a => ({id:a.id, name:a.title, href:'/tin-tuc/' + encodeURIComponent(a.slug)})
 const productLink = p => ({id:p.id, name:p.name, imageUrl:p.imageUrl || p.imageUrls?.[0], href:p.canonicalPath})

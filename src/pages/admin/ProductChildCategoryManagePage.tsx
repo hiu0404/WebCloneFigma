@@ -18,6 +18,7 @@ import styles from './AdminPages.module.css'
 type FormValues = {
   id: string
   label: string
+  publicDescription: string
   slug: string
   sortOrder: number
   status: 'active' | 'hidden'
@@ -34,7 +35,7 @@ type Props = {
 }
 
 function emptyForm(): FormValues {
-  return { id: '', label: '', slug: '', sortOrder: 0, status: 'active', imageUrl: '', parentId: '' }
+  return { id: '', label: '', publicDescription: '', slug: '', sortOrder: 0, status: 'active', imageUrl: '', parentId: '' }
 }
 
 function childStatus(child: AdminCategoryChild): 'active' | 'hidden' {
@@ -132,6 +133,7 @@ export function ProductChildCategoryManagePage({ parentSlug, title, description,
       await apiUpsertCategory({
         id: values.id || slug,
         label,
+        description: values.publicDescription.trim(),
         slug,
         parentId: allowNested ? values.parentId || parent.id : parent.id,
         imageUrl: values.imageUrl.trim() || undefined,
@@ -154,6 +156,7 @@ export function ProductChildCategoryManagePage({ parentSlug, title, description,
     reset({
       id: child.id,
       label: child.label,
+      publicDescription: child.description ?? '',
       slug: child.slug,
       sortOrder: child.sortOrder ?? 0,
       status: childStatus(child),
@@ -247,6 +250,11 @@ export function ProductChildCategoryManagePage({ parentSlug, title, description,
                 <input className={styles.input} {...register('slug', { required: 'Vui lòng nhập slug' })} />
                 {errors.slug ? <span className={styles.error}>{errors.slug.message}</span> : null}
               </label>
+              <label className={styles.field}>
+                <span className={styles.label}>Mô tả công khai</span>
+                <textarea className={styles.input} rows={3} {...register('publicDescription', { maxLength: 1200 })} />
+              </label>
+
               <label className={styles.field}>
                 <span className={styles.label}>Thứ tự hiển thị</span>
                 <input className={styles.input} type="number" min={0} step={1} {...register('sortOrder', { valueAsNumber: true })} />

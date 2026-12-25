@@ -20,19 +20,8 @@ export const categoryLandingCopy: Record<string, {
   '/giai-phau-benh/laminating-machine': {
     seoTitle: 'Máy dán lamen tự động cho giải phẫu bệnh, vi thể | Ecolink',
     description: 'Tìm máy dán lamen, máy dán lam kính tự động cho giải phẫu bệnh và giám định vi thể. Xem model, cách chọn theo số lam mỗi ca và yêu cầu tư vấn.',
-    intro: 'Máy dán lamen, còn được gọi là máy dán lam kính hoặc máy phủ lamen, hỗ trợ hoàn thiện tiêu bản sau nhuộm để quan sát và lưu trữ. Xem các model đang được Ecolink giới thiệu cho quy trình giải phẫu bệnh và giám định vi thể; đối chiếu cấu hình thực tế trước khi chọn mua.',
-    links: [
-      { label: 'Xem các model bên dưới', to: '/giai-phau-benh/laminating-machine#product-list' },
-      { label: 'Máy dán lamen từng lam IPI Pathoslide', to: '/san-pham/may-dan-lamen-tung-lam-ipi-pathoslide' },
-    ],
-    guide: {
-      title: 'Chọn máy dán lamen theo nhu cầu phòng xét nghiệm',
-      points: [
-        'Ước tính số lam kính cần hoàn thiện mỗi ca và mức tăng dự kiến để chọn công suất phù hợp; nếu cần xử lý lượng lớn, hãy yêu cầu thông số công suất của từng model.',
-        'Kiểm tra kích thước lam kính, lamen và vật tư tương thích, cùng cách máy tích hợp vào các bước nhuộm và quét tiêu bản hiện có.',
-        'Đối chiếu tài liệu hãng, yêu cầu lắp đặt, đào tạo và bảo trì. Không có một model “tốt nhất” cho mọi cơ sở; lựa chọn phụ thuộc quy trình và ngân sách.',
-      ],
-    },
+    intro: '',
+    links: [{ label: 'Xem các model', to: '/giai-phau-benh/laminating-machine#product-list' }],
   },
   '/kinh-hien-vi': {
     seoTitle: 'Kính hiển vi quang học, kỹ thuật số và soi nổi | Ecolink',

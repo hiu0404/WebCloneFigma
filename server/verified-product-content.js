@@ -50,6 +50,8 @@ export const verifiedProductContent = {
     manufacturerUrl: 'https://www.islandpolymer.com/copy-of-patho-products',
     faqs: [
       { question: 'IPI Pathoslide khác Pathomat ở điểm nào?', answer: 'Theo Island Polymer, Pathoslide xử lý từng lam và phù hợp nơi có lượng mẫu thấp hoặc cần xử lý lát cắt tức thì; Pathomat là hệ thống tự động cho lượng tiêu bản lớn hơn.' },
+      {"question": "IPI Pathoslide dùng màng phim hay lá kính phủ?", "answer": "Brochure của IPI mô tả Pathoslide dán màng phim IPI Pathotape lên từng lam.", "sourceUrl": "https://bazar.lifem.cz/_soubory/produkty_dokumenty/IPI_Pathoslide_Flyer_English_Rev_22_02.pdf"},
+      {"question": "Pathoslide chạy theo khay hay từng lam?", "answer": "IPI giới thiệu Pathoslide là hệ thống tự động nạp từng lam, phù hợp để cân nhắc khi số lam cần phủ mỗi lượt ít.", "sourceUrl": "https://www.islandpolymer.com/copy-of-ipi-pathocut"},
     ],
   },
   'o25wyg9e0pjy': {
@@ -57,6 +59,8 @@ export const verifiedProductContent = {
     manufacturerUrl: 'https://www.hurontechnologies.com/tissuescope-iq/',
     faqs: [
       { question: 'TissueScope iQ chứa được bao nhiêu lam kính?', answer: 'Huron công bố sức chứa tối đa 400 lam tiêu chuẩn hoặc 200 lam khổ rộng trong năm cartridge. Sức chứa thực tế phụ thuộc cách phối hợp định dạng lam.' },
+      {"question": "Mỗi cartridge của TissueScope iQ chứa bao nhiêu lam?", "answer": "Huron công bố mỗi cartridge chứa 80 lam tiêu chuẩn hoặc 40 lam khổ đôi. Có thể phối hợp cartridge hai cỡ trong cùng máy.", "sourceUrl": "https://www.hurontechnologies.com/wp-content/uploads/2025/12/2025_iQ_Brochure_RUO.pdf"},
+      {"question": "Có cần máy chủ riêng để dựng và xem ảnh TissueScope iQ không?", "answer": "Brochure hãng liệt kê khả năng dựng và xem ảnh trực tiếp trên hệ thống. Tích hợp kho ảnh của đơn vị là phần cấu hình riêng.", "sourceUrl": "https://www.hurontechnologies.com/wp-content/uploads/2025/12/2025_iQ_Brochure_RUO.pdf"},
     ],
   },
   'kbog7oe1kd5r': {
@@ -75,6 +79,8 @@ export const verifiedProductContent = {
     manufacturerUrl: 'https://www.hurontechnologies.com/solutions/tissuescope-le120/',
     faqs: [
       { question: 'TissueScope LE120 quét liên tục được bao nhiêu lam?', answer: 'Huron công bố hệ thống có thể nạp để quét liên tục tối đa 120 lam sáng trường tiêu chuẩn; các khổ lam lớn hơn dùng cấu hình giá đỡ khác.' },
+      {"question": "TissueScope LE120 có đọc mã vạch 2D không?", "answer": "Brochure LE120 ghi khả năng đọc mã vạch 1D và 2D dựa trên hình ảnh.", "sourceUrl": "https://www.hurontechnologies.com/wp-content/uploads/2025/12/2025_LE120_Brochure_RUO.pdf"},
+      {"question": "LE120 có hỗ trợ quét nhiều lớp tiêu điểm không?", "answer": "Huron liệt kê khả năng cấu hình chế độ quét Z-Stack trên LE120.", "sourceUrl": "https://www.hurontechnologies.com/wp-content/uploads/2025/12/2025_LE120_Brochure_RUO.pdf"},
     ],
   },
   'kvns9yu4lmqy': {
@@ -263,7 +269,7 @@ export function withVerifiedProductContent(item) {
   const verified = verifiedProductContent[item?.id]
   if (!verified) return item
   // Upgrade only an exact, unedited Phase 2 seed. Preserve hidden and edited answers.
-  const seedSize = { esa97g9i6in7: 2, beuvhzwx91j1: 1 }[item.id]
+  const seedSize = { esa97g9i6in7: 2, beuvhzwx91j1: 1, qz22b9zwuw5h: 1, ia7ccxoa03z3: 1, o25wyg9e0pjy: 1 }[item.id]
   if (seedSize && item.faqs?.length === seedSize && item.faqs.every((faq,i) =>
     !faq.sourceUrl && faq.enabled !== false && faq.question === verified.faqs[i].question &&
     faq.answer === verified.faqs[i].answer)) item = { ...item, faqs: verified.faqs }

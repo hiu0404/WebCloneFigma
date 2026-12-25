@@ -8,8 +8,10 @@ const sources = JSON.parse(fs.readFileSync(new URL('./media-sources.json', impor
 // Read-time defaults only. A reused ID or a different model must never inherit the old answers.
 export function withCatalogAdditions(item, { publicView = false } = {}) {
   const entry = additions[item.id]
-  if (!entry || entry.name !== (item.title || item.name) || entry.brand !== item.brand ||
-      entry.model !== (item.model || item.sku || '')) return item
+  // Accept the corrected editorial spellings when an administrator saves the record.
+  const identity = value => String(value || '').toLocaleLowerCase('vi').replace(/^casette có nắp$/, 'cassette có nắp')
+  if (!entry || identity(entry.name) !== identity(item.title || item.name) || identity(entry.brand) !== identity(item.brand) ||
+      identity(entry.model) !== identity(item.model || item.sku)) return item
   const useAnswers = !item.faqs?.length && !item.editorial?.suppressFaq
   // Only substitute a previously verified broken URL on the public surface.
   const useDocument = entry.documentUrl && (!item.pdfUrl || (publicView && item.pdfUrl === entry.replacesUrl))

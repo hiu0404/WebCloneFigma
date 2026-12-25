@@ -119,7 +119,7 @@ export function renderProductInitialHtml(product, siteUrl = 'https://eco-link.vn
   const preferredImage = productSeoImageUrls(product, siteUrl)[0] || ''
   const additionalImage = preferredImage && preferredImage !== new URL(safeImage || '/', siteUrl).href ? preferredImage : ''
   const manufacturerUrl = String(product.manufacturerUrl || '').trim()
-  const safeManufacturerUrl = /^https:\/\//i.test(manufacturerUrl) ? manufacturerUrl : ''
+  const safeManufacturerUrl = manufacturerUrl !== product.pdfUrl && /^https:\/\//i.test(manufacturerUrl) ? manufacturerUrl : ''
   const highlights = Array.isArray(product.highlights) ? product.highlights.filter(Boolean) : []
   const specs = String(product.specs || '').split('\n').map((line) => line.trim()).filter(Boolean)
   const identity = [product.brand, product.origin].filter(Boolean).map(escapeSeoHtml).join(' · ')
@@ -134,7 +134,17 @@ export function renderProductInitialHtml(product, siteUrl = 'https://eco-link.vn
   return `<main class="seo-initial-product" style="max-width:960px;margin:32px auto;padding:0 24px;line-height:1.7"><nav>${breadcrumbs} › ${title}</nav><article><h1>${title}</h1>${model ? `<p>Model: ${escapeSeoHtml(model)}</p>` : ''}${identity ? `<p>${identity}</p>` : ''}${safeImage ? `<img src="${escapeSeoHtml(safeImage)}" alt="${escapeSeoHtml(product.editorial?.imageAlt) || title}" style="display:block;max-width:360px;max-height:280px;object-fit:contain" fetchpriority="high">` : ''}${summary ? `<p>${summary}</p>` : ''}${highlights.length ? `<h2>Điểm nổi bật</h2><ul>${highlights.map((item) => `<li>${escapeSeoHtml(item)}</li>`).join('')}</ul>` : ''}${description ? `<h2>Mô tả sản phẩm</h2>${description}` : ''}${specs.length ? `<h2>Thông số kỹ thuật</h2><ul>${specs.map((line) => `<li>${escapeSeoHtml(line)}</li>`).join('')}</ul>` : ''}${additionalImage ? `<h2>Hình ảnh lắp đặt thực tế</h2><img src="${escapeSeoHtml(additionalImage)}" alt="${title} tại vị trí lắp đặt" style="display:block;max-width:360px;max-height:280px;object-fit:contain" loading="lazy">` : ''}${pdf}${safeManufacturerUrl ? `<p><a href="${escapeSeoHtml(safeManufacturerUrl)}" rel="noopener noreferrer">Thông tin từ nhà sản xuất</a></p>` : ''}${faqs ? `<section><h2>Câu hỏi thường gặp</h2>${faqs}</section>` : ''}${relatedProducts ? `<section><h2>Sản phẩm liên quan</h2><ul>${relatedProducts}</ul></section>` : ''}${relatedArticles ? `<section><h2>Bài viết liên quan</h2><ul>${relatedArticles}</ul></section>` : ''}</article><p><a href="/lien-he">Liên hệ tư vấn và yêu cầu báo giá</a></p></main>`
 }
 
-export function renderCategoryInitialHtml(title, description, products = [], categories = []) {
+export function renderBuyingGuide(guide) {
+  if (!guide) return ''
+  const link = ({href,label}) => /^(?:\/(?![/\\])|https:\/\/)/i.test(href)
+    ? `<a href="${escapeSeoHtml(href)}">${escapeSeoHtml(label)}</a>` : escapeSeoHtml(label)
+  const compare = guide.comparison
+  const table = compare ? `<div role="region" tabindex="0" aria-label="${escapeSeoHtml(compare.caption)}" style="overflow:auto"><table><caption>${escapeSeoHtml(compare.caption)}</caption><thead><tr><th scope="col">Tiêu chí</th>${compare.columns.map(col => `<th scope="col">${link(col)}</th>`).join('')}</tr></thead><tbody>${compare.rows.map(([label,...cells]) =>
+    `<tr><th scope="row">${escapeSeoHtml(label)}</th>${cells.map(c => `<td>${escapeSeoHtml(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>` : ''
+  return `<section><h2>${escapeSeoHtml(guide.heading)}</h2><p>${escapeSeoHtml(guide.intro)}</p>${(guide.points || []).map(v => `<p>${escapeSeoHtml(v)}</p>`).join('')}${table}${(guide.faqs || []).map(faq => `<details><summary>${escapeSeoHtml(faq.question)}</summary><p>${escapeSeoHtml(faq.answer)}</p></details>`).join('')}<ul>${guide.links.map(l => `<li>${link(l)}</li>`).join('')}</ul></section>`
+}
+
+export function renderCategoryInitialHtml(title, description, products = [], categories = [], guide = null) {
   const links = (Array.isArray(products) ? products : [])
     .filter((product) => product?.name && /^\/(?:san-pham|khang-the)\/[^/]/.test(product.href || ''))
     .map((product) => `<li><a href="${escapeSeoHtml(product.href)}">${escapeSeoHtml(product.name)}</a></li>`)
@@ -142,7 +152,7 @@ export function renderCategoryInitialHtml(title, description, products = [], cat
   const categoryLinks = (Array.isArray(categories) ? categories : [])
     .filter((category) => category?.name && /^\/(?:giai-phau-benh|vat-tu-tieu-hao|hoa-chat|khang-the|giam-dinh-hinh-su|hoi-suc-tich-cuc|kinh-hien-vi)\b/.test(category.href || ''))
     .map((category) => `<li><a href="${escapeSeoHtml(category.href)}">${escapeSeoHtml(category.name)}</a></li>`).join('')
-  return `<main class="seo-initial-category" style="max-width:960px;margin:32px auto;padding:0 24px;line-height:1.7"><nav><a href="/">Trang chủ</a> › <a href="/san-pham">Sản phẩm</a></nav><h1>${escapeSeoHtml(title)}</h1><p>${escapeSeoHtml(description)}</p>${categoryLinks ? `<section aria-label="Danh mục con"><h2>Danh mục</h2><ul>${categoryLinks}</ul></section>` : ''}${links ? `<section aria-label="Sản phẩm trong danh mục"><h2>Sản phẩm</h2><ul>${links}</ul></section>` : ''}</main>`
+  return `<main class="seo-initial-category" style="max-width:960px;margin:32px auto;padding:0 24px;line-height:1.7"><nav><a href="/">Trang chủ</a> › <a href="/san-pham">Sản phẩm</a></nav><h1>${escapeSeoHtml(title)}</h1><p>${escapeSeoHtml(description)}</p>${categoryLinks ? `<section aria-label="Danh mục con"><h2>Danh mục</h2><ul>${categoryLinks}</ul></section>` : ''}${links ? `<section aria-label="Sản phẩm trong danh mục"><h2>Sản phẩm</h2><ul>${links}</ul></section>` : ''}${renderBuyingGuide(guide)}</main>`
 }
 
 // Visible HTML fallback for public routes that otherwise ship only a client-side shell.
@@ -183,7 +193,13 @@ export function renderStaticInitialHtml(pathName, title, description, options = 
     const points = (section.points || []).map((point) => `<li>${escapeSeoHtml(point)}</li>`).join('')
     return `<section><h2>${escapeSeoHtml(section.heading)}</h2>${paragraphs}${points ? `<ul>${points}</ul>` : ''}</section>`
   }).join('')
+  const business = {
+    '/gioi-thieu': '<section><h2>Lĩnh vực hoạt động</h2><p>Ecolink cung cấp thiết bị, hóa chất và giải pháp công nghệ cho khoa học, y tế và an ninh tại Việt Nam.</p><ul>' + categories + '</ul></section>',
+    '/dich-vu-ho-tro': '<section><h2>Gửi yêu cầu hỗ trợ thiết bị</h2><p>Liên hệ qua điện thoại, email hoặc biểu mẫu. Khi gửi yêu cầu, cung cấp tên thiết bị, model và vấn đề cần hỗ trợ để Ecolink trao đổi phương án phù hợp.</p><h2>Nội dung hỗ trợ</h2><ul><li>Tư vấn giải pháp và cấu hình</li><li>Lắp đặt và hướng dẫn sử dụng</li><li>Trao đổi kế hoạch bảo trì và tiếp nhận sự cố</li><li>Đào tạo và tư vấn vật tư, hóa chất</li></ul></section>',
+    '/khang-the/khang-the-vitro/benh-truyen-nhiem': '<section><h2>Danh sách đang chờ xác minh</h2><p>PDF liên kết từ nhóm này trên trang Vitro hiển thị một panel khác. Ecolink tiếp nhận yêu cầu đối chiếu theo tên kháng thể, clone và quy cách.</p><p><a href="/khang-the/khang-the-vitro">Tất cả nhóm kháng thể Vitro</a> · <a href="https://vitro.bio/en/anatomical-pathology-reagent/anatomical-pathology-immunohistochemistry-reagents-antibodies/">Xem trang nhóm của Vitro</a></p></section>',
+  }
   const sections = [
+    business[pathName] || '',
     pathName === '/' && categories ? `<section><h2>Danh mục sản phẩm</h2><ul>${categories}</ul></section>` : '',
     pathName === '/' && coreLinks ? `<section><h2>Thông tin Ecolink</h2><ul>${coreLinks}</ul></section>` : '',
     pathName === '/' && products ? `<section><h2>Sản phẩm tại Ecolink</h2><ul>${products}</ul></section>` : '',

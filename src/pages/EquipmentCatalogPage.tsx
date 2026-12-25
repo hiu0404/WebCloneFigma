@@ -16,6 +16,7 @@ import { apiGetCategories } from '../services/categoryService'
 import { apiGetProducts } from '../services/productService'
 import { productUrl } from '../lib/seo'
 import { CategorySeo } from '../components/CategorySeo'
+import { CategoryBuyingGuide } from '../components/CategoryBuyingGuide'
 import { CategoryLandingIntro } from '../components/CategoryLandingIntro'
 import { Breadcrumb } from '../components/Breadcrumb'
 import { ProductCategorySidebar } from '../components/ProductCategorySidebar'
@@ -106,7 +107,7 @@ export function EquipmentCatalogPage({ categorySlug }: Props) {
                   <div className={styles.productcardContent}>
                     <h3>{item.title}</h3>
                     <dl className={styles.equipmentMeta}>
-                      <div><dt>Model</dt><dd>{item.sku || 'Đang cập nhật'}</dd></div>
+                      <div><dt>Model</dt><dd>{item.model || item.sku || 'Đang cập nhật'}</dd></div>
                       <div><dt>Hãng sản xuất</dt><dd>{item.brand || 'Đang cập nhật'}</dd></div>
                     </dl>
                     <span className={styles.detailButton}>Xem chi tiết <b>→</b></span>
@@ -116,6 +117,7 @@ export function EquipmentCatalogPage({ categorySlug }: Props) {
             ) : <div className={styles.emptyState}>Chưa có sản phẩm trong danh mục này.</div>}
           </section>
         </div>
+        {selectedSlug === 'laminating-machine' && <CategoryBuyingGuide canonical={canonical} />}
       </main>
     </div>
   )
