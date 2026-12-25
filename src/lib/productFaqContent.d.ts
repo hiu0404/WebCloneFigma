@@ -1,4 +1,6 @@
 export type FaqItem = { question: string; answer: string }
+export type ProductFaq = FaqItem & { enabled: boolean }
+export function normalizeProductFaqs(value: unknown): ProductFaq[]
 export function productFaqs(product: {
   title?: string
   name?: string
@@ -8,4 +10,5 @@ export function productFaqs(product: {
   brand?: string
   origin?: string
   pdfUrl?: string
+  faqs?: ProductFaq[]
 }): FaqItem[]

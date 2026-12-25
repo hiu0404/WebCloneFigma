@@ -43,6 +43,12 @@ test('category initial HTML links to active product pages and escapes catalog te
   assert.match(html, /href="\/san-pham\/kinh-hien-vi-dao-nguoc-dm-ilm"/)
   assert.match(html, /Kính &lt;DM ILM&gt;/)
   assert.doesNotMatch(html, /example\.com/)
+  const withCategories = renderCategoryInitialHtml('Thiết bị giải phẫu bệnh', 'Xem nhóm thiết bị', [], [
+    { href: '/giai-phau-benh/tissue-processing', name: 'Máy xử lý mô' },
+    { href: 'javascript:alert(1)', name: 'Không an toàn' },
+  ])
+  assert.match(withCategories, /href="\/giai-phau-benh\/tissue-processing"/)
+  assert.doesNotMatch(withCategories, /javascript:/)
 })
 
 test('static fallback exposes public content without JavaScript and escapes names', () => {
@@ -54,6 +60,8 @@ test('static fallback exposes public content without JavaScript and escapes name
   assert.match(home, /href="\/san-pham\/may-xu-ly-mo"/)
   assert.match(home, /Máy &lt;B-PRO450&gt;/)
   assert.match(home, /href="\/tin-tuc\/bai-viet"/)
+  assert.match(home, /href="\/gioi-thieu"/)
+  assert.match(home, /href="\/chinh-sach-bao-mat"/)
   const panel = renderStaticInitialHtml('/khang-the/khang-the-vitro/benh-ly-than-kinh', 'Bệnh lý thần kinh | Ecolink', 'Dấu ấn thần kinh', {
     antibodyNames: ['CD56/NCAM-1 (123C3)', '<script>alert(1)</script>'],
   })
@@ -71,6 +79,10 @@ test('initial article HTML exposes unique content without rendering admin HTML',
   assert.match(html, /<p>Không chứa muối thủy ngân\.<\/p>/)
   assert.match(html, /<li>Tủy xương<\/li>/)
   assert.doesNotMatch(html, /<script>/)
+  const related = renderNewsInitialHtml({ title: 'Máy xử lý mô', relatedProductUrl: 'https://eco-link.vn/san-pham/b-pro450' })
+  assert.match(related, /href="\/san-pham\/b-pro450"/)
+  const unrelated = renderNewsInitialHtml({ title: 'Tin', relatedProductUrl: 'https://example.com/other' })
+  assert.doesNotMatch(unrelated, /example\.com/)
 })
 
 test('news index HTML exposes published article links and escapes titles', () => {
@@ -146,6 +158,17 @@ test('product fallback exposes factual FAQ and relevant internal links', () => {
   assert.match(html, /href="\/san-pham\/ban-phau-tich-benh-pham"/)
   assert.match(html, /href="\/tin-tuc\/lap-dat-may-xu-ly-mo"/)
   assert.doesNotMatch(html, /price|aggregateRating|reviewCount/)
+})
+
+test('custom product FAQ appears in initial HTML and hidden answers do not', () => {
+  const html = renderProductInitialHtml({ name: 'Máy in lam US-100', faqs: [
+    { question: 'Có kết nối LIS?', answer: 'Vui lòng đối chiếu cấu hình được cung cấp.', enabled: true },
+    { question: 'Thông tin nội bộ', answer: 'Không công bố', enabled: false },
+  ] })
+  assert.match(html, /Có kết nối LIS\?/)
+  assert.match(html, /Vui lòng đối chiếu cấu hình được cung cấp\./)
+  assert.doesNotMatch(html, /Không công bố/)
+  assert.doesNotMatch(html, /Làm thế nào để yêu cầu báo giá\?/)
 })
 
 test('manufacturer fallbacks have usable source links and never replace catalog edits', () => {

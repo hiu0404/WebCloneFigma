@@ -20,6 +20,9 @@ import { installationPhotosMatch, normalizeInstallationPhotos, type Installation
 import { highlightsFromText, normalizeProductHighlights, productHighlightsMatch } from '../../lib/productHighlights'
 import { productUrl } from '../../lib/seo'
 import { InstallationPhotosField } from './InstallationPhotosField'
+import { ProductFaqEditor } from './ProductFaqEditor'
+import { ProductSeoWarnings } from './ProductSeoWarnings'
+import type { ProductFaq } from '../../lib/productFaqContent'
 import styles from './AdminPages.module.css'
 
 const PAGE_SIZE = 8
@@ -36,10 +39,12 @@ type FormValues = {
   imageUrls: string[]
   installationPhotos: InstallationPhoto[]
   highlightsText: string
+  faqs: ProductFaq[]
   shortDescription: string
   description: string
   specs: string
   pdfUrl: string
+  manufacturerUrl: string
   youtubeUrl: string
   slug: string
   seoTitle: string
@@ -60,10 +65,12 @@ function emptyForm(categorySlug = ''): FormValues {
     imageUrls: [],
     installationPhotos: [],
     highlightsText: '',
+    faqs: [],
     shortDescription: '',
     description: '',
     specs: '',
     pdfUrl: '',
+    manufacturerUrl: '',
     youtubeUrl: '',
     slug: '',
     seoTitle: '',
@@ -99,6 +106,8 @@ export function MicroscopeManagePage() {
   const imageUrlWatch = watch('imageUrl')
   const imageUrlsWatch = watch('imageUrls')
   const installationPhotosWatch = watch('installationPhotos')
+  const faqsWatch = watch('faqs')
+  const seoFormWatch = watch()
   const selectedParentSlug = watch('categoryParentSlug')
   const activeChildCategories = useMemo(
     () => activeCategories.filter((category) => category.parentSlug === selectedParentSlug),
@@ -161,10 +170,12 @@ export function MicroscopeManagePage() {
         imageUrls: sanitizeAdminImageUrls(values.imageUrls),
         installationPhotos: normalizeInstallationPhotos(values.installationPhotos),
         highlights: highlightsFromText(values.highlightsText),
+        faqs: values.faqs,
         shortDescription: values.shortDescription.trim(),
         description: values.description.trim() || undefined,
         specs: values.specs.trim() || undefined,
         pdfUrl: values.pdfUrl.trim() || undefined,
+        manufacturerUrl: values.manufacturerUrl.trim() || undefined,
         youtubeUrl: values.youtubeUrl.trim() || undefined,
         slug: values.slug.trim() || undefined,
         seoTitle: values.seoTitle.trim() || undefined,
@@ -210,10 +221,12 @@ export function MicroscopeManagePage() {
       imageUrls: microscope.imageUrls ?? [],
       installationPhotos: normalizeInstallationPhotos(microscope.installationPhotos),
       highlightsText: normalizeProductHighlights(microscope.highlights).join('\n'),
+      faqs: microscope.faqs ?? [],
       shortDescription: microscope.shortDescription,
       description: microscope.description ?? '',
       specs: microscope.specs ?? '',
       pdfUrl: microscope.pdfUrl ?? '',
+      manufacturerUrl: microscope.manufacturerUrl ?? '',
       youtubeUrl: microscope.youtubeUrl ?? '',
       slug: microscope.slug ?? '',
       seoTitle: microscope.seoTitle ?? '',
@@ -414,6 +427,9 @@ export function MicroscopeManagePage() {
                 <span className={styles.label}>Thông số kỹ thuật</span>
                 <textarea className={styles.textarea} rows={5} {...register('specs')} />
               </label>
+              <div className={styles.full}>
+                <ProductFaqEditor value={faqsWatch} onChange={(faqs) => setValue('faqs', faqs, { shouldDirty: true })} />
+              </div>
               <label className={styles.field}>
                 <span className={styles.label}>Tài liệu PDF</span>
                 <input className={styles.input} type="file" accept="application/pdf" onChange={(event) => {
@@ -427,12 +443,17 @@ export function MicroscopeManagePage() {
                 <span className={styles.label}>Video YouTube</span>
                 <input className={styles.input} placeholder="https://www.youtube.com/watch?v=..." {...register('youtubeUrl')} />
               </label>
+              <label className={`${styles.field} ${styles.full}`}>
+                <span className={styles.label}>Nguồn thông tin từ hãng</span>
+                <input className={styles.input} placeholder="https://trang-chu-hang/..." {...register('manufacturerUrl')} />
+              </label>
               <label className={styles.field}>
                 <span className={styles.label}>Thứ tự hiển thị</span>
                 <input className={styles.input} type="number" min={1} step={1} {...register('sortOrder', { valueAsNumber: true })} />
                 <span className={styles.muted}>Nhập 1, 2, 3... Sản phẩm chưa nhập sẽ nằm cuối danh sách.</span>
               </label>
             </div>
+            <ProductSeoWarnings value={seoFormWatch} items={microscopes} />
             <div className={styles.actions}>
               <button className={styles.button} type="submit" disabled={busy || activeCategories.length === 0}>
                 <FiPlus aria-hidden />

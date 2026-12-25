@@ -44,7 +44,7 @@ export function ProductFaqSection({ product }: Props) {
   }
 
   return <div className={styles.sections}>
-    <section className={styles.faq} aria-labelledby="product-faq-title">
+    {faqs.length > 0 ? <section className={styles.faq} aria-labelledby="product-faq-title">
       <h2 id="product-faq-title">FAQ – Câu hỏi thường gặp</h2>
       <div className={styles.faqList}>
         {faqs.map((item) => <details className={styles.faqItem} key={item.question}>
@@ -56,7 +56,7 @@ export function ProductFaqSection({ product }: Props) {
           <p>{item.answer}</p>
         </details>)}
       </div>
-    </section>
+    </section> : null}
 
     <section className={styles.questions} aria-labelledby="product-questions-title">
       <div className={styles.questionHeading}>

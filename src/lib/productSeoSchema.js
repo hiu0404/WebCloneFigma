@@ -51,6 +51,7 @@ export function buildProductSeoSchema(product, siteUrl, breadcrumbs = []) {
     description: product.seoDescription,
     url: canonical,
     mainEntity: { '@id': `${canonical}#product` },
+    isPartOf: { '@id': `${new URL(siteUrl).origin}/#website` },
     ...(image ? { primaryImageOfPage: { '@type': 'ImageObject', url: image } } : {}),
   }
   const productEntity = {
@@ -62,6 +63,7 @@ export function buildProductSeoSchema(product, siteUrl, breadcrumbs = []) {
     mainEntityOfPage: { '@id': canonical },
     ...(image ? { image: images } : {}),
     ...(product.sku ? { sku: product.sku } : {}),
+    ...(product.model ? { model: product.model } : {}),
     ...(product.brand ? { brand: { '@type': 'Brand', name: product.brand } } : {}),
   }
   return {

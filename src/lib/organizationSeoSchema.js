@@ -18,3 +18,16 @@ export function buildOrganizationSeoSchema(siteUrl = 'https://eco-link.vn') {
     },
   }
 }
+
+export function buildWebsiteSeoSchema(siteUrl = 'https://eco-link.vn') {
+  const origin = new URL(siteUrl).origin
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    '@id': `${origin}/#website`,
+    name: 'Ecolink',
+    url: `${origin}/`,
+    inLanguage: 'vi-VN',
+    publisher: { '@id': `${origin}/#organization` },
+  }
+}

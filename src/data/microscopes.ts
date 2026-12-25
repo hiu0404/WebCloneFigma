@@ -1,5 +1,6 @@
 import type { InstallationPhoto } from '../lib/installationPhotos'
 import { normalizeProductHighlights } from '../lib/productHighlights'
+import type { ProductFaq } from '../lib/productFaqContent'
 
 export type MicroscopeCategoryStatus = 'active' | 'hidden'
 
@@ -22,10 +23,12 @@ export type Microscope = {
   imageUrls?: string[]
   installationPhotos?: InstallationPhoto[]
   highlights?: string[]
+  faqs?: ProductFaq[]
   shortDescription: string
   description?: string
   specs?: string
   pdfUrl?: string
+  manufacturerUrl?: string
   youtubeUrl?: string
   slug?: string
   seoTitle?: string
@@ -56,10 +59,12 @@ export type MicroscopeInput = {
   imageUrls?: string[]
   installationPhotos?: InstallationPhoto[]
   highlights?: string[]
+  faqs?: ProductFaq[]
   shortDescription: string
   description?: string
   specs?: string
   pdfUrl?: string
+  manufacturerUrl?: string
   youtubeUrl?: string
   slug?: string
   seoTitle?: string

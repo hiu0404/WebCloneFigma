@@ -1,5 +1,6 @@
 import type { InstallationPhoto } from '../lib/installationPhotos'
 import { normalizeProductHighlights } from '../lib/productHighlights'
+import type { ProductFaq } from '../lib/productFaqContent'
 
 export type PiccProductStatus = 'active' | 'hidden'
 
@@ -11,6 +12,7 @@ export type PiccProduct = {
   imageUrl?: string
   installationPhotos?: InstallationPhoto[]
   highlights?: string[]
+  faqs?: ProductFaq[]
   shortDescription: string
   slug?: string
   seoTitle?: string
@@ -21,6 +23,7 @@ export type PiccProduct = {
   brand?: string
   origin?: string
   manufacturerUrl?: string
+  pdfUrl?: string
   status: PiccProductStatus
   sortOrder?: number
   createdAt: number
@@ -35,6 +38,7 @@ export type PiccProductInput = {
   imageUrl?: string
   installationPhotos?: InstallationPhoto[]
   highlights?: string[]
+  faqs?: ProductFaq[]
   shortDescription: string
   slug?: string
   seoTitle?: string
@@ -45,6 +49,7 @@ export type PiccProductInput = {
   brand?: string
   origin?: string
   manufacturerUrl?: string
+  pdfUrl?: string
   sortOrder?: number
   status?: PiccProductStatus
 }

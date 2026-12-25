@@ -1,0 +1,23 @@
+import assert from 'node:assert/strict'
+import test from 'node:test'
+import { normalizeProductFaqs, productFaqs } from './productFaqContent.js'
+
+test('custom FAQs keep order, filter incomplete entries and respect visibility', () => {
+  const faqs = normalizeProductFaqs([
+    { question: '  Có kết nối LIS? ', answer: 'Có, theo cấu hình đã xác nhận.', enabled: true },
+    { question: 'Công suất?', answer: 'Xem tài liệu hãng.', enabled: false },
+    { question: 'Chưa có câu trả lời', answer: '' },
+  ])
+  assert.equal(faqs.length, 2)
+  assert.deepEqual(productFaqs({ title: 'Model A', faqs }), [
+    { question: 'Có kết nối LIS?', answer: 'Có, theo cấu hình đã xác nhận.', enabled: true },
+  ])
+  assert.deepEqual(productFaqs({ title: 'Model A', faqs: [{ question: 'Ẩn', answer: 'Không công bố', enabled: false }] }), [])
+})
+
+test('products without custom FAQ use catalog-derived answers only', () => {
+  const faqs = productFaqs({ title: 'Model A', shortDescription: 'Xử lý mô bệnh phẩm.', brand: 'Bio-Optica' })
+  assert.match(faqs[0].answer, /Xử lý mô bệnh phẩm/)
+  assert.ok(faqs.some((item) => item.answer.includes('Bio-Optica')))
+  assert.ok(faqs.every((item) => !item.answer.includes('lam/giờ')))
+})

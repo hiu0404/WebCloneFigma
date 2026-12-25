@@ -278,7 +278,7 @@ export function ProductDetailPage() {
                 <section className={styles.productHero}>
                   <div className={styles.gallery}>
                     <div className={styles.imageFrame}>
-                      {mainImage ? <img src={mainImage} alt={product.title} /> : <div className={styles.imagePlaceholder} />}
+                      {mainImage ? <img src={mainImage} alt={product.title} fetchPriority="high" decoding="async" /> : <div className={styles.imagePlaceholder} />}
                     </div>
                     {images.length > 0 ? (
                       <div className={styles.thumbs}>
@@ -289,7 +289,7 @@ export function ProductDetailPage() {
                             type="button"
                             onClick={() => setSelectedImage({ productId: product.id, url: src })}
                           >
-                            <img src={src} alt="" />
+                            <img src={src} alt="" loading="lazy" decoding="async" />
                           </button>
                         ))}
                       </div>
@@ -356,7 +356,7 @@ export function ProductDetailPage() {
                   <div className={`${styles.installationGrid} ${installationPhotos.length >= 4 ? styles.installationGridFeatured : installationPhotos.length === 3 ? styles.installationGridTriplet : installationPhotos.length === 2 ? styles.installationGridPair : styles.installationGridSingle}`}>
                     {installationPhotos.slice(0, 4).map((photo, index) => <figure className={styles.installationCard} key={`${photo.url}-${index}`}>
                       <button type="button" onClick={() => setInstallationPreview({ productId: product.id, index })} aria-label={`Xem ảnh lắp đặt ${index + 1}`}>
-                        <img src={photo.url} alt={photo.caption || `Hình ảnh lắp đặt thực tế ${index + 1}`} loading="lazy" />
+                        <img src={photo.url} alt={photo.caption || `Hình ảnh lắp đặt thực tế ${index + 1}`} loading="lazy" decoding="async" />
                         <span className={styles.zoomIcon}><FiZoomIn aria-hidden="true" /></span>
                         {photo.caption ? <span className={styles.photoCaption}>{photo.caption}</span> : null}
                       </button>

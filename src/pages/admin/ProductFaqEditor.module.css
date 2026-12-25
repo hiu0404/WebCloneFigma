@@ -1,0 +1,12 @@
+.editor { border: 1px solid #d4e1e8; border-radius: 10px; padding: 16px; min-width: 0; }
+.editor legend { color: #124762; font-weight: 700; padding: 0 6px; }
+.hint { color: #5b6d77; font-size: 14px; line-height: 1.5; margin: 4px 0 12px; }
+.item { border: 1px solid #e1e9ed; border-radius: 8px; padding: 12px; margin: 12px 0; display: grid; gap: 10px; }
+.item label { display: grid; gap: 4px; color: #27495a; font-size: 14px; }
+.item input:not([type='checkbox']), .item textarea { box-sizing: border-box; width: 100%; border: 1px solid #bdcfd8; border-radius: 6px; padding: 9px; font: inherit; }
+.toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.toolbar strong { margin-right: auto; }
+.toolbar label { display: flex; align-items: center; gap: 5px; }
+.toolbar button, .add { border: 1px solid #aecbd8; border-radius: 6px; background: white; color: #126184; padding: 6px 10px; cursor: pointer; }
+.toolbar button:disabled, .add:disabled { opacity: .5; cursor: default; }
+.add { font-weight: 700; }

@@ -1,5 +1,6 @@
 import type { InstallationPhoto } from './installationPhotos'
 import { normalizeProductHighlights } from './productHighlights'
+import type { ProductFaq } from './productFaqContent'
 
 export type Product = {
   id: string
@@ -14,6 +15,7 @@ export type Product = {
   imageUrls?: string[]
   installationPhotos?: InstallationPhoto[]
   highlights?: string[]
+  faqs?: ProductFaq[]
   shortDescription?: string
   price?: string
   sku?: string

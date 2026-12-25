@@ -14,6 +14,9 @@ import { apiGetCategories } from '../../services/categoryService'
 import { installationPhotosMatch, normalizeInstallationPhotos, type InstallationPhoto } from '../../lib/installationPhotos'
 import { highlightsFromText, normalizeProductHighlights, productHighlightsMatch } from '../../lib/productHighlights'
 import { InstallationPhotosField } from './InstallationPhotosField'
+import { ProductFaqEditor } from './ProductFaqEditor'
+import { ProductSeoWarnings } from './ProductSeoWarnings'
+import type { ProductFaq } from '../../lib/productFaqContent'
 import {
   apiDeleteForensicProduct,
   apiGetForensicProducts,
@@ -32,8 +35,18 @@ type FormValues = {
   imageUrl: string
   installationPhotos: InstallationPhoto[]
   highlightsText: string
+  faqs: ProductFaq[]
   shortDescription: string
+  description: string
+  brand: string
+  origin: string
+  manufacturerUrl: string
+  pdfUrl: string
+  slug: string
+  seoTitle: string
+  seoDescription: string
   specs: string
+  status: ForensicProduct['status']
   sortOrder: number | ''
 }
 
@@ -46,8 +59,18 @@ function emptyForm(categorySlug = ''): FormValues {
     imageUrl: '',
     installationPhotos: [],
     highlightsText: '',
+    faqs: [],
     shortDescription: '',
+    description: '',
+    brand: '',
+    origin: '',
+    manufacturerUrl: '',
+    pdfUrl: '',
+    slug: '',
+    seoTitle: '',
+    seoDescription: '',
     specs: '',
+    status: 'active',
     sortOrder: '',
   }
 }
@@ -67,6 +90,8 @@ export function ForensicProductManagePage() {
   const { register, handleSubmit, reset, setValue, watch, formState: { errors } } = form
   const imageUrlWatch = watch('imageUrl')
   const installationPhotosWatch = watch('installationPhotos')
+  const faqsWatch = watch('faqs')
+  const seoFormWatch = watch()
 
   const filteredProducts = useMemo(() => {
     if (categoryFilter === 'all') return products
@@ -111,10 +136,19 @@ export function ForensicProductManagePage() {
         imageUrl: values.imageUrl.trim() || undefined,
         installationPhotos: normalizeInstallationPhotos(values.installationPhotos),
         highlights: highlightsFromText(values.highlightsText),
+        faqs: values.faqs,
         shortDescription: values.shortDescription.trim(),
+        description: values.description.trim() || undefined,
+        brand: values.brand.trim() || undefined,
+        origin: values.origin.trim() || undefined,
+        manufacturerUrl: values.manufacturerUrl.trim() || undefined,
+        pdfUrl: values.pdfUrl.trim() || undefined,
+        slug: values.slug.trim() || undefined,
+        seoTitle: values.seoTitle.trim() || undefined,
+        seoDescription: values.seoDescription.trim() || undefined,
         specs: values.specs.trim() || undefined,
         sortOrder: Number(values.sortOrder) || undefined,
-        status: 'active',
+        status: values.status,
       }, true)
       if (!installationPhotosMatch(values.installationPhotos, saved.installationPhotos)) {
         throw new Error('Máy chủ chưa lưu ảnh lắp đặt. Vui lòng khởi động lại backend rồi lưu sản phẩm lần nữa.')
@@ -144,7 +178,17 @@ export function ForensicProductManagePage() {
       installationPhotos: normalizeInstallationPhotos(product.installationPhotos),
       highlightsText: normalizeProductHighlights(product.highlights).join('\n'),
       shortDescription: product.shortDescription,
+      description: product.description ?? '',
+      brand: product.brand ?? '',
+      origin: product.origin ?? '',
+      manufacturerUrl: product.manufacturerUrl ?? '',
+      pdfUrl: product.pdfUrl ?? '',
+      slug: product.slug ?? '',
+      seoTitle: product.seoTitle ?? '',
+      seoDescription: product.seoDescription ?? '',
       specs: product.specs ?? '',
+      status: product.status,
+      faqs: product.faqs ?? [],
       sortOrder: product.sortOrder ?? '',
     })
     window.scrollTo({ top: 0, behavior: 'smooth' })
@@ -261,12 +305,28 @@ export function ForensicProductManagePage() {
                 <span className={styles.label}>Thông số kỹ thuật</span>
                 <textarea className={styles.textarea} rows={5} {...register('specs')} />
               </label>
+              <label className={`${styles.field} ${styles.full}`}>
+                <span className={styles.label}>Mô tả chi tiết</span>
+                <textarea className={styles.textarea} rows={5} {...register('description')} />
+              </label>
+              <label className={styles.field}><span className={styles.label}>Hãng sản xuất</span><input className={styles.input} {...register('brand')} /></label>
+              <label className={styles.field}><span className={styles.label}>Xuất xứ</span><input className={styles.input} {...register('origin')} /></label>
+              <label className={`${styles.field} ${styles.full}`}><span className={styles.label}>Nguồn hãng</span><input className={styles.input} placeholder="https://..." {...register('manufacturerUrl')} /></label>
+              <label className={`${styles.field} ${styles.full}`}><span className={styles.label}>Tài liệu kỹ thuật PDF</span><input className={styles.input} placeholder="https://... hoặc /uploads/..." {...register('pdfUrl')} /></label>
+              <label className={styles.field}><span className={styles.label}>Slug SEO</span><input className={styles.input} placeholder="Tự tạo từ tên nếu để trống" {...register('slug')} /></label>
+              <label className={styles.field}><span className={styles.label}>SEO Title</span><input className={styles.input} placeholder="Tự tạo nếu để trống" {...register('seoTitle')} /></label>
+              <label className={`${styles.field} ${styles.full}`}><span className={styles.label}>SEO Description</span><textarea className={styles.textarea} rows={3} placeholder="Tự tạo từ mô tả nếu để trống" {...register('seoDescription')} /></label>
+              <label className={styles.field}><span className={styles.label}>Trạng thái</span><select className={styles.select} {...register('status')}><option value="active">Đang hiển thị</option><option value="hidden">Ẩn</option></select></label>
+              <div className={styles.full}>
+                <ProductFaqEditor value={faqsWatch} onChange={(faqs) => setValue('faqs', faqs, { shouldDirty: true })} />
+              </div>
               <label className={styles.field}>
                 <span className={styles.label}>Thứ tự hiển thị</span>
                 <input className={styles.input} type="number" min={1} step={1} {...register('sortOrder', { valueAsNumber: true })} />
                 <span className={styles.muted}>Nhập 1, 2, 3... Sản phẩm chưa nhập sẽ nằm cuối danh sách.</span>
               </label>
             </div>
+            <ProductSeoWarnings value={seoFormWatch} items={products} />
             <div className={styles.actions}>
               <button className={styles.button} type="submit" disabled={busy || activeCategories.length === 0}>
                 <FiPlus aria-hidden />

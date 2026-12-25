@@ -8,6 +8,7 @@ export type SeoProductInput = {
   installationPhotos?: { url: string; caption?: string }[]
   brand?: string
   sku?: string
+  model?: string
 }
 
 export function buildProductSeoTitle(name: string, customTitle?: string, sku?: string, brand?: string): string

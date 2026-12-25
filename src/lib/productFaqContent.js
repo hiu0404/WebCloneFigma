@@ -1,5 +1,18 @@
-// Answers use only catalog fields and the existing quote/document request flow.
+// Admin answers are manually reviewed. Empty entries do not become public copy.
+export function normalizeProductFaqs(value) {
+  if (!Array.isArray(value)) return []
+  return value.slice(0, 20).map((item) => ({
+    question: String(item?.question || '').replace(/\s+/g, ' ').trim().slice(0, 240),
+    answer: String(item?.answer || '').trim().slice(0, 4000),
+    enabled: item?.enabled !== false,
+  })).filter((item) => item.question && item.answer)
+}
+
+// Fallback answers use only catalog fields and the existing quote/document flow.
 export function productFaqs(product) {
+  if (Array.isArray(product.faqs) && product.faqs.length) {
+    return normalizeProductFaqs(product.faqs).filter((item) => item.enabled)
+  }
   const title = String(product.title || product.name || '').trim()
   const faqs = []
   const description = String(product.description || product.shortDescription || '').trim()

@@ -71,21 +71,21 @@ export function EquipmentCatalogPage({ categorySlug }: Props) {
       .sort(compareByDisplayOrder),
     [products, selectedSlug],
   )
-  const title = selectedSlug === 'all' ? 'Sản phẩm thiết bị' : getChildCategoryLabel(categories, 'equipment', selectedSlug)
+  const title = selectedSlug === 'all' ? 'Thiết bị giải phẫu bệnh' : getChildCategoryLabel(categories, 'equipment', selectedSlug)
 
   const selectedCategory = childCategories.find((item) => item.slug === selectedSlug)
   const canonical = selectedSlug === 'all' ? '/giai-phau-benh' : equipmentCategoryUrl(selectedSlug)
 
   return (
     <div className={styles.page}>
-      <CategorySeo title={title} description={selectedCategory?.description} canonical={canonical} noindex={!loading && selectedSlug !== 'all' && shownProducts.length === 0} breadcrumbs={[{ label: 'Trang chủ', to: '/' }, { label: 'Sản phẩm thiết bị', to: '/giai-phau-benh' }, ...(selectedSlug === 'all' ? [] : [{ label: title }])]} />
+      <CategorySeo title={title} description={selectedCategory?.description} canonical={canonical} noindex={!loading && selectedSlug !== 'all' && shownProducts.length === 0} breadcrumbs={[{ label: 'Trang chủ', to: '/' }, { label: 'Thiết bị giải phẫu bệnh', to: '/giai-phau-benh' }, ...(selectedSlug === 'all' ? [] : [{ label: title }])]} />
       <div className={styles.heroWrapper}>
         <FigmaImage className={styles.hero} src="/assetsFull/page-banner-dna.png" alt="" ariaHidden width={1920} height={461} />
         <div className={styles.heroOverlay} />
-        <div className={styles.heroTitle}><div>Sản phẩm thiết bị</div><p>Trang chủ / Sản phẩm thiết bị</p></div>
+        <div className={styles.heroTitle}><div>Thiết bị giải phẫu bệnh</div><p>Trang chủ / Thiết bị giải phẫu bệnh</p></div>
       </div>
       <main className={styles.container}>
-        <Breadcrumb items={[{ label: 'Trang chủ', to: '/' }, { label: 'Sản phẩm thiết bị', to: '/giai-phau-benh' }, ...(selectedSlug === 'all' ? [] : [{ label: title }])]} />
+        <Breadcrumb items={[{ label: 'Trang chủ', to: '/' }, { label: 'Thiết bị giải phẫu bệnh', to: '/giai-phau-benh' }, ...(selectedSlug === 'all' ? [] : [{ label: title }])]} />
         <section className={styles.benefitBar}>
           <div className={styles.benefitItem}><span>◎</span><div><strong>Chất lượng quốc tế</strong><small>Đạt tiêu chuẩn</small></div></div>
           <div className={styles.benefitItem}><span>◉</span><div><strong>Công nghệ tiên tiến</strong><small>Hiệu quả vượt trội</small></div></div>

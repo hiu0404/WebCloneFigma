@@ -13,7 +13,8 @@ import { withVerifiedProductContent } from './verified-product-content.js'
 import { createTranslationService } from './translation.js'
 import { buildProductSeoDescription, buildProductSeoSchema, buildProductSeoTitle, productSeoImageUrls } from '../src/lib/productSeoSchema.js'
 import { buildArticleSeoSchema } from '../src/lib/articleSeoSchema.js'
-import { buildOrganizationSeoSchema } from '../src/lib/organizationSeoSchema.js'
+import { buildOrganizationSeoSchema, buildWebsiteSeoSchema } from '../src/lib/organizationSeoSchema.js'
+import { normalizeProductFaqs } from '../src/lib/productFaqContent.js'
 import {
   decryptString,
   encryptString,
@@ -561,10 +562,12 @@ function normalizeMicroscope(item) {
     imageUrls: Array.isArray(item?.imageUrls) ? item.imageUrls.map((url) => normalizeUploadRef(String(url || '').trim())).filter(Boolean) : undefined,
     installationPhotos: normalizeInstallationPhotos(item?.installationPhotos),
     highlights: normalizeProductHighlights(item?.highlights),
+    faqs: normalizeProductFaqs(item?.faqs),
     shortDescription: String(item?.shortDescription || '').trim(),
     description: String(item?.description || '').trim() || undefined,
     specs: String(item?.specs || '').trim() || undefined,
     pdfUrl: normalizeUploadRef(String(item?.pdfUrl || '').trim()) || undefined,
+    manufacturerUrl: normalizeManufacturerUrl(item?.manufacturerUrl),
     youtubeUrl: String(item?.youtubeUrl || '').trim() || undefined,
     slug: String(item?.slug || '').trim() || undefined,
     seoTitle: String(item?.seoTitle || '').trim() || undefined,
@@ -600,7 +603,13 @@ function normalizeForensicProduct(item) {
     imageUrl: normalizeUploadRef(String(item?.imageUrl || '').trim()) || undefined,
     installationPhotos: normalizeInstallationPhotos(item?.installationPhotos),
     highlights: normalizeProductHighlights(item?.highlights),
+    faqs: normalizeProductFaqs(item?.faqs),
     shortDescription: String(item?.shortDescription || '').trim(),
+    description: String(item?.description || '').trim() || undefined,
+    brand: String(item?.brand || '').trim() || undefined,
+    origin: String(item?.origin || '').trim() || undefined,
+    manufacturerUrl: normalizeManufacturerUrl(item?.manufacturerUrl),
+    pdfUrl: String(item?.pdfUrl || '').trim() || undefined,
     slug: String(item?.slug || '').trim() || undefined,
     seoTitle: String(item?.seoTitle || '').trim() || undefined,
     seoDescription: String(item?.seoDescription || '').trim() || undefined,
@@ -636,7 +645,13 @@ function normalizePiccProduct(item) {
     imageUrl: normalizeUploadRef(String(item?.imageUrl || '').trim()) || undefined,
     installationPhotos: normalizeInstallationPhotos(item?.installationPhotos),
     highlights: normalizeProductHighlights(item?.highlights),
+    faqs: normalizeProductFaqs(item?.faqs),
     shortDescription: String(item?.shortDescription || '').trim(),
+    description: String(item?.description || '').trim() || undefined,
+    brand: String(item?.brand || '').trim() || undefined,
+    origin: String(item?.origin || '').trim() || undefined,
+    manufacturerUrl: normalizeManufacturerUrl(item?.manufacturerUrl),
+    pdfUrl: String(item?.pdfUrl || '').trim() || undefined,
     slug: String(item?.slug || '').trim() || undefined,
     seoTitle: String(item?.seoTitle || '').trim() || undefined,
     seoDescription: String(item?.seoDescription || '').trim() || undefined,
@@ -904,6 +919,13 @@ function normalizeUploadRef(url) {
     /* ignore */
   }
   return url
+}
+
+function normalizeManufacturerUrl(value) {
+  try {
+    const url = new URL(String(value || '').trim())
+    return url.protocol === 'https:' && url.hostname ? url.href : undefined
+  } catch { return undefined }
 }
 
 function normalizeInstallationPhotos(value) {
@@ -1434,6 +1456,39 @@ function publicProductLinksForPath(pathName) {
   return [...links.values()]
 }
 
+function publicCategoryLinksForPath(pathName) {
+  const activeProducts = allSeoProducts({ activeOnly: true })
+  if (pathName === '/san-pham') {
+    const categories = readCategories().filter((item) => item.status === 'active')
+    return [
+      ...categories.filter((item) => publicCategoryBases[item.slug]).map((item) => ({
+        href: publicCategoryBases[item.slug], name: item.label,
+      })),
+      { href: '/kinh-hien-vi', name: 'Kính hiển vi' },
+    ]
+  }
+  const parts = pathName.split('/').filter(Boolean)
+  if (parts[0] === 'kinh-hien-vi') {
+    const categories = readMicroscopeCategories().filter((item) => item.status === 'active')
+    return categories.filter((item) => parts.length === 1 ? !item.parentSlug : item.parentSlug === parts.at(-1))
+      .map((item) => ({ href: `/kinh-hien-vi/${item.parentSlug ? `${encodeURIComponent(item.parentSlug)}/` : ''}${encodeURIComponent(item.slug)}`, name: item.label }))
+      .filter((item) => hasPublicCategoryProducts(item.href, activeProducts))
+  }
+  if (pathName === '/khang-the/khang-the-vitro') {
+    return Object.entries(vitroPanelNames).map(([slug, name]) => ({ href: `/khang-the/khang-the-vitro/${slug}`, name }))
+  }
+  const parentSlug = Object.entries(publicCategoryBases).find(([, base]) => base === pathName)?.[0]
+  if (!parentSlug) return []
+  const parent = readCategories().find((item) => item.slug === parentSlug && item.status === 'active')
+  const links = (parent?.children || []).filter((item) => item.status === 'active')
+    .map((item) => ({ href: `${pathName}/${encodeURIComponent(item.slug)}`, name: item.label }))
+    .filter((item) => hasPublicCategoryProducts(item.href, activeProducts))
+  if (pathName === '/khang-the' && !links.some((item) => item.href === '/khang-the/khang-the-vitro')) {
+    links.push({ href: '/khang-the/khang-the-vitro', name: 'Kháng thể Vitro theo nhóm bệnh lý' })
+  }
+  return links
+}
+
 function productSeoBreadcrumbs(product) {
   const parentPath = product.parentCategorySlug === 'microscopes'
     ? '/kinh-hien-vi' : Object.entries(publicCategoryBases).find(([slug]) => slug === product.parentCategorySlug)?.[1]
@@ -1513,6 +1568,10 @@ app.get('/sitemap.xml', (_req, res) => {
 
 app.use((req, res, next) => {
   if (req.method !== 'GET' && req.method !== 'HEAD') return next()
+  if (req.path.length > 1 && req.path.endsWith('/') && !req.path.startsWith('/api/') && !req.path.startsWith('/uploads/')) {
+    const query = req.originalUrl.includes('?') ? req.originalUrl.slice(req.originalUrl.indexOf('?')) : ''
+    return res.redirect(301, `${req.path.replace(/\/+$/, '')}${query}`)
+  }
   const target = legacyPublicRedirect(req.path)
   if (target) return res.redirect(301, target)
   if (publicCategorySubpagePattern.test(req.path)) {
@@ -1672,6 +1731,7 @@ app.post('/api/products', requireAdminApi, (req, res) => {
     imageUrls,
     installationPhotos,
     highlights,
+    faqs,
     shortDescription,
     price,
     sku,
@@ -1680,6 +1740,7 @@ app.post('/api/products', requireAdminApi, (req, res) => {
     description,
     specs,
     pdfUrl,
+    manufacturerUrl,
     youtubeUrl,
     slug,
     seoTitle,
@@ -1730,6 +1791,7 @@ app.post('/api/products', requireAdminApi, (req, res) => {
       imageUrls: normalizedImageUrls,
       installationPhotos: normalizeInstallationPhotos(installationPhotos),
       highlights: highlights === undefined ? list[idx].highlights : normalizeProductHighlights(highlights),
+      faqs: faqs === undefined ? list[idx].faqs : normalizeProductFaqs(faqs),
       shortDescription,
       price,
       sku,
@@ -1738,6 +1800,7 @@ app.post('/api/products', requireAdminApi, (req, res) => {
       description,
       specs,
       pdfUrl,
+      manufacturerUrl: manufacturerUrl === undefined ? list[idx].manufacturerUrl : normalizeManufacturerUrl(manufacturerUrl),
       youtubeUrl,
       slug: resolvedSlug,
       legacySlugs,
@@ -1761,6 +1824,7 @@ app.post('/api/products', requireAdminApi, (req, res) => {
     imageUrls: normalizedImageUrls,
     installationPhotos: normalizeInstallationPhotos(installationPhotos),
     highlights: normalizeProductHighlights(highlights),
+    faqs: normalizeProductFaqs(faqs),
     shortDescription,
     price,
     sku,
@@ -1769,6 +1833,7 @@ app.post('/api/products', requireAdminApi, (req, res) => {
     description,
     specs,
     pdfUrl,
+    manufacturerUrl: normalizeManufacturerUrl(manufacturerUrl),
     youtubeUrl,
     slug: resolvedSlug,
     seoTitle: String(seoTitle || '').trim() || undefined,
@@ -1945,6 +2010,7 @@ app.post('/api/microscopes', requireAdminApi, (req, res) => {
   const description = String(req.body?.description || '').trim() || undefined
   const specs = String(req.body?.specs || '').trim() || undefined
   const pdfUrl = normalizeUploadRef(String(req.body?.pdfUrl || '').trim()) || undefined
+  const manufacturerUrl = normalizeManufacturerUrl(req.body?.manufacturerUrl)
   const youtubeUrl = String(req.body?.youtubeUrl || '').trim() || undefined
   const status = req.body?.status === 'hidden' ? 'hidden' : 'active'
   const sortOrder = normalizeDisplayOrder(req.body?.sortOrder)
@@ -1976,10 +2042,12 @@ app.post('/api/microscopes', requireAdminApi, (req, res) => {
     imageUrls: req.body?.imageUrls === undefined ? previous?.imageUrls : imageUrls,
     installationPhotos: req.body?.installationPhotos === undefined ? previous?.installationPhotos : installationPhotos,
     highlights: req.body?.highlights === undefined ? previous?.highlights : highlights,
+    faqs: req.body?.faqs === undefined ? previous?.faqs : normalizeProductFaqs(req.body.faqs),
     shortDescription,
     description: req.body?.description === undefined ? previous?.description : description,
     specs: req.body?.specs === undefined ? previous?.specs : specs,
     pdfUrl: req.body?.pdfUrl === undefined ? previous?.pdfUrl : pdfUrl,
+    manufacturerUrl: req.body?.manufacturerUrl === undefined ? previous?.manufacturerUrl : manufacturerUrl,
     youtubeUrl: req.body?.youtubeUrl === undefined ? previous?.youtubeUrl : youtubeUrl,
     slug,
     legacySlugs,
@@ -2033,6 +2101,16 @@ app.post('/api/forensic-products', requireAdminApi, (req, res) => {
 
   const list = readForensicProducts()
   const index = list.findIndex((item) => item.id === id)
+  const previous = list[index]
+  const requestedSlug = String(req.body?.slug || previous?.slug || makeSeoSlug(name) || id).trim()
+  const slug = requestedSlug === previous?.slug ? requestedSlug : (makeSeoSlug(requestedSlug) || previous?.slug || makeSeoSlug(name) || id)
+  if (allSeoProducts().some((item) => !(item.type === 'forensic' && item.id === id)
+    && (item.slug === slug || item.legacySlugs?.includes(slug)))) {
+    return res.status(409).json({ error: 'Slug sản phẩm đã được sử dụng' })
+  }
+  const legacySlugs = previous?.slug && previous.slug !== slug
+    ? [...new Set([...(previous.legacySlugs || []), previous.slug])].filter((value) => value !== slug)
+    : previous?.legacySlugs?.filter((value) => value !== slug)
   const base = {
     id,
     name,
@@ -2041,8 +2119,15 @@ app.post('/api/forensic-products', requireAdminApi, (req, res) => {
     imageUrl,
     installationPhotos,
     highlights,
+    faqs: req.body?.faqs === undefined ? list[index]?.faqs : normalizeProductFaqs(req.body.faqs),
     shortDescription,
-    slug: String(req.body?.slug || list[index]?.slug || makeSeoSlug(name) || id).trim(),
+    description: req.body?.description === undefined ? previous?.description : String(req.body.description || '').trim() || undefined,
+    brand: req.body?.brand === undefined ? previous?.brand : String(req.body.brand || '').trim() || undefined,
+    origin: req.body?.origin === undefined ? previous?.origin : String(req.body.origin || '').trim() || undefined,
+    manufacturerUrl: req.body?.manufacturerUrl === undefined ? previous?.manufacturerUrl : normalizeManufacturerUrl(req.body.manufacturerUrl),
+    pdfUrl: req.body?.pdfUrl === undefined ? previous?.pdfUrl : normalizeUploadRef(String(req.body.pdfUrl || '').trim()) || undefined,
+    slug,
+    legacySlugs,
     seoTitle: String(req.body?.seoTitle || '').trim() || undefined,
     seoDescription: String(req.body?.seoDescription || '').trim() || undefined,
     specs,
@@ -2094,6 +2179,16 @@ app.post('/api/picc-products', requireAdminApi, (req, res) => {
 
   const list = readPiccProducts()
   const index = list.findIndex((item) => item.id === id)
+  const previous = list[index]
+  const requestedSlug = String(req.body?.slug || previous?.slug || makeSeoSlug(name) || id).trim()
+  const slug = requestedSlug === previous?.slug ? requestedSlug : (makeSeoSlug(requestedSlug) || previous?.slug || makeSeoSlug(name) || id)
+  if (allSeoProducts().some((item) => !(item.type === 'picc' && item.id === id)
+    && (item.slug === slug || item.legacySlugs?.includes(slug)))) {
+    return res.status(409).json({ error: 'Slug sản phẩm đã được sử dụng' })
+  }
+  const legacySlugs = previous?.slug && previous.slug !== slug
+    ? [...new Set([...(previous.legacySlugs || []), previous.slug])].filter((value) => value !== slug)
+    : previous?.legacySlugs?.filter((value) => value !== slug)
   const base = {
     id,
     name,
@@ -2102,8 +2197,15 @@ app.post('/api/picc-products', requireAdminApi, (req, res) => {
     imageUrl,
     installationPhotos,
     highlights,
+    faqs: req.body?.faqs === undefined ? list[index]?.faqs : normalizeProductFaqs(req.body.faqs),
     shortDescription,
-    slug: String(req.body?.slug || list[index]?.slug || makeSeoSlug(name) || id).trim(),
+    description: req.body?.description === undefined ? previous?.description : String(req.body.description || '').trim() || undefined,
+    brand: req.body?.brand === undefined ? previous?.brand : String(req.body.brand || '').trim() || undefined,
+    origin: req.body?.origin === undefined ? previous?.origin : String(req.body.origin || '').trim() || undefined,
+    manufacturerUrl: req.body?.manufacturerUrl === undefined ? previous?.manufacturerUrl : normalizeManufacturerUrl(req.body.manufacturerUrl),
+    pdfUrl: req.body?.pdfUrl === undefined ? previous?.pdfUrl : normalizeUploadRef(String(req.body.pdfUrl || '').trim()) || undefined,
+    slug,
+    legacySlugs,
     seoTitle: String(req.body?.seoTitle || '').trim() || undefined,
     seoDescription: String(req.body?.seoDescription || '').trim() || undefined,
     specs,
@@ -2242,6 +2344,12 @@ if (isProd && fs.existsSync(path.join(distDir, 'index.html'))) {
       ? resolvePublicCategorySeo(req.path, readCategories(), readMicroscopeCategories()) : null
     if (!product && match) return res.status(404).sendFile(path.join(distDir, 'index.html'))
     if (!article && newsMatch) return res.status(404).sendFile(path.join(distDir, 'index.html'))
+    if (!product && !article && !categorySeo && !staticSeo[req.path]
+      && req.path !== '/san-pham-chi-tiet' && req.path !== '/LaserSlide'
+      && !/^\/admin(?:\/|$)/.test(req.path)) {
+      res.set('X-Robots-Tag', 'noindex')
+      return res.status(404).sendFile(path.join(distDir, 'index.html'))
+    }
     let html = fs.readFileSync(path.join(distDir, 'index.html'), 'utf-8')
     if (product) {
       const canonical = `${SITE_URL}${product.canonicalPath}`
@@ -2277,7 +2385,7 @@ if (isProd && fs.existsSync(path.join(distDir, 'index.html'))) {
       const head = `<meta name="description" content="${escapeHtml(description)}">${emptyCategory ? '<meta name="robots" content="noindex,follow">' : ''}<link rel="canonical" href="${escapeHtml(canonical)}"><meta property="og:title" content="${escapeHtml(title)}"><meta property="og:description" content="${escapeHtml(description)}"><meta property="og:url" content="${escapeHtml(canonical)}">`
       html = html.replace('<title>Ecolink</title>', `<title>${escapeHtml(title)}</title>`)
       html = html.replace('</head>', `${head}</head>`)
-      html = html.replace('<div id="root"></div>', `<div id="root">${renderCategoryInitialHtml(title.split(' | ')[0], description, publicProductLinksForPath(req.path))}</div>`)
+      html = html.replace('<div id="root"></div>', `<div id="root">${renderCategoryInitialHtml(title.split(' | ')[0], description, publicProductLinksForPath(req.path), publicCategoryLinksForPath(req.path))}</div>`)
     } else if (staticSeo[req.path]) {
       const [baseTitle, baseDescription] = staticSeo[req.path]
       const searchPage = req.path === '/tim-kiem'
@@ -2295,7 +2403,8 @@ if (isProd && fs.existsSync(path.join(distDir, 'index.html'))) {
       if (req.path === '/tin-tuc') {
         html = html.replace('<div id="root"></div>', `<div id="root">${renderNewsIndexInitialHtml(newsStore.published(), newsPage)}</div>`)
       } else if (req.path === '/san-pham' || Object.values(publicCategoryBases).includes(req.path) || req.path === '/kinh-hien-vi' || req.path === '/khang-the/khang-the-vitro') {
-        html = html.replace('<div id="root"></div>', `<div id="root">${renderCategoryInitialHtml(title.split(' | ')[0], description, publicProductLinksForPath(req.path))}</div>`)
+        const heading = req.path === '/giai-phau-benh' ? 'Thiết bị giải phẫu bệnh' : title.split(' | ')[0]
+        html = html.replace('<div id="root"></div>', `<div id="root">${renderCategoryInitialHtml(heading, description, publicProductLinksForPath(req.path), publicCategoryLinksForPath(req.path))}</div>`)
       } else {
         const panelSlug = req.path.startsWith('/khang-the/khang-the-vitro/') ? req.path.split('/').at(-1) : ''
         const names = panelSlug ? readJsonFile(vitroAntibodyNamesFile, {})[panelSlug] || [] : []
@@ -2316,7 +2425,7 @@ if (isProd && fs.existsSync(path.join(distDir, 'index.html'))) {
       res.set('X-Robots-Tag', 'noindex, follow')
       html = html.replace('</head>', '<meta name="robots" content="noindex,follow"></head>')
     }
-    html = html.replace('</head>', `<script type="application/ld+json" data-ecolink-organization="true">${JSON.stringify(buildOrganizationSeoSchema(SITE_URL)).replace(/</g, '\\u003c')}</script></head>`)
+    html = html.replace('</head>', `<script type="application/ld+json" data-ecolink-organization="true">${JSON.stringify(buildOrganizationSeoSchema(SITE_URL)).replace(/</g, '\\u003c')}</script><script type="application/ld+json" data-ecolink-website="true">${JSON.stringify(buildWebsiteSeoSchema(SITE_URL)).replace(/</g, '\\u003c')}</script></head>`)
     res.type('html').send(html)
   })
 }

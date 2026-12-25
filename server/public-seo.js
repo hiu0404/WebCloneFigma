@@ -71,7 +71,12 @@ export function renderNewsInitialHtml(article) {
   const pdf = String(article.attachmentUrl || '')
   const attachment = (pdf.startsWith('/') && !pdf.startsWith('//')) || /^https:\/\//i.test(pdf)
     ? `<p><a href="${escapeSeoHtml(pdf)}">Tải thông báo đính kèm (PDF)</a></p>` : ''
-  return `<main class="seo-initial-article" style="max-width:960px;margin:32px auto;padding:0 24px;line-height:1.7"><nav><a href="/">Trang chủ</a> › <a href="/tin-tuc">Tin tức</a></nav><article><h1>${escapeSeoHtml(article.title)}</h1><p>${escapeSeoHtml(article.excerpt)}</p>${newsContentHtml(article.content)}${attachment}</article></main>`
+  const related = String(article.relatedProductUrl || '')
+  const relatedPath = related.startsWith('/') && !related.startsWith('//') ? related
+    : related.startsWith('https://eco-link.vn/') ? new URL(related).pathname : ''
+  const productLink = /^\/(?:san-pham|giai-phau-benh|kinh-hien-vi|hoa-chat|vat-tu-tieu-hao|khang-the|hoi-suc-tich-cuc|giam-dinh-hinh-su)\/[^/]/.test(relatedPath)
+    ? `<p><a href="${escapeSeoHtml(relatedPath)}">Xem sản phẩm liên quan</a></p>` : ''
+  return `<main class="seo-initial-article" style="max-width:960px;margin:32px auto;padding:0 24px;line-height:1.7"><nav><a href="/">Trang chủ</a> › <a href="/tin-tuc">Tin tức</a></nav><article><h1>${escapeSeoHtml(article.title)}</h1><p>${escapeSeoHtml(article.excerpt)}</p>${newsContentHtml(article.content)}${productLink}${attachment}</article></main>`
 }
 
 export function renderNewsIndexInitialHtml(articles, requestedPage = 1, pageSize = 6) {
@@ -112,12 +117,15 @@ export function renderProductInitialHtml(product, siteUrl = 'https://eco-link.vn
   return `<main class="seo-initial-product" style="max-width:960px;margin:32px auto;padding:0 24px;line-height:1.7"><nav><a href="/">Trang chủ</a> › <a href="/san-pham">Sản phẩm</a></nav><article><h1>${title}</h1>${model ? `<p>Model: ${escapeSeoHtml(model)}</p>` : ''}${identity ? `<p>${identity}</p>` : ''}${safeImage ? `<img src="${escapeSeoHtml(safeImage)}" alt="${title}" style="display:block;max-width:360px;max-height:280px;object-fit:contain" fetchpriority="high">` : ''}${summary ? `<p>${summary}</p>` : ''}${highlights.length ? `<h2>Điểm nổi bật</h2><ul>${highlights.map((item) => `<li>${escapeSeoHtml(item)}</li>`).join('')}</ul>` : ''}${description ? `<h2>Mô tả sản phẩm</h2>${description}` : ''}${specs.length ? `<h2>Thông số kỹ thuật</h2><ul>${specs.map((line) => `<li>${escapeSeoHtml(line)}</li>`).join('')}</ul>` : ''}${additionalImage ? `<h2>Hình ảnh lắp đặt thực tế</h2><img src="${escapeSeoHtml(additionalImage)}" alt="${title} tại vị trí lắp đặt" style="display:block;max-width:360px;max-height:280px;object-fit:contain" loading="lazy">` : ''}${safeManufacturerUrl ? `<p><a href="${escapeSeoHtml(safeManufacturerUrl)}" rel="noopener noreferrer">Thông tin từ nhà sản xuất</a></p>` : ''}${faqs ? `<section><h2>Câu hỏi thường gặp</h2>${faqs}</section>` : ''}${relatedProducts ? `<section><h2>Sản phẩm liên quan</h2><ul>${relatedProducts}</ul></section>` : ''}${relatedArticles ? `<section><h2>Bài viết liên quan</h2><ul>${relatedArticles}</ul></section>` : ''}</article><p><a href="/lien-he">Liên hệ tư vấn và yêu cầu báo giá</a></p></main>`
 }
 
-export function renderCategoryInitialHtml(title, description, products = []) {
+export function renderCategoryInitialHtml(title, description, products = [], categories = []) {
   const links = (Array.isArray(products) ? products : [])
     .filter((product) => product?.name && /^\/(?:san-pham|khang-the)\/[^/]/.test(product.href || ''))
     .map((product) => `<li><a href="${escapeSeoHtml(product.href)}">${escapeSeoHtml(product.name)}</a></li>`)
     .join('')
-  return `<main class="seo-initial-category" style="max-width:960px;margin:32px auto;padding:0 24px;line-height:1.7"><nav><a href="/">Trang chủ</a> › <a href="/san-pham">Sản phẩm</a></nav><h1>${escapeSeoHtml(title)}</h1><p>${escapeSeoHtml(description)}</p>${links ? `<section aria-label="Sản phẩm trong danh mục"><h2>Sản phẩm</h2><ul>${links}</ul></section>` : ''}</main>`
+  const categoryLinks = (Array.isArray(categories) ? categories : [])
+    .filter((category) => category?.name && /^\/(?:giai-phau-benh|vat-tu-tieu-hao|hoa-chat|khang-the|giam-dinh-hinh-su|hoi-suc-tich-cuc|kinh-hien-vi)\b/.test(category.href || ''))
+    .map((category) => `<li><a href="${escapeSeoHtml(category.href)}">${escapeSeoHtml(category.name)}</a></li>`).join('')
+  return `<main class="seo-initial-category" style="max-width:960px;margin:32px auto;padding:0 24px;line-height:1.7"><nav><a href="/">Trang chủ</a> › <a href="/san-pham">Sản phẩm</a></nav><h1>${escapeSeoHtml(title)}</h1><p>${escapeSeoHtml(description)}</p>${categoryLinks ? `<section aria-label="Danh mục con"><h2>Danh mục</h2><ul>${categoryLinks}</ul></section>` : ''}${links ? `<section aria-label="Sản phẩm trong danh mục"><h2>Sản phẩm</h2><ul>${links}</ul></section>` : ''}</main>`
 }
 
 // Visible HTML fallback for public routes that otherwise ship only a client-side shell.
@@ -140,6 +148,14 @@ export function renderStaticInitialHtml(pathName, title, description, options = 
   const products = linkList((options.products || []).slice(0, 12))
   const articles = linkList((options.articles || []).slice(0, 6))
   const policies = linkList(options.policies || [])
+  const coreLinks = linkList([
+    { href: '/gioi-thieu', name: 'Giới thiệu Ecolink' },
+    { href: '/hang-dai-dien', name: 'Hãng đại diện' },
+    { href: '/dich-vu-ho-tro', name: 'Dịch vụ hỗ trợ' },
+    { href: '/tin-tuc', name: 'Tin tức' },
+    { href: '/chinh-sach', name: 'Chính sách và điều khoản' },
+    { href: '/chinh-sach-bao-mat', name: 'Chính sách bảo mật' },
+  ])
   const brands = (options.brands || []).filter((brand) => brand?.name)
     .map((brand) => `<li>${escapeSeoHtml(brand.name)}${brand.country ? ` · ${escapeSeoHtml(brand.country)}` : ''}</li>`).join('')
   const antibodyNames = (options.antibodyNames || []).filter((name) => typeof name === 'string' && name.trim())
@@ -152,6 +168,7 @@ export function renderStaticInitialHtml(pathName, title, description, options = 
   }).join('')
   const sections = [
     pathName === '/' && categories ? `<section><h2>Danh mục sản phẩm</h2><ul>${categories}</ul></section>` : '',
+    pathName === '/' && coreLinks ? `<section><h2>Thông tin Ecolink</h2><ul>${coreLinks}</ul></section>` : '',
     pathName === '/' && products ? `<section><h2>Sản phẩm tại Ecolink</h2><ul>${products}</ul></section>` : '',
     pathName === '/' && articles ? `<section><h2>Tin tức và cập nhật</h2><ul>${articles}</ul></section>` : '',
     pathName === '/hang-dai-dien' && brands ? `<section><h2>Các hãng được giới thiệu</h2><ul>${brands}</ul></section>` : '',

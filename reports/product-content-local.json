@@ -1,0 +1,738 @@
+{
+  "base": "http://127.0.0.1:5176",
+  "generatedAt": "2026-12-25T03:38:45.257Z",
+  "summary": {
+    "products": 11,
+    "gaps": 71,
+    "byField": {
+      "brand": 9,
+      "model": 9,
+      "description": 10,
+      "specs": 11,
+      "image": 0,
+      "pdfUrl": 10,
+      "manufacturerUrl": 11,
+      "faqs": 11
+    }
+  },
+  "gaps": [
+    {
+      "url": "http://127.0.0.1:5176/san-pham/ban-phau-tich-benh-pham",
+      "product": "Bàn phẫu tích bệnh phẩm",
+      "type": "product",
+      "field": "faqs",
+      "recommendation": "Đối chiếu và bổ sung faq riêng cho model đã xác minh nếu phù hợp.",
+      "details": ""
+    },
+    {
+      "url": "http://127.0.0.1:5176/san-pham/ban-phau-tich-benh-pham",
+      "product": "Bàn phẫu tích bệnh phẩm",
+      "type": "product",
+      "field": "manufacturerUrl",
+      "recommendation": "Đối chiếu và bổ sung nguồn tham khảo chính hãng nếu phù hợp.",
+      "details": ""
+    },
+    {
+      "url": "http://127.0.0.1:5176/san-pham/ban-phau-tich-benh-pham",
+      "product": "Bàn phẫu tích bệnh phẩm",
+      "type": "product",
+      "field": "specs",
+      "recommendation": "Đối chiếu và bổ sung thông số kỹ thuật theo tài liệu hãng nếu phù hợp.",
+      "details": ""
+    },
+    {
+      "url": "http://127.0.0.1:5176/san-pham/dm1000-led",
+      "product": "DM1000 LED",
+      "type": "microscope",
+      "field": "brand",
+      "recommendation": "Đối chiếu và bổ sung thương hiệu hoặc hãng sản xuất nếu phù hợp.",
+      "details": ""
+    },
+    {
+      "url": "http://127.0.0.1:5176/san-pham/dm1000-led",
+      "product": "DM1000 LED",
+      "type": "microscope",
+      "field": "description",
+      "recommendation": "Đối chiếu và bổ sung mô tả chi tiết và ứng dụng đã kiểm chứng nếu phù hợp.",
+      "details": ""
+    },
+    {
+      "url": "http://127.0.0.1:5176/san-pham/dm1000-led",
+      "product": "DM1000 LED",
+      "type": "microscope",
+      "field": "faqs",
+      "recommendation": "Đối chiếu và bổ sung faq riêng cho model đã xác minh nếu phù hợp.",
+      "details": ""
+    },
+    {
+      "url": "http://127.0.0.1:5176/san-pham/dm1000-led",
+      "product": "DM1000 LED",
+      "type": "microscope",
+      "field": "manufacturerUrl",
+      "recommendation": "Đối chiếu và bổ sung nguồn tham khảo chính hãng nếu phù hợp.",
+      "details": ""
+    },
+    {
+      "url": "http://127.0.0.1:5176/san-pham/dm1000-led",
+      "product": "DM1000 LED",
+      "type": "microscope",
+      "field": "model",
+      "recommendation": "Đối chiếu và bổ sung model hoặc sku nếu phù hợp.",
+      "details": ""
+    },
+    {
+      "url": "http://127.0.0.1:5176/san-pham/dm1000-led",
+      "product": "DM1000 LED",
+      "type": "microscope",
+      "field": "pdfUrl",
+      "recommendation": "Đối chiếu và bổ sung tài liệu kỹ thuật chính hãng nếu phù hợp.",
+      "details": ""
+    },
+    {
+      "url": "http://127.0.0.1:5176/san-pham/dm1000-led",
+      "product": "DM1000 LED",
+      "type": "microscope",
+      "field": "specs",
+      "recommendation": "Đối chiếu và bổ sung thông số kỹ thuật theo tài liệu hãng nếu phù hợp.",
+      "details": ""
+    },
+    {
+      "url": "http://127.0.0.1:5176/san-pham/dm3000-led",
+      "product": "DM3000 LED",
+      "type": "microscope",
+      "field": "brand",
+      "recommendation": "Đối chiếu và bổ sung thương hiệu hoặc hãng sản xuất nếu phù hợp.",
+      "details": ""
+    },
+    {
+      "url": "http://127.0.0.1:5176/san-pham/dm3000-led",
+      "product": "DM3000 LED",
+      "type": "microscope",
+      "field": "description",
+      "recommendation": "Đối chiếu và bổ sung mô tả chi tiết và ứng dụng đã kiểm chứng nếu phù hợp.",
+      "details": ""
+    },
+    {
+      "url": "http://127.0.0.1:5176/san-pham/dm3000-led",
+      "product": "DM3000 LED",
+      "type": "microscope",
+      "field": "faqs",
+      "recommendation": "Đối chiếu và bổ sung faq riêng cho model đã xác minh nếu phù hợp.",
+      "details": ""
+    },
+    {
+      "url": "http://127.0.0.1:5176/san-pham/dm3000-led",
+      "product": "DM3000 LED",
+      "type": "microscope",
+      "field": "manufacturerUrl",
+      "recommendation": "Đối chiếu và bổ sung nguồn tham khảo chính hãng nếu phù hợp.",
+      "details": ""
+    },
+    {
+      "url": "http://127.0.0.1:5176/san-pham/dm3000-led",
+      "product": "DM3000 LED",
+      "type": "microscope",
+      "field": "model",
+      "recommendation": "Đối chiếu và bổ sung model hoặc sku nếu phù hợp.",
+      "details": ""
+    },
+    {
+      "url": "http://127.0.0.1:5176/san-pham/dm3000-led",
+      "product": "DM3000 LED",
+      "type": "microscope",
+      "field": "pdfUrl",
+      "recommendation": "Đối chiếu và bổ sung tài liệu kỹ thuật chính hãng nếu phù hợp.",
+      "details": ""
+    },
+    {
+      "url": "http://127.0.0.1:5176/san-pham/dm3000-led",
+      "product": "DM3000 LED",
+      "type": "microscope",
+      "field": "specs",
+      "recommendation": "Đối chiếu và bổ sung thông số kỹ thuật theo tài liệu hãng nếu phù hợp.",
+      "details": ""
+    },
+    {
+      "url": "http://127.0.0.1:5176/san-pham/dm500",
+      "product": "DM500",
+      "type": "microscope",
+      "field": "brand",
+      "recommendation": "Đối chiếu và bổ sung thương hiệu hoặc hãng sản xuất nếu phù hợp.",
+      "details": ""
+    },
+    {
+      "url": "http://127.0.0.1:5176/san-pham/dm500",
+      "product": "DM500",
+      "type": "microscope",
+      "field": "description",
+      "recommendation": "Đối chiếu và bổ sung mô tả chi tiết và ứng dụng đã kiểm chứng nếu phù hợp.",
+      "details": ""
+    },
+    {
+      "url": "http://127.0.0.1:5176/san-pham/dm500",
+      "product": "DM500",
+      "type": "microscope",
+      "field": "faqs",
+      "recommendation": "Đối chiếu và bổ sung faq riêng cho model đã xác minh nếu phù hợp.",
+      "details": ""
+    },
+    {
+      "url": "http://127.0.0.1:5176/san-pham/dm500",
+      "product": "DM500",
+      "type": "microscope",
+      "field": "manufacturerUrl",
+      "recommendation": "Đối chiếu và bổ sung nguồn tham khảo chính hãng nếu phù hợp.",
+      "details": ""
+    },
+    {
+      "url": "http://127.0.0.1:5176/san-pham/dm500",
+      "product": "DM500",
+      "type": "microscope",
+      "field": "model",
+      "recommendation": "Đối chiếu và bổ sung model hoặc sku nếu phù hợp.",
+      "details": ""
+    },
+    {
+      "url": "http://127.0.0.1:5176/san-pham/dm500",
+      "product": "DM500",
+      "type": "microscope",
+      "field": "pdfUrl",
+      "recommendation": "Đối chiếu và bổ sung tài liệu kỹ thuật chính hãng nếu phù hợp.",
+      "details": ""
+    },
+    {
+      "url": "http://127.0.0.1:5176/san-pham/dm500",
+      "product": "DM500",
+      "type": "microscope",
+      "field": "specs",
+      "recommendation": "Đối chiếu và bổ sung thông số kỹ thuật theo tài liệu hãng nếu phù hợp.",
+      "details": ""
+    },
+    {
+      "url": "http://127.0.0.1:5176/san-pham/dm750",
+      "product": "DM750",
+      "type": "microscope",
+      "field": "brand",
+      "recommendation": "Đối chiếu và bổ sung thương hiệu hoặc hãng sản xuất nếu phù hợp.",
+      "details": ""
+    },
+    {
+      "url": "http://127.0.0.1:5176/san-pham/dm750",
+      "product": "DM750",
+      "type": "microscope",
+      "field": "description",
+      "recommendation": "Đối chiếu và bổ sung mô tả chi tiết và ứng dụng đã kiểm chứng nếu phù hợp.",
+      "details": ""
+    },
+    {
+      "url": "http://127.0.0.1:5176/san-pham/dm750",
+      "product": "DM750",
+      "type": "microscope",
+      "field": "faqs",
+      "recommendation": "Đối chiếu và bổ sung faq riêng cho model đã xác minh nếu phù hợp.",
+      "details": ""
+    },
+    {
+      "url": "http://127.0.0.1:5176/san-pham/dm750",
+      "product": "DM750",
+      "type": "microscope",
+      "field": "manufacturerUrl",
+      "recommendation": "Đối chiếu và bổ sung nguồn tham khảo chính hãng nếu phù hợp.",
+      "details": ""
+    },
+    {
+      "url": "http://127.0.0.1:5176/san-pham/dm750",
+      "product": "DM750",
+      "type": "microscope",
+      "field": "model",
+      "recommendation": "Đối chiếu và bổ sung model hoặc sku nếu phù hợp.",
+      "details": ""
+    },
+    {
+      "url": "http://127.0.0.1:5176/san-pham/dm750",
+      "product": "DM750",
+      "type": "microscope",
+      "field": "pdfUrl",
+      "recommendation": "Đối chiếu và bổ sung tài liệu kỹ thuật chính hãng nếu phù hợp.",
+      "details": ""
+    },
+    {
+      "url": "http://127.0.0.1:5176/san-pham/dm750",
+      "product": "DM750",
+      "type": "microscope",
+      "field": "specs",
+      "recommendation": "Đối chiếu và bổ sung thông số kỹ thuật theo tài liệu hãng nếu phù hợp.",
+      "details": ""
+    },
+    {
+      "url": "http://127.0.0.1:5176/san-pham/dvm6",
+      "product": "DVM6",
+      "type": "microscope",
+      "field": "brand",
+      "recommendation": "Đối chiếu và bổ sung thương hiệu hoặc hãng sản xuất nếu phù hợp.",
+      "details": ""
+    },
+    {
+      "url": "http://127.0.0.1:5176/san-pham/dvm6",
+      "product": "DVM6",
+      "type": "microscope",
+      "field": "description",
+      "recommendation": "Đối chiếu và bổ sung mô tả chi tiết và ứng dụng đã kiểm chứng nếu phù hợp.",
+      "details": ""
+    },
+    {
+      "url": "http://127.0.0.1:5176/san-pham/dvm6",
+      "product": "DVM6",
+      "type": "microscope",
+      "field": "faqs",
+      "recommendation": "Đối chiếu và bổ sung faq riêng cho model đã xác minh nếu phù hợp.",
+      "details": ""
+    },
+    {
+      "url": "http://127.0.0.1:5176/san-pham/dvm6",
+      "product": "DVM6",
+      "type": "microscope",
+      "field": "manufacturerUrl",
+      "recommendation": "Đối chiếu và bổ sung nguồn tham khảo chính hãng nếu phù hợp.",
+      "details": ""
+    },
+    {
+      "url": "http://127.0.0.1:5176/san-pham/dvm6",
+      "product": "DVM6",
+      "type": "microscope",
+      "field": "model",
+      "recommendation": "Đối chiếu và bổ sung model hoặc sku nếu phù hợp.",
+      "details": ""
+    },
+    {
+      "url": "http://127.0.0.1:5176/san-pham/dvm6",
+      "product": "DVM6",
+      "type": "microscope",
+      "field": "pdfUrl",
+      "recommendation": "Đối chiếu và bổ sung tài liệu kỹ thuật chính hãng nếu phù hợp.",
+      "details": ""
+    },
+    {
+      "url": "http://127.0.0.1:5176/san-pham/dvm6",
+      "product": "DVM6",
+      "type": "microscope",
+      "field": "specs",
+      "recommendation": "Đối chiếu và bổ sung thông số kỹ thuật theo tài liệu hãng nếu phù hợp.",
+      "details": ""
+    },
+    {
+      "url": "http://127.0.0.1:5176/san-pham/emspira-3",
+      "product": "Emspira 3",
+      "type": "microscope",
+      "field": "brand",
+      "recommendation": "Đối chiếu và bổ sung thương hiệu hoặc hãng sản xuất nếu phù hợp.",
+      "details": ""
+    },
+    {
+      "url": "http://127.0.0.1:5176/san-pham/emspira-3",
+      "product": "Emspira 3",
+      "type": "microscope",
+      "field": "description",
+      "recommendation": "Đối chiếu và bổ sung mô tả chi tiết và ứng dụng đã kiểm chứng nếu phù hợp.",
+      "details": ""
+    },
+    {
+      "url": "http://127.0.0.1:5176/san-pham/emspira-3",
+      "product": "Emspira 3",
+      "type": "microscope",
+      "field": "faqs",
+      "recommendation": "Đối chiếu và bổ sung faq riêng cho model đã xác minh nếu phù hợp.",
+      "details": ""
+    },
+    {
+      "url": "http://127.0.0.1:5176/san-pham/emspira-3",
+      "product": "Emspira 3",
+      "type": "microscope",
+      "field": "manufacturerUrl",
+      "recommendation": "Đối chiếu và bổ sung nguồn tham khảo chính hãng nếu phù hợp.",
+      "details": ""
+    },
+    {
+      "url": "http://127.0.0.1:5176/san-pham/emspira-3",
+      "product": "Emspira 3",
+      "type": "microscope",
+      "field": "model",
+      "recommendation": "Đối chiếu và bổ sung model hoặc sku nếu phù hợp.",
+      "details": ""
+    },
+    {
+      "url": "http://127.0.0.1:5176/san-pham/emspira-3",
+      "product": "Emspira 3",
+      "type": "microscope",
+      "field": "pdfUrl",
+      "recommendation": "Đối chiếu và bổ sung tài liệu kỹ thuật chính hãng nếu phù hợp.",
+      "details": ""
+    },
+    {
+      "url": "http://127.0.0.1:5176/san-pham/emspira-3",
+      "product": "Emspira 3",
+      "type": "microscope",
+      "field": "specs",
+      "recommendation": "Đối chiếu và bổ sung thông số kỹ thuật theo tài liệu hãng nếu phù hợp.",
+      "details": ""
+    },
+    {
+      "url": "http://127.0.0.1:5176/san-pham/fs4000-led",
+      "product": "FS4000 LED",
+      "type": "microscope",
+      "field": "brand",
+      "recommendation": "Đối chiếu và bổ sung thương hiệu hoặc hãng sản xuất nếu phù hợp.",
+      "details": ""
+    },
+    {
+      "url": "http://127.0.0.1:5176/san-pham/fs4000-led",
+      "product": "FS4000 LED",
+      "type": "microscope",
+      "field": "description",
+      "recommendation": "Đối chiếu và bổ sung mô tả chi tiết và ứng dụng đã kiểm chứng nếu phù hợp.",
+      "details": ""
+    },
+    {
+      "url": "http://127.0.0.1:5176/san-pham/fs4000-led",
+      "product": "FS4000 LED",
+      "type": "microscope",
+      "field": "faqs",
+      "recommendation": "Đối chiếu và bổ sung faq riêng cho model đã xác minh nếu phù hợp.",
+      "details": ""
+    },
+    {
+      "url": "http://127.0.0.1:5176/san-pham/fs4000-led",
+      "product": "FS4000 LED",
+      "type": "microscope",
+      "field": "manufacturerUrl",
+      "recommendation": "Đối chiếu và bổ sung nguồn tham khảo chính hãng nếu phù hợp.",
+      "details": ""
+    },
+    {
+      "url": "http://127.0.0.1:5176/san-pham/fs4000-led",
+      "product": "FS4000 LED",
+      "type": "microscope",
+      "field": "model",
+      "recommendation": "Đối chiếu và bổ sung model hoặc sku nếu phù hợp.",
+      "details": ""
+    },
+    {
+      "url": "http://127.0.0.1:5176/san-pham/fs4000-led",
+      "product": "FS4000 LED",
+      "type": "microscope",
+      "field": "pdfUrl",
+      "recommendation": "Đối chiếu và bổ sung tài liệu kỹ thuật chính hãng nếu phù hợp.",
+      "details": ""
+    },
+    {
+      "url": "http://127.0.0.1:5176/san-pham/fs4000-led",
+      "product": "FS4000 LED",
+      "type": "microscope",
+      "field": "specs",
+      "recommendation": "Đối chiếu và bổ sung thông số kỹ thuật theo tài liệu hãng nếu phù hợp.",
+      "details": ""
+    },
+    {
+      "url": "http://127.0.0.1:5176/san-pham/may-xu-ly-mo",
+      "product": "Máy xử lý mô",
+      "type": "product",
+      "field": "description",
+      "recommendation": "Đối chiếu và bổ sung mô tả chi tiết và ứng dụng đã kiểm chứng nếu phù hợp.",
+      "details": ""
+    },
+    {
+      "url": "http://127.0.0.1:5176/san-pham/may-xu-ly-mo",
+      "product": "Máy xử lý mô",
+      "type": "product",
+      "field": "faqs",
+      "recommendation": "Đối chiếu và bổ sung faq riêng cho model đã xác minh nếu phù hợp.",
+      "details": ""
+    },
+    {
+      "url": "http://127.0.0.1:5176/san-pham/may-xu-ly-mo",
+      "product": "Máy xử lý mô",
+      "type": "product",
+      "field": "manufacturerUrl",
+      "recommendation": "Đối chiếu và bổ sung nguồn tham khảo chính hãng nếu phù hợp.",
+      "details": ""
+    },
+    {
+      "url": "http://127.0.0.1:5176/san-pham/may-xu-ly-mo",
+      "product": "Máy xử lý mô",
+      "type": "product",
+      "field": "pdfUrl",
+      "recommendation": "Đối chiếu và bổ sung tài liệu kỹ thuật chính hãng nếu phù hợp.",
+      "details": ""
+    },
+    {
+      "url": "http://127.0.0.1:5176/san-pham/may-xu-ly-mo",
+      "product": "Máy xử lý mô",
+      "type": "product",
+      "field": "specs",
+      "recommendation": "Đối chiếu và bổ sung thông số kỹ thuật theo tài liệu hãng nếu phù hợp.",
+      "details": ""
+    },
+    {
+      "url": "http://127.0.0.1:5176/san-pham/mica",
+      "product": "Mica",
+      "type": "microscope",
+      "field": "brand",
+      "recommendation": "Đối chiếu và bổ sung thương hiệu hoặc hãng sản xuất nếu phù hợp.",
+      "details": ""
+    },
+    {
+      "url": "http://127.0.0.1:5176/san-pham/mica",
+      "product": "Mica",
+      "type": "microscope",
+      "field": "description",
+      "recommendation": "Đối chiếu và bổ sung mô tả chi tiết và ứng dụng đã kiểm chứng nếu phù hợp.",
+      "details": ""
+    },
+    {
+      "url": "http://127.0.0.1:5176/san-pham/mica",
+      "product": "Mica",
+      "type": "microscope",
+      "field": "faqs",
+      "recommendation": "Đối chiếu và bổ sung faq riêng cho model đã xác minh nếu phù hợp.",
+      "details": ""
+    },
+    {
+      "url": "http://127.0.0.1:5176/san-pham/mica",
+      "product": "Mica",
+      "type": "microscope",
+      "field": "manufacturerUrl",
+      "recommendation": "Đối chiếu và bổ sung nguồn tham khảo chính hãng nếu phù hợp.",
+      "details": ""
+    },
+    {
+      "url": "http://127.0.0.1:5176/san-pham/mica",
+      "product": "Mica",
+      "type": "microscope",
+      "field": "model",
+      "recommendation": "Đối chiếu và bổ sung model hoặc sku nếu phù hợp.",
+      "details": ""
+    },
+    {
+      "url": "http://127.0.0.1:5176/san-pham/mica",
+      "product": "Mica",
+      "type": "microscope",
+      "field": "pdfUrl",
+      "recommendation": "Đối chiếu và bổ sung tài liệu kỹ thuật chính hãng nếu phù hợp.",
+      "details": ""
+    },
+    {
+      "url": "http://127.0.0.1:5176/san-pham/mica",
+      "product": "Mica",
+      "type": "microscope",
+      "field": "specs",
+      "recommendation": "Đối chiếu và bổ sung thông số kỹ thuật theo tài liệu hãng nếu phù hợp.",
+      "details": ""
+    },
+    {
+      "url": "http://127.0.0.1:5176/san-pham/visoria-p",
+      "product": "Visoria P",
+      "type": "microscope",
+      "field": "brand",
+      "recommendation": "Đối chiếu và bổ sung thương hiệu hoặc hãng sản xuất nếu phù hợp.",
+      "details": ""
+    },
+    {
+      "url": "http://127.0.0.1:5176/san-pham/visoria-p",
+      "product": "Visoria P",
+      "type": "microscope",
+      "field": "description",
+      "recommendation": "Đối chiếu và bổ sung mô tả chi tiết và ứng dụng đã kiểm chứng nếu phù hợp.",
+      "details": ""
+    },
+    {
+      "url": "http://127.0.0.1:5176/san-pham/visoria-p",
+      "product": "Visoria P",
+      "type": "microscope",
+      "field": "faqs",
+      "recommendation": "Đối chiếu và bổ sung faq riêng cho model đã xác minh nếu phù hợp.",
+      "details": ""
+    },
+    {
+      "url": "http://127.0.0.1:5176/san-pham/visoria-p",
+      "product": "Visoria P",
+      "type": "microscope",
+      "field": "manufacturerUrl",
+      "recommendation": "Đối chiếu và bổ sung nguồn tham khảo chính hãng nếu phù hợp.",
+      "details": ""
+    },
+    {
+      "url": "http://127.0.0.1:5176/san-pham/visoria-p",
+      "product": "Visoria P",
+      "type": "microscope",
+      "field": "model",
+      "recommendation": "Đối chiếu và bổ sung model hoặc sku nếu phù hợp.",
+      "details": ""
+    },
+    {
+      "url": "http://127.0.0.1:5176/san-pham/visoria-p",
+      "product": "Visoria P",
+      "type": "microscope",
+      "field": "pdfUrl",
+      "recommendation": "Đối chiếu và bổ sung tài liệu kỹ thuật chính hãng nếu phù hợp.",
+      "details": ""
+    },
+    {
+      "url": "http://127.0.0.1:5176/san-pham/visoria-p",
+      "product": "Visoria P",
+      "type": "microscope",
+      "field": "specs",
+      "recommendation": "Đối chiếu và bổ sung thông số kỹ thuật theo tài liệu hãng nếu phù hợp.",
+      "details": ""
+    }
+  ],
+  "products": [
+    {
+      "url": "http://127.0.0.1:5176/san-pham/ban-phau-tich-benh-pham",
+      "name": "Bàn phẫu tích bệnh phẩm",
+      "type": "product",
+      "missing": [
+        "specs",
+        "manufacturerUrl",
+        "faqs"
+      ]
+    },
+    {
+      "url": "http://127.0.0.1:5176/san-pham/dm1000-led",
+      "name": "DM1000 LED",
+      "type": "microscope",
+      "missing": [
+        "brand",
+        "model",
+        "description",
+        "specs",
+        "pdfUrl",
+        "manufacturerUrl",
+        "faqs"
+      ]
+    },
+    {
+      "url": "http://127.0.0.1:5176/san-pham/dm3000-led",
+      "name": "DM3000 LED",
+      "type": "microscope",
+      "missing": [
+        "brand",
+        "model",
+        "description",
+        "specs",
+        "pdfUrl",
+        "manufacturerUrl",
+        "faqs"
+      ]
+    },
+    {
+      "url": "http://127.0.0.1:5176/san-pham/dm500",
+      "name": "DM500",
+      "type": "microscope",
+      "missing": [
+        "brand",
+        "model",
+        "description",
+        "specs",
+        "pdfUrl",
+        "manufacturerUrl",
+        "faqs"
+      ]
+    },
+    {
+      "url": "http://127.0.0.1:5176/san-pham/dm750",
+      "name": "DM750",
+      "type": "microscope",
+      "missing": [
+        "brand",
+        "model",
+        "description",
+        "specs",
+        "pdfUrl",
+        "manufacturerUrl",
+        "faqs"
+      ]
+    },
+    {
+      "url": "http://127.0.0.1:5176/san-pham/dvm6",
+      "name": "DVM6",
+      "type": "microscope",
+      "missing": [
+        "brand",
+        "model",
+        "description",
+        "specs",
+        "pdfUrl",
+        "manufacturerUrl",
+        "faqs"
+      ]
+    },
+    {
+      "url": "http://127.0.0.1:5176/san-pham/emspira-3",
+      "name": "Emspira 3",
+      "type": "microscope",
+      "missing": [
+        "brand",
+        "model",
+        "description",
+        "specs",
+        "pdfUrl",
+        "manufacturerUrl",
+        "faqs"
+      ]
+    },
+    {
+      "url": "http://127.0.0.1:5176/san-pham/fs4000-led",
+      "name": "FS4000 LED",
+      "type": "microscope",
+      "missing": [
+        "brand",
+        "model",
+        "description",
+        "specs",
+        "pdfUrl",
+        "manufacturerUrl",
+        "faqs"
+      ]
+    },
+    {
+      "url": "http://127.0.0.1:5176/san-pham/may-xu-ly-mo",
+      "name": "Máy xử lý mô",
+      "type": "product",
+      "missing": [
+        "description",
+        "specs",
+        "pdfUrl",
+        "manufacturerUrl",
+        "faqs"
+      ]
+    },
+    {
+      "url": "http://127.0.0.1:5176/san-pham/mica",
+      "name": "Mica",
+      "type": "microscope",
+      "missing": [
+        "brand",
+        "model",
+        "description",
+        "specs",
+        "pdfUrl",
+        "manufacturerUrl",
+        "faqs"
+      ]
+    },
+    {
+      "url": "http://127.0.0.1:5176/san-pham/visoria-p",
+      "name": "Visoria P",
+      "type": "microscope",
+      "missing": [
+        "brand",
+        "model",
+        "description",
+        "specs",
+        "pdfUrl",
+        "manufacturerUrl",
+        "faqs"
+      ]
+    }
+  ]
+}

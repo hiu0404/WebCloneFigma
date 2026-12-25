@@ -9,6 +9,9 @@ import { sanitizeAdminImageUrls, sanitizeAdminMainImageUrl } from '../../lib/adm
 import { installationPhotosMatch, normalizeInstallationPhotos, type InstallationPhoto } from '../../lib/installationPhotos'
 import { highlightsFromText, normalizeProductHighlights, productHighlightsMatch } from '../../lib/productHighlights'
 import { InstallationPhotosField } from './InstallationPhotosField'
+import { ProductFaqEditor } from './ProductFaqEditor'
+import { ProductSeoWarnings } from './ProductSeoWarnings'
+import type { ProductFaq } from '../../lib/productFaqContent'
 import { productMainImageUrl } from '../../lib/productImages'
 import styles from './AdminPages.module.css'
 
@@ -23,6 +26,7 @@ type AdminProductFormValues = {
   imageUrls: string[]
   installationPhotos: InstallationPhoto[]
   highlightsText: string
+  faqs: ProductFaq[]
   shortDescription: string
   price: string
   sku: string
@@ -31,6 +35,7 @@ type AdminProductFormValues = {
   description: string
   specs: string
   pdfUrl: string
+  manufacturerUrl: string
   youtubeUrl: string
   slug: string
   seoTitle: string
@@ -64,6 +69,7 @@ function emptyForm(): AdminProductFormValues {
     imageUrls: [],
     installationPhotos: [],
     highlightsText: '',
+    faqs: [],
     shortDescription: '',
     price: '',
     sku: '',
@@ -72,6 +78,7 @@ function emptyForm(): AdminProductFormValues {
     description: '',
     specs: '',
     pdfUrl: '',
+    manufacturerUrl: '',
     youtubeUrl: '',
     slug: '',
     seoTitle: '',
@@ -107,6 +114,7 @@ function toFormValues(product: Product): AdminProductFormValues {
     imageUrls: sanitizeAdminImageUrls(normalized.imageUrls),
     installationPhotos: normalizeInstallationPhotos(normalized.installationPhotos),
     highlightsText: normalizeProductHighlights(normalized.highlights).join('\n'),
+    faqs: normalized.faqs ?? [],
     shortDescription: normalized.shortDescription ?? '',
     price: normalized.price ?? '',
     sku: normalized.sku ?? '',
@@ -115,6 +123,7 @@ function toFormValues(product: Product): AdminProductFormValues {
     description: normalized.description ?? '',
     specs: normalized.specs ?? '',
     pdfUrl: normalized.pdfUrl ?? '',
+    manufacturerUrl: normalized.manufacturerUrl ?? '',
     youtubeUrl: normalized.youtubeUrl ?? '',
     slug: normalized.slug ?? '',
     seoTitle: normalized.seoTitle ?? '',
@@ -175,6 +184,8 @@ export function AdminProductsPage() {
   const imageUrlWatch = useWatch({ control: form.control, name: 'imageUrl' })
   const imageUrlsWatch = useWatch({ control: form.control, name: 'imageUrls' })
   const installationPhotosWatch = useWatch({ control: form.control, name: 'installationPhotos' })
+  const faqsWatch = useWatch({ control: form.control, name: 'faqs' })
+  const seoFormWatch = useWatch({ control: form.control })
 
   const selectedParent = useMemo(
     () => categories.find((item) => item.slug === selectedCategory),
@@ -295,6 +306,7 @@ export function AdminProductsPage() {
         imageUrls: cleanedUrls.length > 0 ? cleanedUrls : undefined,
         installationPhotos: normalizeInstallationPhotos(values.installationPhotos),
         highlights: highlightsFromText(values.highlightsText),
+        faqs: values.faqs,
         shortDescription: values.shortDescription.trim() || undefined,
         price: values.price.trim() || undefined,
         sku: values.sku.trim() || undefined,
@@ -303,6 +315,7 @@ export function AdminProductsPage() {
         description: values.description.trim() || undefined,
         specs: values.specs.trim() || undefined,
         pdfUrl: values.pdfUrl.trim() || undefined,
+        manufacturerUrl: values.manufacturerUrl.trim() || undefined,
         youtubeUrl: values.youtubeUrl.trim() || undefined,
         slug: values.slug.trim() || undefined,
         seoTitle: values.seoTitle.trim() || undefined,
@@ -617,6 +630,10 @@ export function AdminProductsPage() {
                 <span className={styles.label}>Video YouTube</span>
                 <input className={styles.input} placeholder="https://www.youtube.com/watch?v=..." {...register('youtubeUrl')} />
               </label>
+              <label className={`${styles.field} ${styles.full}`}>
+                <span className={styles.label}>Nguồn thông tin từ hãng</span>
+                <input className={styles.input} placeholder="https://trang-chu-hang/..." {...register('manufacturerUrl')} />
+              </label>
 
               <label className={styles.field}>
                 <span className={styles.label}>Slug SEO</span>
@@ -681,8 +698,12 @@ export function AdminProductsPage() {
                 <span className={styles.label}>Thông số kỹ thuật</span>
                 <textarea className={styles.textarea} rows={5} {...register('specs')} />
               </label>
+              <div className={styles.full}>
+                <ProductFaqEditor value={faqsWatch} onChange={(faqs) => setValue('faqs', faqs, { shouldDirty: true })} />
+              </div>
             </div>
 
+            <ProductSeoWarnings value={{ ...seoFormWatch, id: seoFormWatch.id ?? '' }} items={normalizedItems} />
             <div className={styles.actions}>
               <button className={styles.button} type="submit" disabled={busy}>
                 <FiPlus aria-hidden />
