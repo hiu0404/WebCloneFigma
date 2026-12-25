@@ -27,15 +27,22 @@ export const verifiedProductContent = {
     model: 'B-PRO450',
     manufacturerUrl: 'https://landing.bio-optica.it/tissue-processor-b-pro450/',
     faqs: [
-      { question: 'Máy xử lý mô B-PRO450 dùng trong công đoạn nào?', answer: 'Theo Bio-Optica, B-PRO450 là hệ thống xử lý mẫu mô học tự động, phục vụ các bước khử nước và thấm paraffin trước khi đúc khối mô.' },
-      { question: 'B-PRO450 có theo dõi thuốc thử không?', answer: 'Nhà sản xuất công bố hệ thống nhận diện bình thuốc thử bằng RFID để hỗ trợ theo dõi thuốc thử và quy trình xử lý. Cấu hình triển khai cần được xác nhận theo tài liệu của model.' },
+      { question: 'Máy xử lý mô B-PRO450 dùng trong công đoạn nào?', answer: 'Theo Bio-Optica, B-PRO450 là hệ thống xử lý mẫu mô học tự động, phục vụ các bước khử nước và thấm paraffin trước khi đúc khối mô.', sourceUrl: 'https://landing.bio-optica.it/tissue-processor-b-pro450/' },
+      { question: 'B-PRO450 có theo dõi thuốc thử không?', answer: 'Nhà sản xuất công bố hệ thống nhận diện bình thuốc thử bằng RFID để hỗ trợ theo dõi thuốc thử và quy trình xử lý. Cấu hình triển khai cần được xác nhận theo tài liệu của model.', sourceUrl: 'https://landing.bio-optica.it/tissue-processor-b-pro450/' },
+      { question: 'B-PRO450 có chế độ xử lý mẫu nhanh không?', answer: 'Bio-Optica giới thiệu cả quy trình xử lý thường quy và xử lý nhanh cho mẫu sinh thiết; thời gian cụ thể phụ thuộc mẫu và giao thức được chọn.', sourceUrl: 'https://landing.bio-optica.it/tissue-processor-b-pro450/' },
+      { question: 'B-PRO450 có hỗ trợ kỹ thuật từ xa không?', answer: 'Theo Bio-Optica, thiết bị có bộ định tuyến tích hợp để hỗ trợ kỹ thuật từ xa. Kết nối thực tế cần được xác nhận khi triển khai tại cơ sở.', sourceUrl: 'https://landing.bio-optica.it/tissue-processor-b-pro450/' },
+      { question: 'B-PRO450 xử lý thuốc thử và khí thải như thế nào?', answer: 'Nhà sản xuất mô tả bình thuốc thử nạp sẵn có RFID và bộ lọc than hoạt tính cho hơi thuốc thử. Cần đối chiếu cấu hình và vật tư thay thế của máy được cung cấp.', sourceUrl: 'https://landing.bio-optica.it/tissue-processor-b-pro450/' },
     ],
   },
   'beuvhzwx91j1': {
     model: 'IPI Pathomat',
     manufacturerUrl: 'https://www.islandpolymer.com/copy-of-patho-products',
     faqs: [
-      { question: 'IPI Pathomat phù hợp với phòng xét nghiệm nào?', answer: 'Island Polymer giới thiệu Pathomat là máy dán màng phủ tiêu bản tự động cho phòng mô bệnh học có khối lượng tiêu bản lớn. Cần đối chiếu khay lam và quy trình vận hành với cấu hình dự kiến.' },
+      { question: 'IPI Pathomat phù hợp với phòng xét nghiệm nào?', answer: 'Island Polymer giới thiệu Pathomat là máy dán màng phủ tiêu bản tự động cho phòng mô bệnh học có khối lượng tiêu bản lớn. Cần đối chiếu khay lam và quy trình vận hành với cấu hình dự kiến.', sourceUrl: 'https://www.islandpolymer.com/copy-of-patho-products' },
+      { question: 'IPI Pathomat sử dụng loại vật tư phủ lam nào?', answer: 'Brochure của Island Polymer giới thiệu IPI Pathotape là màng phủ dùng với Pathomat. Cần xác nhận đúng loại màng và dung môi theo cấu hình máy được cung cấp.', sourceUrl: 'https://casaalvarez.com/wp-content/uploads/2025/04/IPI-Pathomat-brochure-English_.pdf' },
+      { question: 'IPI Pathomat xử lý được bao nhiêu khay lam trong một lượt?', answer: 'Brochure của hãng nêu khả năng xử lý tối đa bốn khay, tổng cộng 120 lam trong 12 phút ở điều kiện nêu trong tài liệu; hiệu suất thực tế phụ thuộc quy trình vận hành.', sourceUrl: 'https://casaalvarez.com/wp-content/uploads/2025/04/IPI-Pathomat-brochure-English_.pdf' },
+      { question: 'IPI Pathomat hỗ trợ khay 20 hay 30 lam?', answer: 'Theo brochure của hãng, máy hỗ trợ khay 20 và 30 lam của nhiều nhà sản xuất, với chương trình dán phủ cấu hình theo loại khay. Cần kiểm tra tương thích khay cụ thể trước khi đặt máy.', sourceUrl: 'https://casaalvarez.com/wp-content/uploads/2025/04/IPI-Pathomat-brochure-English_.pdf' },
+      { question: 'IPI Pathomat có hệ thống lọc hơi dung môi không?', answer: 'Brochure mô tả bộ lọc than hoạt tính nhằm giảm phát tán hơi dung môi. Phương án thông khí và bảo trì cần được xác nhận khi lắp đặt.', sourceUrl: 'https://casaalvarez.com/wp-content/uploads/2025/04/IPI-Pathomat-brochure-English_.pdf' },
     ],
   },
   'qz22b9zwuw5h': {
@@ -55,6 +62,13 @@ export const verifiedProductContent = {
   'kbog7oe1kd5r': {
     model: 'TissueScope LE',
     manufacturerUrl: 'https://www.hurontechnologies.com/tissuescope-le/',
+    faqs: [
+      { question: 'TissueScope LE quét được những cỡ lam nào?', answer: 'Huron công bố thiết bị quét tối đa 12 lam tiêu chuẩn 1 × 3 inch, tối đa 6 lam 2 × 3 inch hoặc một lam lớn đến 6 × 8 inch, tùy giá đỡ sử dụng.', sourceUrl: 'https://www.hurontechnologies.com/tissuescope-le/' },
+      { question: 'TissueScope LE dùng chế độ quét sáng trường hay huỳnh quang?', answer: 'Trang thông số của Huron ghi chế độ tạo ảnh Brightfield cho TissueScope LE. Cần xác nhận model khác nếu quy trình yêu cầu huỳnh quang.', sourceUrl: 'https://www.hurontechnologies.com/tissuescope-le/' },
+      { question: 'TissueScope LE có hỗ trợ quét Z-Stack không?', answer: 'Huron liệt kê tính năng quét Z-Stack trên trang sản phẩm TissueScope LE.', sourceUrl: 'https://www.hurontechnologies.com/tissuescope-le/' },
+      { question: 'TissueScope LE có đọc mã vạch trên lam không?', answer: 'Theo Huron, thiết bị hỗ trợ quét mã vạch dựa trên hình ảnh. Cần thử với loại nhãn và quy trình quản lý lam của phòng xét nghiệm.', sourceUrl: 'https://www.hurontechnologies.com/tissuescope-le/' },
+      { question: 'TissueScope LE xuất ảnh ở định dạng nào?', answer: 'Huron công bố định dạng ảnh BigTIFF dạng kim tự tháp và các tùy chọn xuất JPEG hoặc TIFF; lựa chọn định dạng cần đối chiếu với hệ thống lưu trữ đang dùng.', sourceUrl: 'https://www.hurontechnologies.com/tissuescope-le/' },
+    ],
   },
   'ia7ccxoa03z3': {
     model: 'TissueScope LE120',
@@ -122,6 +136,13 @@ export const verifiedProductContent = {
   },
   '167ag83tli52': {
     manufacturerUrl: 'https://www.citotest.com/Laser-Slide-Printer-pd767833098.html',
+    faqs: [
+      { question: 'Máy in lam kính US-100 dùng công nghệ in gì?', answer: 'Citotest mô tả US-100 sử dụng laser UV không tiếp xúc để in trên lam kính.', sourceUrl: 'https://www.citotest.com/Laser-Slide-Printer-pd767833098.html' },
+      { question: 'US-100 mất bao lâu để in một lam?', answer: 'Theo trang sản phẩm Citotest, tốc độ in được công bố là khoảng 3–5 giây cho một lam trong điều kiện thử của hãng.', sourceUrl: 'https://www.citotest.com/Laser-Slide-Printer-pd767833098.html' },
+      { question: 'US-100 có in được mã vạch 1D và 2D không?', answer: 'Citotest liệt kê khả năng xuất chữ, số, đồ họa và mã vạch 1D, 2D. Cần kiểm tra định dạng mã cụ thể khi tích hợp.', sourceUrl: 'https://www.citotest.com/Laser-Slide-Printer-pd767833098.html' },
+      { question: 'US-100 có hỗ trợ kết nối LIS/HIS không?', answer: 'Trang sản phẩm Citotest ghi khả năng tương thích với LIS/HIS. Giao thức và phạm vi tích hợp tại từng cơ sở cần được xác nhận trước khi triển khai.', sourceUrl: 'https://www.citotest.com/Laser-Slide-Printer-pd767833098.html' },
+      { question: 'US-100 có đầu đọc mã vạch tích hợp không?', answer: 'Citotest mô tả đầu đọc mã vạch tích hợp và khả năng kết nối đầu đọc ngoài trên US-100.', sourceUrl: 'https://www.citotest.com/Laser-Slide-Printer-pd767833098.html' },
+    ],
   },
   '9n3eil6kr1hd': {
     manufacturerUrl: 'https://www.citotest.com/PCI-Microscope-Slides-NEWLY-UPGRADED-SLIDE-pd526927768.html',

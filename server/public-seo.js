@@ -109,7 +109,10 @@ export function renderProductInitialHtml(product, siteUrl = 'https://eco-link.vn
   const highlights = Array.isArray(product.highlights) ? product.highlights.filter(Boolean) : []
   const specs = String(product.specs || '').split('\n').map((line) => line.trim()).filter(Boolean)
   const identity = [product.brand, product.origin].filter(Boolean).map(escapeSeoHtml).join(' · ')
-  const faqs = productFaqs(product).map((item) => `<div><h3>${escapeSeoHtml(item.question)}</h3><p>${escapeSeoHtml(item.answer)}</p></div>`).join('')
+  const faqs = productFaqs(product).map((item) => {
+    const sourceUrl = typeof item.sourceUrl === 'string' && /^https:\/\/[^\s]+$/i.test(item.sourceUrl) ? item.sourceUrl : ''
+    return `<div><h3>${escapeSeoHtml(item.question)}</h3><p>${escapeSeoHtml(item.answer)}${sourceUrl ? ` <a href="${escapeSeoHtml(sourceUrl)}" rel="noopener noreferrer">Nguồn tham khảo</a>` : ''}</p></div>`
+  }).join('')
   const relatedProducts = (related.products || []).filter((item) => item?.name && /^\/san-pham\/[^/]/.test(item.href || ''))
     .map((item) => `<li><a href="${escapeSeoHtml(item.href)}">${escapeSeoHtml(item.name)}</a></li>`).join('')
   const relatedArticles = (related.articles || []).filter((item) => item?.name && /^\/tin-tuc\/[^/]/.test(item.href || ''))

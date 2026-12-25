@@ -198,3 +198,18 @@ test('manufacturer product sources fill only missing model and source fields', (
   assert.equal(edited.model, 'Model do Ecolink xác nhận')
   assert.equal(edited.manufacturerUrl, 'https://example.com/manual')
 })
+
+test('verified manufacturer FAQs have sources and never replace catalog FAQs', () => {
+  for (const id of ['esa97g9i6in7', 'beuvhzwx91j1', 'kbog7oe1kd5r', '167ag83tli52']) {
+    const entry = verifiedProductContent[id]
+    assert.equal(entry.faqs.length, 5, id)
+    for (const faq of entry.faqs) {
+      assert.ok(faq.question && faq.answer, id)
+      assert.match(faq.sourceUrl, /^https:\/\//, id)
+    }
+    const original = { id, name: 'Sản phẩm', faqs: [{ question: 'Câu hỏi Ecolink', answer: 'Trả lời Ecolink', enabled: true }] }
+    assert.equal(withVerifiedProductContent(original).faqs, original.faqs)
+    const html = renderProductInitialHtml(withVerifiedProductContent({ id, name: 'Sản phẩm' }))
+    assert.match(html, /Nguồn tham khảo/)
+  }
+})

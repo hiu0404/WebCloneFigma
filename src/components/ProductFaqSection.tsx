@@ -53,7 +53,7 @@ export function ProductFaqSection({ product }: Props) {
             <span className={styles.questionText}>{item.question}</span>
             <FiChevronDown className={styles.chevron} aria-hidden="true" />
           </summary>
-          <p>{item.answer}</p>
+          <p>{item.answer}{item.sourceUrl && /^https:\/\/[^\s]+$/i.test(item.sourceUrl) ? <> <a href={item.sourceUrl} target="_blank" rel="noopener noreferrer">Nguồn tham khảo ↗</a></> : null}</p>
         </details>)}
       </div>
     </section> : null}
