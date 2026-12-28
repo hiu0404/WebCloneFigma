@@ -127,6 +127,7 @@ export function buildProductSeoSchema(product, siteUrl, breadcrumbs = []) {
     ...(product.guide ? {
       manufacturer: { '@type':'Organization', name:product.guide.manufacturer },
       category: product.guide.category,
+      ...(product.guide.mpn ? { mpn:product.guide.mpn } : {}),
       additionalProperty: product.guide.specs.slice(2).map(([name,value]) => ({ '@type':'PropertyValue', name, value })),
     } : {}),
     ...(!product.guide && publicCode(product.sku) ? { sku: publicCode(product.sku) } : {}),

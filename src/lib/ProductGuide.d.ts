@@ -3,6 +3,7 @@ import type { ReactElement } from 'react'
 type Pair = [string, string]
 export type Guide = {
   manufacturer: string
+  mpn?: string
   category: string
   facts: Pair[]
   specs: Pair[]

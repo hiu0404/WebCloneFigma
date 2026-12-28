@@ -132,5 +132,8 @@ th {
 @media (max-width: 540px) {
   .product-guide :is(th, td) { padding: .5em; }
   .product-guide h2 { font-size: 1.25em; }
+  main.seo-initial-product:has(.product-guide) h1 { text-wrap: pretty; }
+  main:has(.product-guide) nav[aria-label="Breadcrumb"] li:last-child,
+  .product-guide :is(h2, h3) { text-wrap: balance; }
   .product-guide nav { padding: .85em; }
 }

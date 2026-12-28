@@ -219,6 +219,11 @@ export function ProductDetailPage() {
     window.addEventListener('keydown', onKeyDown)
     return () => window.removeEventListener('keydown', onKeyDown)
   }, [previewOpen, installationPhotos.length])
+  const heading = product ? buildProductHeading(product.title, product.model || product.sku, product.brand, product.seoName) : ''
+  // Prevent mobile line balancing from splitting short hyphenated model and brand names.
+  const displayHeading = product?.guide ? heading.split(/(\b\w{1,8}-\w{1,8}\b)/).map((part, index) =>
+    index % 2 ? <span key={index} style={{ whiteSpace: 'nowrap' }}>{part}</span> : part
+  ) : heading
   const breadcrumbs = useMemo<BreadcrumbItem[]>(() => {
     if (!product) return []
     if (product.breadcrumbs?.length) return product.breadcrumbs.map(c=>({
@@ -312,7 +317,7 @@ export function ProductDetailPage() {
                   </div>
 
                   <div className={styles.summary}>
-                    <h1>{buildProductHeading(product.title, product.model || product.sku, product.brand, product.seoName)}</h1>
+                    <h1>{displayHeading}</h1>
                     {product.sku && !product.model && <p>{product.category === 'chemicals' ? 'Mã REF' : 'Mã sản phẩm'} {product.sku}</p>}
                     {product.brand || product.origin ? <div className={styles.brandOrigin}>
                       {[product.brand, product.origin].filter(Boolean).join(' | ')}
