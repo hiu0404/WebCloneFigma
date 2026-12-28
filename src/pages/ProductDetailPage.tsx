@@ -1,4 +1,4 @@
-import { ProductGuide } from '../lib/ProductGuide.js'
+import { GuideHeading, ProductGuide } from '../lib/ProductGuide.js'
 import { documentLabel } from '../lib/catalogDisplay.js'
 import { initialDetail } from '../lib/initialDetail'
 import { companyContact } from '../data/companyContact'
@@ -220,10 +220,6 @@ export function ProductDetailPage() {
     return () => window.removeEventListener('keydown', onKeyDown)
   }, [previewOpen, installationPhotos.length])
   const heading = product ? buildProductHeading(product.title, product.model || product.sku, product.brand, product.seoName) : ''
-  // Prevent mobile line balancing from splitting short hyphenated model and brand names.
-  const displayHeading = product?.guide ? heading.split(/(\b\w{1,8}-\w{1,8}\b)/).map((part, index) =>
-    index % 2 ? <span key={index} style={{ whiteSpace: 'nowrap' }}>{part}</span> : part
-  ) : heading
   const breadcrumbs = useMemo<BreadcrumbItem[]>(() => {
     if (!product) return []
     if (product.breadcrumbs?.length) return product.breadcrumbs.map(c=>({
@@ -317,7 +313,7 @@ export function ProductDetailPage() {
                   </div>
 
                   <div className={styles.summary}>
-                    <h1>{displayHeading}</h1>
+                    <h1>{product.guide ? <GuideHeading title={heading} /> : heading}</h1>
                     {product.sku && !product.model && <p>{product.category === 'chemicals' ? 'Mã REF' : 'Mã sản phẩm'} {product.sku}</p>}
                     {product.brand || product.origin ? <div className={styles.brandOrigin}>
                       {[product.brand, product.origin].filter(Boolean).join(' | ')}
@@ -344,7 +340,7 @@ export function ProductDetailPage() {
                   </div>
                 </section>
 
-                {product.guide ? <ProductGuide guide={product.guide} /> : <section className={styles.tabsPanel}>
+                {product.guide ? <ProductGuide guide={product.guide} contact={companyContact} /> : <section className={styles.tabsPanel}>
                   <div className={styles.tabs} role="tablist" aria-label="Thông tin sản phẩm">
                     <button className={`${styles.tab} ${activeTab === 'description' ? styles.tabActive : ''}`} type="button" role="tab" id="product-description-tab" aria-selected={activeTab === 'description'} aria-controls="product-description-panel" onClick={() => setTabSelection({ key: requestKey, tab: 'description' })}>Mô tả sản phẩm</button>
                     <button className={`${styles.tab} ${activeTab === 'specs' ? styles.tabActive : ''}`} type="button" role="tab" id="product-specs-tab" aria-selected={activeTab === 'specs'} aria-controls="product-specs-panel" onClick={() => setTabSelection({ key: requestKey, tab: 'specs' })}>Thông số kỹ thuật</button>

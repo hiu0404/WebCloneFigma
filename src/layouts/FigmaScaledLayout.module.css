@@ -31,6 +31,10 @@
 }
 
 @media (max-width: 1024px) {
+  /* Clip the wide artwork without trapping the guide toolbar inside a scroll container. */
+  .viewport:has(:global(.guide-mobile-contact)),
+  .stageClip:has(:global(.guide-mobile-contact)) { overflow: clip; }
+
   .viewport,
   .stage,
   .stageClip,

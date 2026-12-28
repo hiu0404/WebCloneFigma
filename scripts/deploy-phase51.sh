@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
-# Bio-Optica B-PRO450 single product release. Run from the VPS checkout only.
+# Bio-Optica B-PRO450 mobile contact and heading release. Run from the VPS checkout only.
 set -Eeuo pipefail
 umask 077
 RELEASE=${1:?missing pinned release}
-PREDECESSOR=e067ea059fed2f0ac77fa7c0742f8efba86670b7
+PREDECESSOR=2909c0bb6f99598ab4d02d67cd85fc28c56a3859
 LOOPBACK=http://127.0.0.1:5175
-trap 'echo "BPRO450_STOP line=$LINENO"' ERR
+trap 'echo "BPRO450_MOBILE_STOP line=$LINENO"' ERR
 cd /root/WebCloneFigma || exit 1
 git status --short --branch -uno
 git rev-parse HEAD
@@ -34,7 +34,7 @@ test "$(git rev-parse "$RELEASE^{commit}")" = "$RELEASE"
 git merge-base --is-ancestor "$PREDECESSOR" "$RELEASE"
 git diff --quiet "$PREDECESSOR" "$RELEASE" -- package.json package-lock.json server/data public/uploads .env .env.local
 for f in $(git diff --name-only --diff-filter=A "$PREDECESSOR" "$RELEASE"); do
-  if test -e "$f" || test -L "$f"; then echo "BPRO450_STOP path already exists: $f"; exit 1; fi
+  if test -e "$f" || test -L "$f"; then echo "BPRO450_MOBILE_STOP path already exists: $f"; exit 1; fi
 done
 git diff --cached --quiet
 git diff --quiet HEAD -- . ':(exclude)package-lock.json'
@@ -77,7 +77,7 @@ if test -f .env; then tar -xzf "$B/runtime.tgz" -C "$B/verify" ./.env; fi
 grep -vE '  server/data/(public|release)-revisions\.json$' "$B/state.sha256" > "$B/preserved.sha256"
 grep -v '  server/data/admin-auth\.log$' "$B/preserved.sha256" > "$B/stable.sha256"
 cmp dist/index.html "$B/verify/dist/index.html"
-echo "BPRO450_BACKUP_OK $B"
+echo "BPRO450_MOBILE_BACKUP_OK $B"
 
 S="$B/stage"
 mkdir "$S"
@@ -158,7 +158,7 @@ cmp dist/index.html "$B/verify/dist/index.html"
 # belongs to this release. Never restore an old CMS database over new edits.
 rollback() {
   trap - EXIT ERR HUP INT TERM
-  echo "BPRO450_FAILED backup=$B"
+  echo "BPRO450_MOBILE_FAILED backup=$B"
   umask 077
   [[ "$B" =~ ^/root/ecolink-bpro450\.[a-zA-Z0-9]+$ ]]
   sha256sum -c "$B/archive.sha256"
@@ -193,7 +193,7 @@ rollback() {
   pm2 restart webclonefigma >/dev/null
   curl -fsS --retry 6 --retry-connrefused --max-time 25 https://eco-link.vn/sitemap.xml > "$R/sitemap.xml"
   test "$(git rev-parse HEAD)" = "$old"
-  printf 'BPRO450_ROLLBACK_OK %s\n' "$old"
+  printf 'BPRO450_MOBILE_ROLLBACK_OK %s\n' "$old"
   exit 1
 }
 trap rollback EXIT
@@ -217,7 +217,7 @@ pm2 restart webclonefigma >/dev/null
 umask 077
 curl -fsS --retry 6 --retry-connrefused --max-time 25 "$LOOPBACK/sitemap.xml" > "$B/live.xml"
 curl -fsS --retry 6 --retry-connrefused --max-time 25 "$site/admin" -o "$B/admin.html"
-printf 'BPRO450_CHECK_PUBLIC %s\n' "$(git rev-parse HEAD)"
+printf 'BPRO450_MOBILE_CHECK_PUBLIC %s\n' "$(git rev-parse HEAD)"
 for i in 1 2; do
   curl -fsS --max-time 30 "$site/sitemap.xml" -o "$B/site$i.xml"
   cmp "$B/live.xml" "$B/site$i.xml"
@@ -247,4 +247,4 @@ const list=JSON.parse(require("child_process").execFileSync("pm2",["jlist"],{enc
 if(!list.length||list.some(p=>p.pm2_env.status!=="online"||p.pm2_env.pm_cwd!==process.cwd())) process.exit(1)
 console.log("PM2 workers",list.length)'
 trap - EXIT HUP INT TERM
-echo "BPRO450_OK $RELEASE backup=$B"
+echo "BPRO450_MOBILE_OK $RELEASE backup=$B"

@@ -1,4 +1,4 @@
-import { createElement as h } from 'react'
+import { createElement as h, Fragment } from 'react'
 
 function comparison(columns, rows, label) {
   return h('table', { 'aria-label': label },
@@ -7,8 +7,17 @@ function comparison(columns, rows, label) {
       h('th', { scope: 'row' }, name), h('td', null, value)))))
 }
 
-export function ProductGuide({ guide }) {
-  return h('article', { className: 'product-guide' },
+// Keep commercial names together without changing the text indexed by crawlers.
+export function GuideHeading({ title }) {
+  return h(Fragment, null, title.split(/(\b\w{1,8}-\w{1,8}\b)/).map((part, index) =>
+    index % 2 ? h('span', { key:index, style:{ whiteSpace:'nowrap' } }, part) : part))
+}
+
+export function ProductGuide({ guide, contact }) {
+  const actions = guide.mobileContact && contact && h('div', { className:'guide-mobile-contact' },
+    h('a', { href:contact.phoneHref }, 'Gọi ' + contact.phoneDisplay),
+    h('a', { href:'#bao-gia' }, 'Báo giá'))
+  const content = h('article', { className: 'product-guide' },
     h('dl', null, guide.facts.map(([key, value]) =>
       h('div', { key }, h('dt', null, key), h('dd', null, value)))),
     h('nav', { 'aria-label': 'Mục lục sản phẩm' },
@@ -26,4 +35,5 @@ export function ProductGuide({ guide }) {
             rows && comparison(columns, rows, heading),
             links?.length ? h('ul', null, links.map(([href,label]) =>
               /^\/(?![/\\])/.test(href) ? h('li', { key:href }, h('a', { href }, label)) : null)) : null)))))
+  return actions ? h(Fragment, null, actions, content) : content
 }

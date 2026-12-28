@@ -42,7 +42,7 @@ const specs = [
 ]
 
 export const guide = {
-  manufacturer, mpn, category: 'Máy xử lý mô bệnh phẩm', specs,
+  manufacturer, mpn, mobileContact: true, category: 'Máy xử lý mô bệnh phẩm', specs,
   facts: [
     ['Mã máy', mpn], ['Sức chứa mỗi mẻ', 'Tối đa 450 cassette tiêu chuẩn'],
     ['Kiểu máy', 'Hệ thống kín'], ['Nhận diện can', 'RFID'],

@@ -4,6 +4,7 @@ type Pair = [string, string]
 export type Guide = {
   manufacturer: string
   mpn?: string
+  mobileContact?: boolean
   category: string
   facts: Pair[]
   specs: Pair[]
@@ -11,4 +12,5 @@ export type Guide = {
     heading?: string, text?: string, table?: 'specs', columns?: Pair, rows?: Pair[], links?: Pair[]
   }> }>
 }
-export function ProductGuide(props: { guide: Guide }): ReactElement
+export function GuideHeading(props: { title: string }): ReactElement
+export function ProductGuide(props: { guide: Guide, contact: { phoneHref: string, phoneDisplay: string } }): ReactElement

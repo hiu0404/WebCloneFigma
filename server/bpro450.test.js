@@ -45,7 +45,7 @@ test('B-PRO450 shows sourced capacity, optional components and navigable specifi
   assert.equal(html.match(/<h1>/g).length,1)
   assert.equal(html.match(/<table /g).length,4)
   assert.equal(html.match(/scope="col"/g).length,8)
-  for(const term of [heading,'40-100-200','450 cassette tiêu chuẩn','40-500-061','40-500-071','65-SL3000','14007','/san-pham/may-duc-benh-pham','850 × 750 × 1.650 mm']) assert.ok(html.includes(term),term)
+  for(const term of ['40-100-200','450 cassette tiêu chuẩn','40-500-061','40-500-071','65-SL3000','14007','/san-pham/may-duc-benh-pham','850 × 750 × 1.650 mm']) assert.ok(html.includes(term),term)
   for(const section of guide.sections) assert.ok(html.includes('href="#'+section.id+'"') && html.includes('id="'+section.id+'"'))
   for(const faq of questions) assert.ok(html.includes(faq.question) && html.includes(faq.answer))
   assert.ok(seoTitle.length>=50 && seoTitle.length<=60)
@@ -60,4 +60,20 @@ test('B-PRO450 exposes one manufacturer part number and visible specs, without i
   assert.equal(p.manufacturer.name,guide.manufacturer)
   assert.deepEqual(p.additionalProperty.map(x=>[x.name,x.value]),guide.specs.slice(2))
   for(const field of ['sku','offers','review','aggregateRating']) assert.equal(p[field],undefined)
+})
+
+test('server renders the readable heading and mobile contact actions without JS', () => {
+  const profile = productProfile(original)
+  const page = renderProductInitialHtml(profile)
+  const h1 = page.match(/<h1>(.*?)<\/h1>/s)[1]
+  assert.equal(h1.replace(/<[^>]+>/g,''),heading)
+  for (const token of ['B-PRO450','Bio-Optica']) {
+    assert.ok(h1.includes('<span style="white-space:nowrap">'+token+'</span>'))
+  }
+  assert.equal(page.match(/class="guide-mobile-contact"/g).length,1)
+  assert.match(page,/class="guide-mobile-contact"><a href="tel:\+84812119668">[^<]+<\/a><a href="#bao-gia">/)
+  assert.ok(page.includes('id="bao-gia"'))
+  assert.ok(!renderProductInitialHtml(original).includes('guide-mobile-contact'))
+  const custom = renderProductInitialHtml({...profile,seoName:'B-PRO450 <em>Test</em> & Bio-Optica'})
+  assert.ok(custom.includes('&lt;em&gt;Test&lt;/em&gt; &amp;'))
 })

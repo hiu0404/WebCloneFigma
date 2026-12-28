@@ -62,7 +62,8 @@ async function inspect(path) {
   const canonical = attr(tagWith(html, 'link', 'rel', 'canonical'), 'href')
   const title = decode(html.match(/<title>([\s\S]*?)<\/title>/i)?.[1]).trim()
   const description = attr(tagWith(html, 'meta', 'name', 'description'), 'content').trim()
-  const headings = [...html.matchAll(/<h1(?:\s[^>]*)?>([\s\S]*?)<\/h1>/gi)].map((match) => plain(match[1]))
+  // An inline span does not insert spaces before punctuation in a heading.
+  const headings = [...html.matchAll(/<h1(?:\s[^>]*)?>([\s\S]*?)<\/h1>/gi)].map((match) => plain(match[1].replace(/<\/?span\b[^>]*>/gi, '')))
   const robots = [response.headers.get('x-robots-tag') || '', attr(tagWith(html, 'meta', 'name', 'robots'), 'content')].join(',').toLowerCase()
   const entities = schemaEntities(html, url, type)
   const schema = entities.map((item) => item['@type'])
