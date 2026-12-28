@@ -9,5 +9,5 @@ export const histologyIntro: string
 export function histologyFilterUrl(slug: string): string
 export function histologyNote(product: Product): string
 export function histologyOnly(item: Pick<Product, 'id'>): boolean
-export function pathologyOnly(item: Pick<Product, 'id'>): boolean
+export function pathologyOnly(item: Pick<Product, 'id' | 'equipmentScope'>): boolean
 export function visibleEquipment(products: Product[], categories: AdminCategory[]): Product[]

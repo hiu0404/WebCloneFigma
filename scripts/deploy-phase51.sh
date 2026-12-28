@@ -3,14 +3,14 @@
 set -Eeuo pipefail
 umask 077
 RELEASE=${1:?missing pinned release}
-BASE=d634341bf114d477501d7d7071bc1509be414081
+BASE=36177ae58ae0d3e30d0ca95042a381d90ff4e15c
 FIRST_SCOPE=2af6b40813cadad294527783116117d989204d2b
 LOOPBACK=http://127.0.0.1:5175
-trap 'echo "EQUIPMENT_SCOPE_STOP line=$LINENO"' ERR
+trap 'echo "PATHOLOGY_FIVE_STOP line=$LINENO"' ERR
 cd /root/WebCloneFigma || exit 1
 PREDECESSOR=$(git rev-parse HEAD)
 if [[ "$PREDECESSOR" != "$BASE" && "$PREDECESSOR" != "$FIRST_SCOPE" ]]; then
-  echo "EQUIPMENT_SCOPE_STOP unexpected version $PREDECESSOR"
+  echo "PATHOLOGY_FIVE_STOP unexpected version $PREDECESSOR"
   exit 1
 fi
 git status --short --branch -uno
@@ -40,7 +40,7 @@ test "$(git rev-parse "$RELEASE^{commit}")" = "$RELEASE"
 git merge-base --is-ancestor "$PREDECESSOR" "$RELEASE"
 git diff --quiet "$PREDECESSOR" "$RELEASE" -- package.json package-lock.json server/data public/uploads .env .env.local
 for f in $(git diff --name-only --diff-filter=A "$PREDECESSOR" "$RELEASE"); do
-  if test -e "$f" || test -L "$f"; then echo "EQUIPMENT_SCOPE_STOP path already exists: $f"; exit 1; fi
+  if test -e "$f" || test -L "$f"; then echo "PATHOLOGY_FIVE_STOP path already exists: $f"; exit 1; fi
 done
 git diff --cached --quiet
 git diff --quiet HEAD -- . ':(exclude)package-lock.json'
@@ -57,7 +57,7 @@ test -x node_modules/.bin/vite
 umask 077
 exec 9>/root/.ecolink-phase3.lock
 flock -n 9
-B=$(mktemp -d /root/ecolink-equipment-scope.XXXXXXXX)
+B=$(mktemp -d /root/ecolink-pathology-five.XXXXXXXX)
 printf '%s\n' "$B"
 git rev-parse HEAD > "$B/previous"
 git branch --show-current > "$B/branch"
@@ -80,10 +80,10 @@ mkdir "$B/verify"
 tar -xzf "$B/runtime.tgz" -C "$B/verify" ./server/data ./public/uploads ./.env.local ./package-lock.json ./dist
 if test -f .env; then tar -xzf "$B/runtime.tgz" -C "$B/verify" ./.env; fi
 (cd "$B/verify" && sha256sum --quiet -c "$B/state.sha256" && sha256sum --quiet -c "$B/locked.sha256")
-grep -vE '  server/data/(public|release)-revisions\.json$' "$B/state.sha256" > "$B/preserved.sha256"
+grep -vE '  server/data/products\.json$|  server/data/(public|release)-revisions\.json$' "$B/state.sha256" > "$B/preserved.sha256"
 grep -v '  server/data/admin-auth\.log$' "$B/preserved.sha256" > "$B/stable.sha256"
 cmp dist/index.html "$B/verify/dist/index.html"
-echo "EQUIPMENT_SCOPE_BACKUP_OK $B"
+echo "PATHOLOGY_FIVE_BACKUP_OK $B"
 
 S="$B/stage"
 mkdir "$S"
@@ -102,6 +102,7 @@ site=https://eco-link.vn
 node "$S/scripts/phase5-baseline.mjs" "$LOOPBACK" "$B/old.json" "$site"
 (
   cd "$S"
+  node scripts/pathology-release.mjs "$B/verify/server/data/products.json"
   umask 022
   npm run lint > "$B/lint.log"
   node --test server/*.test.js src/lib/*.test.js > "$B/test.log"
@@ -113,7 +114,7 @@ node "$S/scripts/phase5-baseline.mjs" "$LOOPBACK" "$B/old.json" "$site"
   token=$(node -p 'require(process.argv[1]).token' "$B/preview.json")
   node server/index.js --activate "$token" > "$B/trial.json"
   cmp "$B/preview.json" "$B/trial.json"
-  node scripts/check-lastmod.mjs "$B/old.json" "$B/preview.json" server/data/public-revisions.json --ledger
+  node scripts/check-lastmod.mjs "$B/old.json" "$B/preview.json" server/data/public-revisions.json --ledger --pathology
 )
 node "$S/scripts/verify-public-display.mjs" --preview "$B/preview.json" "$PREDECESSOR"
 tail -n 8 "$B/test.log"
@@ -167,9 +168,9 @@ cmp dist/index.html "$B/verify/dist/index.html"
 # belongs to this release. Never restore an old CMS database over new edits.
 rollback() {
   trap - EXIT ERR HUP INT TERM
-  echo "EQUIPMENT_SCOPE_FAILED backup=$B"
+  echo "PATHOLOGY_FIVE_FAILED backup=$B"
   umask 077
-  [[ "$B" =~ ^/root/ecolink-equipment-scope\.[a-zA-Z0-9]+$ ]]
+  [[ "$B" =~ ^/root/ecolink-pathology-five\.[a-zA-Z0-9]+$ ]]
   sha256sum -c "$B/archive.sha256"
   old=$(cat "$B/previous")
   release=$(cat "$B/release")
@@ -191,6 +192,7 @@ rollback() {
       cp -p "$B/verify/$j" "$R/old-journal"
       mv "$R/old-journal" "$j"
     fi
+    node scripts/pathology-release.mjs "$B/verify/server/data/products.json" --restore
     git switch --no-overwrite-ignore "$branch"
   fi
   if test -d "$B/previous-dist"; then
@@ -202,7 +204,7 @@ rollback() {
   pm2 restart webclonefigma >/dev/null
   curl -fsS --retry 6 --retry-connrefused --max-time 25 https://eco-link.vn/sitemap.xml > "$R/sitemap.xml"
   test "$(git rev-parse HEAD)" = "$old"
-  printf 'EQUIPMENT_SCOPE_ROLLBACK_OK %s\n' "$old"
+  printf 'PATHOLOGY_FIVE_ROLLBACK_OK %s\n' "$old"
   exit 1
 }
 trap rollback EXIT
@@ -211,7 +213,9 @@ pm2 stop webclonefigma >/dev/null
 find server/data public/uploads -type f -print0 | sort -z | xargs -0 -r sha256sum > "$B/stopped"
 cmp "$B/state.sha256" "$B/stopped"
 umask 022
-git switch --no-overwrite-ignore -c "release/equipment-scope-${RELEASE:0:10}-${B##*.}" "$RELEASE"
+git switch --no-overwrite-ignore -c "release/pathology-five-${RELEASE:0:10}-${B##*.}" "$RELEASE"
+(umask 077; node scripts/pathology-release.mjs "$B/verify/server/data/products.json")
+cmp server/data/products.json "$S/server/data/products.json"
 mv dist "$B/previous-dist"
 mv "$S/dist" dist
 export SITE_URL="$site" NODE_ENV=production
@@ -226,7 +230,7 @@ pm2 restart webclonefigma >/dev/null
 umask 077
 curl -fsS --retry 6 --retry-connrefused --max-time 25 "$LOOPBACK/sitemap.xml" > "$B/live.xml"
 curl -fsS --retry 6 --retry-connrefused --max-time 25 "$site/admin" -o "$B/admin.html"
-printf 'EQUIPMENT_SCOPE_CHECK_PUBLIC %s\n' "$(git rev-parse HEAD)"
+printf 'PATHOLOGY_FIVE_CHECK_PUBLIC %s\n' "$(git rev-parse HEAD)"
 for i in 1 2; do
   curl -fsS --max-time 30 "$site/sitemap.xml" -o "$B/site$i.xml"
   cmp "$B/live.xml" "$B/site$i.xml"
@@ -246,6 +250,7 @@ node scripts/verify-tt130.mjs "$site"
 node scripts/verify-bpro450.mjs "$site"
 node scripts/verify-catalog-guides.mjs "$site"
 node -e 'const a=require(process.argv[1]),b=require(process.argv[2]);if(!Object.keys(a).every(p=>b.pages.some(x=>x.path===p)))process.exit(1)' "$B/old.json" "$B/public.json"
+cmp server/data/products.json "$S/server/data/products.json"
 sha256sum --quiet -c "$B/stable.sha256"
 f=server/data/admin-auth.log
 if test -f "$B/verify/$f"; then cmp -n "$(stat -c %s "$B/verify/$f")" "$B/verify/$f" "$f"; fi
@@ -253,11 +258,11 @@ sha256sum --quiet -c "$B/locked.sha256"
 test "$(git rev-parse HEAD)" = "$RELEASE"
 
 node scripts/phase5-baseline.mjs "$LOOPBACK" "$B/new.json" "$site"
-node scripts/check-lastmod.mjs "$B/old.json" "$B/preview.json" "$B/new.json"
+node scripts/check-lastmod.mjs "$B/old.json" "$B/preview.json" "$B/new.json" --pathology
 nginx -t
 node -e '
 const list=JSON.parse(require("child_process").execFileSync("pm2",["jlist"],{encoding:"utf8"})).filter(x=>x.name==="webclonefigma")
 if(!list.length||list.some(p=>p.pm2_env.status!=="online"||p.pm2_env.pm_cwd!==process.cwd())) process.exit(1)
 console.log("PM2 workers",list.length)'
 trap - EXIT HUP INT TERM
-echo "EQUIPMENT_SCOPE_OK $RELEASE backup=$B"
+echo "PATHOLOGY_FIVE_OK $RELEASE backup=$B"

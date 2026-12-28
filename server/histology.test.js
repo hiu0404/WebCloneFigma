@@ -44,3 +44,11 @@ test('histology excludes four exact records without excluding their siblings or 
   assert.deepEqual(items.filter(p=>!pathologyOnly(p) && !histologyOnly(p)).map(p=>p.id), shared)
   assert.ok(!items.some(p=>pathologyOnly(p) && histologyOnly(p)))
 })
+
+test('CMS pathology scope survives a rename without hiding other products in the same category', () => {
+  const shared = {id:'shared', category:'equipment', categorySlug:'trimmingtech'}
+  const specific = {...shared, id:'new', equipmentScope:'pathology'}
+  const list = [{...specific, slug:'renamed'},shared]
+  assert.deepEqual(list.filter(p=>!pathologyOnly(p)),[shared])
+  assert.deepEqual(list.filter(p=>!histologyOnly(p)),list)
+})

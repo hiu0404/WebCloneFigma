@@ -1,3 +1,4 @@
+import { histologyOnly } from '../src/data/forensicHistology.js'
 // Links reference stable IDs so renaming a slug cannot break a selection.
 const clean = (value, limit = 180) => typeof value === 'string' ? value.trim().slice(0, limit) : ''
 const ids = value => Array.isArray(value)
@@ -87,7 +88,9 @@ function links(current, candidates, field, manual, auto, convert) {
 export function productRelations(product, products, articles) {
   return {
     products: links(product, products, 'productIds', p => selected(p,'productIds',product),
-      p => !p.editorial?.disableSuggestions && (
+      p => !p.editorial?.disableSuggestions &&
+        !(histologyOnly(product) && p.equipmentScope === 'pathology') &&
+        !(histologyOnly(p) && product.equipmentScope === 'pathology') && (
         (product.categorySlug && p.categorySlug === product.categorySlug && p.parentCategorySlug === product.parentCategorySlug) ||
         product.guide?.sections.some(section => section.blocks.some(block => block.links?.some(([href]) => href === p.canonicalPath)))
       ), productLink),

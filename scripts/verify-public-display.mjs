@@ -1,12 +1,14 @@
+import { additions } from './pathology-release.mjs'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 const read=file=>JSON.parse(readFileSync(file,'utf8'))
 if(process.argv[2]==='--preview'){
   const changes=read(process.argv[3])
   assert.deepEqual(changes.removed,[])
-  const expected = process.argv[4] === '2af6b40813cadad294527783116117d989204d2b'
-    ? ['/giam-dinh-vi-the-phap-y']
-    : read(new URL('./public-display-paths.json',import.meta.url))
+  const expected = [...additions, '/san-pham', '/san-pham/may-in-ma-vach-cassette-uc-160',
+    '/san-pham/may-in-ma-vach-cassette-uc-600', '/giai-phau-benh', '/giai-phau-benh/trimmingtech',
+    '/giai-phau-benh/tissue-tension','/giai-phau-benh/laser-cassette']
+  if (process.argv[4] === '2af6b40813cadad294527783116117d989204d2b') expected.push('/giam-dinh-vi-the-phap-y')
   assert.deepEqual(changes.changed.sort(),expected.sort())
   console.log('DISPLAY_PREVIEW_OK',expected.length)
   process.exit(0)
@@ -54,6 +56,6 @@ for(const {path,type} of pages){
     n++
   }
 }
-assert.equal(n,52)
+assert.equal(n,57)
 assert.equal(m,46)
 console.log('PUBLIC_DISPLAY_OK',n,'ARTICLE_LASTMOD_OK',m)

@@ -51,7 +51,7 @@ for (const [slug, entry] of Object.entries(editions)) {
 }
 assert.equal(images, 25)
 const products = pages.filter(p => p.path.startsWith('/san-pham/'))
-assert.equal(products.length, 52)
+assert.equal(products.length, 57)
 let answers = 0
 for (const page of products) {
   const item = await (await get('/api/public/products/' + page.path.slice('/san-pham/'.length))).json()
@@ -61,5 +61,5 @@ for (const page of products) {
     answers++
   }
 }
-assert.equal(answers, 219)
+assert.equal(answers, 229)
 console.log('NEWS_ARTICLES', articles.length, 'LOCAL_WEBP', images, 'PRODUCTS', products.length, 'FAQ_SOURCES', answers)

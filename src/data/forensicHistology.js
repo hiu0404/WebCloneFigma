@@ -34,7 +34,7 @@ const pathologyOnlyIds = new Set([
 ])
 
 export function pathologyOnly(item) {
-  return pathologyOnlyIds.has(item.id)
+  return pathologyOnlyIds.has(item.id) || item.equipmentScope === 'pathology'
 }
 
 export function visibleEquipment(products, categories) {

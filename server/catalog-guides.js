@@ -42,8 +42,41 @@ function alternatives(item, edition, catalog) {
   })
 }
 
+// Render the editable CMS text and specs with the same mobile navigation as the rest of the catalogue.
+const pathologyModels = new Map([
+  ['Trimming Tech 150', ['Chọn hướng bồn rửa và đường hút hơi', 'Bổ sung camera cho bàn phẫu tích 150', 'Vui lòng cho biết hướng bồn rửa, vị trí cấp thoát nước, tuyến thải khí và nhu cầu ghi hình đại thể.']],
+  ['Trimming Tech 180', ['So sánh không gian thao tác của bàn 180 và bàn 150', 'Bố trí camera trên bàn phẫu tích 180', 'Khoa cần bồn ở giữa hay ở một bên? Hãy cho biết thêm nhu cầu tích hợp thùng chất thải và camera.']],
+  ['B-MACRO', ['Chú thích và lưu ảnh đại thể theo mã mẫu', 'Kết nối camera với hệ thống lưu trữ hình ảnh', 'Vui lòng gửi model bàn, thông tin về vị trí lắp camera và hệ thống lưu trữ hình ảnh dự kiến kết nối.']],
+  ['WB100', ['Bố trí bể căng mô cạnh máy cắt', 'Điều nhiệt và bảo quản bể WB100', 'Khi đề nghị báo giá, khoa có thể nêu số bàn cắt cần trang bị và diện tích dự kiến dành cho mỗi bể.']],
+  ['B-Print C', ['Sức chứa khay nạp và khay nhận cassette', 'Khả năng kết nối máy in với LIS', 'Vui lòng cho biết loại cassette, số lượng dự kiến mỗi ngày và cách chuyển dữ liệu từ phần mềm xét nghiệm.']],
+])
+
+function pathologyProfile(item, catalog) {
+  const headings = pathologyModels.get(item.model)
+  if (!headings || item.brand !== 'Bio-Optica' || item.equipmentScope !== 'pathology' ||
+      !item.description || !item.specs) return
+  const parts = item.description.trim().split(/(?:\r?\n){2,}/).map(text=>({text}))
+  const rows = item.specs.trim().split(/\r?\n/).filter(Boolean)
+  if (rows.some(row=>row.indexOf(':')<1)) return
+  const specs = [['Model',item.model],['Nhà sản xuất',item.brand],...specPairs(rows.join('\n'))]
+  const links = item.categorySlug === 'trimmingtech' && !item.editorial?.disableSuggestions
+    ? catalog.filter(p=>p.id!==item.id && p.status==='active' && !p.editorial?.noindex &&
+      p.categorySlug===item.categorySlug && p.brand===item.brand && p.equipmentScope==='pathology')
+      .map(p=>[p.canonicalPath,p.seoName || p.name]) : []
+  const sections = [
+    {id:'tong-quan',title:'Ứng dụng của '+item.model+' trong giải phẫu bệnh',blocks:parts.slice(0,1)},
+    ...(parts[1] ? [{id:'lua-chon',title:headings[0],blocks:[parts[1]]}] : []),
+    {id:'thong-so',title:'Thông số kỹ thuật của '+item.model,blocks:[{table:'specs'}]},
+    ...(parts[2] ? [{id:'cau-hinh',title:headings[1],blocks:parts.slice(2)}] : []),
+    ...(links.length ? [{id:'tham-khao',title:'Bàn phẫu tích và camera đại thể liên quan',blocks:[{links}]}] : []),
+    {id:'bao-gia',title:'Yêu cầu báo giá '+item.model,blocks:[{text:headings[2],links:[['/lien-he','Liên hệ Ecolink để nhận báo giá']]}]},
+  ]
+  return {next:{...item},guide:{manufacturer:item.brand,category:item.categoryLabel || item.name,
+    mobileContact:true,specs,facts:specs.slice(0,4),sections}}
+}
+
 export function catalogProfile(item, catalog) {
-  if (!Object.hasOwn(editions, item.slug)) return
+  if (!Object.hasOwn(editions, item.slug)) return pathologyProfile(item, catalog)
   const e = editions[item.slug]
   if (['id','name','brand','model','sku'].some(k => (item[k] || '') !== e[k])) return
   const source = [item.description,item.specs,item.pdfUrl,item.manufacturerUrl].join('\n').replaceAll('\r\n','\n')
