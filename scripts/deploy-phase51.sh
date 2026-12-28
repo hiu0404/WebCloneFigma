@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
-# Phase 5.1 in-place upgrade. Run from the VPS checkout only.
+# Catalog update from Phase 5.1. Run from the VPS checkout only.
 set -Eeuo pipefail
 umask 077
 RELEASE=${1:?missing pinned release}
-PREDECESSOR=c581fd484d73e72a30fe6ecbe295f54379473582
+PREDECESSOR=391093ace93c38b31ffe7333aeb8e8486b6eef8d
 LOOPBACK=http://127.0.0.1:5175
-trap 'echo "PHASE51_STOP line=$LINENO"' ERR
+trap 'echo "CATALOG_STOP line=$LINENO"' ERR
 cd /root/WebCloneFigma || exit 1
 git status --short --branch -uno
 git rev-parse HEAD
@@ -48,7 +48,7 @@ test -x node_modules/.bin/vite
 umask 077
 exec 9>/root/.ecolink-phase3.lock
 flock -n 9
-B=$(mktemp -d /root/ecolink-phase51.XXXXXXXX)
+B=$(mktemp -d /root/ecolink-catalog.XXXXXXXX)
 printf '%s\n' "$B"
 git rev-parse HEAD > "$B/previous"
 git branch --show-current > "$B/branch"
@@ -74,7 +74,7 @@ if test -f .env; then tar -xzf "$B/runtime.tgz" -C "$B/verify" ./.env; fi
 grep -vE '  server/data/(public|release)-revisions\.json$' "$B/state.sha256" > "$B/preserved.sha256"
 grep -v '  server/data/admin-auth\.log$' "$B/preserved.sha256" > "$B/stable.sha256"
 cmp dist/index.html "$B/verify/dist/index.html"
-echo "PHASE51_BACKUP_OK $B"
+echo "CATALOG_BACKUP_OK $B"
 
 S="$B/stage"
 mkdir "$S"
@@ -122,6 +122,7 @@ cp -an dist/assets/. "$S/dist/assets/"
   test "$ready" = 1
   node scripts/audit_public_seo.mjs "$stage_url" --json "$backup/staging-seo.json"
   node scripts/check-catalog-document-release.mjs "$stage_url"
+  node scripts/check-histology.mjs "$stage_url"
   node scripts/verify-faq-images.mjs "$backup/staging-seo.json"
   node -e 'const a=require(process.argv[1]),b=require(process.argv[2]);if(!Object.keys(a).every(p=>b.pages.some(x=>x.path===p)))process.exit(1)' "$B/old.json" "$B/staging-seo.json"
 )
@@ -147,9 +148,9 @@ cmp dist/index.html "$B/verify/dist/index.html"
 # belongs to this release. Never restore an old CMS database over new edits.
 rollback() {
   trap - EXIT ERR HUP INT TERM
-  echo "PHASE51_FAILED backup=$B"
+  echo "CATALOG_FAILED backup=$B"
   umask 077
-  [[ "$B" =~ ^/root/ecolink-phase51\.[a-zA-Z0-9]+$ ]]
+  [[ "$B" =~ ^/root/ecolink-catalog\.[a-zA-Z0-9]+$ ]]
   sha256sum -c "$B/archive.sha256"
   old=$(cat "$B/previous")
   release=$(cat "$B/release")
@@ -182,7 +183,7 @@ rollback() {
   pm2 restart webclonefigma >/dev/null
   curl -fsS --retry 6 --retry-connrefused --max-time 25 https://eco-link.vn/sitemap.xml > "$R/sitemap.xml"
   test "$(git rev-parse HEAD)" = "$old"
-  printf 'PHASE51_ROLLBACK_OK %s\n' "$old"
+  printf 'CATALOG_ROLLBACK_OK %s\n' "$old"
   exit 1
 }
 trap rollback EXIT
@@ -191,7 +192,7 @@ pm2 stop webclonefigma >/dev/null
 find server/data public/uploads -type f -print0 | sort -z | xargs -0 -r sha256sum > "$B/stopped"
 cmp "$B/state.sha256" "$B/stopped"
 umask 022
-git switch --no-overwrite-ignore -c "release/seo-phase51-${RELEASE:0:10}-${B##*.}" "$RELEASE"
+git switch --no-overwrite-ignore -c "release/catalog-${RELEASE:0:10}-${B##*.}" "$RELEASE"
 mv dist "$B/previous-dist"
 mv "$S/dist" dist
 export SITE_URL="$site" NODE_ENV=production
@@ -206,7 +207,7 @@ pm2 restart webclonefigma >/dev/null
 umask 077
 curl -fsS --retry 6 --retry-connrefused --max-time 25 "$LOOPBACK/sitemap.xml" > "$B/live.xml"
 curl -fsS --retry 6 --retry-connrefused --max-time 25 "$site/admin" -o "$B/admin.html"
-printf 'PHASE51_CHECK_PUBLIC %s\n' "$(git rev-parse HEAD)"
+printf 'CATALOG_CHECK_PUBLIC %s\n' "$(git rev-parse HEAD)"
 for i in 1 2; do
   curl -fsS --max-time 30 "$site/sitemap.xml" -o "$B/site$i.xml"
   cmp "$B/live.xml" "$B/site$i.xml"
@@ -218,6 +219,7 @@ curl -fsS --max-time 30 "$site$asset" -o "$B/live.js"
 cmp "dist$asset" "$B/live.js"
 node scripts/audit_public_seo.mjs "$site" --json "$B/public.json"
 node scripts/check-catalog-document-release.mjs "$site"
+node scripts/check-histology.mjs "$site"
 node -e 'const a=require(process.argv[1]),b=require(process.argv[2]);if(!Object.keys(a).every(p=>b.pages.some(x=>x.path===p)))process.exit(1)' "$B/old.json" "$B/public.json"
 sha256sum --quiet -c "$B/stable.sha256"
 f=server/data/admin-auth.log
@@ -242,4 +244,4 @@ const list=JSON.parse(require("child_process").execFileSync("pm2",["jlist"],{enc
 if(!list.length||list.some(p=>p.pm2_env.status!=="online"||p.pm2_env.pm_cwd!==process.cwd())) process.exit(1)
 console.log("PM2 workers",list.length)'
 trap - EXIT HUP INT TERM
-echo "PHASE51_OK $RELEASE backup=$B"
+echo "CATALOG_OK $RELEASE backup=$B"

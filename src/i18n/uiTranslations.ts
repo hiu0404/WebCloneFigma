@@ -98,6 +98,8 @@ export const uiTranslations: Record<string, string> = {
   'Trang thiết bị hiện đại phục vụ giám định vi thể, dấu vết và phân tích vật chứng.': 'Modern equipment for microscopy, trace examination and evidence analysis.',
   'Giải pháp toàn diện cho tách chiết, khuếch đại và phân tích ADN trong nghiên cứu.': 'Complete solutions for DNA extraction, amplification and research analysis.',
   'Hệ thống nhuộm hóa mô miễn dịch và lai tại chỗ chất lượng cao.': 'High quality immunohistochemistry and in situ hybridization systems.',
+  'Giám định vi thể/ Pháp y': 'Forensic histology',
+  'Thiết bị giám định vi thể và pháp y': 'Forensic histology equipment',
   'Giám định vi thể / pháp y': 'Microscopic forensics',
   'Khoa học hình sự': 'Forensic science',
   'Giám định sinh học': 'Biological forensics',

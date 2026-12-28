@@ -1,3 +1,4 @@
+import { histologyDescription, histologyFilterUrl, histologyIntro, histologyLabel, histologyNote, histologyPath, histologyTitle, visibleEquipment } from '../src/data/forensicHistology.js'
 import { validateGuide } from './guide-editor.js'
 import { revisionStore, revise, fingerprint, validTime, digest } from './public-revisions.js'
 import { withDocumentDefaults } from './catalog-document-defaults.js'
@@ -1515,10 +1516,15 @@ function hasPublicCategoryProducts(pathName, activeProducts) {
     (product.categorySlug === categorySlug || product.categoryParentSlug === categorySlug))
 }
 
-function publicProductLinksForPath(pathName) {
+function publicProductLinksForPath(pathName, filter) {
   const parts = pathName.split('/').filter(Boolean)
   const parentSlug = Object.entries(publicCategoryBases).find(([, base]) => base === `/${parts[0]}`)?.[0]
-  const products = allSeoProducts({ activeOnly: true }).filter((product) => {
+  const active = allSeoProducts({ activeOnly: true })
+  const products = pathName === histologyPath
+    ? visibleEquipment(active.filter(item => item.type === 'product'), readCategories())
+      .filter(item => !filter || item.categorySlug === filter)
+    : active.filter(matchesGroup)
+  function matchesGroup(product) {
     if (parts[0] === 'san-pham') return true
     if (parts[0] === 'kinh-hien-vi') {
       if (product.type !== 'microscope') return false
@@ -1528,23 +1534,35 @@ function publicProductLinksForPath(pathName) {
     if (!parentSlug || product.parentCategorySlug !== parentSlug) return false
     return parts.length === 1 || product.categorySlug === parts.at(-1) ||
       (parts.length === 2 && product.categoryParentSlug === parts[1])
-  })
+  }
   const links = new Map()
   for (const product of products) {
     const href = antibodyPanelPath(product) || product.canonicalPath
-    if (!links.has(href)) links.set(href, { href, name: product.name, model: product.model, code: product.sku, chemical: product.category==='chemicals', order: product.sortOrder, image: productSeoImageUrls({imageUrl:product.imageUrl},SITE_URL)[0], featured: product.type==='product' && product.featured })
+    if (!links.has(href)) links.set(href, {
+      href, name: product.name, model: product.model, code: product.sku,
+      note: pathName === histologyPath ? histologyNote(product) : undefined,
+      chemical: product.category === 'chemicals', order: product.sortOrder,
+      image: productSeoImageUrls({ imageUrl: product.imageUrl }, SITE_URL)[0],
+      featured: product.type === 'product' && product.featured,
+    })
   }
   return [...links.values()].sort((a,b)=>(a.order??Infinity)-(b.order??Infinity))
 }
 
 function publicCategoryLinksForPath(pathName) {
   const activeProducts = allSeoProducts({ activeOnly: true })
+  if (pathName === histologyPath) {
+    const parent = readCategories().find(item => item.slug === 'equipment' && item.status === 'active')
+    return (parent?.children || []).filter(item => item.status === 'active')
+      .map(item => ({ href: histologyFilterUrl(item.slug), name: item.label, slug: item.slug }))
+  }
   if (pathName === '/san-pham') {
     const categories = readCategories().filter((item) => item.status === 'active')
     return [
-      ...categories.filter((item) => publicCategoryBases[item.slug]).map((item) => ({
-        href: publicCategoryBases[item.slug], name: item.label,
-      })),
+      ...categories.filter((item) => publicCategoryBases[item.slug]).flatMap((item) => [
+        { href: publicCategoryBases[item.slug], name: item.label },
+        ...(item.slug === 'equipment' ? [{ href: histologyPath, name: histologyLabel }] : []),
+      ]),
       { href: '/kinh-hien-vi', name: 'Kính hiển vi' },
     ]
   }
@@ -1669,7 +1687,7 @@ function sitemapEntries() {
     keys.set(pathName,id)
     urls.set(pathName, validTime(lastmod))
   }
-  ;['/', '/gioi-thieu', '/tin-tuc', '/san-pham', '/giai-phau-benh', '/vat-tu-tieu-hao', '/hoa-chat', '/khang-the', '/kinh-hien-vi', '/hoi-suc-tich-cuc', '/giam-dinh-hinh-su', '/lien-he', '/chinh-sach', '/chinh-sach-bao-mat', '/hang-dai-dien', '/dich-vu-ho-tro'].forEach((pathName) => add(pathName))
+  ;['/', '/gioi-thieu', '/tin-tuc', '/san-pham', '/giai-phau-benh', histologyPath, '/vat-tu-tieu-hao', '/hoa-chat', '/khang-the', '/kinh-hien-vi', '/hoi-suc-tich-cuc', '/giam-dinh-hinh-su', '/lien-he', '/chinh-sach', '/chinh-sach-bao-mat', '/hang-dai-dien', '/dich-vu-ho-tro'].forEach((pathName) => add(pathName))
   for (const slug of Object.keys(publicPolicySeo)) add(`/chinh-sach/${slug}`)
   add('/khang-the/khang-the-vitro')
   for (const slug of Object.keys(vitroPanelNames)) add(`/khang-the/khang-the-vitro/${slug}`)
@@ -1974,6 +1992,10 @@ app.post('/api/products', requireAdminApi, (req, res) => {
     sortOrder,
   } = req.body ?? {}
   if (!id || !title) return res.status(400).json({ error: 'Missing id/title' })
+  const note = req.body.histologyNote
+  if (note !== undefined && (typeof note !== 'string' || note.length > 600)) {
+    return res.status(400).json({ error: 'Mô tả giám định vi thể tối đa 600 ký tự.' })
+  }
 
   const normalizedImageUrls = Array.isArray(imageUrls) ? imageUrls.filter((x) => typeof x === 'string') : undefined
   const normalizedCategory = typeof category === 'string' ? category.trim() : undefined
@@ -2017,6 +2039,7 @@ app.post('/api/products', requireAdminApi, (req, res) => {
       highlights: highlights === undefined ? list[idx].highlights : normalizeProductHighlights(highlights),
       editorial: editorialFields(req.body.editorial, list[idx].editorial),
       faqs: faqs === undefined ? list[idx].faqs : normalizeProductFaqs(faqs),
+      histologyNote: note === undefined ? list[idx].histologyNote : note.trim(),
       shortDescription,
       price,
       sku: sku === undefined ? list[idx].sku : sku,
@@ -2053,6 +2076,7 @@ app.post('/api/products', requireAdminApi, (req, res) => {
     highlights: normalizeProductHighlights(highlights),
     editorial: editorialFields(req.body.editorial),
     faqs: normalizeProductFaqs(faqs),
+    histologyNote: note?.trim(),
     shortDescription,
     price,
     sku,
@@ -2534,7 +2558,7 @@ const isProd = process.env.NODE_ENV === 'production'
 app.get(/^\/thiet-bi-da-trien-khai(?:\/.*)?$/, (_req, res) => res.sendStatus(410))
 const staticSeo = {
   '/': ['Ecolink | Thiết bị khoa học, y tế và an ninh', 'Ecolink cung cấp thiết bị và giải pháp cho khoa học, y tế và an ninh. Xem danh mục sản phẩm và liên hệ tư vấn.'],
-  '/san-pham': ['Sản phẩm | Ecolink', 'Sản phẩm Ecolink theo nhóm: giải phẫu bệnh, giám định hình sự, kính hiển vi, vật tư tiêu hao, hóa chất, kháng thể và đường tiếp cận mạch máu.'],
+  '/san-pham': ['Sản phẩm | Ecolink', 'Sản phẩm Ecolink theo nhóm: giải phẫu bệnh, giám định vi thể và pháp y, giám định hình sự, kính hiển vi, vật tư, hóa chất, kháng thể và tiếp cận mạch máu.'],
   '/gioi-thieu': ['Giới thiệu Ecolink | Thiết bị và giải pháp khoa học', 'Tìm hiểu Ecolink và các lĩnh vực thiết bị giải phẫu bệnh, giám định, an ninh và nghiên cứu khoa học.'],
   '/lien-he': ['Liên hệ Ecolink | Tư vấn thiết bị và giải pháp', 'Liên hệ Ecolink qua hotline, email hoặc biểu mẫu để được tư vấn thiết bị, hóa chất, vật tư và giải pháp cho phòng xét nghiệm.'],
   '/chinh-sach-bao-mat': ['Chính sách bảo mật thông tin khách hàng | Ecolink', 'Tìm hiểu Ecolink thu thập, sử dụng, lưu giữ và bảo vệ thông tin khách hàng khi truy cập website, gửi yêu cầu tư vấn hoặc báo giá.'],
@@ -2542,6 +2566,7 @@ const staticSeo = {
   ...Object.fromEntries(Object.entries(publicPolicySeo).map(([slug, [title, description]]) => [`/chinh-sach/${slug}`, [`${title} | Ecolink`, description]])),
   '/dich-vu-ho-tro': ['Dịch vụ hỗ trợ | Ecolink', pageDescriptions['/dich-vu-ho-tro']],
   '/giai-phau-benh': ['Thiết bị giải phẫu bệnh: xử lý mô, nhuộm và quét tiêu bản | Ecolink', 'Khám phá thiết bị giải phẫu bệnh tại Ecolink: máy xử lý mô, nhuộm hóa mô miễn dịch, in mã vạch lam kính và quét tiêu bản. Xem model và yêu cầu báo giá.'],
+  [histologyPath]: [histologyTitle + ' | Ecolink', histologyDescription],
   '/giam-dinh-hinh-su': ['Giám định, khoa học, kỹ thuật, hình sự | Ecolink', pageDescriptions['/giam-dinh-hinh-su']],
   '/kinh-hien-vi': ['Kính hiển vi quang học, kỹ thuật số và soi nổi | Ecolink', 'Xem các dòng kính hiển vi quang học, kỹ thuật số và soi nổi tại Ecolink. So sánh model, ứng dụng và cấu hình trước khi gửi yêu cầu tư vấn.'],
   '/vat-tu-tieu-hao': ['Vật tư tiêu hao mô học: lam kính, cassette, lamen | Ecolink', 'Xem lam kính, cassette mô, lamen và vật tư tiêu hao phục vụ giải phẫu bệnh tại Ecolink. Kiểm tra model, tính tương thích và gửi yêu cầu báo giá.'],
@@ -2659,6 +2684,12 @@ function renderPublicPage(req, res, next) {
       html = html.replace('</head>', () => `${head}</head>`)
       if (req.path === '/tin-tuc') {
         html = html.replace('<div id="root"></div>', () => `<div id="root">${renderNewsIndexInitialHtml(newsStore.published().map(item=>publicImages(item)), newsPage)}</div>`)
+      } else if (req.path === histologyPath) {
+        const groups = publicCategoryLinksForPath(histologyPath)
+        const filter = groups.find(group => group.slug === req.query.nhom)
+        const products = publicProductLinksForPath(histologyPath, filter?.slug)
+        const content = categoryHtml(histologyPath, histologyTitle, histologyIntro, products, groups)
+        html = html.replace('<div id="root"></div>', () => '<div id="root">' + content + '</div>')
       } else if (req.path === '/san-pham' || Object.values(publicCategoryBases).includes(req.path) || req.path === '/kinh-hien-vi' || req.path === '/khang-the/khang-the-vitro') {
         const heading = req.path === '/giai-phau-benh' ? 'Thiết bị giải phẫu bệnh' : title.split(' | ')[0]
         html = html.replace('<div id="root"></div>', () => `<div id="root">${categoryHtml(req.path, heading, description, publicProductLinksForPath(req.path), publicCategoryLinksForPath(req.path))}</div>`)

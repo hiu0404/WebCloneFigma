@@ -4,26 +4,9 @@ import { isCategoryVisible, visibleChildCategories, type AdminCategory } from '.
 import { isActiveMicroscopeCategory, microscopeCategoryUrl, type MicroscopeCategory } from '../data/microscopes'
 import { apiGetCategories } from '../services/categoryService'
 import { apiGetMicroscopeCategories } from '../services/microscopeCategoryService'
+import { productGroups as groups, type ProductGroupKey } from '../data/productGroups'
+import { histologyFilterUrl } from '../data/forensicHistology'
 import styles from './ProductCategorySidebar.module.css'
-
-export type ProductGroupKey =
-  | 'equipment'
-  | 'forensic-science'
-  | 'microscopes'
-  | 'consumables'
-  | 'chemicals'
-  | 'antibodies'
-  | 'intensive-care'
-
-const groups: { key: ProductGroupKey; label: string; to: string }[] = [
-  { key: 'equipment', label: 'Giải phẫu bệnh', to: '/giai-phau-benh' },
-  { key: 'forensic-science', label: 'Giám định hình sự', to: '/giam-dinh-hinh-su' },
-  { key: 'microscopes', label: 'Kính hiển vi', to: '/kinh-hien-vi' },
-  { key: 'consumables', label: 'Vật tư tiêu hao', to: '/vat-tu-tieu-hao' },
-  { key: 'chemicals', label: 'Hóa chất', to: '/hoa-chat' },
-  { key: 'antibodies', label: 'Kháng thể', to: '/khang-the' },
-  { key: 'intensive-care', label: 'Đường tiếp cận mạch máu', to: '/hoi-suc-tich-cuc' },
-]
 
 type Props = {
   activeGroup: ProductGroupKey
@@ -67,11 +50,13 @@ export function ProductCategorySidebar({ activeGroup, selectedSlug, subcategorie
     if (group === 'microscopes') return visibleMicroscopes
       .filter((category) => !category.parentSlug)
       .map((category) => ({ ...category, children: visibleMicroscopes.filter((child) => child.parentSlug === category.slug) }))
-    if (!allCategories.some((category) => category.slug === group && isCategoryVisible(category))) return []
-    return visibleChildCategories(allCategories, group)
+    const source = group === 'histology' ? 'equipment' : group
+    if (!allCategories.some((category) => category.slug === source && isCategoryVisible(category))) return []
+    return visibleChildCategories(allCategories, source)
   }
 
   function categoryUrl(group: { key: ProductGroupKey; to: string }, slug: string) {
+    if (group.key === 'histology') return histologyFilterUrl(slug)
     if (group.key === activeGroup) return subcategoryUrl(slug)
     if (group.key === 'microscopes') return microscopeCategoryUrl(allMicroscopeCategories.find((item) => item.slug === slug) ?? { slug })
     return `${group.to}/${encodeURIComponent(slug)}`
@@ -90,7 +75,10 @@ export function ProductCategorySidebar({ activeGroup, selectedSlug, subcategorie
       </button>
       <div data-nosnippet>
       <nav id="product-category-navigation" className={mobileOpen ? styles.mobileNavigationOpen : ''} aria-label="Danh mục sản phẩm" onClickCapture={(event) => {
-        if ((event.target as HTMLElement).closest('a')) setMobileOpen(false)
+        if (mobileOpen && (event.target as HTMLElement).closest('a')) {
+          setMobileOpen(false)
+          setOpenGroup(null)
+        }
       }}>
         <h2>DANH MỤC SẢN PHẨM</h2>
         <ul className={styles.groups}>
@@ -141,7 +129,7 @@ export function ProductCategorySidebar({ activeGroup, selectedSlug, subcategorie
                       const hasChildren = Boolean(category.children?.length)
                       const selectedInside = group.key === activeGroup && (category.children?.some((child) => child.slug === selectedSlug) ?? false)
                       const isOpen = hasChildren && (openCategory === category.slug || (openCategory === null && selectedInside))
-                      const listId = `product-subcategories-${activeGroup}-${category.slug}`
+                      const listId = `product-subcategories-${group.key}-${category.slug}`
                       return (
                         <li
                           className={styles.childItem}

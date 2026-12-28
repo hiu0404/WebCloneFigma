@@ -17,6 +17,7 @@ export type Product = {
   installationPhotos?: InstallationPhoto[]
   highlights?: string[]
   faqs?: ProductFaq[]
+  histologyNote?: string
   shortDescription?: string
   price?: string
   sku?: string

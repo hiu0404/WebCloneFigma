@@ -1,3 +1,4 @@
+import { productGroups as groups, type ProductGroupKey as GroupKey } from '../data/productGroups'
 import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { FaLink } from 'react-icons/fa'
@@ -24,7 +25,6 @@ import { apiGetForensicProducts } from '../services/forensicProductService'
 import { apiGetPiccProducts } from '../services/piccProductService'
 import styles from './ProductsOverviewPage.module.css'
 
-type GroupKey = 'equipment' | 'forensic-science' | 'microscopes' | 'consumables' | 'chemicals' | 'antibodies' | 'intensive-care'
 type Preview = { id: string; name: string; imageUrl?: string; to: string }
 type Catalog = {
   products: Product[]
@@ -34,16 +34,6 @@ type Catalog = {
   forensic: ForensicProduct[]
   picc: PiccProduct[]
 }
-
-const groups: { key: GroupKey; title: string; to: string }[] = [
-  { key: 'equipment', title: 'Giải phẫu bệnh', to: '/giai-phau-benh' },
-  { key: 'forensic-science', title: 'Giám định hình sự', to: '/giam-dinh-hinh-su' },
-  { key: 'microscopes', title: 'Kính hiển vi', to: '/kinh-hien-vi' },
-  { key: 'consumables', title: 'Vật tư tiêu hao', to: '/vat-tu-tieu-hao' },
-  { key: 'chemicals', title: 'Hóa chất', to: '/hoa-chat' },
-  { key: 'antibodies', title: 'Kháng thể', to: '/khang-the' },
-  { key: 'intensive-care', title: 'Đường tiếp cận mạch máu', to: '/hoi-suc-tich-cuc' },
-]
 
 const emptyCatalog: Catalog = {
   products: [], categories: [], microscopes: [], microscopeCategories: [], forensic: [], picc: [],
@@ -57,15 +47,16 @@ function visibleCategory(categories: AdminCategory[], slug: string) {
   return categories.find((item) => item.slug === slug && isCategoryVisible(item))
 }
 
-function previewProducts(catalog: Catalog, parentSlug: GroupKey): Preview[] {
+function previewProducts(catalog: Catalog, parentSlug: GroupKey, highlights: string[] = []): Preview[] {
   const parent = visibleCategory(catalog.categories, parentSlug)
   if (!parent) return []
-  return catalog.products
+  const products = catalog.products
     .map(normalizeProductCategoryFields)
     .filter((item) => getProductParentCategorySlug(item) === parentSlug && (item.status ?? 'active') === 'active')
     .filter((item) => parent.children.some((child) => child.slug === getProductChildCategorySlug(item) && isCategoryVisible(child)))
     .sort(compareByDisplayOrder)
-    .slice(0, 4)
+  const picks = highlights.flatMap(slug => products.filter(item => getProductChildCategorySlug(item) === slug).slice(0, 1))
+  return [...new Set([...picks, ...products])].slice(0, 4)
     .map((item) => ({ id: item.id, name: item.title, imageUrl: productMainImageUrl(item), to: productUrl(item) }))
 }
 
@@ -118,6 +109,7 @@ export function ProductsOverviewPage() {
 
   const previews = useMemo<Record<GroupKey, Preview[]>>(() => ({
     equipment: previewProducts(catalog, 'equipment'),
+    histology: previewProducts(catalog, 'equipment', ['laser-cassette', 'may-in-lam-kinh', 'laminating-machine', 'scaning']),
     'forensic-science': previewSpecial(catalog.forensic, catalog.categories, 'forensic-science', 'forensic'),
     microscopes: previewMicroscopes(catalog),
     consumables: previewProducts(catalog, 'consumables'),
@@ -130,7 +122,7 @@ export function ProductsOverviewPage() {
     <div className={styles.page}>
       <CategorySeo
         title="Sản phẩm"
-        description="Sản phẩm Ecolink theo nhóm: giải phẫu bệnh, giám định hình sự, kính hiển vi, vật tư tiêu hao, hóa chất, kháng thể và đường tiếp cận mạch máu."
+        description="Sản phẩm Ecolink theo nhóm: giải phẫu bệnh, giám định vi thể và pháp y, giám định hình sự, kính hiển vi, vật tư, hóa chất, kháng thể và tiếp cận mạch máu."
         canonical="/san-pham"
         breadcrumbs={[{ label: 'Trang chủ', to: '/' }, { label: 'Sản phẩm' }]}
       />
@@ -142,7 +134,7 @@ export function ProductsOverviewPage() {
           <section className={styles.group} key={group.key} aria-labelledby={`group-${group.key}`}>
             <div className={styles.groupHeading}>
               <FaLink aria-hidden="true" />
-              <h2 id={`group-${group.key}`}>{group.title}</h2>
+              <h2 id={`group-${group.key}`}>{group.label}</h2>
             </div>
             {loading ? (
               <p className={styles.empty}>Đang tải sản phẩm...</p>

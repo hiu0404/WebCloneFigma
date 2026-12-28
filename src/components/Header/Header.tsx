@@ -1,3 +1,4 @@
+import { productGroups as productMenu } from '../../data/productGroups'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { NavLink, useLocation, useNavigate } from 'react-router-dom'
 import { useForm, useWatch } from 'react-hook-form'
@@ -37,16 +38,6 @@ type SearchItem = {
   target: string
   antibodyName?: string
 }
-
-const productMenu = [
-  { label: 'Giải phẫu bệnh', to: '/giai-phau-benh' },
-  { label: 'Giám định hình sự', to: '/giam-dinh-hinh-su' },
-  { label: 'Kính hiển vi', to: '/kinh-hien-vi' },
-  { label: 'Vật tư tiêu hao', to: '/vat-tu-tieu-hao' },
-  { label: 'Hóa chất', to: '/hoa-chat' },
-  { label: 'Kháng thể', to: '/khang-the' },
-  { label: 'Đường tiếp cận mạch máu', to: '/hoi-suc-tich-cuc' },
-]
 
 const popularSearches = ['Máy in lam kính', 'Máy xử lý mô', 'Bàn phẫu tích', 'Lam kính tích điện', 'Máy quét Huron', 'Kháng thể Ki-67']
 

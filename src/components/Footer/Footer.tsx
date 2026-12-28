@@ -1,3 +1,4 @@
+import { productGroups as productLinks } from '../../data/productGroups'
 import type { CSSProperties } from 'react'
 import { NavLink } from 'react-router-dom'
 import { FaEnvelope, FaMapMarkerAlt, FaPhoneAlt } from 'react-icons/fa'
@@ -17,16 +18,6 @@ const quickLinks = [
   { label: 'Dịch vụ hỗ trợ', to: '/dich-vu-ho-tro' },
   { label: 'Tin tức', to: '/tin-tuc' },
   { label: 'Liên hệ', to: '/lien-he' },
-]
-
-const productLinks = [
-  { label: 'Giải phẫu bệnh', to: '/giai-phau-benh' },
-  { label: 'Giám định hình sự', to: '/giam-dinh-hinh-su' },
-  { label: 'Kính hiển vi', to: '/kinh-hien-vi' },
-  { label: 'Vật tư tiêu hao', to: '/vat-tu-tieu-hao' },
-  { label: 'Hóa chất', to: '/hoa-chat' },
-  { label: 'Kháng thể', to: '/khang-the' },
-  { label: 'Đường tiếp cận mạch máu', to: '/hoi-suc-tich-cuc' },
 ]
 
 const policyGroups = [

@@ -1,3 +1,4 @@
+import { histologyNote } from '../../data/forensicHistology'
 import type { Editorial } from '../../lib/editorial'
 import { EditorialFields } from './EditorialFields'
 import { useEffect, useMemo, useState } from 'react'
@@ -29,6 +30,7 @@ type AdminProductFormValues = {
   installationPhotos: InstallationPhoto[]
   highlightsText: string
   faqs: ProductFaq[]
+  histologyNote: string
   shortDescription: string
   price: string
   sku: string
@@ -75,6 +77,7 @@ function emptyForm(): AdminProductFormValues {
     installationPhotos: [],
     highlightsText: '',
     faqs: [],
+    histologyNote: '',
     shortDescription: '',
     price: '',
     sku: '',
@@ -123,6 +126,7 @@ function toFormValues(product: Product): AdminProductFormValues {
     installationPhotos: normalizeInstallationPhotos(normalized.installationPhotos),
     highlightsText: normalizeProductHighlights(normalized.highlights).join('\n'),
     faqs: normalized.faqs ?? [],
+    histologyNote: histologyNote(normalized),
     shortDescription: normalized.shortDescription ?? '',
     price: normalized.price ?? '',
     sku: normalized.sku ?? '',
@@ -318,6 +322,7 @@ export function AdminProductsPage() {
         installationPhotos: normalizeInstallationPhotos(values.installationPhotos),
         highlights: highlightsFromText(values.highlightsText),
         faqs: values.faqs,
+        histologyNote: parentCategorySlug === 'equipment' ? values.histologyNote.trim() : undefined,
         shortDescription: values.shortDescription.trim() || undefined,
         price: values.price.trim() || undefined,
         sku: values.sku.trim(),
@@ -712,6 +717,13 @@ export function AdminProductsPage() {
                 <textarea className={styles.textarea} rows={4} placeholder={'Tối đa 450 mẫu\n15 bình hóa chất\nCông nghệ RFID\nMàn hình cảm ứng 15 inch'} {...register('highlightsText')} />
                 <span className={styles.muted}>Mỗi dòng là một thẻ thông tin, tối đa 4 dòng.</span>
               </label>
+
+              {selectedCategory === 'equipment' && (
+                <label className={styles.field}>
+                  <span className={styles.label}>Mô tả riêng cho Giám định vi thể/ Pháp y</span>
+                  <textarea className={styles.textarea} rows={4} maxLength={600} {...register('histologyNote')} />
+                </label>
+              )}
 
               <label className={`${styles.field} ${styles.full}`}>
                 <span className={styles.label}>Mô tả chi tiết</span>

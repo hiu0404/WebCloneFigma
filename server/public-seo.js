@@ -1,3 +1,4 @@
+import { histologyPath, histologyLabel } from '../src/data/forensicHistology.js'
 import { categorySnippets } from '../src/data/category-snippets.js'
 import { newsPages, documentLabel } from '../src/lib/catalogDisplay.js'
 import { buildProductHeading, productSeoImageUrls } from '../src/lib/productSeoSchema.js'
@@ -154,10 +155,10 @@ export function renderBuyingGuide(guide) {
 export function renderCategoryInitialHtml(title, description, products = [], categories = [], guide = null) {
   const links = (Array.isArray(products) ? products : [])
     .filter((product) => product?.name && /^\/(?:san-pham|khang-the)\/[^/]/.test(product.href || ''))
-    .map((product) => `<li><a href="${escapeSeoHtml(product.href)}">${escapeSeoHtml(product.name)}</a>${product.model ? ` · Model ${escapeSeoHtml(product.model)}` : product.code ? ` · ${product.chemical?'Mã REF':'Mã sản phẩm'} ${escapeSeoHtml(product.code)}` : ''}</li>`)
+    .map((product) => `<li><a href="${escapeSeoHtml(product.href)}">${escapeSeoHtml(product.name)}</a>${product.model ? ` · Model ${escapeSeoHtml(product.model)}` : product.code ? ` · ${product.chemical?'Mã REF':'Mã sản phẩm'} ${escapeSeoHtml(product.code)}` : ''}${product.note ? '<p>' + escapeSeoHtml(product.note) + '</p>' : ''}</li>`)
     .join('')
   const categoryLinks = (Array.isArray(categories) ? categories : [])
-    .filter((category) => category?.name && /^\/(?:giai-phau-benh|vat-tu-tieu-hao|hoa-chat|khang-the|giam-dinh-hinh-su|hoi-suc-tich-cuc|kinh-hien-vi)\b/.test(category.href || ''))
+    .filter((category) => category?.name && /^\/(?:giai-phau-benh|giam-dinh-vi-the-phap-y|vat-tu-tieu-hao|hoa-chat|khang-the|giam-dinh-hinh-su|hoi-suc-tich-cuc|kinh-hien-vi)\b/.test(category.href || ''))
     .map((category) => `<li><a href="${escapeSeoHtml(category.href)}">${escapeSeoHtml(category.name)}</a></li>`).join('')
   return `<main class="seo-initial-category" style="max-width:960px;margin:32px auto;padding:0 24px;line-height:1.7"><nav><a href="/">Trang chủ</a> › <a href="/san-pham">Sản phẩm</a></nav><h1>${escapeSeoHtml(title)}</h1><p>${escapeSeoHtml(description)}</p>${categoryLinks ? `<section aria-label="Danh mục con"><h2>Danh mục</h2><ul>${categoryLinks}</ul></section>` : ''}${links ? `<section aria-label="Sản phẩm trong danh mục"><h2>Sản phẩm</h2><ul>${links}</ul></section>` : ''}${renderBuyingGuide(guide)}</main>`
 }
@@ -172,6 +173,7 @@ export function renderStaticInitialHtml(pathName, title, description, options = 
     .map((item) => `<li><a href="${escapeSeoHtml(item.href)}">${escapeSeoHtml(item.name)}</a></li>`).join('')
   const categories = linkList([
     { href: '/giai-phau-benh', name: 'Thiết bị giải phẫu bệnh' },
+    { href: histologyPath, name: histologyLabel },
     { href: '/kinh-hien-vi', name: 'Kính hiển vi' },
     { href: '/giam-dinh-hinh-su', name: 'Giám định hình sự' },
     { href: '/vat-tu-tieu-hao', name: 'Vật tư tiêu hao' },

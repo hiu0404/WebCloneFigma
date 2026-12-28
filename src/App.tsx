@@ -1,3 +1,4 @@
+import { histologyPath } from './data/forensicHistology'
 import { SeoHead } from './components/SeoHead'
 import { lazy, Suspense } from 'react'
 import { BrowserRouter, Link, Navigate, Route, Routes, useLocation } from 'react-router-dom'
@@ -121,6 +122,7 @@ export default function App() {
           <Route path="/LaserSlide" element={<LaserSlide />} />
           <Route path="/hoi-suc-tich-cuc" element={<PICC />} />
           <Route path="/hoi-suc-tich-cuc/:categorySlug" element={<PICC />} />
+          <Route path={histologyPath} element={<EquipmentCatalogPage histology />} />
           <Route path="/giam-dinh-hinh-su" element={<ForensicPage />} />
           <Route path="/giam-dinh-hinh-su/:categorySlug" element={<ForensicPage />} />
           {legacyCategoryPaths.flatMap(([from, to]) => [

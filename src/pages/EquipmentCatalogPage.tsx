@@ -1,13 +1,13 @@
+import { histologyDescription, histologyFilterUrl, histologyIntro, histologyNote, histologyPath, histologyTitle, visibleEquipment } from '../data/forensicHistology'
 import { ModelRow } from '../components/ModelRow'
 import { useEffect, useMemo, useState } from 'react'
-import { Link, useParams } from 'react-router-dom'
+import { Link, useParams, useSearchParams } from 'react-router-dom'
 import { FigmaImage } from '../components/FigmaImage'
 import type { Product } from '../lib/adminStore'
 import { compareByDisplayOrder } from '../lib/adminStore'
 import {
   getChildCategoryLabel,
   getProductChildCategorySlug,
-  isCategoryVisible,
   normalizeProductCategoryFields,
   visibleChildCategories,
   type AdminCategory,
@@ -27,9 +27,12 @@ function equipmentCategoryUrl(slug: string) {
   return `/giai-phau-benh/${encodeURIComponent(slug)}`
 }
 
-type Props = { categorySlug?: string }
+type Props = { categorySlug?: string; histology?: boolean }
 
-export function EquipmentCatalogPage({ categorySlug }: Props) {
+export function EquipmentCatalogPage({ categorySlug, histology = false }: Props) {
+  const [search] = useSearchParams()
+  const rootPath = histology ? histologyPath : '/giai-phau-benh'
+  const rootTitle = histology ? histologyTitle : 'Thiết bị giải phẫu bệnh'
   const { categorySlug: routeCategorySlug } = useParams()
   const [products, setProducts] = useState<Product[]>([])
   const [categories, setCategories] = useState<AdminCategory[]>([])
@@ -41,16 +44,7 @@ export function EquipmentCatalogPage({ categorySlug }: Props) {
       .then(([productList, categoryList]) => {
         if (!alive) return
         setCategories(categoryList)
-        const equipment = categoryList.find((item) => item.slug === 'equipment' && isCategoryVisible(item))
-        setProducts(
-          productList
-            .map(normalizeProductCategoryFields)
-            .filter((item) => (item.parentCategorySlug ?? item.category) === 'equipment')
-            .filter((item) => (item.status ?? 'active') === 'active')
-            .filter((item) => equipment?.children.some(
-              (child) => child.slug === getProductChildCategorySlug(item) && isCategoryVisible(child),
-            )),
-        )
+        setProducts(visibleEquipment(productList.map(normalizeProductCategoryFields), categoryList))
       })
       .catch(() => alive && (setProducts([]), setCategories([])))
       .finally(() => alive && setLoading(false))
@@ -58,7 +52,7 @@ export function EquipmentCatalogPage({ categorySlug }: Props) {
   }, [])
 
   const childCategories = useMemo(() => visibleChildCategories(categories, 'equipment'), [categories])
-  const requestedSlug = categorySlug ?? routeCategorySlug
+  const requestedSlug = histology ? search.get('nhom') : categorySlug ?? routeCategorySlug
   const selectedSlug = requestedSlug && childCategories.some((item) => item.slug === requestedSlug) ? requestedSlug : 'all'
   const counts = useMemo(() => {
     const result = new Map<string, number>()
@@ -73,36 +67,38 @@ export function EquipmentCatalogPage({ categorySlug }: Props) {
       .sort(compareByDisplayOrder),
     [products, selectedSlug],
   )
-  const title = selectedSlug === 'all' ? 'Thiết bị giải phẫu bệnh' : getChildCategoryLabel(categories, 'equipment', selectedSlug)
+  const title = selectedSlug === 'all' ? rootTitle : getChildCategoryLabel(categories, 'equipment', selectedSlug)
 
   const selectedCategory = childCategories.find((item) => item.slug === selectedSlug)
-  const canonical = selectedSlug === 'all' ? '/giai-phau-benh' : equipmentCategoryUrl(selectedSlug)
+  const canonical = histology || selectedSlug === 'all' ? rootPath : equipmentCategoryUrl(selectedSlug)
+  const breadcrumbs = [{ label: 'Trang chủ', to: '/' }, { label: rootTitle, to: rootPath }, ...(selectedSlug === 'all' ? [] : [{ label: title }])]
 
   return (
     <div className={styles.page}>
-      <CategorySeo title={title} description={selectedCategory?.description} canonical={canonical} noindex={!loading && selectedSlug !== 'all' && shownProducts.length === 0} breadcrumbs={[{ label: 'Trang chủ', to: '/' }, { label: 'Thiết bị giải phẫu bệnh', to: '/giai-phau-benh' }, ...(selectedSlug === 'all' ? [] : [{ label: title }])]} />
+      <CategorySeo title={histology ? rootTitle : title} description={histology ? histologyDescription : selectedCategory?.description} canonical={canonical} noindex={!histology && !loading && selectedSlug !== 'all' && shownProducts.length === 0} breadcrumbs={breadcrumbs} />
       <div className={styles.heroWrapper}>
         <FigmaImage className={styles.hero} src="/assetsFull/page-banner-dna.png" alt="" ariaHidden width={1920} height={461} />
         <div className={styles.heroOverlay} />
-        <div className={styles.heroTitle}><div>Thiết bị giải phẫu bệnh</div><p>Trang chủ / Thiết bị giải phẫu bệnh</p></div>
+        <div className={styles.heroTitle}><div>{rootTitle}</div><p>Trang chủ / {rootTitle}</p></div>
       </div>
       <main className={styles.container}>
-        <Breadcrumb items={[{ label: 'Trang chủ', to: '/' }, { label: 'Thiết bị giải phẫu bệnh', to: '/giai-phau-benh' }, ...(selectedSlug === 'all' ? [] : [{ label: title }])]} />
+        <Breadcrumb items={breadcrumbs} />
         <section className={styles.benefitBar}>
           <div className={styles.benefitItem}><span>◎</span><div><strong>Chất lượng quốc tế</strong><small>Đạt tiêu chuẩn</small></div></div>
           <div className={styles.benefitItem}><span>◉</span><div><strong>Công nghệ tiên tiến</strong><small>Hiệu quả vượt trội</small></div></div>
           <div className={styles.benefitItem}><span>⚙</span><div><strong>Đa dạng sản phẩm</strong><small>Đáp ứng mọi nhu cầu</small></div></div>
           <div className={styles.benefitItem}><span>☎</span><div><strong>Hỗ trợ kỹ thuật 24/7</strong><small>Đồng hành cùng bạn</small></div></div>
         </section>
-        <h1 className={styles.title}>{title}</h1>
-        <CategoryLandingIntro canonical={canonical} deferGuide />
+        <h1 className={styles.title}>{histology ? rootTitle : title}</h1>
+        {histology ? <p className={styles.histologyIntro}>{histologyIntro}</p> : <CategoryLandingIntro canonical={canonical} deferGuide />}
         <div className={styles.categorypage}>
-          <ProductCategorySidebar activeGroup="equipment" selectedSlug={selectedSlug} subcategories={childCategories} subcategoryUrl={equipmentCategoryUrl} counts={counts} categories={categories} />
+          <ProductCategorySidebar activeGroup={histology ? 'histology' : 'equipment'} selectedSlug={selectedSlug} subcategories={childCategories} subcategoryUrl={histology ? histologyFilterUrl : equipmentCategoryUrl} counts={counts} categories={categories} />
           <section className={styles.content}>
-            <div className={styles.groupHeader} id="product-list"><h2>{title}</h2><p>{shownProducts.length} sản phẩm</p></div>
+            <div className={styles.groupHeader} id="product-list"><h2>{histology && selectedSlug === 'all' ? 'Danh sách thiết bị' : title}</h2>{histology && selectedSlug !== 'all' && <Link to={rootPath}>Xem tất cả thiết bị</Link>}<p>{shownProducts.length} sản phẩm</p></div>
             {loading ? <div className={styles.emptyState}>Đang tải sản phẩm...</div> : shownProducts.length ? (
               <div className={styles.productgrid}>{shownProducts.map((item) => {
                 const image = productMainImageUrl(item)
+                const note = histology && histologyNote(item)
                 return <Link className={`${styles.productcard} ${styles.equipmentCard}`} to={productUrl(item)} key={item.id}>
                   {image ? <img src={image} alt={item.title} loading="lazy" /> : <div className={styles.imagePlaceholder} />}
                   <div className={styles.productcardContent}>
@@ -111,6 +107,7 @@ export function EquipmentCatalogPage({ categorySlug }: Props) {
                       <ModelRow item={item} />
                       <div><dt>Hãng sản xuất</dt><dd>{item.brand || 'Đang cập nhật'}</dd></div>
                     </dl>
+                    {note && <p className={styles.histologyNote}>{note}</p>}
                     <span className={styles.detailButton}>Xem chi tiết <b>→</b></span>
                   </div>
                 </Link>
@@ -118,7 +115,7 @@ export function EquipmentCatalogPage({ categorySlug }: Props) {
             ) : <div className={styles.emptyState}>Chưa có sản phẩm trong danh mục này.</div>}
           </section>
         </div>
-        <CategoryBuyingGuide canonical={canonical} />
+        {!histology && <CategoryBuyingGuide canonical={canonical} />}
       </main>
     </div>
   )

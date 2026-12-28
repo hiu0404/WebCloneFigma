@@ -1,3 +1,4 @@
+import { histologyPath } from '../data/forensicHistology'
 import { ModelRow } from '../components/ModelRow'
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
@@ -30,7 +31,7 @@ import { apiGetNews } from '../services/newsService'
 
 const categories = [
   { title: 'Giải phẫu bệnh', image: '/assetsFull/GPBBANER.webp', to: '/giai-phau-benh' },
-  { title: 'Giám định vi thể / pháp y', image: '/assetsFull/BANERPHAPY.jpg', to: '/giam-dinh-hinh-su' },
+  { title: 'Giám định vi thể / pháp y', image: '/assetsFull/BANERPHAPY.jpg', to: histologyPath },
   { title: 'Khoa học hình sự', image: '/assetsFull/criminal.jpg', to: '/giam-dinh-hinh-su' },
   { title: 'Giám định sinh học', image: '/assetsFull/GDSHC.jpg', to: '/GiamDinhSinhHoc' },
   { title: 'Giám định ADN', image: '/assetsFull/ADNBANER.jpg', to: '/GiamDinhADN' },
@@ -47,7 +48,7 @@ const solutions = [
     icon: FaFingerprint,
     title: 'Giải pháp Pháp y',
     text: 'Trang thiết bị hiện đại phục vụ giám định vi thể, dấu vết và phân tích vật chứng.',
-    to: '/giam-dinh-hinh-su',
+    to: histologyPath,
   },
   {
     icon: FaDna,
