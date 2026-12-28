@@ -25,7 +25,12 @@
         "question": "TrimmingTech 130 có hút hơi ở mặt bàn không?",
         "answer": "Có. Hệ thống hút hơi được bố trí tại vùng thao tác trên mặt bàn."
       }
-    ]
+    ],
+    "previousFaq": {
+      "index": 0,
+      "question": "TrimmingTech 130 có phiên bản bồn rửa bên trái và bên phải không?",
+      "answer": "Có. Bio-Optica dùng mã 50-130-001 cho bồn bên trái và 50-130-002 cho bồn bên phải."
+    }
   },
   "6ee8xhiah749": {
     "name": "Bàn sấy tiêu bản",
@@ -49,7 +54,12 @@
         "question": "PC800 điều khiển nhiệt độ bằng cách nào?",
         "answer": "Máy sử dụng bộ điều nhiệt có vi xử lý. Dải cài đặt do hãng công bố là +20 đến +90 °C."
       }
-    ]
+    ],
+    "previousFaq": {
+      "index": 2,
+      "question": "Cần bao nhiêu chỗ trên bàn cho PC800?",
+      "answer": "Thân máy rộng 150 mm, sâu 380 mm và cao 100 mm. Khối lượng khoảng 4 kg."
+    }
   },
   "7jmcy66xtmse": {
     "name": "Bể căng mô",
@@ -73,7 +83,12 @@
         "question": "Khi cần thay khay thủy tinh của bể căng mô WB1770, nên tra mã nào?",
         "answer": "Khay Pyrex tháo rời có mã phụ tùng 40-300-050.0, còn mã 40-300-000 dùng cho cả bể WB1770. Khi yêu cầu báo giá khay thay thế, nên ghi cả mã phụ tùng và tên máy để đối chiếu."
       }
-    ]
+    ],
+    "previousFaq": {
+      "index": 3,
+      "question": "Mã của WB1770 và mã khay Pyrex có giống nhau không?",
+      "answer": "Mã máy là 40-300-000. Danh mục phụ tùng ghi riêng khay Pyrex với mã 40-300-050.0."
+    }
   },
   "nadf5ia2f5eu": {
     "name": "Bể nhuộm tiêu bản 300 ml Bio-Optica 10-30",
@@ -97,7 +112,12 @@
         "question": "Nên chọn bể nhuộm 10-30 hay bộ 10-10 khi đã có khung inox?",
         "answer": "Nếu cần thay các bể rời, hãy đối chiếu mã 10-30, đóng gói 12 bể dung tích 300 ml mỗi bể. Nếu cần trang bị cả khung inox, 12 bể và giá đựng lam, hãy tra mã bộ 10-10."
       }
-    ]
+    ],
+    "previousFaq": {
+      "index": 3,
+      "question": "Đặt 12 bể mã 10-30 có kèm khung inox không?",
+      "answer": "Mã 10-30 là quy cách bể rời. Bộ 12 bể có khung kim loại và giá đựng lam mang mã 10-10."
+    }
   },
   "rlxp45qtnhur": {
     "name": "Bộ bể nhuộm liên hoàn 12 bể Bio-Optica 10-10",
@@ -121,7 +141,12 @@
         "question": "Có thể đối chiếu mã nào khi cần thêm giá đựng 25 lam cho bộ 10-10?",
         "answer": "Trong cùng tài liệu, Bio-Optica liệt kê giá nhựa 25 lam mã 10-42, đóng gói 6 chiếc."
       }
-    ]
+    ],
+    "previousFaq": {
+      "index": 1,
+      "question": "Kích thước bộ 12 bể khi bố trí trên bàn là bao nhiêu?",
+      "answer": "Hãng công bố kích thước bộ 10-10 là 73,5 × 12,5 cm."
+    }
   },
   "u4apz8mzvuqd": {
     "name": "Casette có nắp",
@@ -228,7 +253,12 @@
         "question": "Mã 10-42 có bao gồm bể nhuộm 300 ml không?",
         "answer": "Mã 10-42 chỉ định giá lam. Bể 300 ml được liệt kê riêng dưới mã 10-30 và phiên bản có nắp rời dưới mã 10-33."
       }
-    ]
+    ],
+    "previousFaq": {
+      "index": 1,
+      "question": "Một gói giá Bio-Optica 10-42 có bao nhiêu giá?",
+      "answer": "Hãng đóng gói 6 giá. Con số 25 trên tên sản phẩm là số lam mỗi giá."
+    }
   },
   "sn5f1w9dscvm": {
     "name": "Harris Hematoxylin",
@@ -249,7 +279,12 @@
         "question": "Bao bì hai quy cách Harris 05-12011 có khác nhau không?",
         "answer": "Hãng mô tả chai 1 lít bằng HDPE màu trắng và chai 2,5 lít bằng PET trong suốt."
       }
-    ]
+    ],
+    "previousFaq": {
+      "index": 1,
+      "question": "Harris Hematoxylin dòng 05-12011 có những dung tích nào?",
+      "answer": "Mã 05-12011/L là chai 1 lít. Mã 05-12011E là chai 2,5 lít."
+    }
   },
   "yulpuptwkc3g": {
     "name": "HEALTHPORT LP",
@@ -870,7 +905,12 @@
         "question": "Đối chiếu mã đặt hàng BEC150 và hai loại bàn lạnh thế nào?",
         "answer": "BEC150 mang mã 40-200-002. BCP170 có mã 40-300-202, còn BCP230 là 40-300-203."
       }
-    ]
+    ],
+    "previousFaq": {
+      "index": 3,
+      "question": "Kích thước 560 × 605 × 405 mm có phải kích thước cả trạm không?",
+      "answer": "Đây là kích thước rộng × sâu × cao của riêng mô-đun BEC150, nặng 18 kg. Cần tính thêm diện tích của bàn lạnh."
+    }
   },
   "2i1pwglz90ka": {
     "name": "Máy in mã vạch cassette UC-160",
@@ -1038,7 +1078,12 @@
         "question": "Làm thế nào để kiểm tra mã UDI-DI trên chai Papanicolaou EA50?",
         "answer": "Đối chiếu đồng thời dung tích và mã trên nhãn. Chai EA50 1 lít (05-12019/L) có UDI-DI 08033976232825, còn chai 2,5 lít (05-12019E) có UDI-DI 08033976232832. Khi nhập mã vào bảng tính, nên giữ cả số 0 ở đầu."
       }
-    ]
+    ],
+    "previousFaq": {
+      "index": 2,
+      "question": "Có thể đối chiếu EA50 theo mã UDI-DI nào?",
+      "answer": "Hãng ghi 08033976232825 cho chai 1 lít và 08033976232832 cho chai 2,5 lít."
+    }
   },
   "7x7nztsispg8": {
     "name": "Papanicolaou OG6",
@@ -1060,7 +1105,12 @@
         "answer": "Với chai 1 lít, mã đặt hàng 05-12013/L đi cùng UDI-DI 08033976232719. Với chai 2,5 lít, cặp mã tương ứng là 05-12013E và 08033976232726. Hai mã này giúp phân biệt quy cách khi cùng một tên OG6 xuất hiện trên nhiều dòng vật tư."
       }
     ],
-    "seoDescription": "Papanicolaou OG6 của Bio-Optica là thuốc nhuộm bào tương. Tra mã đặt hàng, dung tích và mã UDI-DI của từng quy cách đóng chai."
+    "seoDescription": "Papanicolaou OG6 của Bio-Optica là thuốc nhuộm bào tương. Tra mã đặt hàng, dung tích và mã UDI-DI của từng quy cách đóng chai.",
+    "previousFaq": {
+      "index": 2,
+      "question": "Số UDI-DI của OG6 thay đổi thế nào theo dung tích?",
+      "answer": "Chai 1 lít có UDI-DI 08033976232719. Chai 2,5 lít có UDI-DI 08033976232726."
+    }
   },
   "ghcqeiar20qw": {
     "name": "Sáp parafin",

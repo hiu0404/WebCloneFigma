@@ -6,6 +6,18 @@ import { matchesReviewedIdentifier } from './catalog-document-defaults.js'
 const additions = JSON.parse(fs.readFileSync(new URL('./catalog-additions.json', import.meta.url)))
 const sources = JSON.parse(fs.readFileSync(new URL('./media-sources.json', import.meta.url)))
 
+// An earlier deployment saved some default FAQ sets in the CMS. Upgrade only
+// complete, unchanged copies, including order, visibility and sources.
+function matchesPreviousFaqs(faqs, entry) {
+  const previous = entry.previousFaq
+  if (!previous || !Array.isArray(faqs) || faqs.length !== entry.faqs.length) return false
+  return faqs.every((faq, index) => {
+    const expected = index === previous.index ? previous : entry.faqs[index]
+    return faq?.enabled !== false && faq?.question === expected.question &&
+      faq.answer === expected.answer && faq.sourceUrl === (expected.sourceUrl || entry.sourceUrl)
+  })
+}
+
 // Read-time defaults only. A reused ID or a different model must never inherit the old answers.
 export function withCatalogAdditions(item, { publicView = false } = {}) {
   const entry = additions[item.id]
@@ -14,7 +26,7 @@ export function withCatalogAdditions(item, { publicView = false } = {}) {
   if (!entry || identity(entry.name) !== identity(item.title || item.name) || identity(entry.brand) !== identity(item.brand)) return item
   const identifier = item.model || item.sku
   if (identity(entry.model) !== identity(identifier) && (entry.model || !matchesReviewedIdentifier(item, identifier))) return item
-  const useAnswers = !item.faqs?.length && !item.editorial?.suppressFaq
+  const useAnswers = !item.editorial?.suppressFaq && (!item.faqs?.length || matchesPreviousFaqs(item.faqs, entry))
   // Only substitute a previously verified broken URL on the public surface.
   const useDocument = entry.documentUrl && (!item.pdfUrl || (publicView && item.pdfUrl === entry.replacesUrl))
   const useSummary = publicView && entry.seoDescription && !item.seoDescription?.trim()
