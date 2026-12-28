@@ -1,3 +1,7 @@
+import fs from 'node:fs'
+import { createElement } from 'react'
+import { renderToStaticMarkup } from 'react-dom/server'
+import { PrivacySections } from '../src/data/privacyContent.js'
 import { histologyPath, histologyLabel } from '../src/data/forensicHistology.js'
 import { categorySnippets } from '../src/data/category-snippets.js'
 import { newsPages, documentLabel } from '../src/lib/catalogDisplay.js'
@@ -165,6 +169,26 @@ export function renderCategoryInitialHtml(title, description, products = [], cat
 
 // Visible HTML fallback for public routes that otherwise ship only a client-side shell.
 // React replaces it after loading; the same public links and copy remain usable without JS.
+const privacyHtml = renderToStaticMarkup(createElement(PrivacySections))
+const { companyContact: contact, faqs } = JSON.parse(fs.readFileSync(new URL('../src/data/contactContent.json', import.meta.url), 'utf8'))
+const contactLinks = `<a href="mailto:${escapeSeoHtml(contact.email)}">${escapeSeoHtml(contact.email)}</a> · <a href="${escapeSeoHtml(contact.phoneHref)}">${escapeSeoHtml(contact.phoneDisplay)}</a>`
+const contactHtml = `<section><h2>${escapeSeoHtml(contact.legalName)}</h2>
+  <p>Trụ sở chính: ${escapeSeoHtml(contact.hanoiHeadquarters)}</p>
+  <p>Văn phòng Hà Nội: ${escapeSeoHtml(contact.hanoiOffice)}</p>
+  <p>Văn phòng TP. Hồ Chí Minh: ${escapeSeoHtml(contact.hoChiMinhOffice)}</p>
+  <p>${contactLinks}</p></section><section><h2>Câu hỏi thường gặp</h2>
+  ${faqs.map(({question, answer}) => `<h3>${escapeSeoHtml(question)}</h3><p>${escapeSeoHtml(answer)}</p>`).join('')}</section>`
+
+function brandHtml(brand) {
+  const name = escapeSeoHtml(brand.name)
+  const website = /^https?:\/\//i.test(brand.url) ? `<a href="${escapeSeoHtml(brand.url)}">${name}</a>` : name
+  const logo = /^\/(?:uploads|assetsFull)\//.test(brand.imageUrl)
+    ? `<img src="${escapeSeoHtml(brand.imageUrl)}" alt="${name}" width="120" loading="lazy">` : ''
+  const country = brand.country ? ` · ${escapeSeoHtml(brand.country)}` : ''
+  const summary = brand.description ? `<p>${escapeSeoHtml(brand.description)}</p>` : ''
+  return `<li>${logo}${website}${country}${summary}</li>`
+}
+
 export function renderStaticInitialHtml(pathName, title, description, options = {}) {
   const heading = options.heading || (pathName === '/'
     ? 'ECOLINK - Giải pháp công nghệ tiên tiến cho khoa học, y tế và an ninh'
@@ -184,7 +208,8 @@ export function renderStaticInitialHtml(pathName, title, description, options = 
   const byFeature = items => [...(items || [])].sort((a,b)=>Number(!!b.featured)-Number(!!a.featured))
   const products = linkList(byFeature(options.products).slice(0, 12))
   const articles = linkList(byFeature(options.articles).slice(0, 6))
-  const policies = linkList(options.policies || [])
+  const policies = (options.policies || []).filter(({href}) => /^\/chinh-sach\/[a-z0-9-]+$/.test(href))
+    .map(({href, name, summary}) => `<li><a href="${escapeSeoHtml(href)}">${escapeSeoHtml(name)}</a><p>${escapeSeoHtml(summary || '')}</p></li>`).join('')
   const coreLinks = linkList([
     { href: '/gioi-thieu', name: 'Giới thiệu Ecolink' },
     { href: '/hang-dai-dien', name: 'Hãng đại diện' },
@@ -194,31 +219,38 @@ export function renderStaticInitialHtml(pathName, title, description, options = 
     { href: '/chinh-sach-bao-mat', name: 'Chính sách bảo mật' },
   ])
   const brands = (options.brands || []).filter((brand) => brand?.name)
-    .map((brand) => `<li>${escapeSeoHtml(brand.name)}${brand.country ? ` · ${escapeSeoHtml(brand.country)}` : ''}</li>`).join('')
+    .map(brandHtml).join('')
   const antibodyNames = (options.antibodyNames || []).filter((name) => typeof name === 'string' && name.trim())
     .map((name) => `<li>${escapeSeoHtml(name)}</li>`).join('')
   const panelLinks = linkList(options.panelLinks || [])
-  const policySections = (options.policy?.sections || []).map((section) => {
+  const policySections = (options.policy?.sections || []).map((section, index) => {
     const paragraphs = (section.paragraphs || []).map((paragraph) => `<p>${escapeSeoHtml(paragraph)}</p>`).join('')
     const points = (section.points || []).map((point) => `<li>${escapeSeoHtml(point)}</li>`).join('')
-    return `<section><h2>${escapeSeoHtml(section.heading)}</h2>${paragraphs}${points ? `<ul>${points}</ul>` : ''}</section>`
+    return `<section><h2>${index + 1}. ${escapeSeoHtml(section.heading)}</h2>${paragraphs}${points ? `<ul>${points}</ul>` : ''}</section>`
   }).join('')
+  const panel = options.panel
+  const pdf = antibodyNames && /^https:\/\/vitro\.bio\//.test(panel?.pdf)
+    ? `<p><a href="${escapeSeoHtml(panel.pdf)}">Xem PDF Vitro</a> · <a href="/khang-the/khang-the-vitro">Tất cả nhóm kháng thể Vitro</a></p>` : ''
   const business = {
+    '/lien-he': contactHtml,
+    '/chinh-sach-bao-mat': privacyHtml + '<p><a href="/chinh-sach">Xem các chính sách và điều khoản khác</a></p>',
     '/gioi-thieu': '<section><h2>Lĩnh vực hoạt động</h2><p>Ecolink cung cấp thiết bị, hóa chất và giải pháp công nghệ cho khoa học, y tế và an ninh tại Việt Nam.</p><ul>' + categories + '</ul></section>',
     '/dich-vu-ho-tro': '<section><h2>Gửi yêu cầu hỗ trợ thiết bị</h2><p>Liên hệ qua điện thoại, email hoặc biểu mẫu. Khi gửi yêu cầu, cung cấp tên thiết bị, model và vấn đề cần hỗ trợ để Ecolink trao đổi phương án phù hợp.</p><h2>Nội dung hỗ trợ</h2><ul><li>Tư vấn giải pháp và cấu hình</li><li>Lắp đặt và hướng dẫn sử dụng</li><li>Trao đổi kế hoạch bảo trì và tiếp nhận sự cố</li><li>Đào tạo và tư vấn vật tư, hóa chất</li></ul></section>',
     '/khang-the/khang-the-vitro/benh-truyen-nhiem': '<section><h2>Danh sách đang chờ xác minh</h2><p>PDF liên kết từ nhóm này trên trang Vitro hiển thị một panel khác. Ecolink tiếp nhận yêu cầu đối chiếu theo tên kháng thể, clone và quy cách.</p><p><a href="/khang-the/khang-the-vitro">Tất cả nhóm kháng thể Vitro</a> · <a href="https://vitro.bio/en/anatomical-pathology-reagent/anatomical-pathology-immunohistochemistry-reagents-antibodies/">Xem trang nhóm của Vitro</a></p></section>',
   }
   const sections = [
+    panel ? `<p>${escapeSeoHtml(panel.description)}</p>${pdf}` : '',
     business[pathName] || '',
     pathName === '/' && categories ? `<section><h2>Danh mục sản phẩm</h2><ul>${categories}</ul></section>` : '',
     pathName === '/' && coreLinks ? `<section><h2>Thông tin Ecolink</h2><ul>${coreLinks}</ul></section>` : '',
     pathName === '/' && products ? `<section><h2>Sản phẩm tại Ecolink</h2><ul>${products}</ul></section>` : '',
     pathName === '/' && articles ? `<section><h2>Tin tức và cập nhật</h2><ul>${articles}</ul></section>` : '',
     pathName === '/hang-dai-dien' && brands ? `<section><h2>Các hãng được giới thiệu</h2><ul>${brands}</ul></section>` : '',
-    pathName === '/chinh-sach' && policies ? `<section><h2>Chính sách và điều khoản</h2><ul>${policies}</ul></section>` : '',
+    pathName === '/chinh-sach' && policies ? `<section><h2>Chính sách và điều khoản</h2><ul><li><a href="/chinh-sach-bao-mat">Chính sách bảo mật</a><p>Cách Ecolink xử lý và bảo vệ thông tin khách hàng.</p></li>${policies}</ul></section>` : '',
     pathName === '/khang-the/khang-the-vitro' && panelLinks ? `<section><h2>Các nhóm kháng thể</h2><ul>${panelLinks}</ul></section>` : '',
     antibodyNames ? `<section><h2>Danh sách kháng thể theo tài liệu hãng</h2><ul>${antibodyNames}</ul></section>` : '',
     policySections,
+    policySections ? `<aside><h2>Cần trao đổi thêm?</h2><p>${contactLinks}</p><a href="/chinh-sach">Xem tất cả chính sách</a></aside>` : '',
   ].filter(Boolean).join('')
-  return `<main class="seo-initial-static" style="max-width:960px;margin:32px auto;padding:0 24px;line-height:1.7"><nav><a href="/">Trang chủ</a>${pathName === '/' ? '' : ` › ${escapeSeoHtml(heading)}`}</nav><h1>${escapeSeoHtml(heading)}</h1><p>${escapeSeoHtml(description)}</p>${sections}${pathName !== '/lien-he' ? '<p><a href="/lien-he">Liên hệ Ecolink để được tư vấn</a></p>' : '<p>Email: <a href="mailto:info.ecolinkvn@gmail.com">info.ecolinkvn@gmail.com</a> · Điện thoại: <a href="tel:+84812119668">+84 812 119 668</a></p>'}</main>`
+  return `<main class="seo-initial-static" style="max-width:960px;margin:32px auto;padding:0 24px;line-height:1.7"><nav><a href="/">Trang chủ</a>${pathName === '/' ? '' : ` › ${escapeSeoHtml(heading)}`}</nav><h1>${escapeSeoHtml(heading)}</h1><p>${escapeSeoHtml(description)}</p>${sections}${pathName !== '/lien-he' ? '<p><a href="/lien-he">Liên hệ Ecolink để được tư vấn</a></p>' : ''}</main>`
 }

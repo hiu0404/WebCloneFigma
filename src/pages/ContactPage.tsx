@@ -1,3 +1,4 @@
+import contactContent from '../data/contactContent.json'
 import { useState, type FormEvent } from 'react'
 import {
   FiArrowRight, FiBriefcase, FiChevronDown, FiExternalLink, FiFileText,
@@ -26,12 +27,7 @@ const benefits = [
   { icon: FiShield, title: 'Đồng hành sau bàn giao', text: 'Tiếp nhận yêu cầu và hướng dẫn liên hệ bộ phận phù hợp.' },
 ]
 
-const faqs = [
-  { question: 'Ecolink cung cấp những sản phẩm, dịch vụ nào?', answer: 'Ecolink giới thiệu thiết bị giải phẫu bệnh, kính hiển vi, vật tư tiêu hao, hóa chất, kháng thể và các giải pháp chuyên dụng. Anh/chị có thể gửi nhu cầu cụ thể để được tư vấn sản phẩm phù hợp.' },
-  { question: 'Tôi có thể nhận báo giá như thế nào?', answer: 'Vui lòng chọn “Yêu cầu báo giá” trong biểu mẫu, ghi model, số lượng và địa điểm sử dụng nếu đã biết. Ecolink sẽ liên hệ qua số điện thoại hoặc email anh/chị cung cấp.' },
-  { question: 'Ecolink có hỗ trợ lắp đặt và hướng dẫn sử dụng thiết bị không?', answer: 'Ecolink có thể trao đổi phương án lắp đặt, hướng dẫn sử dụng và hỗ trợ kỹ thuật theo từng thiết bị và phạm vi thỏa thuận trong đơn hàng.' },
-  { question: 'Chính sách bảo hành thiết bị được áp dụng như thế nào?', answer: 'Điều kiện và thời hạn bảo hành tùy theo sản phẩm, nhà sản xuất và hồ sơ mua hàng. Hãy gửi model, số serial và thông tin đơn hàng để Ecolink kiểm tra chính xác.' },
-]
+const faqs = contactContent.faqs
 
 export function ContactPage() {
   const [submitting, setSubmitting] = useState(false)

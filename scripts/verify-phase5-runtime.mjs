@@ -67,6 +67,17 @@ try {
   const initial=await pages()
   assert.equal(await xml(),await xml())
   assert.ok(Object.keys(initial).length>=157)
+  const brands = await (await request('/api/brands')).json()
+  const brand = brands.find(b => b.status === 'active')
+  const edited = { ...brand, description: brand.description + ' (test)' }
+  await json('/api/brands', edited, 'POST')
+  const brandEdit = await pages()
+  assert.deepEqual(diff(initial, brandEdit), ['/hang-dai-dien'])
+  await json('/api/brands', edited, 'POST')
+  assert.deepEqual(await pages(), brandEdit)
+  await json('/api/brands', brand, 'POST')
+  assert.deepEqual(diff(brandEdit, await pages()), ['/hang-dai-dien'])
+  console.log('BRAND_LASTMOD_OK')
   const vit=rows.find(p=>p.id==='kvns9yu4lmqy')
   const chem=rows.find(p=>p.slug==='mayer-hematoxylin')
   // Release-only model change on disposable copy. No writes to the catalog.
@@ -78,6 +89,30 @@ try {
   await stop()
   try{
     assert.deepEqual(stage('--preview').changed,[])
+    // Source-only edits on the disposable site. Each preview must identify exactly
+    // the visible page(s), without changing the persisted revision ledger.
+    for (const [file, edit, expected] of [
+      ['contactContent.json', data => { data.faqs[0].answer += ' (test)' }, ['/lien-he']],
+      ['sitePolicies.json', data => { data[0].sections[0].paragraphs.push('Test') }, ['/chinh-sach/dieu-khoan-su-dung']],
+      ['sitePolicies.json', data => { data[0].summary += ' (test)' }, ['/chinh-sach', '/chinh-sach/dieu-khoan-su-dung']],
+      ['vitroPanels.json', data => { data[0].description += ' (test)' }, ['/khang-the/khang-the-vitro/benh-ly-than-kinh']],
+      ['privacyContent.js', null, ['/chinh-sach-bao-mat']],
+    ]) {
+      const source = path.join(root, 'src/data', file)
+      const saved = fs.readFileSync(source, 'utf8')
+      try {
+        if (edit) {
+          const data = JSON.parse(saved)
+          edit(data)
+          fs.writeFileSync(source, JSON.stringify(data))
+        } else {
+          fs.writeFileSync(source, saved.replace('Website eco-link.vn', 'Test eco-link.vn'))
+        }
+        assert.deepEqual(stage('--preview').changed.sort(), expected.sort(), file)
+      } finally { fs.writeFileSync(source, saved) }
+    }
+    assert.deepEqual(stage('--preview').changed, [])
+    console.log('STATIC_LASTMOD_OK')
     fs.writeFileSync(moduleFile,original.replace('  return next\n}',"  if (item.id === 'kvns9yu4lmqy') next.model = 'P5-DEMO-MODEL'\n  return next\n}"))
     const preview=stage('--preview')
     assert.ok(preview.changed.includes('/san-pham/'+vit.slug))
@@ -148,7 +183,11 @@ try {
   const live={...news,status:'published'}
   await editNews(live)
   const added=await pages()
-  assert.ok(added['/tin-tuc?page=8'] && added['/tin-tuc/'+news.slug])
+  const pageCount = pages => Math.ceil(Object.keys(pages).filter(url => url.startsWith('/tin-tuc/')).length / 6)
+  const pageUrls = pages => Object.keys(pages).filter(url => url.startsWith('/tin-tuc?page=')).sort()
+  assert.ok(added['/tin-tuc/'+news.slug])
+  assert.equal(pageUrls(added).length, pageCount(added) - 1)
+  assert.ok(added['/tin-tuc?page=' + pageCount(added)])
   const moved={...live,slug:news.slug+'-2'}
   await editNews(moved)
   const old=await request('/tin-tuc/'+news.slug,{redirect:'manual'})
@@ -156,10 +195,10 @@ try {
   assert.ok(old.headers.get('location').endsWith('/tin-tuc/'+moved.slug))
   await editNews({...moved,status:'draft'})
   assert.equal((await request('/tin-tuc/'+moved.slug)).status,404)
-  assert.ok(!(await pages())['/tin-tuc?page=8'])
+  assert.deepEqual(pageUrls(await pages()), pageUrls(beforeDraft))
   await editNews(moved)
   assert.ok((await pages())['/tin-tuc/'+moved.slug])
-  console.log('DRAFT_PUBLISH_PAGE8_MOVE_HIDE_RESTORE_OK')
+  console.log('DRAFT_PUBLISH_PAGINATION_MOVE_HIDE_RESTORE_OK')
   const product = rows.find(x=>x.id==='mkkxn56lp8qp')
   assert.ok(product)
   async function upload(url,bytes,mime,file){

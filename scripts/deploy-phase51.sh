@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
-# Catalog update from Phase 5.1. Run from the VPS checkout only.
+# Sitemap revision update. Run from the VPS checkout only.
 set -Eeuo pipefail
 umask 077
 RELEASE=${1:?missing pinned release}
-PREDECESSOR=391093ace93c38b31ffe7333aeb8e8486b6eef8d
+PREDECESSOR=041f0db89c538702a982028e58aae4c6748f4f08
 LOOPBACK=http://127.0.0.1:5175
-trap 'echo "CATALOG_STOP line=$LINENO"' ERR
+trap 'echo "LASTMOD_STOP line=$LINENO"' ERR
 cd /root/WebCloneFigma || exit 1
 git status --short --branch -uno
 git rev-parse HEAD
@@ -48,7 +48,7 @@ test -x node_modules/.bin/vite
 umask 077
 exec 9>/root/.ecolink-phase3.lock
 flock -n 9
-B=$(mktemp -d /root/ecolink-catalog.XXXXXXXX)
+B=$(mktemp -d /root/ecolink-lastmod.XXXXXXXX)
 printf '%s\n' "$B"
 git rev-parse HEAD > "$B/previous"
 git branch --show-current > "$B/branch"
@@ -74,7 +74,7 @@ if test -f .env; then tar -xzf "$B/runtime.tgz" -C "$B/verify" ./.env; fi
 grep -vE '  server/data/(public|release)-revisions\.json$' "$B/state.sha256" > "$B/preserved.sha256"
 grep -v '  server/data/admin-auth\.log$' "$B/preserved.sha256" > "$B/stable.sha256"
 cmp dist/index.html "$B/verify/dist/index.html"
-echo "CATALOG_BACKUP_OK $B"
+echo "LASTMOD_BACKUP_OK $B"
 
 S="$B/stage"
 mkdir "$S"
@@ -101,6 +101,10 @@ node "$S/scripts/phase5-baseline.mjs" "$LOOPBACK" "$B/old.json" "$site"
   node scripts/media/build.mjs > "$B/media.log"
   export NODE_ENV=production SITE_URL="$site"
   node server/index.js --preview > "$B/preview.json"
+  token=$(node -p 'require(process.argv[1]).token' "$B/preview.json")
+  node server/index.js --activate "$token" > "$B/trial.json"
+  cmp "$B/preview.json" "$B/trial.json"
+  node scripts/check-lastmod.mjs "$B/old.json" "$B/preview.json" server/data/public-revisions.json --ledger
 )
 node -e 'const x=require(process.argv[1]);console.log("PAGES_CHANGED",x.changed.length,"REMOVED",x.removed.length);if(x.removed.length)process.exit(1)' "$B/preview.json"
 tail -n 8 "$B/test.log"
@@ -148,9 +152,9 @@ cmp dist/index.html "$B/verify/dist/index.html"
 # belongs to this release. Never restore an old CMS database over new edits.
 rollback() {
   trap - EXIT ERR HUP INT TERM
-  echo "CATALOG_FAILED backup=$B"
+  echo "LASTMOD_FAILED backup=$B"
   umask 077
-  [[ "$B" =~ ^/root/ecolink-catalog\.[a-zA-Z0-9]+$ ]]
+  [[ "$B" =~ ^/root/ecolink-lastmod\.[a-zA-Z0-9]+$ ]]
   sha256sum -c "$B/archive.sha256"
   old=$(cat "$B/previous")
   release=$(cat "$B/release")
@@ -183,7 +187,7 @@ rollback() {
   pm2 restart webclonefigma >/dev/null
   curl -fsS --retry 6 --retry-connrefused --max-time 25 https://eco-link.vn/sitemap.xml > "$R/sitemap.xml"
   test "$(git rev-parse HEAD)" = "$old"
-  printf 'CATALOG_ROLLBACK_OK %s\n' "$old"
+  printf 'LASTMOD_ROLLBACK_OK %s\n' "$old"
   exit 1
 }
 trap rollback EXIT
@@ -192,7 +196,7 @@ pm2 stop webclonefigma >/dev/null
 find server/data public/uploads -type f -print0 | sort -z | xargs -0 -r sha256sum > "$B/stopped"
 cmp "$B/state.sha256" "$B/stopped"
 umask 022
-git switch --no-overwrite-ignore -c "release/catalog-${RELEASE:0:10}-${B##*.}" "$RELEASE"
+git switch --no-overwrite-ignore -c "release/lastmod-${RELEASE:0:10}-${B##*.}" "$RELEASE"
 mv dist "$B/previous-dist"
 mv "$S/dist" dist
 export SITE_URL="$site" NODE_ENV=production
@@ -207,7 +211,7 @@ pm2 restart webclonefigma >/dev/null
 umask 077
 curl -fsS --retry 6 --retry-connrefused --max-time 25 "$LOOPBACK/sitemap.xml" > "$B/live.xml"
 curl -fsS --retry 6 --retry-connrefused --max-time 25 "$site/admin" -o "$B/admin.html"
-printf 'CATALOG_CHECK_PUBLIC %s\n' "$(git rev-parse HEAD)"
+printf 'LASTMOD_CHECK_PUBLIC %s\n' "$(git rev-parse HEAD)"
 for i in 1 2; do
   curl -fsS --max-time 30 "$site/sitemap.xml" -o "$B/site$i.xml"
   cmp "$B/live.xml" "$B/site$i.xml"
@@ -228,20 +232,11 @@ sha256sum --quiet -c "$B/locked.sha256"
 test "$(git rev-parse HEAD)" = "$RELEASE"
 
 node scripts/phase5-baseline.mjs "$LOOPBACK" "$B/new.json" "$site"
-node - "$B/old.json" "$B/new.json" "$B/preview.json" <<'VERIFY'
-const [before,after,preview]=process.argv.slice(2).map(f=>require(f))
-const changed=new Set(preview.changed)
-for(const [url,old] of Object.entries(before)){
-  const next=after[url]
-  if(!next || (old.hash!==next.hash && !changed.has(url)) ||
-     (changed.has(url) ? !next.date : next.date!==old.date)) throw Error("Check sitemap "+url)
-}
-console.log("SITEMAP_OK",Object.keys(after).length,"UPDATED",changed.size)
-VERIFY
+node scripts/check-lastmod.mjs "$B/old.json" "$B/preview.json" "$B/new.json"
 nginx -t
 node -e '
 const list=JSON.parse(require("child_process").execFileSync("pm2",["jlist"],{encoding:"utf8"})).filter(x=>x.name==="webclonefigma")
 if(!list.length||list.some(p=>p.pm2_env.status!=="online"||p.pm2_env.pm_cwd!==process.cwd())) process.exit(1)
 console.log("PM2 workers",list.length)'
 trap - EXIT HUP INT TERM
-echo "CATALOG_OK $RELEASE backup=$B"
+echo "LASTMOD_OK $RELEASE backup=$B"

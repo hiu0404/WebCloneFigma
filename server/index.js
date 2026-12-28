@@ -1666,16 +1666,8 @@ function productSeoBreadcrumbs(product) {
   ]
 }
 
-const vitroPanelNames = {
-  'benh-ly-than-kinh': 'Bệnh lý thần kinh',
-  'benh-truyen-nhiem': 'Bệnh truyền nhiễm',
-  'benh-ly-mo-mem': 'Bệnh lý mô mềm',
-  'benh-ly-tuyen-yen': 'Bệnh lý tuyến yên',
-  'benh-ly-mo-lympho': 'Bệnh lý mô lympho',
-  'benh-ly-tiet-nieu': 'Bệnh lý tiết niệu',
-  'benh-ly-phoi-mang-phoi': 'Bệnh lý phổi và màng phổi',
-  'benh-ly-tuyen-giap': 'Bệnh lý tuyến giáp',
-}
+const vitroPanels = readJsonFile(new URL('../src/data/vitroPanels.json', import.meta.url), [])
+const vitroPanelNames = Object.fromEntries(vitroPanels.map(({ slug, title }) => [slug, title]))
 
 const publicPolicySeo = Object.fromEntries(readJsonFile(sitePoliciesFile, []).map(({slug,title,summary}) => [slug, [title,summary]]))
 
@@ -2703,9 +2695,10 @@ function renderPublicPage(req, res, next) {
           products: req.path === '/' ? publicProductLinksForPath('/san-pham') : [],
           articles: req.path === '/' ? newsStore.published().map((article) => ({ name: article.title, featured:article.featured, image: publicImages(article).imageUrl, href: `/tin-tuc/${encodeURIComponent(article.slug)}` })) : [],
           brands: req.path === '/hang-dai-dien' ? readBrands().filter((brand) => brand.status === 'active') : [],
-          policies: req.path === '/chinh-sach' ? policies.map((policy) => ({ name: policy.title, href: `/chinh-sach/${policy.slug}` })) : [],
+          policies: req.path === '/chinh-sach' ? policies.map((policy) => ({ name: policy.title, summary: policy.summary, href: `/chinh-sach/${policy.slug}` })) : [],
           policy: policySlug ? policies.find((policy) => policy.slug === policySlug) : null,
           panelLinks: req.path === '/khang-the/khang-the-vitro' ? Object.entries(vitroPanelNames).map(([slug, name]) => ({ name, href: `/khang-the/khang-the-vitro/${slug}` })) : [],
+          panel: vitroPanels.find((panel) => panel.slug === panelSlug),
           antibodyNames: Array.isArray(names) ? names : [],
         })}</div>`)
       }
