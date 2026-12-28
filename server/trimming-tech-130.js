@@ -42,6 +42,7 @@ const specs = [
   ['Chiếu sáng', 'Ba đèn LED, 10 W mỗi đèn, độ rọi tổng cộng 1.500 lux'],
 ]
 export const guide = {
+  mobileContact: true,
   manufacturer,
   category: 'Bàn phẫu tích bệnh phẩm',
   facts: [['Model', 'Trimming Tech 130'], ['Nhà sản xuất', manufacturer], ['Xuất xứ', 'Ý'], ['Ứng dụng', 'Cắt đại thể bệnh phẩm mô học'], ['Hệ thống hút', 'Ba vị trí hút, lưu lượng 1.300 m³/h']],

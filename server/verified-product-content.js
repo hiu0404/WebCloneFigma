@@ -273,8 +273,15 @@ export function withVerifiedProductContent(item) {
   if (seedSize && item.faqs?.length === seedSize && item.faqs.every((faq,i) =>
     !faq.sourceUrl && faq.enabled !== false && faq.question === verified.faqs[i].question &&
     faq.answer === verified.faqs[i].answer)) item = { ...item, faqs: verified.faqs }
-  return Object.fromEntries([
+  const result = Object.fromEntries([
     ...Object.entries(item),
     ...Object.entries(verified).filter(([key]) => !item[key] || (key === 'faqs' && Array.isArray(item[key]) && item[key].length === 0)),
   ])
+  // Only cite reviewed text, including existing CMS copies of the expanded FAQ.
+  if (!['qz22b9zwuw5h', 'ia7ccxoa03z3', 'o25wyg9e0pjy'].includes(item.id) || item.editorial?.suppressFaq ||
+      result.model !== verified.model || result.manufacturerUrl !== verified.manufacturerUrl || !Array.isArray(result.faqs)) return result
+  const original = verified.faqs[0]
+  const missing = f => f.enabled !== false && !f.sourceUrl && f.question === original.question && f.answer === original.answer
+  if (result.faqs.some(missing)) result.faqs = result.faqs.map(f => missing(f) ? { ...f, sourceUrl: verified.manufacturerUrl } : f)
+  return result
 }

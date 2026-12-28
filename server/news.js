@@ -1,3 +1,4 @@
+import { publicEdition } from './news-editions.js'
 import { editorialFields } from './editorial.js'
 import crypto from 'node:crypto'
 import fs from 'node:fs'
@@ -108,10 +109,10 @@ export function createNewsStore(filePath) {
 
   return {
     list: read,
-    published: () => read().filter((item) => item.status === 'published'),
+    published: () => read().filter((item) => item.status === 'published').map(publicEdition),
     findPublished: (slug) => {
       const published = read().filter(item=>item.status === 'published')
-      return published.find(item=>item.slug === slug) || published.find(item=>item.legacySlugs?.includes(slug)) || null
+      return publicEdition(published.find(item=>item.slug === slug) || published.find(item=>item.legacySlugs?.includes(slug)) || null)
     },
     save,
     remove,

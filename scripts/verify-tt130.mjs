@@ -11,6 +11,8 @@ const get=async path=>{
 const page=await (await get('/san-pham/'+slug)).text()
 const detail=await (await get('/api/public/products/'+slug)).json()
 assert.equal(detail.id,'mkkxn56lp8qp')
+assert.equal(detail.guide?.mobileContact,true)
+assert.ok(page.includes('class="guide-mobile-contact"'))
 assert.equal(detail.seoTitle,seoTitle)
 assert.equal(detail.seoDescription,seoDescription)
 assert.deepEqual(detail.guide?.specs,guide.specs)
