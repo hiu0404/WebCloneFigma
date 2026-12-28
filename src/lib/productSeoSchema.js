@@ -130,7 +130,7 @@ export function buildProductSeoSchema(product, siteUrl, breadcrumbs = []) {
       ...(product.guide.mpn ? { mpn:product.guide.mpn } : {}),
       additionalProperty: product.guide.specs.slice(2).map(([name,value]) => ({ '@type':'PropertyValue', name, value })),
     } : {}),
-    ...(!product.guide && publicCode(product.sku) ? { sku: publicCode(product.sku) } : {}),
+    ...((!product.guide || product.guide.includeSku) && publicCode(product.sku) ? { sku: publicCode(product.sku) } : {}),
     ...(publicCode(product.model) ? { model: publicCode(product.model) } : {}),
     ...(product.brand ? { brand: { '@type': 'Brand', name: product.brand } } : {}),
   }

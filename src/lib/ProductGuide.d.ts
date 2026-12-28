@@ -4,6 +4,7 @@ type Pair = [string, string]
 export type Guide = {
   manufacturer: string
   mpn?: string
+  includeSku?: boolean
   mobileContact?: boolean
   category: string
   facts: Pair[]

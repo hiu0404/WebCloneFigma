@@ -1,3 +1,4 @@
+import { catalogProfile } from './catalog-guides.js'
 import * as bp from './bpro450.js'
 import { createHash } from 'node:crypto'
 import { cover, factsheet, guide, heading, makerPage, seoDescription, seoTitle, summary } from './trimming-tech-130.js'
@@ -19,6 +20,11 @@ const originalPhotos = {
 
 export function productProfile(item, catalog = []) {
   if (item.id === 'esa97g9i6in7') return bproProfile(item, catalog)
+  const edition = catalogProfile(item, catalog)
+  if (edition) {
+    applyGuide(edition.next, edition.guide, catalog)
+    return edition.next
+  }
   if (item.id !== 'mkkxn56lp8qp' || item.slug !== 'ban-phau-tich-benh-pham' ||
       item.model !== 'TrimmingTech130' || item.origin !== 'Ý' || item.brand !== 'Bio-Optica' ||
       item.name !== 'Bàn phẫu tích bệnh phẩm' || item.categorySlug !== 'trimmingtech') return item

@@ -1,0 +1,1753 @@
+{
+  "may-duc-benh-pham": {
+    "id": "hteisb71v0nc",
+    "name": "Máy đúc bệnh phẩm",
+    "model": "BEC150-170",
+    "brand": "Bio-Optica",
+    "sku": "BEC150-170",
+    "review": "5f134afe0a9521afd3331cf06ffa238eab0d5fa1e2062cca162c3ccc1139f83b",
+    "label": "BEC150 và BCP170",
+    "family": "bench",
+    "originalTitle": "Trạm đúc mô BEC150 và BCP170 Bio-Optica | Ecolink",
+    "headline": "Trạm đúc mô Bio-Optica BEC150 và bàn lạnh BCP170",
+    "heading": "Chọn bộ cấp paraffin BEC150 hay cả trạm đúc mô kèm BCP170?",
+    "example": "Nếu bàn lạnh hiện có vẫn đáp ứng số khuôn trong giờ cao điểm, phòng xét nghiệm có thể cân nhắc riêng bộ cấp paraffin. Khi bố trí trạm mới, nên tính cả chỗ đặt khay chờ và đường chuyển khuôn giữa hai mô-đun.",
+    "criteria": [
+      [
+        "Điểm lạnh trên BEC150",
+        "Vùng Peltier nằm ngay trên mặt thao tác, có chức năng khác với mặt bàn lạnh dành cho nhiều khuôn."
+      ],
+      [
+        "Bàn lạnh BCP170",
+        "Hãy đối chiếu diện tích sử dụng với kích thước khuôn phổ biến trong khoa, kể cả khi đặt xen kẽ nhiều cỡ."
+      ]
+    ],
+    "request": "Ghi rõ mã từng mô-đun, phía đặt bàn lạnh và số khay cần bàn giao để tránh nhầm báo giá một máy với cả trạm.",
+    "related": [
+      "may-xu-ly-mo",
+      "sap-parafin",
+      "khuon-duc-inox-co-the-tai-su-dung"
+    ],
+    "properties": [
+      [
+        "Kích thước BEC150 (rộng × sâu × cao)",
+        "560 × 605 × 405 mm"
+      ],
+      [
+        "Khối lượng BEC150",
+        "18 kg"
+      ],
+      [
+        "Kích thước BCP170 (rộng × sâu × cao)",
+        "410 × 605 × 405 mm"
+      ],
+      [
+        "Mặt làm lạnh BCP170",
+        "370 × 350 mm"
+      ],
+      [
+        "Khối lượng BCP170",
+        "24 kg"
+      ]
+    ]
+  },
+  "be-cang-mo": {
+    "id": "7jmcy66xtmse",
+    "name": "Bể căng mô",
+    "model": "WB1770",
+    "brand": "Bio-Optica",
+    "sku": "WB1770",
+    "review": "f433088e0c3629189f97df321ae0dbb8d7ad61bb4b3f41b97e6574114798a3bb",
+    "label": "WB1770",
+    "family": "bench",
+    "heading": "Bể căng mô WB1770 có thay được bàn sấy lam riêng không?",
+    "example": "WB1770 kết hợp hai vị trí làm việc trên một thân máy. Nếu nhiều bàn cắt cùng chuyển lam đến một nơi, sức chứa của vùng sấy phía sau có thể là yếu tố quyết định có cần thêm bàn sấy riêng hay không.",
+    "criteria": [
+      [
+        "Bể nước",
+        "Dải điều chỉnh của bể là 20–70 °C. Đây là giới hạn của thiết bị, không phải nhiệt độ cài đặt cho từng loại mẫu."
+      ],
+      [
+        "Vùng sấy",
+        "Khu vực phía sau chứa tối đa 24 lam và có dải điều chỉnh riêng 20–50 °C."
+      ]
+    ],
+    "request": "Đo chiều sâu mặt bàn đến sát tường và tính thêm khoảng trống để lấy lam ở hàng phía sau.",
+    "related": [
+      "ban-say-tieu-ban",
+      "lam-kinh-tich-dien-duong-pci"
+    ],
+    "properties": [
+      [
+        "Diện tích đặt lam (rộng × sâu)",
+        "350 × 100 mm"
+      ],
+      [
+        "Nguồn điện",
+        "230 V, 50/60 Hz"
+      ],
+      [
+        "Công suất",
+        "350 W"
+      ]
+    ],
+    "mpn": "40-300-000"
+  },
+  "ban-say-tieu-ban": {
+    "id": "6ee8xhiah749",
+    "name": "Bàn sấy tiêu bản",
+    "model": "PC800",
+    "brand": "Bio-Optica",
+    "sku": "PC800",
+    "review": "2c430088df0e109934267f69c5b47de4503e58a532e2cccda35a984328085198",
+    "label": "PC800",
+    "family": "bench",
+    "heading": "Khi nào nên bố trí bàn sấy tiêu bản PC800 riêng?",
+    "example": "Ở nơi có nhiều người cùng chuẩn bị lam, một bàn sấy độc lập giúp phân chia chỗ đặt tiêu bản theo từng lượt. Khoa có thể ước tính số lam cùng có mặt trên bàn vào giờ cao điểm rồi đối chiếu với sức chứa của PC800.",
+    "criteria": [
+      [
+        "Số vị trí",
+        "Mức tối đa 30 lam cho biết sức chứa tại một thời điểm. Số lam mỗi giờ còn phụ thuộc thời gian chiếm chỗ của mỗi lượt."
+      ],
+      [
+        "Diện tích bàn",
+        "Thân máy rộng 150 mm và sâu 380 mm. Cần tính thêm chỗ cho giá lam và khoảng thao tác của người sử dụng."
+      ]
+    ],
+    "request": "Nếu đã có WB1770, hãy ghi rõ nhu cầu tăng chỗ sấy hay mở thêm một vị trí làm việc độc lập.",
+    "related": [
+      "be-cang-mo",
+      "lam-kinh-tich-dien-duong-pci"
+    ],
+    "mpn": "40-300-301"
+  },
+  "may-nhuom-hoa-mo-mien-dich-tu-dong-vitrostainer": {
+    "id": "kvns9yu4lmqy",
+    "name": "Máy nhuộm hóa mô miễn dịch tự động VitroStainer",
+    "model": "VitroStainer 42",
+    "brand": "Vitro Master Diagnóstica",
+    "sku": "VitroStainer 42",
+    "review": "614919e956585c2a2231a043f11d5df4adf77ad938ba60dd1bd95f1c9f535ba7",
+    "label": "VitroStainer 42",
+    "family": "stainer",
+    "originalTitle": "Máy nhuộm IHC tự động VitroStainer 42 | Ecolink",
+    "headline": "Máy nhuộm hóa mô miễn dịch VitroStainer 42",
+    "heading": "Phân biệt số vị trí lam và vị trí thuốc thử trên VitroStainer 42",
+    "example": "Hai con số này trả lời hai câu hỏi khác nhau khi lập dự toán. Một phòng xét nghiệm có nhiều nhóm xét nghiệm trong cùng ngày cần xem cả số lam có thể tiếp nhận và số vị trí dành cho thuốc thử.",
+    "criteria": [
+      [
+        "Vị trí tiêu bản",
+        "Máy có 42 vị trí vận hành độc lập. Số vị trí không biểu thị số tiêu bản hoàn tất trong một giờ."
+      ],
+      [
+        "Vị trí thuốc thử",
+        "Có 56 vị trí để bố trí thuốc thử. Danh mục đi kèm cần được liệt kê riêng theo cấu hình chào giá."
+      ]
+    ],
+    "request": "Đề nghị tách máy chính, phụ kiện, phần mềm và vật tư ban đầu thành từng dòng để khoa đối chiếu khi nhận thiết bị.",
+    "related": [
+      "lam-kinh-tich-dien-duong-pci",
+      "may-dan-lamen-tu-dong-ipi-pathomat"
+    ],
+    "properties": [
+      [
+        "Camera tích hợp",
+        "Trên tay phân phối thuốc thử"
+      ]
+    ]
+  },
+  "may-dan-lamen-tu-dong-ipi-pathomat": {
+    "id": "beuvhzwx91j1",
+    "name": "Máy dán lamen tự động IPI Pathomat",
+    "model": "IPI Pathomat",
+    "brand": "IPI – Island Polymer Industries",
+    "sku": "IPI Pathomat®",
+    "review": "e3d2965488e4fda6c3316f9bfe22b016b6401d3e80d54d0beb84e7f8dd4cd200",
+    "label": "IPI Pathomat",
+    "family": "film",
+    "heading": "Dán lamen phim theo khay với IPI Pathomat",
+    "example": "Khi nhiều khay lam cùng rời máy nhuộm, câu hỏi quan trọng là có thể tiếp nhận bao nhiêu khay trong một lượt và có phải chuyển lam sang giá khác hay không. Đây cũng là điểm cần xem xét khi so sánh Pathomat với Pathoslide.",
+    "criteria": [
+      [
+        "Sức chứa mỗi khay",
+        "Hãng mô tả bốn khay, mỗi khay từ 20 đến 30 lam. Cần đối chiếu kiểu giá cụ thể trước khi tính công suất."
+      ],
+      [
+        "Vật tư phủ lam",
+        "Pathomat dùng màng Pathotape. Dự toán vật tư cần tính theo cuộn phim và lượng lam thực tế, tách riêng lamen kính."
+      ]
+    ],
+    "request": "Gửi ảnh giá lam hiện có cùng tên máy nhuộm để kiểm tra kích thước và nhu cầu bổ sung khay chuyển tiếp.",
+    "related": [
+      "may-dan-lamen-tung-lam-ipi-pathoslide",
+      "lamen-phu-lam-kinh"
+    ],
+    "properties": [
+      [
+        "Kích thước (rộng × cao × sâu)",
+        "68 × 56 × 44 cm"
+      ],
+      [
+        "Khối lượng",
+        "53 kg"
+      ],
+      [
+        "Kích thước lam theo tài liệu IPI",
+        "76 × 26 mm, dày 0,9–1,2 mm"
+      ],
+      [
+        "Công suất khi dán phủ",
+        "200 W"
+      ]
+    ]
+  },
+  "may-dan-lamen-tung-lam-ipi-pathoslide": {
+    "id": "qz22b9zwuw5h",
+    "name": "Máy dán lamen từng lam IPI Pathoslide",
+    "model": "IPI Pathoslide",
+    "brand": "IPI – Island Polymer Industries",
+    "sku": "IPI Pathoslide",
+    "review": "44462e784f069c4becf9f243ba4410b80fab7f71149f9e3996bb2acbe479ae4b",
+    "label": "IPI Pathoslide",
+    "family": "film",
+    "originalTitle": "Máy dán lamen từng lam IPI Pathoslide Máy dán lam kính",
+    "headline": "Máy dán lamen phim từng lam IPI Pathoslide",
+    "heading": "Máy dán lamen từng lam Pathoslide phù hợp với nhịp làm việc nào?",
+    "example": "Khi lam đến rải rác trong ngày, việc chờ đủ một khay có thể kéo dài thời gian bàn giao. Pathoslide tiếp nhận từng lam nên người dùng có thể dành riêng một vị trí cho các yêu cầu nhỏ, kể cả khi khoa đã có máy chạy theo lô.",
+    "criteria": [
+      [
+        "Lam đến riêng lẻ",
+        "Nên ghi nhận số lần tiếp nhận lam trong một ca, bên cạnh tổng số lam, để ước tính tần suất sử dụng máy."
+      ],
+      [
+        "Lam đến theo khay",
+        "Nếu phần lớn lam được bàn giao thành cả khay, hãy so sánh thêm thời gian chuyển từng lam với phương án dán theo lô."
+      ]
+    ],
+    "request": "Yêu cầu báo giá ghi rõ màng Pathotape, số cuộn ban đầu và điều kiện cung ứng cuộn thay thế.",
+    "related": [
+      "may-dan-lamen-tu-dong-ipi-pathomat",
+      "lam-kinh-tich-dien-duong-pci"
+    ],
+    "properties": [
+      [
+        "Kích thước (rộng × cao × sâu)",
+        "44 × 37 × 22 cm"
+      ],
+      [
+        "Khối lượng",
+        "19 kg"
+      ],
+      [
+        "Kích thước lam theo tài liệu IPI",
+        "76 × 26 mm, dày 0,9–1,2 mm"
+      ],
+      [
+        "Chiều dài phủ",
+        "51 mm"
+      ],
+      [
+        "Thời gian dán theo hãng",
+        "6 giây/lam"
+      ],
+      [
+        "Số lam mỗi cuộn theo hãng",
+        "1.400 lam"
+      ],
+      [
+        "Công suất khi dán phủ",
+        "50 W"
+      ]
+    ]
+  },
+  "may-quet-tieu-ban-tu-dong-tissuescope-le": {
+    "id": "kbog7oe1kd5r",
+    "name": "Máy quét tiêu bản tự động TissueScope LE",
+    "model": "TissueScope LE",
+    "brand": "Huron Technologies",
+    "sku": "TissueScope LE",
+    "review": "f0dd3bfb6ba79dc32c6656111bb7928fdd897aa40621da443d56127db746e53c",
+    "label": "TissueScope LE",
+    "family": "scanner",
+    "originalTitle": "TissueScope LE – Máy quét tiêu bản whole-mount | Ecolink",
+    "headline": "Máy quét tiêu bản Huron TissueScope LE khổ lớn",
+    "heading": "Quét tiêu bản khổ lớn trên TissueScope LE",
+    "example": "Một bộ sưu tập nghiên cứu có thể bao gồm cả lam thông thường và tiêu bản nguyên lát khổ lớn. Khi đó, diện tích quét hữu dụng và loại giá giữ lam quan trọng hơn tổng số vị trí ghi trên máy.",
+    "criteria": [
+      [
+        "Lam tiêu chuẩn",
+        "Sức chứa 12 lam áp dụng cho khổ 25 × 75 mm. Hãy tính riêng số lượt nạp khi thay bằng lam rộng hơn."
+      ],
+      [
+        "Tiêu bản toàn lát",
+        "Với khổ đến 150 × 200 mm, cần xác nhận giá đỡ và vùng ảnh cần lưu trên mỗi tiêu bản."
+      ]
+    ],
+    "request": "Liệt kê từng khổ lam, số tiêu bản mỗi đợt và phần mềm đọc ảnh mà nhóm nghiên cứu đang sử dụng.",
+    "related": [
+      "may-quet-tieu-ban-tu-dong-tissuescope-le120",
+      "may-quet-tieu-ban-tissuescope-iq-huron"
+    ]
+  },
+  "may-quet-tieu-ban-tu-dong-tissuescope-le120": {
+    "id": "ia7ccxoa03z3",
+    "name": "Máy quét tiêu bản tự động TissueScope™ LE120",
+    "model": "TissueScope LE120",
+    "brand": "Huron Technologies",
+    "sku": "TissueScope™ LE120",
+    "review": "69515cd84708b813fc642bf2e5fbe83d3449af80da6e2744bbc66df13368f28e",
+    "label": "TissueScope LE120",
+    "family": "scanner",
+    "originalTitle": "TissueScope LE120 – Máy quét tiêu bản 120 lam | Ecolink",
+    "headline": "Máy quét tiêu bản Huron TissueScope LE120",
+    "heading": "Tổ chức các lô quét hỗn hợp với TissueScope LE120",
+    "example": "Một lô có 60 lam khổ kép đặt ra yêu cầu về giá nạp khác với 60 lam thông thường. Khi so sánh LE120 và LE, nên dùng chính cơ cấu khổ lam của kho tiêu bản để ước lượng số lần thay giá.",
+    "criteria": [
+      [
+        "Khay lam chuẩn",
+        "Sức chứa tối đa 120 lam tương ứng với lam chuẩn. Đối chiếu thêm số giá được cấp kèm máy."
+      ],
+      [
+        "Khay lam kép",
+        "Với lam 50 × 75 mm, hãng nêu mức tối đa 60 lam. Các khổ lớn hơn cần xác nhận riêng."
+      ]
+    ],
+    "request": "Gửi danh sách khổ lam và tỷ lệ từng loại để thống nhất số khay, dung lượng lưu trữ và lịch bàn giao dữ liệu thử.",
+    "related": [
+      "may-quet-tieu-ban-tu-dong-tissuescope-le",
+      "may-quet-tieu-ban-tissuescope-iq-huron"
+    ]
+  },
+  "may-quet-tieu-ban-tu-dong-vx504": {
+    "id": "6pgnovr83cvu",
+    "name": "Máy quét tiêu bản tự động VX504",
+    "model": "VX504",
+    "brand": "Huron Technologies",
+    "sku": "VX504",
+    "review": "85bb023ecadc364ef4db64e214a431e5c58f373c9266687b09ac97ce50c5cbba",
+    "label": "Huron VX504",
+    "family": "scanner",
+    "heading": "Đánh giá năng suất quét của Huron VX504 theo diện tích ảnh",
+    "example": "Cùng một số lam, thời gian hoàn tất có thể khác đáng kể nếu một nhóm chỉ cần vùng nhỏ còn nhóm kia cần toàn bộ diện tích tiêu bản. Khi so sánh máy, nên ghi cả kích thước vùng quét và độ phóng đại bên cạnh số lam mỗi giờ.",
+    "criteria": [
+      [
+        "Sức chứa",
+        "VX504 nhận tối đa 504 lam chuẩn hoặc 252 lam khổ 50 × 75 mm theo bảng cấu hình của hãng."
+      ],
+      [
+        "Tốc độ tham chiếu",
+        "Mức 200 lam mỗi giờ gắn với vùng 15 × 15 mm ở 40X. Không nên dùng trực tiếp con số này để dự toán cho lam khổ lớn."
+      ]
+    ],
+    "request": "Đề nghị kiểm tra một bộ lam đại diện và ghi riêng thời gian tạo ảnh, chuyển tệp và mở lại trên máy trạm.",
+    "related": [
+      "may-quet-tieu-ban-tu-dong-ht540",
+      "may-quet-tieu-ban-tu-dong-tissuescope-le120"
+    ],
+    "properties": [
+      [
+        "Sức chứa với lam 50 × 75 mm",
+        "252 lam"
+      ],
+      [
+        "Kích thước (rộng × sâu × cao)",
+        "117,4 × 87,4 × 98 cm"
+      ],
+      [
+        "Khối lượng",
+        "Khoảng 200 kg"
+      ],
+      [
+        "Phạm vi theo brochure",
+        "Chỉ dùng cho nghiên cứu"
+      ],
+      [
+        "Định dạng ảnh hỗ trợ",
+        "TIFF và DICOM"
+      ]
+    ]
+  },
+  "may-quet-tieu-ban-tu-dong-ht540": {
+    "id": "c9lrs814ek2f",
+    "name": "Máy quét tiêu bản tự động HT540",
+    "model": "HT540",
+    "brand": "Huron Technologies",
+    "sku": "HT540",
+    "review": "ed0e49c66cc2b8e6dec67e43ea70de98b80e5179bd3e1e94c85a4f0a2e8972ea",
+    "label": "Huron HT540",
+    "family": "scanner",
+    "heading": "Sức chứa và tốc độ quét của Huron HT540 khác nhau thế nào?",
+    "example": "Số 540 thể hiện số lam chuẩn có thể nạp, còn tốc độ quét được công bố cho một vùng ảnh xác định. Với kho tiêu bản có nhiều kích thước, hai chỉ số này cần được tính riêng trước khi dự trù thời gian số hóa.",
+    "criteria": [
+      [
+        "Khổ lam",
+        "Tài liệu nêu 540 lam 25 × 75 mm hoặc 180 lam 50 × 75 mm. Số vị trí thay đổi theo loại giá."
+      ],
+      [
+        "Nhận diện tiêu bản",
+        "Với nhãn đã dùng lâu năm, nên đánh giá khả năng đọc mã trên một bộ nhãn đại diện và kiểm tra cách liên kết mã với tệp ảnh."
+      ]
+    ],
+    "request": "Tài liệu có ghi “Coming Soon”. Hãy xác nhận tình trạng cung ứng, phiên bản thương mại và phạm vi sử dụng tại thời điểm hỏi hàng.",
+    "related": [
+      "may-quet-tieu-ban-tu-dong-vx504",
+      "may-quet-tieu-ban-tissuescope-iq-huron"
+    ],
+    "properties": [
+      [
+        "Sức chứa với lam 50 × 75 mm",
+        "180 lam"
+      ],
+      [
+        "Kích thước (rộng × sâu × cao)",
+        "71,1 × 91,2 × 86,6 cm"
+      ],
+      [
+        "Khối lượng",
+        "Khoảng 136 kg"
+      ],
+      [
+        "Định dạng ảnh hỗ trợ",
+        "TIFF và DICOM"
+      ]
+    ]
+  },
+  "may-in-ma-vach-cassette-uc-600": {
+    "id": "x5naegdv6pws",
+    "name": "Máy in mã vạch cassette UC-600",
+    "model": "UC-600",
+    "brand": "Citotest",
+    "sku": "UC-600",
+    "review": "833812616b815919fed13b1030ed774041068f782be6b9c0d41e178880a2e2ec",
+    "label": "CITOTEST UC-600",
+    "family": "printer",
+    "heading": "Đối chiếu máy in cassette UC-600 với hệ thống quản lý mẫu",
+    "example": "Trong một ca tiếp nhận nhiều yêu cầu in, tổng thời gian còn phụ thuộc cách nhận dữ liệu, cấp cassette và kiểm tra lại mã. Khi so sánh hai máy in laser, chỉ số giây trên mỗi cassette chưa phản ánh hết các thao tác này.",
+    "criteria": [
+      [
+        "Mã thiết bị",
+        "Đối chiếu mã 8004-0202 với UC-600 để phân biệt với dòng UC-160 có cùng khoảng thời gian in công bố."
+      ],
+      [
+        "Dữ liệu đầu vào",
+        "Xác định phần mềm nào tạo mã, loại mã cần in và bên phụ trách kết nối với hệ thống thông tin xét nghiệm."
+      ]
+    ],
+    "request": "Chuẩn bị mẫu nhãn giả lập có độ dài lớn nhất và danh sách màu cassette để đánh giá độ rõ của chữ và mã.",
+    "related": [
+      "may-in-ma-vach-cassette-uc-160",
+      "may-in-ma-vach-lam-kinh-us-100"
+    ],
+    "properties": [
+      [
+        "Máy tính ngoài",
+        "Hỗ trợ kết nối PC"
+      ],
+      [
+        "Đầu đọc mã ngoài",
+        "Có hỗ trợ kết nối, cần xác nhận thiết bị đi kèm"
+      ]
+    ],
+    "mpn": "8004-0202"
+  },
+  "may-in-ma-vach-cassette-uc-160": {
+    "id": "2i1pwglz90ka",
+    "name": "Máy in mã vạch cassette UC-160",
+    "model": "UC-160",
+    "brand": "Citotest",
+    "sku": "UC-160",
+    "review": "4e981e386929697c98d0e20f8321885c4cd17d2714b3a28aa624591e269df9d9",
+    "label": "CITOTEST UC-160",
+    "family": "printer",
+    "heading": "In mã trên cassette bằng CITOTEST UC-160",
+    "example": "Khi một hồ sơ có nhiều khối, phần ký hiệu phân biệt từng khối cần đọc được ngay cả trên diện tích nhỏ của mặt cassette. Khoa có thể gửi một mẫu nhãn đã ẩn thông tin cá nhân để đối chiếu cách xuống dòng và vị trí mã.",
+    "criteria": [
+      [
+        "Bố cục nhãn",
+        "So sánh độ dài mã hồ sơ và hậu tố chỉ khối với diện tích in của loại cassette dự kiến sử dụng."
+      ],
+      [
+        "Kết nối phần mềm",
+        "Khả năng tương thích LIS/HIS cần được kiểm tra với phiên bản phần mềm và phương thức truyền dữ liệu tại cơ sở."
+      ]
+    ],
+    "request": "Nêu mã máy 8004-0201, loại cassette và đầu đọc mã đang sử dụng trong yêu cầu kiểm tra bản in.",
+    "related": [
+      "may-in-ma-vach-cassette-uc-600",
+      "may-in-ma-vach-lam-kinh-us-100",
+      "casette-co-nap"
+    ],
+    "properties": [
+      [
+        "Máy tính ngoài",
+        "Hỗ trợ kết nối PC"
+      ],
+      [
+        "Đầu đọc mã ngoài",
+        "Có hỗ trợ kết nối, cần xác nhận thiết bị đi kèm"
+      ]
+    ],
+    "mpn": "8004-0201"
+  },
+  "may-in-ma-vach-lam-kinh-us-100": {
+    "id": "167ag83tli52",
+    "name": "Máy in mã vạch lam kính US-100",
+    "model": "US-100",
+    "brand": "Citotest",
+    "sku": "US-100",
+    "review": "d1b96b2320b2ad2f3dd96b2ae1c6e7b2600d57143187cf3b6dc998dbcc5b3d21",
+    "label": "CITOTEST US-100",
+    "family": "printer",
+    "heading": "Thiết kế nhãn lam kính cho máy in laser US-100",
+    "example": "Một mã hiển thị rõ trên màn hình vẫn có thể khó đọc khi thu nhỏ trên đầu lam. Khi đánh giá bản in, cần xem cả phần chữ để đối chiếu bằng mắt và phần mã dành cho thiết bị đọc ở công đoạn sau.",
+    "criteria": [
+      [
+        "Vùng ghi nhãn",
+        "Đối chiếu màu nền, kích thước đầu lam và vật liệu bề mặt với danh sách lam phù hợp cho in laser."
+      ],
+      [
+        "Liên kết với mã khối",
+        "Nếu dùng đồng thời máy in cassette, cần thống nhất phần mã dùng chung và phần ký hiệu riêng của mỗi lam."
+      ]
+    ],
+    "request": "Gửi mã lam, ảnh đầu lam và bản nhãn đã bỏ dữ liệu cá nhân để kiểm tra với cấu hình US-100 mã 8004-0102.",
+    "related": [
+      "may-in-ma-vach-cassette-uc-160",
+      "lam-kinh-tich-dien-duong-pci",
+      "may-in-ma-vach-cassette-uc-600"
+    ],
+    "properties": [
+      [
+        "Máy tính ngoài",
+        "Hỗ trợ kết nối PC"
+      ],
+      [
+        "Đầu đọc mã ngoài",
+        "Có hỗ trợ kết nối, cần xác nhận thiết bị đi kèm"
+      ]
+    ],
+    "mpn": "8004-0102"
+  },
+  "lam-kinh-tich-dien-duong-pci": {
+    "id": "9n3eil6kr1hd",
+    "name": "Lam kính tích điện dương PCI",
+    "model": "",
+    "brand": "Citotest",
+    "sku": "",
+    "review": "c39231d085958fada45afb9d0dba76e61fa9b0c8e3915ff2639486925e345332",
+    "label": "lam Color-PLUS PCI",
+    "family": "supply",
+    "heading": "Phân biệt bề mặt tích điện và vùng ghi mã trên lam PCI",
+    "example": "Khi mua lam cho máy nhuộm tự động, khoa thường cần kiểm tra hai phần riêng biệt của cùng một lam. Bề mặt mang mẫu liên quan đến độ bám, còn đầu ghi nhãn phải phù hợp với cách nhận diện tiêu bản.",
+    "criteria": [
+      [
+        "Bề mặt lam",
+        "Đối chiếu đúng dòng Color-PLUS PCI của CITOTEST và yêu cầu của hệ thống nhuộm tại cơ sở."
+      ],
+      [
+        "Đầu ghi mã",
+        "Màu nền và kiểu mép có thể khác giữa các mã hàng. Cần xác nhận riêng khả năng in trên loại đầu lam đã chọn."
+      ]
+    ],
+    "request": "Gửi ảnh nhãn hộp, loại máy nhuộm và cách ghi mã để đối chiếu đúng phiên bản lam trước khi đặt số lượng lớn.",
+    "related": [
+      "may-nhuom-hoa-mo-mien-dich-tu-dong-vitrostainer",
+      "may-in-ma-vach-lam-kinh-us-100",
+      "lamen-phu-lam-kinh"
+    ],
+    "properties": [
+      [
+        "Màu vùng ghi nhãn tham khảo",
+        "Trắng, tùy mã hàng"
+      ],
+      [
+        "Ví dụ quy cách hãng",
+        "72 hoặc 100 lam/hộp tùy mã"
+      ]
+    ]
+  },
+  "lamen-phu-lam-kinh": {
+    "id": "ptgc9syjril7",
+    "name": "Lamen phủ lam kính",
+    "model": "",
+    "brand": "Citotest",
+    "sku": "",
+    "review": "299c1d2c6b5aea5a4ff2f62db4a9edeb937079216fed5b9c776101709aadff06",
+    "label": "lamen kính CSW",
+    "family": "supply",
+    "originalTitle": "Lamen phủ lam kính – Citotest | Ecolink",
+    "headline": "Lamen kính CITOTEST CSW phủ tiêu bản",
+    "heading": "Chọn lamen kính theo kích thước vùng phủ",
+    "example": "Lam mang tiêu bản và lamen phủ lên trên là hai vật tư khác nhau. Nếu chỉ ghi kích thước của lam nền trong yêu cầu mua hàng, nhà cung cấp vẫn chưa đủ thông tin để xác định đúng loại kính phủ.",
+    "criteria": [
+      [
+        "Chiều dài và chiều rộng",
+        "Ghi riêng hai kích thước của lamen, có tính đến khoảng trống dành cho nhãn trên lam nền."
+      ],
+      [
+        "Cấp độ dày",
+        "Đối chiếu ký hiệu độ dày trên hộp với yêu cầu của hệ quang và thiết bị dán lamen đang dùng."
+      ]
+    ],
+    "request": "Nêu rõ cần kính phủ CSW hay màng phim dạng cuộn và gửi kèm mã hộp đang sử dụng để phân biệt hai nhóm vật tư.",
+    "related": [
+      "lam-kinh-tich-dien-duong-pci",
+      "may-dan-lamen-tu-dong-ipi-pathomat"
+    ]
+  },
+  "casette-co-nap": {
+    "id": "u4apz8mzvuqd",
+    "name": "Cassette có nắp",
+    "model": "EM 102",
+    "brand": "Citotest",
+    "sku": "",
+    "review": "8f14bf920bf3e0f2a9cc076796ae14b319eb6f0eb01d0f928a98fd3d43c91e06",
+    "label": "cassette EM 102",
+    "family": "supply",
+    "originalTitle": "Cassette có nắp EM 102 – Citotest | Ecolink",
+    "headline": "Cassette mô có nắp CITOTEST EM 102",
+    "heading": "Cassette EM 102 có nắp liền và mặt ghi mã nghiêng",
+    "example": "Khi thay cassette, chi tiết dễ bị bỏ qua là cách đóng gói cho bộ phận cấp liệu. Cùng hình dạng thân và nắp, một hộp cassette rời có thể không phù hợp với máy yêu cầu vật tư xếp sẵn.",
+    "criteria": [
+      [
+        "Kết cấu",
+        "EM 102 có nắp liền thân với chốt gài và các khe hình chữ nhật. Có thể đối chiếu bằng ảnh mặt trước và mặt đáy."
+      ],
+      [
+        "Quy cách cấp liệu",
+        "Ghi rõ màu thân, dạng đóng gói và yêu cầu đối với vùng in mã của từng dòng máy."
+      ]
+    ],
+    "request": "Gửi mã trên bao bì và tên máy in để kiểm tra loại cassette được chấp nhận, nhất là khi đổi từ ghi tay sang in tự động.",
+    "related": [
+      "cassette-khong-co-nap",
+      "may-in-ma-vach-cassette-uc-160"
+    ],
+    "properties": [
+      [
+        "Kiểu nắp",
+        "Nắp liền thân, có chốt gài"
+      ]
+    ]
+  },
+  "cassette-khong-co-nap": {
+    "id": "5wbg1qw73wml",
+    "name": "Cassette không có nắp",
+    "model": "EM 109",
+    "brand": "Citotest",
+    "sku": "",
+    "review": "768dd0731872db2af495132b5f935801cca64b116d19433ac229bd0862a89c25",
+    "label": "cassette EM 109",
+    "family": "supply",
+    "originalTitle": "Cassette không có nắp EM 109 – Citotest | Ecolink",
+    "headline": "Cassette mô không nắp CITOTEST EM 109",
+    "heading": "Phân biệt cassette không nắp EM 109 và dòng có nắp",
+    "example": "Tên gọi cassette mô chưa đủ để xác định đúng sản phẩm. Với EM 109, khoa nên mô tả cả kiểu lỗ, kết cấu thân và cách cấp cassette cho thiết bị đang có.",
+    "criteria": [
+      [
+        "Kiểu thân",
+        "Mẫu EM 109 không có nắp liền như EM 102. Cần xác nhận cấu hình phụ kiện và yêu cầu giữ mẫu của cơ sở."
+      ],
+      [
+        "Đóng gói",
+        "Hãng liệt kê nhiều cách đóng gói, gồm hộp rời và dạng xếp sẵn. Số chiếc mỗi đơn vị có thể khác nhau."
+      ]
+    ],
+    "request": "Ghi số chiếc cần mua theo từng màu, dạng đóng gói và loại khuôn đang dùng để đối chiếu báo giá.",
+    "related": [
+      "casette-co-nap",
+      "khuon-duc-inox-co-the-tai-su-dung"
+    ],
+    "properties": [
+      [
+        "Hộp cấp rời",
+        "500 chiếc/hộp"
+      ],
+      [
+        "Dạng ống",
+        "75 chiếc/ống"
+      ],
+      [
+        "Dạng xếp chồng",
+        "40 chiếc/chồng"
+      ]
+    ]
+  },
+  "sap-parafin": {
+    "id": "ghcqeiar20qw",
+    "name": "Sáp parafin",
+    "model": "",
+    "brand": "Citotest",
+    "sku": "",
+    "review": "08a84e790ee0acfbddace1d808bc0a9fa65a70754bcf8a6bd3d578df95c77ea0",
+    "label": "sáp paraffin CITOTEST",
+    "family": "supply",
+    "originalTitle": "Sáp parafin – Citotest | Ecolink",
+    "headline": "Sáp paraffin dạng hạt CITOTEST dùng trong mô học",
+    "heading": "Cách đối chiếu mã sáp paraffin dạng hạt CITOTEST",
+    "example": "Hai túi sáp cùng khối lượng và cùng hình dạng hạt vẫn có thể mang mã hàng khác nhau. Khoảng nóng chảy trên nhãn là thông tin quan trọng để phân biệt các lựa chọn trong danh mục của hãng.",
+    "criteria": [
+      [
+        "Thành phần",
+        "Hãng mô tả hỗn hợp paraffin tinh chế và polymer, không chứa DMSO."
+      ],
+      [
+        "Khoảng nóng chảy",
+        "Đề nghị ghi nguyên khoảng nhiệt độ trên nhãn cho từng mã để đối chiếu với yêu cầu vật tư của khoa."
+      ]
+    ],
+    "request": "Gửi mã sản phẩm đang dùng, khối lượng dự kiến theo tháng và yêu cầu về hồ sơ lô hàng.",
+    "related": [
+      "may-duc-benh-pham",
+      "khuon-duc-inox-co-the-tai-su-dung"
+    ],
+    "properties": [
+      [
+        "Đóng gói",
+        "1 kg/túi, 10 túi/thùng"
+      ],
+      [
+        "Mã 0200-0007",
+        "56–58 °C"
+      ],
+      [
+        "Mã 0200-0008",
+        "58–60 °C"
+      ],
+      [
+        "Mã 0200-0009",
+        "60–62 °C"
+      ]
+    ]
+  },
+  "khuon-duc-inox-co-the-tai-su-dung": {
+    "id": "bl9oudmlze4w",
+    "name": "Khuôn đúc Inox có thể tái sử dụng",
+    "model": "",
+    "brand": "Citotest",
+    "sku": "",
+    "review": "aa20d63360faf640f4ffed99f9d9d5e263a454294c226ab61148c0c30743e5c7",
+    "label": "khuôn đúc inox CITOTEST",
+    "family": "supply",
+    "originalTitle": "Khuôn đúc Inox có thể tái sử dụng – Citotest | Ecolink",
+    "headline": "Khuôn đúc mô inox tái sử dụng CITOTEST",
+    "heading": "Đọc kích thước lòng khuôn đúc inox và kích thước ngoài",
+    "example": "Hai khuôn có cùng kích thước bên ngoài vẫn có thể tạo khối khác nhau. Khi lập danh sách mua bổ sung, nên chia khuôn theo chiều dài, chiều rộng và chiều sâu hữu dụng của lòng khuôn.",
+    "criteria": [
+      [
+        "Lòng khuôn",
+        "Bảng mã CITOTEST phân biệt các nhóm lòng sâu 7 mm và 9 mm. Cần ghép đúng độ sâu với cỡ lòng yêu cầu."
+      ],
+      [
+        "Mép khuôn",
+        "Kích thước ngoài giúp kiểm tra cách đặt trên giá và độ phù hợp với cassette hiện có."
+      ]
+    ],
+    "request": "Gửi bảng số lượng từng cỡ và ảnh khuôn đặt cạnh cassette để kiểm tra trước khi chọn mã.",
+    "related": [
+      "may-duc-benh-pham",
+      "casette-co-nap",
+      "sap-parafin"
+    ],
+    "properties": [
+      [
+        "Độ sâu lòng khuôn",
+        "7 hoặc 9 mm tùy mã"
+      ],
+      [
+        "Đóng gói",
+        "10 chiếc/gói"
+      ]
+    ]
+  },
+  "mayer-hematoxylin": {
+    "id": "hb7dhxb3cotn",
+    "name": "Mayer hematoxylin",
+    "model": "",
+    "brand": "Bio-Optica",
+    "sku": "",
+    "review": "16d02b51e31bb68024f96d3164ed8bdf901c0861e3f8678abdda404bc65d3581",
+    "label": "Mayer Hematoxylin",
+    "family": "reagent",
+    "originalTitle": "Mayer hematoxylin – Bio-Optica | Ecolink",
+    "headline": "Mayer Hematoxylin Bio-Optica nhuộm nhân tế bào",
+    "packs": [
+      [
+        "05-06002/L",
+        "1 lít"
+      ],
+      [
+        "05-06002E",
+        "2,5 lít"
+      ]
+    ],
+    "heading": "Cách nhận biết đúng dung dịch Mayer Hematoxylin",
+    "example": "Trong danh mục hóa chất thường quy, tên hematoxylin có thể xuất hiện ở nhiều công thức. Việc ghi đủ tên Mayer và mã chai giúp bộ phận mua hàng phân biệt với dòng Harris khi tổng hợp yêu cầu từ nhiều khoa.",
+    "criteria": [
+      [
+        "Tên công thức",
+        "Đối chiếu tên Mayer Hematoxylin trên nhãn và trên phiếu kỹ thuật của Bio-Optica."
+      ],
+      [
+        "Quy cách chai",
+        "Mã kết thúc bằng /L và mã kết thúc bằng E trong bảng bên dưới tương ứng với hai dung tích khác nhau."
+      ]
+    ],
+    "request": "Nêu dung tích mỗi chai và số chai cần giao theo đợt để đối chiếu tổng thể tích đặt mua.",
+    "related": [
+      "harris-hematoxylin",
+      "eosin-y-alcoholic-solution-0-5"
+    ]
+  },
+  "eosin-y-alcoholic-solution-0-5": {
+    "id": "t03d173qc7so",
+    "name": "Eosin Y Alcoholic Solution 0,5%",
+    "model": "",
+    "brand": "Bio-Optica",
+    "sku": "",
+    "review": "9598af2b21f5255f201200690a4f99b9c262229fca70ea47845bdb0e0598454b",
+    "label": "Eosin Y trong cồn 0,5%",
+    "family": "reagent",
+    "originalTitle": "Eosin Y Alcoholic Solution 0,5% – Bio-Optica | Ecolink",
+    "headline": "Eosin Y trong cồn 0,5% Bio-Optica cho nhuộm H&E",
+    "packs": [
+      [
+        "05-10009/L",
+        "1 lít"
+      ],
+      [
+        "05-10009E",
+        "2,5 lít"
+      ]
+    ],
+    "heading": "Chọn đúng Eosin Y trong cồn nồng độ 0,5%",
+    "example": "Eosin Y có nhiều dạng dung dịch. Khi thay nhà cung cấp hoặc lập đơn hàng mới, cụm từ “eosin nhuộm H&E” chưa xác định được dung môi và nồng độ của sản phẩm.",
+    "criteria": [
+      [
+        "Dạng dung dịch",
+        "Tên Alcoholic Solution chỉ dung dịch trong cồn. Hãy kiểm tra tên đầy đủ nếu danh mục của khoa còn có eosin dạng nước."
+      ],
+      [
+        "Nồng độ ghi nhãn",
+        "Giữ nguyên thông tin 0,5% trên yêu cầu mua, tách riêng khỏi trường thể tích chai."
+      ]
+    ],
+    "request": "Gửi tên đầy đủ, dung tích và mã chai gần nhất để đối chiếu đúng Eosin Y của Bio-Optica.",
+    "related": [
+      "mayer-hematoxylin",
+      "harris-hematoxylin"
+    ]
+  },
+  "harris-hematoxylin": {
+    "id": "sn5f1w9dscvm",
+    "name": "Harris Hematoxylin",
+    "model": "",
+    "brand": "Bio-Optica",
+    "sku": "",
+    "review": "a361fa72d72a36683e2636652f20cb63b551989516b453416bcd676069dd01c7",
+    "label": "Harris Hematoxylin",
+    "family": "reagent",
+    "originalTitle": "Harris Hematoxylin – Bio-Optica | Ecolink",
+    "headline": "Harris Hematoxylin Bio-Optica nhuộm nhân tế bào",
+    "packs": [
+      [
+        "05-12011/L",
+        "1 lít"
+      ],
+      [
+        "05-12011E",
+        "2,5 lít"
+      ]
+    ],
+    "heading": "Harris và Mayer khác nhau ở tên công thức đặt hàng",
+    "example": "Cùng thuộc nhóm thuốc nhuộm nhân, Harris và Mayer có bộ mã riêng trong danh mục Bio-Optica. Nếu đơn mua chỉ ghi hematoxylin kèm dung tích, hai loại có thể bị nhầm ngay cả khi số lít hoàn toàn trùng nhau.",
+    "criteria": [
+      [
+        "Nhận diện chai",
+        "Với dòng Harris, phần mã cơ sở là 05-12011. Đối chiếu cả phần đuôi thể hiện quy cách."
+      ],
+      [
+        "Đối chiếu hồ sơ",
+        "Phiếu kỹ thuật phải ghi đúng Harris Hematoxylin. Việc thay công thức cần được khoa chuyên môn đánh giá."
+      ]
+    ],
+    "request": "Gửi mã Harris đã được phê duyệt và số chai theo từng dung tích, nhất là khi đơn hàng có cả Mayer.",
+    "related": [
+      "mayer-hematoxylin",
+      "eosin-y-alcoholic-solution-0-5"
+    ]
+  },
+  "papanicolaou-ea50": {
+    "id": "vsgqfr2txkb5",
+    "name": "Papanicolaou EA50",
+    "model": "",
+    "brand": "Bio-Optica",
+    "sku": "",
+    "review": "da4bd5b58e9751478c42977bcffe614d5a9b9f30bcb551368b10009e1d79b84f",
+    "label": "Papanicolaou EA50",
+    "family": "reagent",
+    "originalTitle": "Papanicolaou EA50 – Bio-Optica | Ecolink",
+    "headline": "Papanicolaou EA50 Bio-Optica cho nhuộm tế bào học",
+    "packs": [
+      [
+        "05-12019/L",
+        "1 lít"
+      ],
+      [
+        "05-12019E",
+        "2,5 lít"
+      ]
+    ],
+    "heading": "Nhận diện Papanicolaou EA50 trên danh mục hóa chất tế bào học",
+    "example": "EA50 và OG6 thường xuất hiện trên cùng một phiếu mua hàng. Tách hai dòng theo ký hiệu thuốc nhuộm giúp bộ phận tiếp nhận kiểm đếm đúng khi các chai có cùng dung tích.",
+    "criteria": [
+      [
+        "Ký hiệu EA50",
+        "Giữ đầy đủ phần số sau EA để phân biệt công thức khi đối chiếu tài liệu hãng."
+      ],
+      [
+        "Mã đặt hàng",
+        "Đầu mã 05-12019 thuộc EA50. Phần đuôi cần khớp với thể tích chai được chọn."
+      ]
+    ],
+    "request": "Nếu mua cùng OG6, hãy ghi riêng số lượng và quy cách của EA50 để dễ đối chiếu khi nhận hàng.",
+    "related": [
+      "papanicolaou-og6",
+      "bo-be-nhuom-lien-hoan-12-be-bio-optica-10-10"
+    ]
+  },
+  "papanicolaou-og6": {
+    "id": "7x7nztsispg8",
+    "name": "Papanicolaou OG6",
+    "model": "",
+    "brand": "Bio-Optica",
+    "sku": "",
+    "review": "c0c3d10314581f85120c752905587807eaf9210c8e35a62c2eb08824a0b19e1f",
+    "label": "Papanicolaou OG6",
+    "family": "reagent",
+    "originalTitle": "Papanicolaou OG6 – Bio-Optica | Ecolink",
+    "headline": "Papanicolaou OG6 Bio-Optica cho nhuộm tế bào học",
+    "packs": [
+      [
+        "05-12013/L",
+        "1 lít"
+      ],
+      [
+        "05-12013E",
+        "2,5 lít"
+      ]
+    ],
+    "heading": "Kiểm tra tên Orange G 6 và mã Papanicolaou OG6",
+    "example": "Khi phòng xét nghiệm dùng tên rút gọn OG6 còn hồ sơ cung ứng dùng tên Papanicolaou, mã sản phẩm là căn cứ để đối chiếu hai cách ghi. Dung tích chai giống nhau chưa đủ để nhận diện thuốc nhuộm.",
+    "criteria": [
+      [
+        "Tên trên nhãn",
+        "Tìm ký hiệu OG6 cùng tên hãng và đối chiếu với phiếu kỹ thuật dành cho dòng Papanicolaou."
+      ],
+      [
+        "Phân biệt với EA50",
+        "Mã cơ sở 05-12013 của OG6 khác với 05-12019 của EA50. Nên giữ hai dòng riêng trong dự toán."
+      ]
+    ],
+    "request": "Ghi rõ OG6, dung tích và lượng cần cung ứng theo đợt nếu đặt cùng các thuốc nhuộm tế bào học khác.",
+    "related": [
+      "papanicolaou-ea50",
+      "be-nhuom-tieu-ban-300ml-bio-optica-10-30"
+    ]
+  },
+  "dung-dich-periodic-acid-1": {
+    "id": "10ht9nuddidr",
+    "name": "Dung dịch Periodic Acid 1%",
+    "model": "",
+    "brand": "Bio-Optica",
+    "sku": "05-05030/L",
+    "review": "f1e908e2f361d3a2e56fb685d1b41130bd7c139fba781558e402014e58bf0c8b",
+    "label": "Periodic Acid 1%",
+    "family": "reagent",
+    "packs": [
+      [
+        "05-05030/L",
+        "1 lít"
+      ]
+    ],
+    "heading": "Phân biệt nồng độ và dung tích của Periodic Acid 1%",
+    "example": "Tên hóa chất, nồng độ và thể tích là ba thông tin riêng trên phiếu đặt mua. Đối với dung dịch này, chữ số 1 xuất hiện ở cả nồng độ phần trăm lẫn quy cách tính bằng lít.",
+    "criteria": [
+      [
+        "Nồng độ",
+        "Tên sản phẩm trên phiếu kỹ thuật là dung dịch Periodic Acid 1%. Đây là thông tin nhận diện công thức."
+      ],
+      [
+        "Thể tích",
+        "Mã 05-05030/L tương ứng chai 1 lít. Nên giữ nguyên dấu gạch chéo trong mã khi tra cứu."
+      ]
+    ],
+    "request": "Gửi đúng mã chai và cho biết cần mua riêng dung dịch hay đang đối chiếu danh mục vật tư cho nhuộm PAS.",
+    "related": [
+      "thuoc-thu-schiff-reagent-hotchkiss-mcmanus",
+      "be-nhuom-tieu-ban-300ml-bio-optica-10-30"
+    ],
+    "mpn": "05-05030/L"
+  },
+  "thuoc-thu-schiff-reagent-hotchkiss-mcmanus": {
+    "id": "qe9eeg59vmor",
+    "name": "Thuốc thử Schiff Reagent Hotchkiss McManus",
+    "model": "",
+    "brand": "Bio-Optica",
+    "sku": "05-20001/250",
+    "review": "4d3fa84ed33a9c6a0cdd395c801ac38ea175d21d478c25a097c5f4a98da968fc",
+    "label": "Schiff Hotchkiss McManus",
+    "family": "reagent",
+    "originalTitle": "Thuốc thử Schiff Reagent Hotchkiss McManus 05-20001/250 – Bio-Optica | Ecolink",
+    "headline": "Thuốc thử Schiff Hotchkiss McManus 05-20001/250",
+    "packs": [
+      [
+        "05-20001/250",
+        "250 ml"
+      ]
+    ],
+    "heading": "Xác định đúng thuốc thử Schiff theo công thức Hotchkiss McManus",
+    "example": "Nếu danh mục của khoa ghi chung thuốc thử Schiff, hãy đối chiếu thêm tên công thức trên nhãn. Một chai thuốc thử riêng lẻ và một bộ hóa chất nhuộm PAS là hai quy cách đặt hàng khác nhau.",
+    "criteria": [
+      [
+        "Công thức tham chiếu",
+        "Tên Hotchkiss McManus giúp xác định đúng phiếu kỹ thuật khi có nhiều tài liệu cùng ghi Schiff Reagent."
+      ],
+      [
+        "Mã chai",
+        "Phần /250 trong mã 05-20001/250 gắn với chai 250 ml, cần được giữ khi nhập mã vật tư."
+      ]
+    ],
+    "request": "Nêu rõ số chai 250 ml và yêu cầu về hạn dùng còn lại khi giao để kiểm tra theo lô dự kiến.",
+    "related": [
+      "dung-dich-periodic-acid-1",
+      "bo-be-nhuom-lien-hoan-12-be-bio-optica-10-10"
+    ],
+    "mpn": "05-20001/250"
+  },
+  "may-quet-tieu-ban-tissuescope-iq-huron": {
+    "id": "o25wyg9e0pjy",
+    "name": "Máy quét tiêu bản TissueScope iQ",
+    "model": "TissueScope iQ",
+    "brand": "Huron Technologies",
+    "sku": "TissueScope iQ",
+    "review": "58f21375725c9a2e529beabc278971588a2ea287670350dc3a24cd83b42c7934",
+    "label": "TissueScope iQ",
+    "family": "scanner",
+    "heading": "Chọn khay lam và vật kính cho TissueScope iQ",
+    "example": "Khi nhiều nhóm cùng sử dụng máy quét, có thể phân chia kế hoạch nạp theo khay và khổ tiêu bản. Khả năng lưu trữ cũng cần tính theo độ phân giải thực sự được chọn trong cấu hình.",
+    "criteria": [
+      [
+        "Năm khay nạp",
+        "Mỗi khay nhận tối đa 80 lam chuẩn hoặc 40 lam kép. Không cộng hai mức tối đa này cho cùng một khay."
+      ],
+      [
+        "Độ phóng đại",
+        "Vật kính 40X là tùy chọn. Nếu cần ảnh ở cả 20X và 40X, hãy yêu cầu xác nhận cả hai trong danh sách bàn giao."
+      ]
+    ],
+    "request": "Cung cấp số khay theo khổ lam, yêu cầu định dạng tệp và phần mềm dự kiến mở ảnh BigTIFF.",
+    "related": [
+      "may-quet-tieu-ban-tu-dong-tissuescope-le120",
+      "may-quet-tieu-ban-tu-dong-vx504"
+    ]
+  },
+  "bo-be-nhuom-lien-hoan-12-be-bio-optica-10-10": {
+    "id": "rlxp45qtnhur",
+    "name": "Bộ bể nhuộm liên hoàn 12 bể Bio-Optica 10-10",
+    "model": "10-10",
+    "brand": "Bio-Optica",
+    "sku": "10-10",
+    "review": "4de9b28f254aa0796dc7da8fbceda016f39863955ecdeeddbcf40a5197d32c2b",
+    "label": "bộ 12 bể 10-10",
+    "family": "bath",
+    "heading": "Bộ bể nhuộm 10-10 khác gì khi mua bể rời 10-30?",
+    "example": "Một bộ gồm 12 bể và một hộp 12 bể rời có thể trùng số lượng nhưng khác thành phần giao hàng. Khi trang bị bàn nhuộm mới, cần đối chiếu cả cách sắp xếp bể và giá giữ lam.",
+    "criteria": [
+      [
+        "Kích thước bộ",
+        "Mặt bằng 73,50 × 12,50 cm cần được xem cùng khoảng trống dành cho thao tác với nắp và giá lam."
+      ],
+      [
+        "Giá lam",
+        "Phiếu kỹ thuật của bộ mô tả giá nhựa 25 vị trí. Nếu cần giá dự phòng, xem riêng mã 10-42."
+      ]
+    ],
+    "request": "Ghi số bộ hoàn chỉnh và số bể hoặc giá cần mua thêm thành từng dòng riêng.",
+    "related": [
+      "be-nhuom-tieu-ban-300ml-bio-optica-10-30",
+      "gia-nhuom-tieu-ban-25-lam-bio-optica-10-42"
+    ],
+    "mpn": "10-10"
+  },
+  "be-nhuom-tieu-ban-300ml-bio-optica-10-30": {
+    "id": "nadf5ia2f5eu",
+    "name": "Bể nhuộm tiêu bản 300 ml Bio-Optica 10-30",
+    "model": "10-30",
+    "brand": "Bio-Optica",
+    "sku": "10-30",
+    "review": "c52d5c765f5d7c52c28cbac29e5c543528e8cb2ef0b0d4c038df593769256889",
+    "label": "bể nhuộm 10-30",
+    "family": "bath",
+    "heading": "Mua bể nhuộm 300 ml để thay thế hay bổ sung?",
+    "example": "Khi cần thay một số bể trên bàn nhuộm, số bể thực tế và số hộp cần đặt là hai đơn vị khác nhau. Trước khi báo giá cần thống nhất cách tính theo chiếc hay theo hộp.",
+    "criteria": [
+      [
+        "Dung tích mỗi bể",
+        "Mức 300 ml áp dụng cho một bể. Đây là dung tích danh định của vật tư."
+      ],
+      [
+        "Kiểu nắp",
+        "Đối chiếu mã 10-30 với loại 10-33 có nắp rời trong cùng tài liệu để chọn đúng kiểu mong muốn."
+      ]
+    ],
+    "request": "Gửi ảnh kiểu nắp, mã bộ bể đang có và số bể cần bổ sung để đối chiếu quy cách 12 bể mỗi hộp.",
+    "related": [
+      "bo-be-nhuom-lien-hoan-12-be-bio-optica-10-10",
+      "gia-nhuom-tieu-ban-25-lam-bio-optica-10-42"
+    ],
+    "mpn": "10-30"
+  },
+  "gia-nhuom-tieu-ban-25-lam-bio-optica-10-42": {
+    "id": "67k4r3zk9a23",
+    "name": "Giá nhuộm tiêu bản 25 lam Bio-Optica 10-42",
+    "model": "10-42",
+    "brand": "Bio-Optica",
+    "sku": "10-42",
+    "review": "b291ce6326fef6fe7fc5315553fcfd69fd984d2858933b099f2250fe1f7d10ac",
+    "label": "giá lam 10-42",
+    "family": "bath",
+    "heading": "Tính số giá nhuộm 10-42 theo số lam mỗi lượt",
+    "example": "Giá nhuộm là phần giữ lam và được bán theo quy cách riêng với bể. Khi nhiều nhóm cùng dùng một bộ bể, số giá dự phòng còn phụ thuộc cách phân chia tiêu bản giữa các nhóm.",
+    "criteria": [
+      [
+        "Sức chứa một giá",
+        "Mỗi giá có 25 vị trí. Với hai nhóm cần giữ tách biệt, số giá thực tế có thể lớn hơn mức tính theo tổng số lam."
+      ],
+      [
+        "Đơn vị đóng gói",
+        "Tài liệu Bio-Optica ghi sáu giá mỗi hộp. Cần phân biệt số giá và số hộp khi tổng hợp dự toán."
+      ]
+    ],
+    "request": "Gửi mã bể dùng kèm và số giá cần có tại cùng một thời điểm để kiểm tra trước khi đặt.",
+    "related": [
+      "bo-be-nhuom-lien-hoan-12-be-bio-optica-10-10",
+      "be-nhuom-tieu-ban-300ml-bio-optica-10-30"
+    ],
+    "mpn": "10-42"
+  },
+  "kinh-hien-vi-ky-thuat-so-dvm6-a": {
+    "id": "scc5k2eny7zc",
+    "name": "Kính hiển vi kỹ thuật số DVM6 A",
+    "model": "DVM6 A",
+    "brand": "Leica Microsystems",
+    "sku": "",
+    "review": "d43d82a58bdfff967b7706ab0eadd72f5476151c163c116087de6c09c0329eaf",
+    "label": "Leica DVM6 A",
+    "family": "scope",
+    "heading": "Chọn vật kính và chức năng đo cho Leica DVM6 A",
+    "example": "Khi kiểm tra một bo mạch, người dùng thường cần cả ảnh toàn cảnh để định vị lỗi và ảnh chi tiết để minh họa báo cáo. Hai yêu cầu này liên quan đến trường nhìn, khoảng làm việc và khả năng ghép ảnh của cấu hình được chọn.",
+    "criteria": [
+      [
+        "Bàn mẫu và lấy nét",
+        "Bản A có bàn XY và lấy nét điều khiển bằng động cơ. Đối chiếu hành trình với kích thước vùng cần khảo sát."
+      ],
+      [
+        "Báo cáo đo",
+        "Xác nhận chức năng đo, ghép ảnh và dựng bề mặt trong giấy phép LAS X đi kèm."
+      ]
+    ],
+    "request": "Gửi kích thước chi tiết nhỏ nhất cần quan sát và một mẫu báo cáo mong muốn để xác định vật kính, đèn và phần mềm.",
+    "related": [
+      "kinh-hien-vi-soi-noi-leica-ivesta-3",
+      "kinh-hien-vi-dao-nguoc-dmi8-m-c-a"
+    ],
+    "properties": [
+      [
+        "Hành trình bàn XY",
+        "70 × 50 mm"
+      ],
+      [
+        "Góc xoay bàn",
+        "Tối đa ±180°"
+      ],
+      [
+        "Tải trọng mẫu tối đa",
+        "2 kg"
+      ]
+    ]
+  },
+  "kinh-hien-vi-thang-dung-dm4-b-dm6-b": {
+    "id": "8b2hc2r3cgc8",
+    "name": "Kính hiển vi thẳng đứng DM4 B & DM6 B",
+    "model": "DM4 B & DM6 B",
+    "brand": "Leica Microsystems",
+    "sku": "",
+    "review": "7d7f959045222dc6d3ed3b94e5fd8524af948c20561bc3f9a2ec33b0bd1dc49e",
+    "label": "Leica DM4 B và DM6 B",
+    "family": "scope",
+    "heading": "Chọn Leica DM4 B hay DM6 B cho phòng kính dùng chung?",
+    "example": "Khi nhiều người dùng chung một kính, cần biết bộ phận nào ghi nhận trạng thái và bộ phận nào có thể tự chuyển vị trí. Đây là điểm khác biệt quan trọng giữa hai thân kính khi khoa cần ghi ảnh ở nhiều độ phóng đại.",
+    "criteria": [
+      [
+        "DM4 B",
+        "Mâm vật kính có mã hóa giúp nhận biết vị trí đang chọn, trong khi người dùng xoay mâm bằng tay."
+      ],
+      [
+        "DM6 B",
+        "Mâm vật kính điều khiển bằng động cơ. Cơ cấu lấy nét cần được xác nhận riêng theo phiên bản."
+      ]
+    ],
+    "request": "Liệt kê các chế độ tương phản, số vật kính và nhu cầu lưu thông tin cấu hình cùng ảnh.",
+    "related": [
+      "kinh-hien-vi-thang-dung-visoria-b",
+      "kinh-hien-vi-thang-dung-dm750"
+    ]
+  },
+  "kinh-hien-vi-thang-dung-visoria-b": {
+    "id": "2h8mq1ca68s4",
+    "name": "Kính hiển vi thẳng đứng Visoria B",
+    "model": "Visoria B",
+    "brand": "Leica Microsystems",
+    "sku": "",
+    "review": "2c285b23dac3d1426ddec434cd6265237138f6ebdca21d244fe2e5651069296c",
+    "label": "Leica Visoria B",
+    "family": "scope",
+    "heading": "Chọn trường nhìn và bộ chiếu sáng cho Leica Visoria B",
+    "example": "Khi so sánh hai báo giá cùng ghi Visoria B, nên đọc kỹ phần thị kính và ống quan sát. Cùng độ phóng đại danh định, diện tích nhìn thấy có thể khác theo chỉ số trường nhìn và quang học đi kèm.",
+    "criteria": [
+      [
+        "Mâm vật kính",
+        "Sáu vị trí cho biết khả năng lắp đặt. Hãy đối chiếu số lượng và mã vật kính thực tế trong bộ."
+      ],
+      [
+        "Chiếu sáng",
+        "Phân biệt cấu hình LED ánh sáng trắng với tùy chọn huỳnh quang khi lập danh mục phụ kiện."
+      ]
+    ],
+    "request": "Ghi rõ nhu cầu quan sát qua thị kính, hiển thị trên màn hình hoặc cả hai để lựa chọn đường ra camera.",
+    "related": [
+      "kinh-hien-vi-thang-dung-dm4-b-dm6-b",
+      "kinh-hien-vi-thang-dung-dm750"
+    ]
+  },
+  "kinh-hien-vi-thang-dung-dm500": {
+    "id": "5t4hm1henq5d",
+    "name": "Kính hiển vi thẳng đứng DM500",
+    "model": "DM500",
+    "brand": "Leica Microsystems",
+    "sku": "",
+    "review": "4bfd19aece71d0c74d504d89647f20860e3da910873a904cb9005f620cf2458e",
+    "label": "Leica DM500",
+    "family": "scope",
+    "heading": "Lập cấu hình Leica DM500 cho phòng thực hành",
+    "example": "Trong một lớp có nhiều bàn kính, yêu cầu tại bàn giảng viên thường khác với từng bàn học viên. Tách hai nhóm ngay từ đầu giúp trường dự toán đúng số lượng camera và bộ trình chiếu.",
+    "criteria": [
+      [
+        "Bàn học viên",
+        "Thống nhất bộ vật kính và cách bố trí kính giữa các bàn để người hướng dẫn dễ minh họa cùng một trường quan sát."
+      ],
+      [
+        "Bàn giảng viên",
+        "Nếu cần truyền hình ảnh lên màn hình chung, hãy kiểm tra cổng camera và thiết bị hiển thị tương ứng."
+      ]
+    ],
+    "request": "Cung cấp số bàn, số người dùng chung kính và phương án trình chiếu của phòng học.",
+    "related": [
+      "kinh-hien-vi-thang-dung-dm750",
+      "kinh-hien-vi-thang-dung-visoria-b"
+    ]
+  },
+  "kinh-hien-vi-thang-dung-dm750": {
+    "id": "0ok72w94hi9r",
+    "name": "Kính hiển vi thẳng đứng DM750",
+    "model": "DM750",
+    "brand": "Leica Microsystems",
+    "sku": "",
+    "review": "b1b0edfdd3635acc0c0578a45ec737d380c59122d1a3a3d06632b1bb00a1333e",
+    "label": "Leica DM750",
+    "family": "scope",
+    "heading": "Chọn mâm bốn hay năm vị trí trên Leica DM750?",
+    "example": "Trường có thể dùng chung một phòng thực hành cho nhiều học phần. Khi đó, một vị trí vật kính bổ sung có thể hữu ích nếu cần chuyển đổi giữa các bài học mà vẫn giữ nguyên bộ quang học thường dùng.",
+    "criteria": [
+      [
+        "Bốn vị trí",
+        "Đối chiếu bộ độ phóng đại cần có trong từng học phần với danh sách vật kính giao kèm."
+      ],
+      [
+        "Năm vị trí",
+        "Xác nhận mã thân kính và vị trí còn trống sau khi lắp bộ vật kính tiêu chuẩn của trường."
+      ]
+    ],
+    "request": "Gửi danh sách học phần và yêu cầu chụp ảnh của từng nhóm để tách phụ kiện dùng chung khỏi thiết bị cho từng bàn.",
+    "related": [
+      "kinh-hien-vi-thang-dung-dm500",
+      "kinh-hien-vi-thang-dung-dm4-b-dm6-b"
+    ]
+  },
+  "kinh-hien-vi-dao-nguoc-mateo": {
+    "id": "jopto8gur3t4",
+    "name": "Kính hiển vi đảo ngược Mateo",
+    "model": "Mateo FL, Mateo TL",
+    "brand": "Leica Microsystems",
+    "sku": "",
+    "review": "ae83148bb66dc88312175900115c3a38a6d94a071d33936aec826a43a14147ec",
+    "label": "Mateo TL và Mateo FL",
+    "family": "scope",
+    "originalTitle": "Kính hiển vi đảo ngược Leica Mateo TL và FL | Ecolink",
+    "headline": "Kính hiển vi đảo ngược Leica Mateo TL và Mateo FL",
+    "heading": "Đối chiếu kính hiển vi kỹ thuật số Mateo TL và Mateo FL",
+    "example": "Hai phiên bản có cách quan sát trực tiếp trên màn hình tương tự nhau. Điểm cần làm rõ trong hồ sơ mua sắm là nhóm hình ảnh cần thu và cách chuyển ảnh đến máy tính dùng để tổng hợp báo cáo.",
+    "criteria": [
+      [
+        "Mateo TL",
+        "Xem xét cấu hình ánh sáng truyền qua khi nhu cầu tập trung vào trường sáng và tương phản pha."
+      ],
+      [
+        "Mateo FL",
+        "Khi cần thêm ảnh huỳnh quang, đối chiếu riêng kênh quang học và camera của bản FL."
+      ]
+    ],
+    "request": "Mô tả dạng ảnh cần lưu, vị trí lưu tệp và yêu cầu kết nối của mạng nội bộ.",
+    "related": [
+      "kinh-hien-vi-dao-nguoc-dmi1",
+      "kinh-hien-vi-dao-nguoc-dm-il-led"
+    ]
+  },
+  "kinh-hien-vi-dao-nguoc-thunder": {
+    "id": "fcjckll1dnjy",
+    "name": "Kính hiển vi đảo ngược THUNDER",
+    "model": "THUNDER",
+    "brand": "Leica Microsystems",
+    "sku": "",
+    "review": "ceedac0e4a8811482f00a51e7223a6e3f3e2e96e0f7b5a7af0cb1ef4498bdedf",
+    "label": "THUNDER Imager Cell",
+    "family": "scope",
+    "originalTitle": "Leica THUNDER Imager Cell – Kính huỳnh quang | Ecolink",
+    "headline": "Kính hiển vi huỳnh quang Leica THUNDER Imager Cell",
+    "heading": "Phân biệt nền kính DMi8 và phần mềm THUNDER Imager Cell",
+    "example": "Để đánh giá một hệ thống ghi ảnh, nên xem cả ảnh gốc lẫn ảnh đã xử lý trên cùng trường quan sát. Hai loại tệp phục vụ các mục đích khác nhau khi nhóm nghiên cứu cần so sánh và lưu hồ sơ.",
+    "criteria": [
+      [
+        "Phần quang học",
+        "Đối chiếu vật kính, camera và bộ lọc với các kênh ảnh cần ghi trên nền kính đảo ngược."
+      ],
+      [
+        "Phần mềm",
+        "Xác nhận chức năng xử lý THUNDER, giấy phép trên máy trạm và quyền mở lại dữ liệu ở máy khác."
+      ]
+    ],
+    "request": "Đề nghị bàn giao một bộ tệp minh họa và danh sách giấy phép để kiểm tra việc mở, lưu và xuất ảnh.",
+    "related": [
+      "kinh-hien-vi-dao-nguoc-mateo",
+      "kinh-hien-vi-dao-nguoc-dm-il-led"
+    ]
+  },
+  "kinh-hien-vi-dao-nguoc-dm-il-led": {
+    "id": "gwbrx2mer5l7",
+    "name": "Kính hiển vi đảo ngược DM IL LED",
+    "model": "DM IL LED",
+    "brand": "Leica Microsystems",
+    "sku": "",
+    "review": "42fb3a093fac0d6e3fe1f70de08c958ea7adea44573852cbd36818b5a85e0be5",
+    "label": "Leica DM IL LED",
+    "family": "scope",
+    "heading": "Khoảng trống làm việc của kính đảo ngược DM IL LED",
+    "example": "Với kính đảo ngược, vật kính nằm dưới bàn mẫu nên chiều cao dụng cụ phía trên cũng cần được tính khi chọn cấu hình. Ảnh chụp bàn đặt kính và kích thước dụng cụ thường hữu ích hơn một danh sách độ phóng đại đơn lẻ.",
+    "criteria": [
+      [
+        "Bàn mẫu",
+        "Kiểm tra kích thước phần đỡ và miếng chèn theo hình dạng dụng cụ của phòng kính."
+      ],
+      [
+        "Đường quan sát",
+        "Nếu có nhu cầu ghi ảnh, xác nhận loại ống quan sát và bộ chuyển camera thay vì chỉ ghi tên thân kính."
+      ]
+    ],
+    "request": "Gửi kích thước dụng cụ lớn nhất và yêu cầu về chế độ tương phản để kiểm tra khoảng làm việc.",
+    "related": [
+      "kinh-hien-vi-dao-nguoc-dmi1",
+      "kinh-hien-vi-dao-nguoc-mateo"
+    ]
+  },
+  "kinh-hien-vi-dao-nguoc-dmi8-m-c-a": {
+    "id": "hafusi3x0lmj",
+    "name": "Kính hiển vi đảo ngược DMi8 M/C/A",
+    "model": "DMi8 M/C/A",
+    "brand": "Leica Microsystems",
+    "sku": "",
+    "review": "d32af466e9a4e3ff21fab232332cd333510f5168d5ed578f54e475329cc44342",
+    "label": "Leica DMi8 M/C/A",
+    "family": "scope",
+    "heading": "So sánh ba cấu hình kính hiển vi vật liệu Leica DMi8 M, C và A",
+    "example": "Với mẫu kim loại lớn, cần đánh giá khả năng đỡ mẫu cùng với cách điều khiển kính. Khi công việc đòi hỏi ghi ảnh nhiều vùng lặp lại, việc lưu thông tin cấu hình cũng đáng cân nhắc như độ phóng đại.",
+    "criteria": [
+      [
+        "DMi8 M và C",
+        "Bản M thiên về thao tác thủ công. Ở bản C cần xác định cụ thể những bộ phận được mã hóa."
+      ],
+      [
+        "DMi8 A",
+        "Kiểm tra tùy chọn điều khiển lấy nét và mâm vật kính bằng động cơ trong danh sách cấu hình."
+      ]
+    ],
+    "request": "Ghi khối lượng, kích thước mẫu và yêu cầu báo cáo để chọn bàn mẫu, nguồn sáng phản xạ và phần mềm.",
+    "related": [
+      "kinh-hien-vi-dao-nguoc-dm-ilm",
+      "kinh-hien-vi-ky-thuat-so-dvm6-a"
+    ]
+  },
+  "kinh-hien-vi-dao-nguoc-dm-ilm": {
+    "id": "ifrrmf8nzzx8",
+    "name": "Kính hiển vi đảo ngược DM ILM",
+    "model": "DM ILM",
+    "brand": "Leica Microsystems",
+    "sku": "",
+    "review": "4bbb9a26fc14752f472810851346fc19993f50574ebdbc9bba7507d6e40e9775",
+    "label": "Leica DM ILM",
+    "family": "scope",
+    "heading": "Chọn kính kim tương DM ILM cho quan sát bằng ánh sáng phản xạ",
+    "example": "Khi cần xem bề mặt chi tiết kim loại, điều kiện chiếu sáng ảnh hưởng nhiều đến hình ảnh thu được. Một bộ ảnh mẫu dưới các chế độ tương phản dự kiến sẽ giúp người mua xác định phụ kiện cần thiết.",
+    "criteria": [
+      [
+        "Hệ chiếu sáng",
+        "Xác nhận các thành phần cần cho trường sáng hoặc các chế độ tương phản khác theo báo giá."
+      ],
+      [
+        "Ống quan sát",
+        "Cần phân biệt phương án chỉ quan sát bằng mắt với phương án lắp thêm camera để lưu hồ sơ kiểm tra."
+      ]
+    ],
+    "request": "Gửi kích thước bề mặt cần quan sát và định dạng ảnh đầu ra để đối chiếu đúng dòng DM ILM dùng cho vật liệu.",
+    "related": [
+      "kinh-hien-vi-dao-nguoc-dmi8-m-c-a",
+      "kinh-hien-vi-ky-thuat-so-dvm6-a"
+    ],
+    "properties": [
+      [
+        "Tải trọng mẫu tối đa trên giá bàn của thân cơ bản",
+        "8 kg"
+      ],
+      [
+        "Hành trình theo hai trục X và Y",
+        "60 × 40 mm"
+      ]
+    ]
+  },
+  "kinh-hien-vi-dao-nguoc-dmi1": {
+    "id": "t9y0kvytexku",
+    "name": "Kính hiển vi đảo ngược DMi1",
+    "model": "DMi1",
+    "brand": "Leica Microsystems",
+    "sku": "",
+    "review": "2560cdfc9f25a0955851a86da7de12813dfdc741da14df399d16313f71e15b15",
+    "label": "Leica DMi1",
+    "family": "scope",
+    "heading": "Khi nào nên chọn kính đảo ngược thủ công Leica DMi1?",
+    "example": "Ở phòng kính chủ yếu quan sát trực tiếp, người dùng có thể ưu tiên thao tác đơn giản và khoảng trống để đặt dụng cụ. Nếu mỗi lần quan sát đều cần ghi ảnh, hãy tính thêm cấu hình camera khi so sánh tổng chi phí.",
+    "criteria": [
+      [
+        "Tương phản pha",
+        "Đối chiếu vòng pha PH1 với bộ vật kính được cung cấp cho từng độ phóng đại."
+      ],
+      [
+        "Ghi hình",
+        "Xác nhận phương án lắp camera và màn hình nếu người dùng cần chia sẻ trường quan sát với đồng nghiệp."
+      ]
+    ],
+    "request": "Liệt kê dụng cụ cần đặt trên bàn kính, các vật kính mong muốn và nhu cầu chia sẻ ảnh.",
+    "related": [
+      "kinh-hien-vi-dao-nguoc-dm-il-led",
+      "kinh-hien-vi-dao-nguoc-mateo"
+    ]
+  },
+  "kinh-hien-vi-soi-noi-leica-ivesta-3": {
+    "id": "x0h36rlvfabz",
+    "name": "Kính hiển vi soi nổi Leica Ivesta 3",
+    "model": "Ivesta 3",
+    "brand": "Leica Microsystems",
+    "sku": "",
+    "review": "377d21136fdbcf644af14d841eb4e20b636ae989e806bdc03c38cb4d5eff55c1",
+    "label": "Leica Ivesta 3",
+    "family": "scope",
+    "heading": "Chọn Ivesta 3 tiêu chuẩn, cổng C-mount hay camera tích hợp?",
+    "example": "Khi kiểm tra linh kiện, người thao tác cần đủ chỗ cho dụng cụ dưới vật kính, còn bộ phận quản lý chất lượng cần ảnh để lưu hồ sơ. Việc chọn thân kính và camera nên dựa trên cả hai yêu cầu này.",
+    "criteria": [
+      [
+        "Quan sát trực tiếp",
+        "Khoảng làm việc 122 mm gắn với cấu hình cơ bản. Khi thêm thấu kính phụ, cần kiểm tra lại khoảng trống thực tế."
+      ],
+      [
+        "Ghi và chia sẻ ảnh",
+        "Với bản C-mount, đối chiếu camera và bộ chuyển. Với bản tích hợp, kiểm tra kết nối với màn hình đang có."
+      ]
+    ],
+    "request": "Gửi chiều cao chi tiết, khoảng trống cho dụng cụ và yêu cầu đo trên ảnh để chọn đế và hệ chiếu sáng.",
+    "related": [
+      "kinh-hien-vi-ky-thuat-so-dvm6-a",
+      "kinh-hien-vi-dao-nguoc-dm-ilm"
+    ]
+  },
+  "kinh-hien-vi-vi-phau-laser-leica-lmd6": {
+    "id": "dtx4e3j4g9ac",
+    "name": "Kính hiển vi vi phẫu cắt laser Leica LMD6",
+    "model": "LMD6",
+    "brand": "Leica Microsystems",
+    "sku": "",
+    "review": "6dd1dbf170f1423a8803d43e4e768514d239dd9715e3d74b79b25773367fd1c5",
+    "label": "Leica LMD6",
+    "family": "scope",
+    "heading": "So sánh cấu hình nguồn laser của Leica LMD6 và LMD7",
+    "example": "Hai hệ thống có cùng nền kính nên báo giá chỉ ghi tên thân kính sẽ khó phân biệt phiên bản. Phòng thiết bị cần đối chiếu model của toàn hệ thống với tài liệu nguồn laser và danh sách phần mềm đi kèm.",
+    "criteria": [
+      [
+        "Nhận diện LMD6",
+        "Tài liệu so sánh của Leica ghi tần số xung cố định cho LMD6. Thông tin này giúp phân biệt hai cột thông số của hãng."
+      ],
+      [
+        "Phần mềm và ghi ảnh",
+        "Kiểm tra từng giấy phép, cấu hình camera và định dạng tệp bàn giao cho nhóm nghiên cứu."
+      ]
+    ],
+    "request": "Ghi rõ LMD6 trong danh mục cùng yêu cầu về đào tạo an toàn và hồ sơ kỹ thuật do hãng cung cấp.",
+    "related": [
+      "kinh-hien-vi-vi-phau-laser-leica-lmd7",
+      "kinh-hien-vi-thang-dung-dm4-b-dm6-b"
+    ]
+  },
+  "kinh-hien-vi-vi-phau-laser-leica-lmd7": {
+    "id": "xmce1a8vtedd",
+    "name": "Kính hiển vi vi phẫu cắt laser Leica LMD7",
+    "model": "LMD7",
+    "brand": "Leica Microsystems",
+    "sku": "",
+    "review": "356397bcf4d9262495cbdb4a4fdd40bb904e10223ca1390deab75b7140843883",
+    "label": "Leica LMD7",
+    "family": "scope",
+    "heading": "Đọc bảng cấu hình Leica LMD7 trong tài liệu chung của dòng LMD",
+    "example": "Tài liệu Leica trình bày hai phiên bản cạnh nhau. Khi lập hồ sơ kỹ thuật, cần giữ riêng cột LMD7 và ghi rõ phiên bản phần mềm để tránh ghép nhầm đặc tính của hai hệ thống.",
+    "criteria": [
+      [
+        "Nguồn laser",
+        "LMD7 có dải tần số xung điều chỉnh được, khác với tần số cố định của LMD6."
+      ],
+      [
+        "Bộ phận tùy chọn",
+        "Xác nhận camera, bộ quang học và các tùy chọn phần mềm theo từng mã trong danh sách giao hàng."
+      ]
+    ],
+    "request": "Yêu cầu tài liệu đúng phiên bản LMD7, phạm vi hỗ trợ kỹ thuật và điều kiện lắp đặt do hãng quy định.",
+    "related": [
+      "kinh-hien-vi-vi-phau-laser-leica-lmd6",
+      "kinh-hien-vi-thang-dung-dm4-b-dm6-b"
+    ]
+  },
+  "kinh-hien-vi-so-sanh-fs-c-fs-m": {
+    "id": "7yje5e70ep7d",
+    "name": "Kính hiển vi so sánh FS C & FS M",
+    "model": "FS C & FS M",
+    "brand": "Leica Microsystems",
+    "sku": "",
+    "review": "9032e1371b07d8890c559ad1973022c73a76142addc043aa6ddf341ffc29ef8c",
+    "label": "Leica FS C và FS M",
+    "family": "scope",
+    "originalTitle": "Kính hiển vi so sánh FS C & FS M – Leica Microsystems | Ecolink",
+    "headline": "Kính hiển vi so sánh Leica FS C và FS M",
+    "heading": "Chọn kính hiển vi so sánh Leica FS C hay FS M?",
+    "example": "Với hai vật mẫu đặt ở hai bên cầu so sánh, người quan sát cần đánh giá đồng thời cách giữ mẫu, chiếu sáng và ghi lại trường nhìn. Khi lập dự toán, nên kiểm tra phụ kiện của từng bên để tránh bỏ sót một bộ giá đỡ hoặc nguồn sáng.",
+    "criteria": [
+      [
+        "Leica FS C",
+        "Cơ cấu điều khiển bằng động cơ phù hợp khi cần thay đổi thường xuyên vị trí quan sát. Phạm vi điều khiển phụ thuộc cấu hình cụ thể."
+      ],
+      [
+        "Leica FS M",
+        "Bản thủ công phù hợp khi người dùng chủ động điều chỉnh trực tiếp. Cần xem xét thêm yêu cầu lưu ảnh so sánh."
+      ]
+    ],
+    "request": "Gửi kích thước hai nhóm vật mẫu, kiểu bàn đỡ và yêu cầu ảnh báo cáo để đối chiếu bộ phụ kiện cho cả hai bên.",
+    "related": [
+      "kinh-hien-vi-ky-thuat-so-dvm6-a",
+      "kinh-hien-vi-soi-noi-leica-ivesta-3"
+    ],
+    "properties": [
+      [
+        "Chiếu sáng FS C",
+        "Ánh sáng tới và chiếu sáng đồng trục theo cấu hình"
+      ],
+      [
+        "Chiếu sáng FS M",
+        "Ánh sáng tới"
+      ]
+    ]
+  },
+  "healthport-minimax": {
+    "id": "i7cozpddj7xf",
+    "name": "HEALTHPORT MINIMAX",
+    "model": "MINIMAX",
+    "brand": "Plan 1 Health",
+    "sku": "",
+    "review": "5ddf75ef5cd2a281c652bdfbd9a1a0ecdc379301937fe0e9c88552f5b7f1c432",
+    "label": "HEALTHPORT MINIMAX",
+    "family": "port",
+    "originalTitle": "HEALTHPORT MINIMAX – Plan 1 Health | Ecolink",
+    "headline": "Buồng truyền HEALTHPORT MINIMAX của Plan 1 Health",
+    "heading": "Đọc kích thước đáy hình nêm của HEALTHPORT MINIMAX",
+    "example": "Khi đối chiếu các dòng buồng truyền, kích thước đáy MINIMAX được thể hiện bằng hai chiều. Nếu biểu mẫu của đơn vị chỉ có một ô đường kính, cần ghi rõ hình dạng để tránh nhầm với buồng tròn.",
+    "criteria": [
+      [
+        "Đáy buồng",
+        "Kích thước 21 × 16 mm mô tả hai chiều của đáy. Chiều cao buồng được hãng công bố riêng."
+      ],
+      [
+        "Thể tích trong",
+        "Mức 0,2 ml là thông số của buồng. Các đặc tính của catheter cần tra theo mã bộ cụ thể."
+      ]
+    ],
+    "request": "Gửi mã MINIMAX trên hồ sơ mua sắm và danh mục thành phần cần đối chiếu để xác nhận đúng bộ.",
+    "related": [
+      "healthport-lp",
+      "healthport-plp"
+    ],
+    "properties": [
+      [
+        "Đường kính vùng chọc trên vách ngăn theo hãng",
+        "9 mm"
+      ]
+    ]
+  },
+  "healthport-lp": {
+    "id": "yulpuptwkc3g",
+    "name": "HEALTHPORT LP",
+    "model": "LP",
+    "brand": "Plan 1 Health",
+    "sku": "",
+    "review": "c979f3d15cdd01e76e2e70d9b4fc0f55e189117e759745f7d157649a45a210e3",
+    "label": "HEALTHPORT LP",
+    "family": "port",
+    "originalTitle": "HEALTHPORT LP – Plan 1 Health | Ecolink",
+    "headline": "Buồng truyền HEALTHPORT LP của Plan 1 Health",
+    "heading": "Phân biệt HEALTHPORT LP và PLP trong hồ sơ mua sắm",
+    "example": "Hai dòng buồng đều có đáy tròn và cấu hình thấp nên tên viết tắt rất dễ bị nhầm. Vật liệu thân buồng và đường kính đáy là hai trường có thể đối chiếu trực tiếp trong bảng của hãng.",
+    "criteria": [
+      [
+        "Vật liệu",
+        "LP có thân titan. Dòng PLP dùng kết hợp titan và polysulfone."
+      ],
+      [
+        "Kích thước",
+        "Đường kính đáy LP là 26 mm. Cần ghi chiều cao 10,2 mm ở một trường riêng."
+      ]
+    ],
+    "request": "Đề nghị ghi đầy đủ HEALTHPORT LP, mã bộ và danh sách phụ kiện tương ứng trên báo giá.",
+    "related": [
+      "healthport-plp",
+      "healthport-minimax"
+    ],
+    "properties": [
+      [
+        "Đường kính vùng chọc trên vách ngăn theo hãng",
+        "12,8 mm"
+      ]
+    ]
+  },
+  "healthport-plp": {
+    "id": "sasxwg5q4mls",
+    "name": "HEALTHPORT PLP",
+    "model": "PLP",
+    "brand": "Plan 1 Health",
+    "sku": "",
+    "review": "afdb5ddc35e1a6033c155aad85af65c1e6ed465e61af545ba56fdb2ab99b4e1a",
+    "label": "HEALTHPORT PLP",
+    "family": "port",
+    "originalTitle": "HEALTHPORT PLP – Plan 1 Health | Ecolink",
+    "headline": "Buồng truyền HEALTHPORT PLP của Plan 1 Health",
+    "heading": "Vật liệu và kích thước buồng HEALTHPORT PLP",
+    "example": "Khi yêu cầu kỹ thuật phân biệt vật liệu bên ngoài với khoang trong, chỉ ghi “buồng titan” có thể khiến người đọc nhầm PLP với dòng LP. Hãng mô tả riêng cấu tạo của khoang trong và tổ hợp vật liệu của buồng.",
+    "criteria": [
+      [
+        "Cấu tạo buồng",
+        "PLP có khoang trong bằng titan và sử dụng cả polysulfone trong kết cấu buồng."
+      ],
+      [
+        "Khối lượng",
+        "Mức 5,9 g được công bố cho buồng, không đại diện cho khối lượng toàn bộ bộ dụng cụ đóng gói."
+      ]
+    ],
+    "request": "Gửi mã bộ PLP và yêu cầu về tài liệu vật liệu, catheter và phụ kiện để đối chiếu từng thành phần.",
+    "related": [
+      "healthport-lp",
+      "healthport-minimax"
+    ],
+    "properties": [
+      [
+        "Đường kính vùng chọc trên vách ngăn theo hãng",
+        "13 mm"
+      ]
+    ]
+  },
+  "healthport-power-ti": {
+    "id": "3qse96487cxq",
+    "name": "HEALTHPORT POWER TI",
+    "model": "POWER TI",
+    "brand": "Plan 1 Health",
+    "sku": "",
+    "review": "85e0b92f81932ddb68c1af5f1126555c6eaa4dd586806807417e8211bd8500be",
+    "label": "HEALTHPORT POWER TI",
+    "family": "port",
+    "originalTitle": "HEALTHPORT POWER TI – Plan 1 Health | Ecolink",
+    "headline": "Buồng truyền HEALTHPORT POWER TI của Plan 1 Health",
+    "heading": "Nhận diện HEALTHPORT POWER TI trong dòng buồng truyền POWER",
+    "example": "POWER TI và POWER LPT đều có thân titan nhưng hình dạng đáy và chiều cao khác nhau. Tên dòng POWER chưa đủ để xác định bộ sản phẩm trong hồ sơ đặt hàng.",
+    "criteria": [
+      [
+        "Kiểu dáng",
+        "POWER TI có đáy hình nêm 22 × 26 mm và chiều cao 13 mm theo bảng thông số của Plan 1 Health."
+      ],
+      [
+        "Phạm vi của bộ",
+        "Đặc tính của buồng và điều kiện sử dụng của cả hệ thống cần đối chiếu riêng theo mã bộ và tài liệu đi kèm."
+      ]
+    ],
+    "request": "Gửi tên POWER TI cùng mã tham chiếu đầy đủ để kiểm tra cấu hình catheter và các thành phần được cung cấp.",
+    "related": [
+      "healthport-power-lpt",
+      "healthport-minimax"
+    ]
+  },
+  "healthport-power-lpt": {
+    "id": "i67szgdtbsqj",
+    "name": "HEALTHPORT – POWER LPT",
+    "model": "POWER LPT",
+    "brand": "Plan 1 Health",
+    "sku": "",
+    "review": "fcdb1515f1a3fe45e8f93b22b8950a98f41032c59cb2736a77bcab48e206ab49",
+    "label": "HEALTHPORT POWER LPT",
+    "family": "port",
+    "originalTitle": "HEALTHPORT – POWER LPT – Plan 1 Health | Ecolink",
+    "headline": "Buồng truyền HEALTHPORT POWER LPT của Plan 1 Health",
+    "heading": "Đối chiếu buồng thấp HEALTHPORT POWER LPT với POWER TI",
+    "example": "Chữ LPT là phần quan trọng trong tên sản phẩm vì xác định phiên bản buồng thấp có đáy tròn. Khi so sánh hồ sơ kỹ thuật, cần giữ nguyên cả cụm POWER LPT bên cạnh mã bộ của hãng.",
+    "criteria": [
+      [
+        "Hình dạng đáy",
+        "Đường kính 25 mm áp dụng cho đáy tròn của POWER LPT. POWER TI có hai kích thước đáy hình nêm."
+      ],
+      [
+        "Chiều cao và thể tích",
+        "Chiều cao buồng là 10 mm và thể tích trong là 0,6 ml. Hai số liệu này mô tả riêng phần buồng."
+      ]
+    ],
+    "request": "Gửi mã bộ POWER LPT và yêu cầu hồ sơ kỹ thuật của cơ sở để xác nhận tài liệu đúng phiên bản.",
+    "related": [
+      "healthport-power-ti",
+      "healthport-lp"
+    ],
+    "properties": [
+      [
+        "Đường kính vùng chọc trên vách ngăn theo hãng",
+        "12,8 mm"
+      ]
+    ]
+  }
+}
