@@ -1,0 +1,64 @@
+{
+  "base": "7d4f9118aacb1431cfa6320bf8dcf56ae493d6c2",
+  "app": "6159110a60773c5e5a3303f5080c570ea65a8188",
+  "node": "v24.13.0",
+  "env": "Windows localhost, Express NODE_ENV=production",
+  "rebuild": {
+    "changed": [],
+    "removed": []
+  },
+  "unit": [
+    "ℹ tests 110",
+    "ℹ suites 0",
+    "ℹ pass 110",
+    "ℹ fail 0",
+    "ℹ cancelled 0",
+    "ℹ skipped 0",
+    "ℹ todo 0",
+    "ℹ duration_ms 1849.0332"
+  ],
+  "stage": [
+    "Sitemap URLs: 168",
+    "Pages checked: 168",
+    "Findings: 0 (Critical 0, High 0, Medium 0, Low 0, Review 0)"
+  ],
+  "verify-seo-release": [
+    "SEO_SURFACES_OK 168 BREADCRUMBS 145 OG 168 ARTICLE_IMAGES 46 VITRO 8"
+  ],
+  "verify-mobile-news": [
+    "NEWS_ARTICLES 46 LOCAL_WEBP 25 PRODUCTS 57 FAQ_SOURCES 237"
+  ],
+  "verify-public-display": [
+    "PUBLIC_DISPLAY_OK 57 ARTICLE_LASTMOD_OK 46"
+  ],
+  "check-catalog-document-release": [
+    "CATALOG_DOCUMENTS_PUBLIC_OK 15 4"
+  ],
+  "check-histology": [
+    "PATHOLOGY_OK 14 HISTOLOGY_ONLY 7",
+    "HISTOLOGY_OK 12 NOTES 12"
+  ],
+  "verify-tt130": [
+    "TT130_PROFILE_OK 7 22 6"
+  ],
+  "verify-bio4": [
+    "Trimming Tech 150 7 14 39146",
+    "WB100 6 13 25034",
+    "Trimming Tech 180 7 14 38804",
+    "B-Print C 7 16 53210",
+    "BIO4_DISPLAY_OK 4"
+  ],
+  "verify-bpro450": [
+    "BPRO450_PROFILE_OK 7 19 6"
+  ],
+  "verify-catalog-guides": [
+    "CATALOG_DETAIL_OK 50 FAQ 207"
+  ],
+  "verify-faq-images": [
+    "FAQ products checked: 44 Visible answers: 184 Default sets applied: 11 Added or repaired PDF links: 12 Not public or absent: 0",
+    "MEDIA_VERIFIED 21 IN_AUDIT 13 BYTES 5461460"
+  ],
+  "lint": 0,
+  "tsc": 0,
+  "build": "✓ built in 1.99s"
+}

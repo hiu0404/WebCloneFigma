@@ -1,0 +1,13 @@
+market,device,scope,query_group,landing,window,baseline_start,baseline_end,start,end,clicks,impressions,ctr,position,google_canonical,inspection,source,notes
+VN,mobile,web,brand,,7,D-7,D-1,D+1,D+7,,,,,,,GSC,Chưa đo
+VN,desktop,web,brand,,7,D-7,D-1,D+1,D+7,,,,,,,GSC,Chưa đo
+VN,mobile,web,brand,,28,D-28,D-1,D+1,D+28,,,,,,,GSC,Chưa đo
+VN,desktop,web,brand,,28,D-28,D-1,D+1,D+28,,,,,,,GSC,Chưa đo
+VN,mobile,web,model,,7,D-7,D-1,D+1,D+7,,,,,,,GSC,Chưa đo
+VN,desktop,web,model,,7,D-7,D-1,D+1,D+7,,,,,,,GSC,Chưa đo
+VN,mobile,web,model,,28,D-28,D-1,D+1,D+28,,,,,,,GSC,Chưa đo
+VN,desktop,web,model,,28,D-28,D-1,D+1,D+28,,,,,,,GSC,Chưa đo
+VN,mobile,web,generic,,7,D-7,D-1,D+1,D+7,,,,,,,GSC,Chưa đo
+VN,desktop,web,generic,,7,D-7,D-1,D+1,D+7,,,,,,,GSC,Chưa đo
+VN,mobile,web,generic,,28,D-28,D-1,D+1,D+28,,,,,,,GSC,Chưa đo
+VN,desktop,web,generic,,28,D-28,D-1,D+1,D+28,,,,,,,GSC,Chưa đo

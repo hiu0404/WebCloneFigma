@@ -1,0 +1,9 @@
+﻿env,path,runs,largest-contentful-paint,cumulative-layout-shift,total-blocking-time,total-byte-weight
+before,/,3,9267.901,0.039,263,2378869
+before,/san-pham/ban-phau-tich-benh-pham,3,7766.259,0.039,218,1135034
+before,/giai-phau-benh/laminating-machine,3,8304.272,0.196,259,2082836
+before,/san-pham/may-in-ma-vach-cassette-uc-160,3,7143.829,0.132,197,1013477
+after,/,3,9235.27,0.039,302,2379121
+after,/san-pham/ban-phau-tich-benh-pham,3,7696.554,0.039,207,1135286
+after,/giai-phau-benh/laminating-machine,3,8259.654,0.039,217,2083402
+after,/san-pham/may-in-ma-vach-cassette-uc-160,3,7112.327,0.132,201,1013763

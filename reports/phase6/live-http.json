@@ -1,0 +1,202 @@
+[
+ {
+  "url": "https://eco-link.vn/san-pham/kiem-tra-seo-url-khong-ton-tai-20261225",
+  "at": "2026-12-28T16:10:27.582896+00:00",
+  "chain": [
+   [
+    404,
+    "https://eco-link.vn/san-pham/kiem-tra-seo-url-khong-ton-tai-20261225"
+   ]
+  ],
+  "status": 404,
+  "final": "https://eco-link.vn/san-pham/kiem-tra-seo-url-khong-ton-tai-20261225",
+  "robotsHeader": "noindex",
+  "mime": "text/html; charset=utf-8",
+  "range": "",
+  "size": 2018,
+  "sec": 0.22,
+  "expected": "404",
+  "target": "noindex",
+  "noindex": true
+ },
+ {
+  "url": "https://eco-link.vn/kiem-tra-seo-khong-ton-tai-20261225",
+  "at": "2026-12-28T16:10:27.806388+00:00",
+  "chain": [
+   [
+    404,
+    "https://eco-link.vn/kiem-tra-seo-khong-ton-tai-20261225"
+   ]
+  ],
+  "status": 404,
+  "final": "https://eco-link.vn/kiem-tra-seo-khong-ton-tai-20261225",
+  "robotsHeader": "noindex",
+  "mime": "text/html; charset=utf-8",
+  "range": "",
+  "size": 2018,
+  "sec": 0.17,
+  "expected": "404",
+  "target": "noindex",
+  "noindex": true
+ },
+ {
+  "url": "https://eco-link.vn/giai-phau-benh/",
+  "at": "2026-12-28T16:10:27.979427+00:00",
+  "chain": [
+   [
+    301,
+    "https://eco-link.vn/giai-phau-benh/"
+   ],
+   [
+    200,
+    "https://eco-link.vn/giai-phau-benh"
+   ]
+  ],
+  "status": 200,
+  "final": "https://eco-link.vn/giai-phau-benh",
+  "robotsHeader": "",
+  "mime": "text/html; charset=utf-8",
+  "range": "",
+  "size": 10949,
+  "sec": 0.41,
+  "expected": "301",
+  "target": "/giai-phau-benh",
+  "noindex": false
+ },
+ {
+  "url": "https://eco-link.vn/san-pham/may-xu-ly-mo/",
+  "at": "2026-12-28T16:10:28.379517+00:00",
+  "chain": [
+   [
+    301,
+    "https://eco-link.vn/san-pham/may-xu-ly-mo/"
+   ],
+   [
+    200,
+    "https://eco-link.vn/san-pham/may-xu-ly-mo"
+   ]
+  ],
+  "status": 200,
+  "final": "https://eco-link.vn/san-pham/may-xu-ly-mo",
+  "robotsHeader": "",
+  "mime": "text/html; charset=utf-8",
+  "range": "",
+  "size": 58028,
+  "sec": 0.44,
+  "expected": "301",
+  "target": "/san-pham/may-xu-ly-mo",
+  "noindex": false
+ },
+ {
+  "url": "http://eco-link.vn/",
+  "at": "2026-12-28T16:10:28.817207+00:00",
+  "chain": [
+   [
+    301,
+    "http://eco-link.vn/"
+   ],
+   [
+    200,
+    "https://eco-link.vn/"
+   ]
+  ],
+  "status": 200,
+  "final": "https://eco-link.vn/",
+  "robotsHeader": "",
+  "mime": "text/html; charset=utf-8",
+  "range": "",
+  "size": 9298,
+  "sec": 0.38,
+  "expected": "301",
+  "target": "https://eco-link.vn/",
+  "noindex": false
+ },
+ {
+  "url": "https://www.eco-link.vn/",
+  "at": "2026-12-28T16:10:29.199299+00:00",
+  "chain": [
+   [
+    301,
+    "https://www.eco-link.vn/"
+   ],
+   [
+    200,
+    "https://eco-link.vn/"
+   ]
+  ],
+  "status": 200,
+  "final": "https://eco-link.vn/",
+  "robotsHeader": "",
+  "mime": "text/html; charset=utf-8",
+  "range": "",
+  "size": 9298,
+  "sec": 0.42,
+  "expected": "301",
+  "target": "https://eco-link.vn/",
+  "noindex": false
+ },
+ {
+  "url": "https://www.eco-link.vn/san-pham/may-xu-ly-mo",
+  "at": "2026-12-28T16:10:29.626392+00:00",
+  "chain": [
+   [
+    301,
+    "https://www.eco-link.vn/san-pham/may-xu-ly-mo"
+   ],
+   [
+    200,
+    "https://eco-link.vn/san-pham/may-xu-ly-mo"
+   ]
+  ],
+  "status": 200,
+  "final": "https://eco-link.vn/san-pham/may-xu-ly-mo",
+  "robotsHeader": "",
+  "mime": "text/html; charset=utf-8",
+  "range": "",
+  "size": 58028,
+  "sec": 0.41,
+  "expected": "301",
+  "target": "https://eco-link.vn/san-pham/may-xu-ly-mo",
+  "noindex": false
+ },
+ {
+  "url": "https://eco-link.vn/cassette-nhua-co-nap-lo-nho/",
+  "at": "2026-12-28T16:10:30.037161+00:00",
+  "chain": [
+   [
+    404,
+    "https://eco-link.vn/cassette-nhua-co-nap-lo-nho/"
+   ]
+  ],
+  "status": 404,
+  "final": "https://eco-link.vn/cassette-nhua-co-nap-lo-nho/",
+  "robotsHeader": "noindex",
+  "mime": "text/plain; charset=utf-8",
+  "range": "",
+  "size": 9,
+  "sec": 0.19,
+  "expected": "404",
+  "target": "noindex",
+  "noindex": true
+ },
+ {
+  "url": "https://eco-link.vn/cassette-nhua-co-nap-lo-nho",
+  "at": "2026-12-28T16:10:30.217203+00:00",
+  "chain": [
+   [
+    404,
+    "https://eco-link.vn/cassette-nhua-co-nap-lo-nho"
+   ]
+  ],
+  "status": 404,
+  "final": "https://eco-link.vn/cassette-nhua-co-nap-lo-nho",
+  "robotsHeader": "noindex",
+  "mime": "text/plain; charset=utf-8",
+  "range": "",
+  "size": 9,
+  "sec": 0.19,
+  "expected": "404",
+  "target": "noindex",
+  "noindex": true
+ }
+]

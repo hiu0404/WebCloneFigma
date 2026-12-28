@@ -1,0 +1,66 @@
+[
+ {
+  "url": "https://vitro.bio/wp-content/uploads/2026/07/Panel-Enfermedades-infecciosas.pdf",
+  "at": "2026-12-28T16:07:14.907941+00:00",
+  "chain": [
+   [
+    200,
+    "https://vitro.bio/wp-content/uploads/2026/07/Panel-Enfermedades-infecciosas.pdf"
+   ]
+  ],
+  "status": 200,
+  "final": "https://vitro.bio/wp-content/uploads/2026/07/Panel-Enfermedades-infecciosas.pdf",
+  "mime": "application/pdf",
+  "range": "",
+  "size": 221578,
+  "sec": 1.55,
+  "count": 1,
+  "sha256": "af42c24c444a3f7f052e8b8d22695713347a76275f2fdb48bb0dc3c95e2e4dcb",
+  "sample": {
+   "1": "CD56/NCAM-1 (123C3) CGA (Glycoprotein Hormone Alpha) (EP3373) Chromogranin A (LK2H10) Glucagon (EP74) Insulin (EP125) ISLET 1 (EP283) INSM1 (A-8) Neuron Speciﬁc Enolase (NSE) (Polyclonal) Pancreatic Polypeptide (Polyclonal) PDX1 (EP139) PGP 9.5 (Polyclonal) Prealbumin (EPR3219) Serotonin (5HT-H209) Somatostatin (Polyclonal) Synaptophysin (EP158) VIP (H-6) Neuroendocrine panel"
+  }
+ },
+ {
+  "url": "https://bio-optica.it/ftp/Sito/technical_datasheet/Set10-10_en.pdf",
+  "at": "2026-12-28T16:07:16.456927+00:00",
+  "chain": [
+   [
+    200,
+    "https://bio-optica.it/ftp/Sito/technical_datasheet/Set10-10_en.pdf"
+   ]
+  ],
+  "status": 200,
+  "final": "https://bio-optica.it/ftp/Sito/technical_datasheet/Set10-10_en.pdf",
+  "mime": "application/pdf",
+  "range": "",
+  "size": 300294,
+  "sec": 2.09,
+  "count": 3,
+  "sha256": "8e2a4197c11df7832953ad1ee4e9f0b5a673cf3d94e0f33d3d4857f2d56fd8e7",
+  "sample": {
+   "1": "Data Sheet Bio-Optica Milano S.p.A. Via San Faustino 58 - 20134 Milano Phone +39 02.21.27.13.1 - Fax Italia +39 02.21.53.000 - Fax Export +39 02.21.54.155 www.bio-optica.it – info@bio-optica.it – claims@bio-optica.it 1 Date of issue: 16/05/2022 Rev. 001 MANUAL SLIDE STAINING SET Capacity 300 ml CODE DESCRIPTION PACKAGING UDI-DI 10-10 Set for histology and cytology with 12 dishes (73.50 x 12.50 cm) 1 pc 08033976236960 10-20 Set for haematology with 3 dishes (22.50 x 12.50 cm) 1 pc 08033976237028 10-30 Staining dish 300 ml 12 pcs 08033976237059 10-33 Staining dish 300 ml with separated lid 12 pcs 08033976230074 10-42 Plastic slide basket for 25 slides 6 pcs 08033976237080 In vitro Diagnostic – Medical Device IVD Class A, Reg. UE 2017/746 Manufacturer: Bio-Optica Milano S.p.A. Basic UDI: 080339762W0503909938"
+  }
+ },
+ {
+  "url": "https://www.vitomedical.no/wp-content/uploads/2023/01/Citotest-Histopathology-catalogue.pdf",
+  "at": "2026-12-28T16:07:18.557374+00:00",
+  "chain": [
+   [
+    200,
+    "https://www.vitomedical.no/wp-content/uploads/2023/01/Citotest-Histopathology-catalogue.pdf"
+   ]
+  ],
+  "status": 200,
+  "final": "https://www.vitomedical.no/wp-content/uploads/2023/01/Citotest-Histopathology-catalogue.pdf",
+  "mime": "application/pdf",
+  "range": "",
+  "size": 6676525,
+  "sec": 2.97,
+  "count": 38,
+  "sha256": "97a71deb9841a1b53134bd55b120a1619d229119fa55c48f4ab5618644afc728",
+  "sample": {
+   "24": ",000pcs/carton 46 45 45°angle EM 101 Biopsy Processing/Embedding Cassettes Packed in bulk by dispenser box: 250pcs/disp.box, 2,000pcs/carton Tapped: 40pcs/stack, 200pcs/inner box, 2,000pcs/carton White Yellow Green Pink Blue Tan Purple Peach Orange Aqua COLOR TAPPED 0106-1100-16 0106-1100-17 0106-11",
+   "30": " with the CITOTEST metal lid# EM 103 Tissue processing/Embedding cassettes Made of P.O.M material, With round holes of Ø 2.4 mm EMSL 103 Stainless Steel Lids Designed as a re-usable lid for the CITOTEST standard cassettes EM103 and EM108 and EM109, as well as most of the other standard cassettes in "
+  }
+ }
+]

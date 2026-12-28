@@ -1,0 +1,362 @@
+[
+  {
+    "path": "/",
+    "run": 1,
+    "version": "12.8.2",
+    "time": "2026-12-28T16:01:37.530Z",
+    "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+    "score": 0.61,
+    "largest-contentful-paint": 9242.565025,
+    "cumulative-layout-shift": 0.03888213851761847,
+    "total-blocking-time": 267,
+    "total-byte-weight": 2378869,
+    "top": [
+      [
+        "http://127.0.0.1:19660/webp/f5272bbd7906e26f9ee7dd647b5a61d0256824f849a95638ae8a6b1fd4726e26.gif",
+        859855
+      ],
+      [
+        "http://127.0.0.1:19660/assets/index-DxfAnx4P.js",
+        341274
+      ],
+      [
+        "http://127.0.0.1:19660/api/products",
+        168683
+      ],
+      [
+        "http://127.0.0.1:19660/api/products",
+        168683
+      ]
+    ]
+  },
+  {
+    "path": "/san-pham/ban-phau-tich-benh-pham",
+    "run": 1,
+    "version": "12.8.2",
+    "time": "2026-12-28T16:01:46.176Z",
+    "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+    "score": 0.63,
+    "largest-contentful-paint": 7746.527149939143,
+    "cumulative-layout-shift": 0.03888213851761847,
+    "total-blocking-time": 203,
+    "total-byte-weight": 1135034,
+    "top": [
+      [
+        "http://127.0.0.1:19660/assets/index-DxfAnx4P.js",
+        341274
+      ],
+      [
+        "http://127.0.0.1:19660/api/products",
+        168683
+      ],
+      [
+        "http://127.0.0.1:19660/images/ban-phau-tich-benh-pham-trimming-tech-130-bio-optica.webp",
+        125303
+      ],
+      [
+        "http://127.0.0.1:19660/api/microscopes",
+        69223
+      ]
+    ]
+  },
+  {
+    "path": "/giai-phau-benh/laminating-machine",
+    "run": 1,
+    "version": "12.8.2",
+    "time": "2026-12-28T16:01:54.093Z",
+    "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+    "score": 0.53,
+    "largest-contentful-paint": 8304.2716,
+    "cumulative-layout-shift": 0.19567192877414108,
+    "total-blocking-time": 253,
+    "total-byte-weight": 2082836,
+    "top": [
+      [
+        "http://127.0.0.1:19660/webp/3d3d9ca447ef53599e69827d2fbb82b82f8c0450ad663f80b1ca698a24ba3adb.png",
+        883041
+      ],
+      [
+        "http://127.0.0.1:19660/assets/index-DxfAnx4P.js",
+        341274
+      ],
+      [
+        "http://127.0.0.1:19660/api/products",
+        168683
+      ],
+      [
+        "http://127.0.0.1:19660/api/products",
+        168683
+      ]
+    ]
+  },
+  {
+    "path": "/san-pham/may-in-ma-vach-cassette-uc-160",
+    "run": 1,
+    "version": "12.8.2",
+    "time": "2026-12-28T16:02:02.111Z",
+    "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+    "score": 0.6,
+    "largest-contentful-paint": 7153.778707028291,
+    "cumulative-layout-shift": 0.13164298538891062,
+    "total-blocking-time": 194,
+    "total-byte-weight": 1013477,
+    "top": [
+      [
+        "http://127.0.0.1:19660/assets/index-DxfAnx4P.js",
+        341274
+      ],
+      [
+        "http://127.0.0.1:19660/api/products",
+        168683
+      ],
+      [
+        "http://127.0.0.1:19660/api/microscopes",
+        69223
+      ],
+      [
+        "http://127.0.0.1:19660/assetsFull/logoecolink.png",
+        62866
+      ]
+    ]
+  },
+  {
+    "path": "/",
+    "run": 2,
+    "version": "12.8.2",
+    "time": "2026-12-28T16:02:10.352Z",
+    "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+    "score": 0.62,
+    "largest-contentful-paint": 9305.0566,
+    "cumulative-layout-shift": 0.03888213851761847,
+    "total-blocking-time": 263,
+    "total-byte-weight": 2378869,
+    "top": [
+      [
+        "http://127.0.0.1:19660/webp/f5272bbd7906e26f9ee7dd647b5a61d0256824f849a95638ae8a6b1fd4726e26.gif",
+        859855
+      ],
+      [
+        "http://127.0.0.1:19660/assets/index-DxfAnx4P.js",
+        341274
+      ],
+      [
+        "http://127.0.0.1:19660/api/products",
+        168683
+      ],
+      [
+        "http://127.0.0.1:19660/api/products",
+        168683
+      ]
+    ]
+  },
+  {
+    "path": "/san-pham/ban-phau-tich-benh-pham",
+    "run": 2,
+    "version": "12.8.2",
+    "time": "2026-12-28T16:02:18.436Z",
+    "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+    "score": 0.61,
+    "largest-contentful-paint": 7775.466128016311,
+    "cumulative-layout-shift": 0.03888213851761847,
+    "total-blocking-time": 258,
+    "total-byte-weight": 1135034,
+    "top": [
+      [
+        "http://127.0.0.1:19660/assets/index-DxfAnx4P.js",
+        341274
+      ],
+      [
+        "http://127.0.0.1:19660/api/products",
+        168683
+      ],
+      [
+        "http://127.0.0.1:19660/images/ban-phau-tich-benh-pham-trimming-tech-130-bio-optica.webp",
+        125303
+      ],
+      [
+        "http://127.0.0.1:19660/api/microscopes",
+        69223
+      ]
+    ]
+  },
+  {
+    "path": "/giai-phau-benh/laminating-machine",
+    "run": 2,
+    "version": "12.8.2",
+    "time": "2026-12-28T16:02:26.571Z",
+    "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+    "score": 0.52,
+    "largest-contentful-paint": 8316.874675000001,
+    "cumulative-layout-shift": 0.19567192877414108,
+    "total-blocking-time": 259,
+    "total-byte-weight": 2082836,
+    "top": [
+      [
+        "http://127.0.0.1:19660/webp/3d3d9ca447ef53599e69827d2fbb82b82f8c0450ad663f80b1ca698a24ba3adb.png",
+        883041
+      ],
+      [
+        "http://127.0.0.1:19660/assets/index-DxfAnx4P.js",
+        341274
+      ],
+      [
+        "http://127.0.0.1:19660/api/products",
+        168683
+      ],
+      [
+        "http://127.0.0.1:19660/api/products",
+        168683
+      ]
+    ]
+  },
+  {
+    "path": "/san-pham/may-in-ma-vach-cassette-uc-160",
+    "run": 2,
+    "version": "12.8.2",
+    "time": "2026-12-28T16:02:34.446Z",
+    "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+    "score": 0.59,
+    "largest-contentful-paint": 7088.440425,
+    "cumulative-layout-shift": 0.13164298538891062,
+    "total-blocking-time": 197,
+    "total-byte-weight": 1013477,
+    "top": [
+      [
+        "http://127.0.0.1:19660/assets/index-DxfAnx4P.js",
+        341274
+      ],
+      [
+        "http://127.0.0.1:19660/api/products",
+        168683
+      ],
+      [
+        "http://127.0.0.1:19660/api/microscopes",
+        69223
+      ],
+      [
+        "http://127.0.0.1:19660/assetsFull/logoecolink.png",
+        62866
+      ]
+    ]
+  },
+  {
+    "path": "/",
+    "run": 3,
+    "version": "12.8.2",
+    "time": "2026-12-28T16:02:42.351Z",
+    "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+    "score": 0.61,
+    "largest-contentful-paint": 9267.9012,
+    "cumulative-layout-shift": 0.03888213851761847,
+    "total-blocking-time": 261,
+    "total-byte-weight": 2378869,
+    "top": [
+      [
+        "http://127.0.0.1:19660/webp/f5272bbd7906e26f9ee7dd647b5a61d0256824f849a95638ae8a6b1fd4726e26.gif",
+        859855
+      ],
+      [
+        "http://127.0.0.1:19660/assets/index-DxfAnx4P.js",
+        341274
+      ],
+      [
+        "http://127.0.0.1:19660/api/products",
+        168683
+      ],
+      [
+        "http://127.0.0.1:19660/api/products",
+        168683
+      ]
+    ]
+  },
+  {
+    "path": "/san-pham/ban-phau-tich-benh-pham",
+    "run": 3,
+    "version": "12.8.2",
+    "time": "2026-12-28T16:02:50.450Z",
+    "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+    "score": 0.63,
+    "largest-contentful-paint": 7766.259093608005,
+    "cumulative-layout-shift": 0.03888213851761847,
+    "total-blocking-time": 218,
+    "total-byte-weight": 1135034,
+    "top": [
+      [
+        "http://127.0.0.1:19660/assets/index-DxfAnx4P.js",
+        341274
+      ],
+      [
+        "http://127.0.0.1:19660/api/products",
+        168683
+      ],
+      [
+        "http://127.0.0.1:19660/images/ban-phau-tich-benh-pham-trimming-tech-130-bio-optica.webp",
+        125303
+      ],
+      [
+        "http://127.0.0.1:19660/api/microscopes",
+        69223
+      ]
+    ]
+  },
+  {
+    "path": "/giai-phau-benh/laminating-machine",
+    "run": 3,
+    "version": "12.8.2",
+    "time": "2026-12-28T16:02:58.373Z",
+    "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+    "score": 0.52,
+    "largest-contentful-paint": 8277.68675,
+    "cumulative-layout-shift": 0.19567192877414108,
+    "total-blocking-time": 271,
+    "total-byte-weight": 2082836,
+    "top": [
+      [
+        "http://127.0.0.1:19660/webp/3d3d9ca447ef53599e69827d2fbb82b82f8c0450ad663f80b1ca698a24ba3adb.png",
+        883041
+      ],
+      [
+        "http://127.0.0.1:19660/assets/index-DxfAnx4P.js",
+        341274
+      ],
+      [
+        "http://127.0.0.1:19660/api/products",
+        168683
+      ],
+      [
+        "http://127.0.0.1:19660/api/products",
+        168683
+      ]
+    ]
+  },
+  {
+    "path": "/san-pham/may-in-ma-vach-cassette-uc-160",
+    "run": 3,
+    "version": "12.8.2",
+    "time": "2026-12-28T16:03:06.360Z",
+    "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+    "score": 0.59,
+    "largest-contentful-paint": 7143.828974999999,
+    "cumulative-layout-shift": 0.13164298538891062,
+    "total-blocking-time": 216,
+    "total-byte-weight": 1013477,
+    "top": [
+      [
+        "http://127.0.0.1:19660/assets/index-DxfAnx4P.js",
+        341274
+      ],
+      [
+        "http://127.0.0.1:19660/api/products",
+        168683
+      ],
+      [
+        "http://127.0.0.1:19660/api/microscopes",
+        69223
+      ],
+      [
+        "http://127.0.0.1:19660/assetsFull/logoecolink.png",
+        62866
+      ]
+    ]
+  }
+]

@@ -1,0 +1,88 @@
+{
+ "browser": {
+  "before": {
+   "tested": 351,
+   "errors": 0
+  },
+  "after": {
+   "tested": 351,
+   "errors": 0
+  }
+ },
+ "links": 32,
+ "filters": [
+  {
+   "path": "/giam-dinh-vi-the-phap-y?nhom=casting",
+   "canonical": "http://127.0.0.1:19662/giam-dinh-vi-the-phap-y",
+   "status": 200,
+   "heading": "Máy đúc mô bệnh phẩm"
+  },
+  {
+   "path": "/giam-dinh-vi-the-phap-y?nhom=cutting-machine",
+   "canonical": "http://127.0.0.1:19662/giam-dinh-vi-the-phap-y",
+   "status": 200,
+   "heading": "Máy cắt bệnh phẩm"
+  },
+  {
+   "path": "/giam-dinh-vi-the-phap-y?nhom=drying-table",
+   "canonical": "http://127.0.0.1:19662/giam-dinh-vi-the-phap-y",
+   "status": 200,
+   "heading": "Bàn sấy tiêu bản"
+  },
+  {
+   "path": "/giam-dinh-vi-the-phap-y?nhom=dyeing-machine",
+   "canonical": "http://127.0.0.1:19662/giam-dinh-vi-the-phap-y",
+   "status": 200,
+   "heading": "Máy nhuộm tiêu bản HE"
+  },
+  {
+   "path": "/giam-dinh-vi-the-phap-y?nhom=immunohistochemistry",
+   "canonical": "http://127.0.0.1:19662/giam-dinh-vi-the-phap-y",
+   "status": 200,
+   "heading": "Máy nhuộm hóa mô miễn dịch"
+  },
+  {
+   "path": "/giam-dinh-vi-the-phap-y?nhom=laminating-machine",
+   "canonical": "http://127.0.0.1:19662/giam-dinh-vi-the-phap-y",
+   "status": 200,
+   "heading": "Máy dán lamen tự động"
+  },
+  {
+   "path": "/giam-dinh-vi-the-phap-y?nhom=laser-cassette",
+   "canonical": "http://127.0.0.1:19662/giam-dinh-vi-the-phap-y",
+   "status": 200,
+   "heading": "Máy in mã vạch cassette"
+  },
+  {
+   "path": "/giam-dinh-vi-the-phap-y?nhom=may-in-lam-kinh",
+   "canonical": "http://127.0.0.1:19662/giam-dinh-vi-the-phap-y",
+   "status": 200,
+   "heading": "Máy in lam kính"
+  },
+  {
+   "path": "/giam-dinh-vi-the-phap-y?nhom=scaning",
+   "canonical": "http://127.0.0.1:19662/giam-dinh-vi-the-phap-y",
+   "status": 200,
+   "heading": "Máy quét tiêu bản kỹ thuật số"
+  },
+  {
+   "path": "/giam-dinh-vi-the-phap-y?nhom=tissue-processing",
+   "canonical": "http://127.0.0.1:19662/giam-dinh-vi-the-phap-y",
+   "status": 200,
+   "heading": "Máy xử lý mô bệnh phẩm"
+  },
+  {
+   "path": "/giam-dinh-vi-the-phap-y?nhom=tissue-tension",
+   "canonical": "http://127.0.0.1:19662/giam-dinh-vi-the-phap-y",
+   "status": 200,
+   "heading": "Bể căng mô"
+  },
+  {
+   "path": "/giam-dinh-vi-the-phap-y?nhom=trimmingtech",
+   "canonical": "http://127.0.0.1:19662/giam-dinh-vi-the-phap-y",
+   "status": 200,
+   "heading": "Bàn phẫu tích bệnh phẩm"
+  }
+ ],
+ "documents": 57
+}

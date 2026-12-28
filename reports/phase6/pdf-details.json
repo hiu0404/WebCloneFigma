@@ -1,0 +1,323 @@
+[
+ {
+  "url": "https://bio-optica.it/ftp/Sito/technical_datasheet/Trimmingtech130_en.pdf",
+  "at": "2026-12-28T16:21:41.979397+00:00",
+  "chain": [
+   [
+    200,
+    "https://bio-optica.it/ftp/Sito/technical_datasheet/Trimmingtech130_en.pdf"
+   ]
+  ],
+  "status": 200,
+  "final": "https://bio-optica.it/ftp/Sito/technical_datasheet/Trimmingtech130_en.pdf",
+  "robotsHeader": "",
+  "mime": "application/pdf",
+  "range": "",
+  "size": 728524,
+  "sec": 2.44,
+  "same": true,
+  "version": [
+   "Rev. 006 TRIMMING TECH 130 Asp"
+  ],
+  "matches": {
+   "Trimming *Tech *1[358]0": [
+    [
+     1,
+     "TRIMMING TECH 130"
+    ]
+   ]
+  }
+ },
+ {
+  "url": "https://bio-optica.it/ftp/Sito/technical_datasheet/BPRO450_en.pdf",
+  "at": "2026-12-28T16:21:44.480663+00:00",
+  "chain": [
+   [
+    200,
+    "https://bio-optica.it/ftp/Sito/technical_datasheet/BPRO450_en.pdf"
+   ]
+  ],
+  "status": 200,
+  "final": "https://bio-optica.it/ftp/Sito/technical_datasheet/BPRO450_en.pdf",
+  "robotsHeader": "",
+  "mime": "application/pdf",
+  "range": "",
+  "size": 903775,
+  "sec": 2.42,
+  "same": true,
+  "version": [
+   "Rev. 05 Bio-Optica Milano S.p."
+  ],
+  "matches": {
+   "B[- ]?PRO *450": [
+    [
+     1,
+     "B-PRO450"
+    ],
+    [
+     2,
+     "B-PRO450"
+    ],
+    [
+     3,
+     "B-PRO450"
+    ]
+   ]
+  }
+ },
+ {
+  "url": "https://bio-optica.it/ftp/Sito/technical_datasheet/Centralina_en.pdf",
+  "at": "2026-12-28T16:21:46.937272+00:00",
+  "chain": [
+   [
+    200,
+    "https://bio-optica.it/ftp/Sito/technical_datasheet/Centralina_en.pdf"
+   ]
+  ],
+  "status": 200,
+  "final": "https://bio-optica.it/ftp/Sito/technical_datasheet/Centralina_en.pdf",
+  "robotsHeader": "",
+  "mime": "application/pdf",
+  "range": "",
+  "size": 720631,
+  "sec": 2.44,
+  "same": true,
+  "version": [
+   "Rev. 004 Bio-Optica Milano S.p"
+  ],
+  "matches": {
+   "BEC *150": [
+    [
+     1,
+     "BEC150"
+    ],
+    [
+     2,
+     "BEC150"
+    ],
+    [
+     6,
+     "BEC150"
+    ]
+   ],
+   "BCP *170": [
+    [
+     1,
+     "BCP170"
+    ],
+    [
+     2,
+     "BCP170"
+    ],
+    [
+     4,
+     "BCP170"
+    ]
+   ]
+  }
+ },
+ {
+  "url": "https://bio-optica.it/ftp/Sito/technical_datasheet/PiastraCalda_en.pdf",
+  "at": "2026-12-28T16:21:49.393999+00:00",
+  "chain": [
+   [
+    200,
+    "https://bio-optica.it/ftp/Sito/technical_datasheet/PiastraCalda_en.pdf"
+   ]
+  ],
+  "status": 200,
+  "final": "https://bio-optica.it/ftp/Sito/technical_datasheet/PiastraCalda_en.pdf",
+  "robotsHeader": "",
+  "mime": "application/pdf",
+  "range": "",
+  "size": 239317,
+  "sec": 1.69,
+  "same": true,
+  "version": [
+   "Rev. 002 PC800 Hot plate CODE "
+  ],
+  "matches": {
+   "PC *800": [
+    [
+     1,
+     "PC800"
+    ]
+   ]
+  }
+ },
+ {
+  "url": "https://vitro.bio/wp-content/uploads/2026/07/VITROSTAINER-BROCHURE-EN.pdf",
+  "at": "2026-12-28T16:21:51.091938+00:00",
+  "chain": [
+   [
+    200,
+    "https://vitro.bio/wp-content/uploads/2026/07/VITROSTAINER-BROCHURE-EN.pdf"
+   ]
+  ],
+  "status": 200,
+  "final": "https://vitro.bio/wp-content/uploads/2026/07/VITROSTAINER-BROCHURE-EN.pdf",
+  "robotsHeader": "",
+  "mime": "application/pdf",
+  "range": "",
+  "size": 1229590,
+  "sec": 2.22,
+  "same": true,
+  "version": [],
+  "matches": {
+   "VitroStainer.{0,12}42": [
+    [
+     1,
+     "VITROSTAINER VS42"
+    ],
+    [
+     2,
+     "Vitrostainer42"
+    ]
+   ]
+  }
+ },
+ {
+  "url": "https://bio-optica.it/ftp/Sito/technical_datasheet/Trimmingtech150_en.pdf",
+  "at": "2026-12-28T16:21:53.435207+00:00",
+  "chain": [
+   [
+    200,
+    "https://bio-optica.it/ftp/Sito/technical_datasheet/Trimmingtech150_en.pdf"
+   ]
+  ],
+  "status": 200,
+  "final": "https://bio-optica.it/ftp/Sito/technical_datasheet/Trimmingtech150_en.pdf",
+  "robotsHeader": "",
+  "mime": "application/pdf",
+  "range": "",
+  "size": 732936,
+  "sec": 2.91,
+  "same": true,
+  "version": [
+   "Rev. 007 TRIMMING TECH 150 Asp"
+  ],
+  "matches": {
+   "Trimming *Tech *1[358]0": [
+    [
+     1,
+     "TRIMMING TECH 150"
+    ]
+   ]
+  }
+ },
+ {
+  "url": "https://bio-optica.it/ftp/Sito/technical_datasheet/Trimmingtech180_en.pdf",
+  "at": "2026-12-28T16:21:56.382178+00:00",
+  "chain": [
+   [
+    200,
+    "https://bio-optica.it/ftp/Sito/technical_datasheet/Trimmingtech180_en.pdf"
+   ]
+  ],
+  "status": 200,
+  "final": "https://bio-optica.it/ftp/Sito/technical_datasheet/Trimmingtech180_en.pdf",
+  "robotsHeader": "",
+  "mime": "application/pdf",
+  "range": "",
+  "size": 716502,
+  "sec": 2.19,
+  "same": true,
+  "version": [
+   "Rev. 007 TRIMMING TECH 180 Asp"
+  ],
+  "matches": {
+   "Trimming *Tech *1[358]0": [
+    [
+     1,
+     "TRIMMING TECH 180"
+    ]
+   ]
+  }
+ },
+ {
+  "url": "https://bio-optica.it/ftp/Sito/technical_datasheet/Bagno100_en.pdf",
+  "at": "2026-12-28T16:21:58.594325+00:00",
+  "chain": [
+   [
+    200,
+    "https://bio-optica.it/ftp/Sito/technical_datasheet/Bagno100_en.pdf"
+   ]
+  ],
+  "status": 200,
+  "final": "https://bio-optica.it/ftp/Sito/technical_datasheet/Bagno100_en.pdf",
+  "robotsHeader": "",
+  "mime": "application/pdf",
+  "range": "",
+  "size": 234764,
+  "sec": 1.86,
+  "same": true,
+  "version": [
+   "Rev. 002 WB 100 Round water ba"
+  ],
+  "matches": {
+   "WB *100": [
+    [
+     1,
+     "WB 100"
+    ]
+   ]
+  }
+ },
+ {
+  "url": "https://bio-optica.it/ftp/Sito/technical_datasheet/B-PRINT%20C%20TDS_En.pdf",
+  "at": "2026-12-28T16:22:00.478899+00:00",
+  "chain": [
+   [
+    200,
+    "https://bio-optica.it/ftp/Sito/technical_datasheet/B-PRINT%20C%20TDS_En.pdf"
+   ]
+  ],
+  "status": 200,
+  "final": "https://bio-optica.it/ftp/Sito/technical_datasheet/B-PRINT%20C%20TDS_En.pdf",
+  "robotsHeader": "",
+  "mime": "application/pdf",
+  "range": "",
+  "size": 357667,
+  "sec": 2.42,
+  "same": true,
+  "version": [
+   "Rev. 02 Bio-Optica Milano S.p."
+  ],
+  "matches": {}
+ },
+ {
+  "url": "https://downloads.leica-microsystems.com/Mateo%20FL/Brochure%20or%20Flyer/Mateo%20FL%20Flyer_MC-0010839_EN.pdf",
+  "at": "2026-12-28T16:22:02.915330+00:00",
+  "chain": [
+   [
+    200,
+    "https://downloads.leica-microsystems.com/Mateo%20FL/Brochure%20or%20Flyer/Mateo%20FL%20Flyer_MC-0010839_EN.pdf"
+   ]
+  ],
+  "status": 200,
+  "final": "https://downloads.leica-microsystems.com/Mateo%20FL/Brochure%20or%20Flyer/Mateo%20FL%20Flyer_MC-0010839_EN.pdf",
+  "robotsHeader": "",
+  "mime": "application/pdf",
+  "range": "",
+  "size": 4396311,
+  "sec": 0.8,
+  "same": true,
+  "version": [],
+  "matches": {
+   "Mateo [TF]L": [
+    [
+     1,
+     "Mateo FL"
+    ],
+    [
+     2,
+     "Mateo FL"
+    ],
+    [
+     3,
+     "Mateo FL"
+    ]
+   ]
+  }
+ }
+]

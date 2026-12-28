@@ -1,0 +1,24 @@
+[
+ {
+  "url": "https://www.vitomedical.no/wp-content/uploads/2023/01/Citotest-Histopathology-catalogue.pdf",
+  "at": "2026-12-28T16:07:46.236625+00:00",
+  "chain": [
+   [
+    200,
+    "https://www.vitomedical.no/wp-content/uploads/2023/01/Citotest-Histopathology-catalogue.pdf"
+   ]
+  ],
+  "status": 200,
+  "final": "https://www.vitomedical.no/wp-content/uploads/2023/01/Citotest-Histopathology-catalogue.pdf",
+  "mime": "application/pdf",
+  "range": "",
+  "size": 6676525,
+  "sec": 6.03,
+  "count": 38,
+  "sha256": "97a71deb9841a1b53134bd55b120a1619d229119fa55c48f4ab5618644afc728",
+  "sample": {
+   "24": "106-1130-11 0106-1130-10 0106-1130-00 PACKED IN BULK BY DISPENSER BOX EM 102 Tissue Processing/Embedding Cassettes · Made of P.O.M material, 100% resistant to chemical reaction of histological solvents · With rectangle holes in dimensions o",
+   "30": "ade of P.O.M material, With square holes in dimensions of 1.6mm×1.6mm EM 109 Tissue Processing/Embedding Cassettes 45°angle 45°angle White Yellow Green Pink Blue Tan Purple Peach Orange Aqua 0114-1104-16 0114-1104-17 0114-1104-08 0114-1104-"
+  }
+ }
+]

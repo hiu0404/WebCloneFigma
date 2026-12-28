@@ -1,0 +1,800 @@
+{
+ "changed": {
+  "changed": [
+   "/giai-phau-benh/trimmingtech",
+   "/giai-phau-benh/tissue-tension",
+   "/vat-tu-tieu-hao/be-nhuom-tieu-ban",
+   "/san-pham/lamen-phu-lam-kinh",
+   "/san-pham/casette-co-nap",
+   "/san-pham/cassette-khong-co-nap",
+   "/san-pham/may-in-ma-vach-cassette-uc-600",
+   "/san-pham/may-in-ma-vach-cassette-uc-160",
+   "/san-pham/may-in-ma-vach-lam-kinh-us-100",
+   "/san-pham/may-in-laser-cassette-b-print-c",
+   "/tin-tuc/dung-dich-dan-lamen-b-mount-tieu-ban-mo-hoc",
+   "/tin-tuc/may-in-cassette-laser-uv-b-print-c-ma-qr-ket-noi-lis"
+  ],
+  "removed": []
+ },
+ "repeat": [],
+ "rollback": true,
+ "baselineXml": "02083a21a1cfc1adfa65d86acd96089363c0bf5e1a01a845408169a1b9ac4716",
+ "baseline": {
+  "/": "2026-12-28T16:30:17.919Z",
+  "/gioi-thieu": "2026-12-28T16:30:17.919Z",
+  "/tin-tuc": "2026-12-28T16:30:17.919Z",
+  "/san-pham": "2026-12-28T16:30:17.919Z",
+  "/giai-phau-benh": "2026-12-28T16:30:17.919Z",
+  "/giam-dinh-vi-the-phap-y": "2026-12-28T16:30:17.919Z",
+  "/vat-tu-tieu-hao": "2026-12-28T16:30:17.919Z",
+  "/hoa-chat": "2026-12-28T16:30:17.919Z",
+  "/khang-the": "2026-12-28T16:30:17.919Z",
+  "/kinh-hien-vi": "2026-12-28T16:30:17.919Z",
+  "/hoi-suc-tich-cuc": "2026-12-28T16:30:17.919Z",
+  "/giam-dinh-hinh-su": "2026-12-28T16:30:17.919Z",
+  "/lien-he": "2026-12-28T16:30:17.919Z",
+  "/chinh-sach": "2026-12-28T16:30:17.919Z",
+  "/chinh-sach-bao-mat": "2026-12-28T16:30:17.919Z",
+  "/hang-dai-dien": "2026-12-28T16:30:17.919Z",
+  "/dich-vu-ho-tro": "2026-12-28T16:30:17.919Z",
+  "/chinh-sach/dieu-khoan-su-dung": "2026-12-28T16:30:17.919Z",
+  "/chinh-sach/chinh-sach-noi-dung": "2026-12-28T16:30:17.919Z",
+  "/chinh-sach/tiep-nhan-va-giai-quyet-khieu-nai": "2026-12-28T16:30:17.919Z",
+  "/chinh-sach/chinh-sach-gia": "2026-12-28T16:30:17.919Z",
+  "/chinh-sach/chinh-sach-thanh-toan": "2026-12-28T16:30:17.919Z",
+  "/chinh-sach/dieu-kien-cung-cap": "2026-12-28T16:30:17.919Z",
+  "/chinh-sach/giao-hang-doi-tra-hoan-tien": "2026-12-28T16:30:17.919Z",
+  "/chinh-sach/ho-tro-truc-tuyen": "2026-12-28T16:30:17.919Z",
+  "/khang-the/khang-the-vitro": "2026-12-28T16:30:17.919Z",
+  "/khang-the/khang-the-vitro/benh-ly-than-kinh": "2026-12-28T16:30:17.919Z",
+  "/khang-the/khang-the-vitro/benh-truyen-nhiem": "2026-12-28T16:30:17.919Z",
+  "/khang-the/khang-the-vitro/benh-ly-mo-mem": "2026-12-28T16:30:17.919Z",
+  "/khang-the/khang-the-vitro/benh-ly-tuyen-yen": "2026-12-28T16:30:17.919Z",
+  "/khang-the/khang-the-vitro/benh-ly-mo-lympho": "2026-12-28T16:30:17.919Z",
+  "/khang-the/khang-the-vitro/benh-ly-tiet-nieu": "2026-12-28T16:30:17.919Z",
+  "/khang-the/khang-the-vitro/benh-ly-phoi-mang-phoi": "2026-12-28T16:30:17.919Z",
+  "/khang-the/khang-the-vitro/benh-ly-tuyen-giap": "2026-12-28T16:30:17.919Z",
+  "/giai-phau-benh/trimmingtech": "2026-12-28T16:30:26.619Z",
+  "/giai-phau-benh/tissue-processing": "2026-12-28T16:30:17.919Z",
+  "/giai-phau-benh/casting": "2026-12-28T16:30:17.919Z",
+  "/giai-phau-benh/tissue-tension": "2026-12-28T16:30:26.619Z",
+  "/giai-phau-benh/drying-table": "2026-12-28T16:30:17.919Z",
+  "/giai-phau-benh/immunohistochemistry": "2026-12-28T16:30:17.919Z",
+  "/giai-phau-benh/laminating-machine": "2026-12-28T16:30:17.919Z",
+  "/giai-phau-benh/scaning": "2026-12-28T16:30:17.919Z",
+  "/giai-phau-benh/laser-cassette": "2026-12-28T16:30:17.919Z",
+  "/giai-phau-benh/may-in-lam-kinh": "2026-12-28T16:30:17.919Z",
+  "/vat-tu-tieu-hao/lam-kinh": "2026-12-28T16:30:17.919Z",
+  "/vat-tu-tieu-hao/lamen-phu-tieu-ban": "2026-12-28T16:30:17.919Z",
+  "/vat-tu-tieu-hao/cassette": "2026-12-28T16:30:17.919Z",
+  "/vat-tu-tieu-hao/nen-hat-tinh-khiet": "2026-12-28T16:30:17.919Z",
+  "/vat-tu-tieu-hao/khuon-duc-inox": "2026-12-28T16:30:17.919Z",
+  "/vat-tu-tieu-hao/be-nhuom-tieu-ban": "2026-12-28T16:30:26.619Z",
+  "/hoa-chat/nhuom-thuong-quy": "2026-12-28T16:30:17.919Z",
+  "/giam-dinh-hinh-su/giam-dinh-truyen-thong-co-hoc-sung-dan": "2026-12-28T16:30:17.919Z",
+  "/hoi-suc-tich-cuc/duong-truyen-trung-tam": "2026-12-28T16:30:17.919Z",
+  "/kinh-hien-vi/light-microscopes": "2026-12-28T16:30:17.919Z",
+  "/kinh-hien-vi/light-microscopes/kinh-hien-vi-thang-dung": "2026-12-28T16:30:17.919Z",
+  "/kinh-hien-vi/light-microscopes/kinh-hien-vi-dao-nguoc": "2026-12-28T16:30:17.919Z",
+  "/kinh-hien-vi/digital-microscopes": "2026-12-28T16:30:17.919Z",
+  "/kinh-hien-vi/light-microscopes/kinh-hien-vi-soi-noi": "2026-12-28T16:30:17.919Z",
+  "/san-pham/ban-phau-tich-benh-pham": "2026-12-28T16:30:17.919Z",
+  "/san-pham/lam-kinh-tich-dien-duong-pci": "2026-12-28T16:30:17.919Z",
+  "/san-pham/may-xu-ly-mo": "2026-12-28T16:30:17.919Z",
+  "/san-pham/lamen-phu-lam-kinh": "2026-12-28T16:30:26.619Z",
+  "/san-pham/may-duc-benh-pham": "2026-12-28T16:30:17.919Z",
+  "/san-pham/casette-co-nap": "2026-12-28T16:30:26.619Z",
+  "/san-pham/cassette-khong-co-nap": "2026-12-28T16:30:26.619Z",
+  "/san-pham/be-cang-mo": "2026-12-28T16:30:17.919Z",
+  "/san-pham/sap-parafin": "2026-12-28T16:30:17.919Z",
+  "/san-pham/mayer-hematoxylin": "2026-12-28T16:30:17.919Z",
+  "/san-pham/eosin-y-alcoholic-solution-0-5": "2026-12-28T16:30:17.919Z",
+  "/san-pham/harris-hematoxylin": "2026-12-28T16:30:17.919Z",
+  "/san-pham/papanicolaou-ea50": "2026-12-28T16:30:17.919Z",
+  "/san-pham/papanicolaou-og6": "2026-12-28T16:30:17.919Z",
+  "/san-pham/dung-dich-periodic-acid-1": "2026-12-28T16:30:17.919Z",
+  "/san-pham/thuoc-thu-schiff-reagent-hotchkiss-mcmanus": "2026-12-28T16:30:17.919Z",
+  "/san-pham/bo-be-nhuom-lien-hoan-12-be-bio-optica-10-10": "2026-12-28T16:30:17.919Z",
+  "/san-pham/ban-say-tieu-ban": "2026-12-28T16:30:17.919Z",
+  "/san-pham/khuon-duc-inox-co-the-tai-su-dung": "2026-12-28T16:30:17.919Z",
+  "/san-pham/be-nhuom-tieu-ban-300ml-bio-optica-10-30": "2026-12-28T16:30:17.919Z",
+  "/san-pham/may-nhuom-hoa-mo-mien-dich-tu-dong-vitrostainer": "2026-12-28T16:30:17.919Z",
+  "/san-pham/gia-nhuom-tieu-ban-25-lam-bio-optica-10-42": "2026-12-28T16:30:17.919Z",
+  "/san-pham/may-dan-lamen-tu-dong-ipi-pathomat": "2026-12-28T16:30:17.919Z",
+  "/san-pham/may-dan-lamen-tung-lam-ipi-pathoslide": "2026-12-28T16:30:17.919Z",
+  "/san-pham/may-quet-tieu-ban-tu-dong-tissuescope-le": "2026-12-28T16:30:17.919Z",
+  "/san-pham/may-quet-tieu-ban-tu-dong-tissuescope-le120": "2026-12-28T16:30:17.919Z",
+  "/san-pham/may-quet-tieu-ban-tu-dong-vx504": "2026-12-28T16:30:17.919Z",
+  "/san-pham/may-quet-tieu-ban-tu-dong-ht540": "2026-12-28T16:30:17.919Z",
+  "/san-pham/may-in-ma-vach-cassette-uc-600": "2026-12-28T16:30:26.619Z",
+  "/san-pham/may-in-ma-vach-cassette-uc-160": "2026-12-28T16:30:26.619Z",
+  "/san-pham/may-in-ma-vach-lam-kinh-us-100": "2026-12-28T16:30:26.619Z",
+  "/san-pham/may-quet-tieu-ban-tissuescope-iq-huron": "2026-12-28T16:30:17.919Z",
+  "/san-pham/ban-phau-tich-trimming-tech-150": "2026-12-28T16:30:17.919Z",
+  "/san-pham/be-cang-mo-tron-wb100": "2026-12-28T16:30:17.919Z",
+  "/san-pham/ban-phau-tich-trimming-tech-180": "2026-12-28T16:30:17.919Z",
+  "/san-pham/camera-chup-anh-dai-the-b-macro": "2026-12-28T16:30:17.919Z",
+  "/san-pham/may-in-laser-cassette-b-print-c": "2026-12-28T16:30:26.619Z",
+  "/san-pham/kinh-hien-vi-ky-thuat-so-dvm6-a": "2026-12-28T16:30:17.919Z",
+  "/san-pham/kinh-hien-vi-thang-dung-dm4-b-dm6-b": "2026-12-28T16:30:17.919Z",
+  "/san-pham/kinh-hien-vi-thang-dung-visoria-b": "2026-12-28T16:30:17.919Z",
+  "/san-pham/kinh-hien-vi-thang-dung-dm500": "2026-12-28T16:30:17.919Z",
+  "/san-pham/kinh-hien-vi-thang-dung-dm750": "2026-12-28T16:30:17.919Z",
+  "/san-pham/kinh-hien-vi-dao-nguoc-mateo": "2026-12-28T16:30:17.919Z",
+  "/san-pham/kinh-hien-vi-dao-nguoc-thunder": "2026-12-28T16:30:17.919Z",
+  "/san-pham/kinh-hien-vi-dao-nguoc-dm-il-led": "2026-12-28T16:30:17.919Z",
+  "/san-pham/kinh-hien-vi-dao-nguoc-dmi8-m-c-a": "2026-12-28T16:30:17.919Z",
+  "/san-pham/kinh-hien-vi-dao-nguoc-dm-ilm": "2026-12-28T16:30:17.919Z",
+  "/san-pham/kinh-hien-vi-dao-nguoc-dmi1": "2026-12-28T16:30:17.919Z",
+  "/san-pham/kinh-hien-vi-soi-noi-leica-ivesta-3": "2026-12-28T16:30:17.919Z",
+  "/san-pham/kinh-hien-vi-vi-phau-laser-leica-lmd6": "2026-12-28T16:30:17.919Z",
+  "/san-pham/kinh-hien-vi-vi-phau-laser-leica-lmd7": "2026-12-28T16:30:17.919Z",
+  "/san-pham/kinh-hien-vi-so-sanh-fs-c-fs-m": "2026-12-28T16:30:17.919Z",
+  "/san-pham/healthport-minimax": "2026-12-28T16:30:17.919Z",
+  "/san-pham/healthport-lp": "2026-12-28T16:30:17.919Z",
+  "/san-pham/healthport-plp": "2026-12-28T16:30:17.919Z",
+  "/san-pham/healthport-power-ti": "2026-12-28T16:30:17.919Z",
+  "/san-pham/healthport-power-lpt": "2026-12-28T16:30:17.919Z",
+  "/tin-tuc/lap-dat-may-in-cassette-citotest-uc-160": "2026-12-28T16:30:17.919Z",
+  "/tin-tuc/lap-dat-may-in-lam-kinh-citotest-us-100": "2026-12-28T16:30:17.919Z",
+  "/tin-tuc/ecolink-lap-dat-may-quet-tieu-ban-huron-tissuescope-le": "2026-12-28T16:30:17.919Z",
+  "/tin-tuc/ecolink-ban-giao-kinh-hien-vi-ky-thuat-so-leica-dvm6-a": "2026-12-28T16:30:17.919Z",
+  "/tin-tuc/thong-bao-thu-hoi-ban-cong-bo-tieu-chuan-ap-dung-thiet-bi-y-te-loai-a": "2026-12-28T16:30:17.919Z",
+  "/tin-tuc/ecolink-hoan-thien-lap-dat-may-xu-ly-mo-b-pro450-bio-optica": "2026-12-28T16:30:17.919Z",
+  "/tin-tuc/ecolink-ban-giao-lap-dat-kinh-hien-vi-so-sanh-leica-fs-c": "2026-12-28T16:30:17.919Z",
+  "/tin-tuc/leica-mateo-fl-kinh-hien-vi-huynh-quang-nuoi-cay-te-bao": "2026-12-28T16:30:17.919Z",
+  "/tin-tuc/leica-mateo-tl-kinh-hien-vi-dao-nguoc-nuoi-cay-te-bao": "2026-12-28T16:30:17.919Z",
+  "/tin-tuc/leica-visoria-b-kinh-hien-vi-dung-mo-benh-hoc": "2026-12-28T16:30:17.919Z",
+  "/tin-tuc/so-sanh-tissuescope-iq-le-le120-may-quet-tieu-ban": "2026-12-28T16:30:17.919Z",
+  "/tin-tuc/tissuescope-le120-may-quet-tieu-ban-120-lam": "2026-12-28T16:30:17.919Z",
+  "/tin-tuc/tissuescope-le-may-quet-tieu-ban-whole-mount": "2026-12-28T16:30:17.919Z",
+  "/tin-tuc/tissuescope-iq-may-quet-tieu-ban-400-lam": "2026-12-28T16:30:17.919Z",
+  "/tin-tuc/he-phat-hien-ihc-vitro-hrp-ap-nhuom-kep": "2026-12-28T16:30:17.919Z",
+  "/tin-tuc/vitrostainer-42-may-nhuom-hoa-mo-mien-dich-tu-dong": "2026-12-28T16:30:17.919Z",
+  "/tin-tuc/khang-the-hoa-mo-mien-dich-vitro-tam-nhom-benh-ly": "2026-12-28T16:30:17.919Z",
+  "/tin-tuc/cassette-mo-hoc-citotest-co-nap-luu-y-khi-chon-cho-xu-ly-va-duc-mau": "2026-12-28T16:30:17.919Z",
+  "/tin-tuc/lam-kinh-tich-dien-duong-pci-citotest-dung-cho-nhuom-ihc-nhu-the-nao": "2026-12-28T16:30:17.919Z",
+  "/tin-tuc/lam-kinh-hien-vi-citotest-chon-loai-phu-hop-cho-phong-xet-nghiem": "2026-12-28T16:30:17.919Z",
+  "/tin-tuc/trimming-tech-khong-gian-cat-dai-the-an-toan": "2026-12-28T16:30:17.919Z",
+  "/tin-tuc/b-pro450-ket-noi-lis-truy-xuat-quy-trinh-xu-ly-mo": "2026-12-28T16:30:17.919Z",
+  "/tin-tuc/dung-dich-dan-lamen-b-mount-tieu-ban-mo-hoc": "2026-12-28T16:30:26.619Z",
+  "/tin-tuc/may-in-cassette-laser-uv-b-print-c-ma-qr-ket-noi-lis": "2026-12-28T16:30:26.619Z",
+  "/tin-tuc/bo-dung-cu-kham-nghiem-tu-thi-bio-optica-phap-y": "2026-12-28T16:30:17.919Z",
+  "/tin-tuc/bo-xu-ly-su-co-tran-formalin-hoa-chat-phong-xet-nghiem": "2026-12-28T16:30:17.919Z",
+  "/tin-tuc/tu-luu-tru-histocolor-lam-kinh-block-paraffin": "2026-12-28T16:30:17.919Z",
+  "/tin-tuc/tram-duc-block-paraffin-bec150-bcp170-bcp230": "2026-12-28T16:30:17.919Z",
+  "/tin-tuc/lam-kinh-mo-hoc-dong-goi-50-chiec": "2026-12-28T16:30:17.919Z",
+  "/tin-tuc/bo-nhuom-dac-biet-bio-optica-uk-neqas": "2026-12-28T16:30:17.919Z",
+  "/tin-tuc/klessidra-20-emo-fix-co-dinh-mau-tuy-xuong": "2026-12-28T16:30:17.919Z",
+  "/tin-tuc/emo-fix-dung-dich-co-dinh-mo-tao-mau": "2026-12-28T16:30:17.919Z",
+  "/tin-tuc/muc-danh-dau-dien-cat-bio-marking-dyes": "2026-12-28T16:30:17.919Z",
+  "/tin-tuc/myelodec-mercury-free-co-dinh-khu-voi-tuy-xuong": "2026-12-28T16:30:17.919Z",
+  "/tin-tuc/paraffin-rfid-cho-may-xu-ly-mo-b-pro450": "2026-12-28T16:30:17.919Z",
+  "/tin-tuc/khu-nuoc-mo-day-nong-do-con-b-pro450": "2026-12-28T16:30:17.919Z",
+  "/tin-tuc/bo-nhuom-dac-biet-giai-phau-benh": "2026-12-28T16:30:17.919Z",
+  "/tin-tuc/mucicarmine-thuoc-nhuom-mucin-mo-hoc": "2026-12-28T16:30:17.919Z",
+  "/tin-tuc/bo-nhuom-giemsa-hai-ung-dung-may-tu-dong": "2026-12-28T16:30:17.919Z",
+  "/tin-tuc/ma-qr-nhan-bio-optica-tra-cuu-tai-lieu-ky-thuat": "2026-12-28T16:30:17.919Z",
+  "/tin-tuc/vat-tu-mau-dai-the-kich-thuoc-lon-macrosection": "2026-12-28T16:30:17.919Z",
+  "/tin-tuc/tram-nhuom-dan-lam-tu-dong-aus240-cvr909-plus": "2026-12-28T16:30:17.919Z",
+  "/tin-tuc/aus240-plus-giao-dien-theo-doi-khay-thuoc-thu": "2026-12-28T16:30:17.919Z",
+  "/tin-tuc/dung-dich-vat-tu-te-bao-hoc-nhuom-pap": "2026-12-28T16:30:17.919Z",
+  "/tin-tuc/be-trai-lat-cat-wb1770-phong-mo-hoc": "2026-12-28T16:30:17.919Z",
+  "/tin-tuc/dung-dich-nhuom-he-pha-san-mo-hoc": "2026-12-28T16:30:17.919Z",
+  "/tin-tuc?page=2": "2026-12-28T16:30:17.919Z",
+  "/tin-tuc?page=3": "2026-12-28T16:30:17.919Z",
+  "/tin-tuc?page=4": "2026-12-28T16:30:17.919Z",
+  "/tin-tuc?page=5": "2026-12-28T16:30:17.919Z",
+  "/tin-tuc?page=6": "2026-12-28T16:30:17.919Z",
+  "/tin-tuc?page=7": "2026-12-28T16:30:17.919Z",
+  "/tin-tuc?page=8": "2026-12-28T16:30:17.919Z"
+ },
+ "cases": [
+  {
+   "label": "read twice",
+   "expected": [],
+   "actual": [],
+   "passed": true,
+   "xml": "02083a21a1cfc1adfa65d86acd96089363c0bf5e1a01a845408169a1b9ac4716",
+   "delta": {}
+  },
+  {
+   "label": "unchanged",
+   "expected": [],
+   "actual": [],
+   "passed": true,
+   "xml": "02083a21a1cfc1adfa65d86acd96089363c0bf5e1a01a845408169a1b9ac4716",
+   "delta": {}
+  },
+  {
+   "label": "internal field",
+   "expected": [],
+   "actual": [],
+   "passed": true,
+   "xml": "02083a21a1cfc1adfa65d86acd96089363c0bf5e1a01a845408169a1b9ac4716",
+   "delta": {}
+  },
+  {
+   "label": "reverse JSON keys",
+   "expected": [],
+   "actual": [],
+   "passed": true,
+   "xml": "02083a21a1cfc1adfa65d86acd96089363c0bf5e1a01a845408169a1b9ac4716",
+   "delta": {}
+  },
+  {
+   "label": "draft",
+   "expected": [],
+   "actual": [],
+   "passed": true,
+   "xml": "02083a21a1cfc1adfa65d86acd96089363c0bf5e1a01a845408169a1b9ac4716",
+   "delta": {}
+  },
+  {
+   "label": "delete draft",
+   "expected": [],
+   "actual": [],
+   "passed": true,
+   "xml": "02083a21a1cfc1adfa65d86acd96089363c0bf5e1a01a845408169a1b9ac4716",
+   "delta": {}
+  },
+  {
+   "label": "FAQ 1",
+   "expected": [
+    "/san-pham/may-nhuom-hoa-mo-mien-dich-tu-dong-vitrostainer"
+   ],
+   "actual": [
+    "/san-pham/may-nhuom-hoa-mo-mien-dich-tu-dong-vitrostainer"
+   ],
+   "passed": true,
+   "xml": "cf549632613eea4b29de7e9728d4ee33db2ee50f95e88382e1ecefc4e10a39ff",
+   "delta": {
+    "/san-pham/may-nhuom-hoa-mo-mien-dich-tu-dong-vitrostainer": "2026-12-28T16:30:35.617Z"
+   }
+  },
+  {
+   "label": "FAQ 2",
+   "expected": [
+    "/san-pham/may-nhuom-hoa-mo-mien-dich-tu-dong-vitrostainer"
+   ],
+   "actual": [
+    "/san-pham/may-nhuom-hoa-mo-mien-dich-tu-dong-vitrostainer"
+   ],
+   "passed": true,
+   "xml": "fd86479c4ce6c4d1e23ceac857970987d1506a80c719d26466cde4e6d87442c7",
+   "delta": {
+    "/san-pham/may-nhuom-hoa-mo-mien-dich-tu-dong-vitrostainer": "2026-12-28T16:30:36.751Z"
+   }
+  },
+  {
+   "label": "PDF",
+   "expected": [
+    "/san-pham/may-nhuom-hoa-mo-mien-dich-tu-dong-vitrostainer"
+   ],
+   "actual": [
+    "/san-pham/may-nhuom-hoa-mo-mien-dich-tu-dong-vitrostainer"
+   ],
+   "passed": true,
+   "xml": "90af134d5adc8a9fbfd18d998d6bea1e274349dfc957282fd9f2cb73cf73cc0c",
+   "delta": {
+    "/san-pham/may-nhuom-hoa-mo-mien-dich-tu-dong-vitrostainer": "2026-12-28T16:30:37.927Z"
+   }
+  },
+  {
+   "label": "replace cover",
+   "expected": [
+    "/giam-dinh-vi-the-phap-y",
+    "/san-pham",
+    "/san-pham/ban-phau-tich-benh-pham",
+    "/san-pham/may-xu-ly-mo",
+    "/tin-tuc/trimming-tech-khong-gian-cat-dai-the-an-toan"
+   ],
+   "actual": [
+    "/giam-dinh-vi-the-phap-y",
+    "/san-pham",
+    "/san-pham/ban-phau-tich-benh-pham",
+    "/san-pham/may-xu-ly-mo",
+    "/tin-tuc/trimming-tech-khong-gian-cat-dai-the-an-toan"
+   ],
+   "passed": true,
+   "xml": "ed9a89305cb0e62ede3d56c37efe9fccb86510462c8372b178658587e8df85b9",
+   "delta": {
+    "/giam-dinh-vi-the-phap-y": "2026-12-28T16:30:39.077Z",
+    "/san-pham": "2026-12-28T16:30:39.077Z",
+    "/san-pham/ban-phau-tich-benh-pham": "2026-12-28T16:30:39.077Z",
+    "/san-pham/may-xu-ly-mo": "2026-12-28T16:30:39.077Z",
+    "/tin-tuc/trimming-tech-khong-gian-cat-dai-the-an-toan": "2026-12-28T16:30:39.077Z"
+   }
+  },
+  {
+   "label": "reorder photos",
+   "expected": [
+    "/san-pham/ban-phau-tich-benh-pham"
+   ],
+   "actual": [
+    "/san-pham/ban-phau-tich-benh-pham"
+   ],
+   "passed": true,
+   "xml": "dd3227f92744ddddd3adb390555ccaed27aa20c4c78a8bae58a08970dddf0ffc",
+   "delta": {
+    "/san-pham/ban-phau-tich-benh-pham": "2026-12-28T16:30:40.245Z"
+   }
+  },
+  {
+   "label": "one image",
+   "expected": [
+    "/san-pham/ban-phau-tich-benh-pham"
+   ],
+   "actual": [
+    "/san-pham/ban-phau-tich-benh-pham"
+   ],
+   "passed": true,
+   "xml": "314788bce4ef169c7ec474bf0ce5dcc9cedc9f0f15745f9b13c042fa44f64b3f",
+   "delta": {
+    "/san-pham/ban-phau-tich-benh-pham": "2026-12-28T16:30:41.422Z"
+   }
+  },
+  {
+   "label": "model",
+   "expected": [
+    "/giam-dinh-vi-the-phap-y",
+    "/san-pham",
+    "/san-pham/ban-phau-tich-benh-pham"
+   ],
+   "actual": [
+    "/giam-dinh-vi-the-phap-y",
+    "/san-pham",
+    "/san-pham/ban-phau-tich-benh-pham"
+   ],
+   "passed": true,
+   "xml": "65f734a3985976703463872cb42a5d1b685c6d9a0a4f4a3f9cca5d8fea2f62c6",
+   "delta": {
+    "/giam-dinh-vi-the-phap-y": "2026-12-28T16:30:42.608Z",
+    "/san-pham": "2026-12-28T16:30:42.608Z",
+    "/san-pham/ban-phau-tich-benh-pham": "2026-12-28T16:30:42.608Z"
+   }
+  },
+  {
+   "label": "shared title",
+   "expected": [
+    "/",
+    "/giam-dinh-vi-the-phap-y",
+    "/san-pham",
+    "/san-pham/ban-phau-tich-benh-pham",
+    "/san-pham/may-xu-ly-mo",
+    "/tin-tuc/trimming-tech-khong-gian-cat-dai-the-an-toan"
+   ],
+   "actual": [
+    "/",
+    "/giam-dinh-vi-the-phap-y",
+    "/san-pham",
+    "/san-pham/ban-phau-tich-benh-pham",
+    "/san-pham/may-xu-ly-mo",
+    "/tin-tuc/trimming-tech-khong-gian-cat-dai-the-an-toan"
+   ],
+   "passed": true,
+   "xml": "1481bd572ee975f33c725555d24d232b6afcf988679337eb9e3b486bd4291a6a",
+   "delta": {
+    "/": "2026-12-28T16:30:43.896Z",
+    "/giam-dinh-vi-the-phap-y": "2026-12-28T16:30:43.896Z",
+    "/san-pham": "2026-12-28T16:30:43.896Z",
+    "/san-pham/ban-phau-tich-benh-pham": "2026-12-28T16:30:43.896Z",
+    "/san-pham/may-xu-ly-mo": "2026-12-28T16:30:43.896Z",
+    "/tin-tuc/trimming-tech-khong-gian-cat-dai-the-an-toan": "2026-12-28T16:30:43.896Z"
+   }
+  },
+  {
+   "label": "slug",
+   "expected": [
+    "/",
+    "/giam-dinh-vi-the-phap-y",
+    "/san-pham",
+    "/san-pham/ban-phau-tich-benh-pham",
+    "/san-pham/fixture-name",
+    "/san-pham/may-xu-ly-mo",
+    "/tin-tuc/trimming-tech-khong-gian-cat-dai-the-an-toan"
+   ],
+   "actual": [
+    "/",
+    "/giam-dinh-vi-the-phap-y",
+    "/san-pham",
+    "/san-pham/ban-phau-tich-benh-pham",
+    "/san-pham/fixture-name",
+    "/san-pham/may-xu-ly-mo",
+    "/tin-tuc/trimming-tech-khong-gian-cat-dai-the-an-toan"
+   ],
+   "passed": true,
+   "xml": "b6f52126b7eb96672835696ef2a74b09dd0bc04bc81f9574aabc4368f436f1ad",
+   "delta": {
+    "/": "2026-12-28T16:30:45.219Z",
+    "/giam-dinh-vi-the-phap-y": "2026-12-28T16:30:45.219Z",
+    "/san-pham": "2026-12-28T16:30:45.219Z",
+    "/san-pham/ban-phau-tich-benh-pham": null,
+    "/san-pham/fixture-name": "2026-12-28T16:30:45.219Z",
+    "/san-pham/may-xu-ly-mo": "2026-12-28T16:30:45.219Z",
+    "/tin-tuc/trimming-tech-khong-gian-cat-dai-the-an-toan": "2026-12-28T16:30:45.219Z"
+   }
+  },
+  {
+   "label": "hidden",
+   "expected": [
+    "/",
+    "/giam-dinh-vi-the-phap-y",
+    "/san-pham",
+    "/san-pham/fixture-name",
+    "/tin-tuc/trimming-tech-khong-gian-cat-dai-the-an-toan"
+   ],
+   "actual": [
+    "/",
+    "/giam-dinh-vi-the-phap-y",
+    "/san-pham",
+    "/san-pham/fixture-name",
+    "/tin-tuc/trimming-tech-khong-gian-cat-dai-the-an-toan"
+   ],
+   "passed": true,
+   "xml": "ed0713bd1fea1f6e6b9711f44fe822ca39f54690bc4358ae7041e48390e415a2",
+   "delta": {
+    "/": "2026-12-28T16:30:46.399Z",
+    "/giam-dinh-vi-the-phap-y": "2026-12-28T16:30:46.399Z",
+    "/san-pham": "2026-12-28T16:30:46.399Z",
+    "/san-pham/fixture-name": null,
+    "/tin-tuc/trimming-tech-khong-gian-cat-dai-the-an-toan": "2026-12-28T16:30:46.399Z"
+   }
+  },
+  {
+   "label": "restore",
+   "expected": [
+    "/",
+    "/giam-dinh-vi-the-phap-y",
+    "/san-pham",
+    "/san-pham/ban-phau-tich-benh-pham",
+    "/san-pham/may-xu-ly-mo",
+    "/tin-tuc/trimming-tech-khong-gian-cat-dai-the-an-toan"
+   ],
+   "actual": [
+    "/",
+    "/giam-dinh-vi-the-phap-y",
+    "/san-pham",
+    "/san-pham/ban-phau-tich-benh-pham",
+    "/san-pham/may-xu-ly-mo",
+    "/tin-tuc/trimming-tech-khong-gian-cat-dai-the-an-toan"
+   ],
+   "passed": true,
+   "xml": "b727cc3d589760b7479d29bd86d5b17db565b6f2f544118694e276312a350856",
+   "delta": {
+    "/": "2026-12-28T16:30:47.550Z",
+    "/giam-dinh-vi-the-phap-y": "2026-12-28T16:30:47.550Z",
+    "/san-pham": "2026-12-28T16:30:47.550Z",
+    "/san-pham/ban-phau-tich-benh-pham": "2026-12-28T16:30:47.550Z",
+    "/san-pham/may-xu-ly-mo": "2026-12-28T16:30:47.550Z",
+    "/tin-tuc/trimming-tech-khong-gian-cat-dai-the-an-toan": "2026-12-28T16:30:47.550Z"
+   }
+  },
+  {
+   "label": "news pagination",
+   "expected": [
+    "/",
+    "/san-pham/kinh-hien-vi-ky-thuat-so-dvm6-a",
+    "/tin-tuc",
+    "/tin-tuc/trial-news",
+    "/tin-tuc?page=2",
+    "/tin-tuc?page=3",
+    "/tin-tuc?page=4",
+    "/tin-tuc?page=5",
+    "/tin-tuc?page=6",
+    "/tin-tuc?page=7",
+    "/tin-tuc?page=8"
+   ],
+   "actual": [
+    "/",
+    "/san-pham/kinh-hien-vi-ky-thuat-so-dvm6-a",
+    "/tin-tuc",
+    "/tin-tuc/trial-news",
+    "/tin-tuc?page=2",
+    "/tin-tuc?page=3",
+    "/tin-tuc?page=4",
+    "/tin-tuc?page=5",
+    "/tin-tuc?page=6",
+    "/tin-tuc?page=7",
+    "/tin-tuc?page=8"
+   ],
+   "passed": true,
+   "xml": "62a802f3b37ba39ee0b5dcc0021e6780be7a50ff82b82a53cdbd219ab26554d5",
+   "delta": {
+    "/": "2026-12-28T16:30:48.731Z",
+    "/san-pham/kinh-hien-vi-ky-thuat-so-dvm6-a": "2026-12-28T16:30:48.731Z",
+    "/tin-tuc": "2026-12-28T16:30:48.731Z",
+    "/tin-tuc/trial-news": "2026-12-28T16:30:48.731Z",
+    "/tin-tuc?page=2": "2026-12-28T16:30:48.731Z",
+    "/tin-tuc?page=3": "2026-12-28T16:30:48.731Z",
+    "/tin-tuc?page=4": "2026-12-28T16:30:48.731Z",
+    "/tin-tuc?page=5": "2026-12-28T16:30:48.731Z",
+    "/tin-tuc?page=6": "2026-12-28T16:30:48.731Z",
+    "/tin-tuc?page=7": "2026-12-28T16:30:48.731Z",
+    "/tin-tuc?page=8": "2026-12-28T16:30:48.731Z"
+   }
+  },
+  {
+   "label": "restart CLI",
+   "expected": [],
+   "actual": [],
+   "passed": true,
+   "xml": "62a802f3b37ba39ee0b5dcc0021e6780be7a50ff82b82a53cdbd219ab26554d5",
+   "delta": {}
+  },
+  {
+   "label": "idempotent activate",
+   "expected": [],
+   "actual": [],
+   "passed": true,
+   "xml": "62a802f3b37ba39ee0b5dcc0021e6780be7a50ff82b82a53cdbd219ab26554d5",
+   "delta": {}
+  }
+ ],
+ "xmlReport": [
+  {
+   "label": "read twice",
+   "images": [
+    "https://eco-link.vn/images/ban-phau-tich-benh-pham-trimming-tech-130-bio-optica.webp",
+    "https://eco-link.vn/webp/64f35d2cb93d6688b7529720395c56e086f8b958ca9974cf8663bdbc15d92a87.webp",
+    "https://eco-link.vn/webp/e405d103c0f8712845c60a17be8560268f1b113d6ced022c06e21bc2c8094007.webp",
+    "https://eco-link.vn/webp/92577943874f7a81ceae10b1cc7ac0b166ca09c5ab6e5599c4762363bf2ed50a.webp",
+    "https://eco-link.vn/webp/c835dcc6d008635f034e3711c520d5dd315785b1748fa35804a35bd4347d04a3.webp",
+    "https://eco-link.vn/webp/d6f250a4b4df3da9938473306aa441656966c0226b2e4ea45b571394a2e3a6c2.webp",
+    "https://eco-link.vn/webp/f864262f9fa0f2011cec2dd0eb4ca4776daaef9f126d0b457019686879f2da06.webp",
+    "https://eco-link.vn/webp/389e00e24de1b8da71bed1aefdbc535edc64d6cf8769e3f03e0104b777ac449e.webp",
+    "https://eco-link.vn/webp/c42c48c5f1600545fd0bdd6b083593eb4c9ec9b548363e37b002804c8df99d94.webp",
+    "https://eco-link.vn/webp/b44742756bc82667c731a28e710191bf7a1ae321af5031000cb96a8e8f30cc7d.webp",
+    "https://eco-link.vn/webp/a591636b4da1639c2395582979da4c3fd9347518146bab46e3a02e3b813b7f5f.webp"
+   ]
+  },
+  {
+   "label": "unchanged",
+   "images": [
+    "https://eco-link.vn/images/ban-phau-tich-benh-pham-trimming-tech-130-bio-optica.webp",
+    "https://eco-link.vn/webp/64f35d2cb93d6688b7529720395c56e086f8b958ca9974cf8663bdbc15d92a87.webp",
+    "https://eco-link.vn/webp/e405d103c0f8712845c60a17be8560268f1b113d6ced022c06e21bc2c8094007.webp",
+    "https://eco-link.vn/webp/92577943874f7a81ceae10b1cc7ac0b166ca09c5ab6e5599c4762363bf2ed50a.webp",
+    "https://eco-link.vn/webp/c835dcc6d008635f034e3711c520d5dd315785b1748fa35804a35bd4347d04a3.webp",
+    "https://eco-link.vn/webp/d6f250a4b4df3da9938473306aa441656966c0226b2e4ea45b571394a2e3a6c2.webp",
+    "https://eco-link.vn/webp/f864262f9fa0f2011cec2dd0eb4ca4776daaef9f126d0b457019686879f2da06.webp",
+    "https://eco-link.vn/webp/389e00e24de1b8da71bed1aefdbc535edc64d6cf8769e3f03e0104b777ac449e.webp",
+    "https://eco-link.vn/webp/c42c48c5f1600545fd0bdd6b083593eb4c9ec9b548363e37b002804c8df99d94.webp",
+    "https://eco-link.vn/webp/b44742756bc82667c731a28e710191bf7a1ae321af5031000cb96a8e8f30cc7d.webp",
+    "https://eco-link.vn/webp/a591636b4da1639c2395582979da4c3fd9347518146bab46e3a02e3b813b7f5f.webp"
+   ]
+  },
+  {
+   "label": "internal field",
+   "images": [
+    "https://eco-link.vn/images/ban-phau-tich-benh-pham-trimming-tech-130-bio-optica.webp",
+    "https://eco-link.vn/webp/64f35d2cb93d6688b7529720395c56e086f8b958ca9974cf8663bdbc15d92a87.webp",
+    "https://eco-link.vn/webp/e405d103c0f8712845c60a17be8560268f1b113d6ced022c06e21bc2c8094007.webp",
+    "https://eco-link.vn/webp/92577943874f7a81ceae10b1cc7ac0b166ca09c5ab6e5599c4762363bf2ed50a.webp",
+    "https://eco-link.vn/webp/c835dcc6d008635f034e3711c520d5dd315785b1748fa35804a35bd4347d04a3.webp",
+    "https://eco-link.vn/webp/d6f250a4b4df3da9938473306aa441656966c0226b2e4ea45b571394a2e3a6c2.webp",
+    "https://eco-link.vn/webp/f864262f9fa0f2011cec2dd0eb4ca4776daaef9f126d0b457019686879f2da06.webp",
+    "https://eco-link.vn/webp/389e00e24de1b8da71bed1aefdbc535edc64d6cf8769e3f03e0104b777ac449e.webp",
+    "https://eco-link.vn/webp/c42c48c5f1600545fd0bdd6b083593eb4c9ec9b548363e37b002804c8df99d94.webp",
+    "https://eco-link.vn/webp/b44742756bc82667c731a28e710191bf7a1ae321af5031000cb96a8e8f30cc7d.webp",
+    "https://eco-link.vn/webp/a591636b4da1639c2395582979da4c3fd9347518146bab46e3a02e3b813b7f5f.webp"
+   ]
+  },
+  {
+   "label": "reverse JSON keys",
+   "images": [
+    "https://eco-link.vn/images/ban-phau-tich-benh-pham-trimming-tech-130-bio-optica.webp",
+    "https://eco-link.vn/webp/64f35d2cb93d6688b7529720395c56e086f8b958ca9974cf8663bdbc15d92a87.webp",
+    "https://eco-link.vn/webp/e405d103c0f8712845c60a17be8560268f1b113d6ced022c06e21bc2c8094007.webp",
+    "https://eco-link.vn/webp/92577943874f7a81ceae10b1cc7ac0b166ca09c5ab6e5599c4762363bf2ed50a.webp",
+    "https://eco-link.vn/webp/c835dcc6d008635f034e3711c520d5dd315785b1748fa35804a35bd4347d04a3.webp",
+    "https://eco-link.vn/webp/d6f250a4b4df3da9938473306aa441656966c0226b2e4ea45b571394a2e3a6c2.webp",
+    "https://eco-link.vn/webp/f864262f9fa0f2011cec2dd0eb4ca4776daaef9f126d0b457019686879f2da06.webp",
+    "https://eco-link.vn/webp/389e00e24de1b8da71bed1aefdbc535edc64d6cf8769e3f03e0104b777ac449e.webp",
+    "https://eco-link.vn/webp/c42c48c5f1600545fd0bdd6b083593eb4c9ec9b548363e37b002804c8df99d94.webp",
+    "https://eco-link.vn/webp/b44742756bc82667c731a28e710191bf7a1ae321af5031000cb96a8e8f30cc7d.webp",
+    "https://eco-link.vn/webp/a591636b4da1639c2395582979da4c3fd9347518146bab46e3a02e3b813b7f5f.webp"
+   ]
+  },
+  {
+   "label": "draft",
+   "images": [
+    "https://eco-link.vn/images/ban-phau-tich-benh-pham-trimming-tech-130-bio-optica.webp",
+    "https://eco-link.vn/webp/64f35d2cb93d6688b7529720395c56e086f8b958ca9974cf8663bdbc15d92a87.webp",
+    "https://eco-link.vn/webp/e405d103c0f8712845c60a17be8560268f1b113d6ced022c06e21bc2c8094007.webp",
+    "https://eco-link.vn/webp/92577943874f7a81ceae10b1cc7ac0b166ca09c5ab6e5599c4762363bf2ed50a.webp",
+    "https://eco-link.vn/webp/c835dcc6d008635f034e3711c520d5dd315785b1748fa35804a35bd4347d04a3.webp",
+    "https://eco-link.vn/webp/d6f250a4b4df3da9938473306aa441656966c0226b2e4ea45b571394a2e3a6c2.webp",
+    "https://eco-link.vn/webp/f864262f9fa0f2011cec2dd0eb4ca4776daaef9f126d0b457019686879f2da06.webp",
+    "https://eco-link.vn/webp/389e00e24de1b8da71bed1aefdbc535edc64d6cf8769e3f03e0104b777ac449e.webp",
+    "https://eco-link.vn/webp/c42c48c5f1600545fd0bdd6b083593eb4c9ec9b548363e37b002804c8df99d94.webp",
+    "https://eco-link.vn/webp/b44742756bc82667c731a28e710191bf7a1ae321af5031000cb96a8e8f30cc7d.webp",
+    "https://eco-link.vn/webp/a591636b4da1639c2395582979da4c3fd9347518146bab46e3a02e3b813b7f5f.webp"
+   ]
+  },
+  {
+   "label": "delete draft",
+   "images": [
+    "https://eco-link.vn/images/ban-phau-tich-benh-pham-trimming-tech-130-bio-optica.webp",
+    "https://eco-link.vn/webp/64f35d2cb93d6688b7529720395c56e086f8b958ca9974cf8663bdbc15d92a87.webp",
+    "https://eco-link.vn/webp/e405d103c0f8712845c60a17be8560268f1b113d6ced022c06e21bc2c8094007.webp",
+    "https://eco-link.vn/webp/92577943874f7a81ceae10b1cc7ac0b166ca09c5ab6e5599c4762363bf2ed50a.webp",
+    "https://eco-link.vn/webp/c835dcc6d008635f034e3711c520d5dd315785b1748fa35804a35bd4347d04a3.webp",
+    "https://eco-link.vn/webp/d6f250a4b4df3da9938473306aa441656966c0226b2e4ea45b571394a2e3a6c2.webp",
+    "https://eco-link.vn/webp/f864262f9fa0f2011cec2dd0eb4ca4776daaef9f126d0b457019686879f2da06.webp",
+    "https://eco-link.vn/webp/389e00e24de1b8da71bed1aefdbc535edc64d6cf8769e3f03e0104b777ac449e.webp",
+    "https://eco-link.vn/webp/c42c48c5f1600545fd0bdd6b083593eb4c9ec9b548363e37b002804c8df99d94.webp",
+    "https://eco-link.vn/webp/b44742756bc82667c731a28e710191bf7a1ae321af5031000cb96a8e8f30cc7d.webp",
+    "https://eco-link.vn/webp/a591636b4da1639c2395582979da4c3fd9347518146bab46e3a02e3b813b7f5f.webp"
+   ]
+  },
+  {
+   "label": "FAQ 1",
+   "images": [
+    "https://eco-link.vn/images/ban-phau-tich-benh-pham-trimming-tech-130-bio-optica.webp",
+    "https://eco-link.vn/webp/64f35d2cb93d6688b7529720395c56e086f8b958ca9974cf8663bdbc15d92a87.webp",
+    "https://eco-link.vn/webp/e405d103c0f8712845c60a17be8560268f1b113d6ced022c06e21bc2c8094007.webp",
+    "https://eco-link.vn/webp/92577943874f7a81ceae10b1cc7ac0b166ca09c5ab6e5599c4762363bf2ed50a.webp",
+    "https://eco-link.vn/webp/c835dcc6d008635f034e3711c520d5dd315785b1748fa35804a35bd4347d04a3.webp",
+    "https://eco-link.vn/webp/d6f250a4b4df3da9938473306aa441656966c0226b2e4ea45b571394a2e3a6c2.webp",
+    "https://eco-link.vn/webp/f864262f9fa0f2011cec2dd0eb4ca4776daaef9f126d0b457019686879f2da06.webp",
+    "https://eco-link.vn/webp/389e00e24de1b8da71bed1aefdbc535edc64d6cf8769e3f03e0104b777ac449e.webp",
+    "https://eco-link.vn/webp/c42c48c5f1600545fd0bdd6b083593eb4c9ec9b548363e37b002804c8df99d94.webp",
+    "https://eco-link.vn/webp/b44742756bc82667c731a28e710191bf7a1ae321af5031000cb96a8e8f30cc7d.webp",
+    "https://eco-link.vn/webp/a591636b4da1639c2395582979da4c3fd9347518146bab46e3a02e3b813b7f5f.webp"
+   ]
+  },
+  {
+   "label": "FAQ 2",
+   "images": [
+    "https://eco-link.vn/images/ban-phau-tich-benh-pham-trimming-tech-130-bio-optica.webp",
+    "https://eco-link.vn/webp/64f35d2cb93d6688b7529720395c56e086f8b958ca9974cf8663bdbc15d92a87.webp",
+    "https://eco-link.vn/webp/e405d103c0f8712845c60a17be8560268f1b113d6ced022c06e21bc2c8094007.webp",
+    "https://eco-link.vn/webp/92577943874f7a81ceae10b1cc7ac0b166ca09c5ab6e5599c4762363bf2ed50a.webp",
+    "https://eco-link.vn/webp/c835dcc6d008635f034e3711c520d5dd315785b1748fa35804a35bd4347d04a3.webp",
+    "https://eco-link.vn/webp/d6f250a4b4df3da9938473306aa441656966c0226b2e4ea45b571394a2e3a6c2.webp",
+    "https://eco-link.vn/webp/f864262f9fa0f2011cec2dd0eb4ca4776daaef9f126d0b457019686879f2da06.webp",
+    "https://eco-link.vn/webp/389e00e24de1b8da71bed1aefdbc535edc64d6cf8769e3f03e0104b777ac449e.webp",
+    "https://eco-link.vn/webp/c42c48c5f1600545fd0bdd6b083593eb4c9ec9b548363e37b002804c8df99d94.webp",
+    "https://eco-link.vn/webp/b44742756bc82667c731a28e710191bf7a1ae321af5031000cb96a8e8f30cc7d.webp",
+    "https://eco-link.vn/webp/a591636b4da1639c2395582979da4c3fd9347518146bab46e3a02e3b813b7f5f.webp"
+   ]
+  },
+  {
+   "label": "PDF",
+   "images": [
+    "https://eco-link.vn/images/ban-phau-tich-benh-pham-trimming-tech-130-bio-optica.webp",
+    "https://eco-link.vn/webp/64f35d2cb93d6688b7529720395c56e086f8b958ca9974cf8663bdbc15d92a87.webp",
+    "https://eco-link.vn/webp/e405d103c0f8712845c60a17be8560268f1b113d6ced022c06e21bc2c8094007.webp",
+    "https://eco-link.vn/webp/92577943874f7a81ceae10b1cc7ac0b166ca09c5ab6e5599c4762363bf2ed50a.webp",
+    "https://eco-link.vn/webp/c835dcc6d008635f034e3711c520d5dd315785b1748fa35804a35bd4347d04a3.webp",
+    "https://eco-link.vn/webp/d6f250a4b4df3da9938473306aa441656966c0226b2e4ea45b571394a2e3a6c2.webp",
+    "https://eco-link.vn/webp/f864262f9fa0f2011cec2dd0eb4ca4776daaef9f126d0b457019686879f2da06.webp",
+    "https://eco-link.vn/webp/389e00e24de1b8da71bed1aefdbc535edc64d6cf8769e3f03e0104b777ac449e.webp",
+    "https://eco-link.vn/webp/c42c48c5f1600545fd0bdd6b083593eb4c9ec9b548363e37b002804c8df99d94.webp",
+    "https://eco-link.vn/webp/b44742756bc82667c731a28e710191bf7a1ae321af5031000cb96a8e8f30cc7d.webp",
+    "https://eco-link.vn/webp/a591636b4da1639c2395582979da4c3fd9347518146bab46e3a02e3b813b7f5f.webp"
+   ]
+  },
+  {
+   "label": "replace cover",
+   "images": [
+    "https://eco-link.vn/webp/64f35d2cb93d6688b7529720395c56e086f8b958ca9974cf8663bdbc15d92a87.webp",
+    "https://eco-link.vn/webp/e405d103c0f8712845c60a17be8560268f1b113d6ced022c06e21bc2c8094007.webp",
+    "https://eco-link.vn/webp/92577943874f7a81ceae10b1cc7ac0b166ca09c5ab6e5599c4762363bf2ed50a.webp",
+    "https://eco-link.vn/webp/c835dcc6d008635f034e3711c520d5dd315785b1748fa35804a35bd4347d04a3.webp",
+    "https://eco-link.vn/webp/d6f250a4b4df3da9938473306aa441656966c0226b2e4ea45b571394a2e3a6c2.webp",
+    "https://eco-link.vn/webp/f864262f9fa0f2011cec2dd0eb4ca4776daaef9f126d0b457019686879f2da06.webp",
+    "https://eco-link.vn/webp/389e00e24de1b8da71bed1aefdbc535edc64d6cf8769e3f03e0104b777ac449e.webp",
+    "https://eco-link.vn/webp/c42c48c5f1600545fd0bdd6b083593eb4c9ec9b548363e37b002804c8df99d94.webp",
+    "https://eco-link.vn/webp/b44742756bc82667c731a28e710191bf7a1ae321af5031000cb96a8e8f30cc7d.webp",
+    "https://eco-link.vn/webp/a591636b4da1639c2395582979da4c3fd9347518146bab46e3a02e3b813b7f5f.webp"
+   ]
+  },
+  {
+   "label": "reorder photos",
+   "images": [
+    "https://eco-link.vn/webp/64f35d2cb93d6688b7529720395c56e086f8b958ca9974cf8663bdbc15d92a87.webp",
+    "https://eco-link.vn/webp/a591636b4da1639c2395582979da4c3fd9347518146bab46e3a02e3b813b7f5f.webp",
+    "https://eco-link.vn/webp/b44742756bc82667c731a28e710191bf7a1ae321af5031000cb96a8e8f30cc7d.webp",
+    "https://eco-link.vn/webp/c42c48c5f1600545fd0bdd6b083593eb4c9ec9b548363e37b002804c8df99d94.webp",
+    "https://eco-link.vn/webp/389e00e24de1b8da71bed1aefdbc535edc64d6cf8769e3f03e0104b777ac449e.webp",
+    "https://eco-link.vn/webp/f864262f9fa0f2011cec2dd0eb4ca4776daaef9f126d0b457019686879f2da06.webp",
+    "https://eco-link.vn/webp/d6f250a4b4df3da9938473306aa441656966c0226b2e4ea45b571394a2e3a6c2.webp",
+    "https://eco-link.vn/webp/c835dcc6d008635f034e3711c520d5dd315785b1748fa35804a35bd4347d04a3.webp",
+    "https://eco-link.vn/webp/92577943874f7a81ceae10b1cc7ac0b166ca09c5ab6e5599c4762363bf2ed50a.webp",
+    "https://eco-link.vn/webp/e405d103c0f8712845c60a17be8560268f1b113d6ced022c06e21bc2c8094007.webp"
+   ]
+  },
+  {
+   "label": "one image",
+   "images": [
+    "https://eco-link.vn/webp/64f35d2cb93d6688b7529720395c56e086f8b958ca9974cf8663bdbc15d92a87.webp"
+   ]
+  },
+  {
+   "label": "model",
+   "images": [
+    "https://eco-link.vn/webp/64f35d2cb93d6688b7529720395c56e086f8b958ca9974cf8663bdbc15d92a87.webp"
+   ]
+  },
+  {
+   "label": "shared title",
+   "images": [
+    "https://eco-link.vn/webp/64f35d2cb93d6688b7529720395c56e086f8b958ca9974cf8663bdbc15d92a87.webp"
+   ]
+  },
+  {
+   "label": "slug",
+   "images": []
+  },
+  {
+   "label": "hidden",
+   "images": []
+  },
+  {
+   "label": "restore",
+   "images": [
+    "https://eco-link.vn/uploads/products/1798209712562_Eco-ban-phau-tich-benh-pham.svg",
+    "https://eco-link.vn/webp/64f35d2cb93d6688b7529720395c56e086f8b958ca9974cf8663bdbc15d92a87.webp",
+    "https://eco-link.vn/webp/e405d103c0f8712845c60a17be8560268f1b113d6ced022c06e21bc2c8094007.webp",
+    "https://eco-link.vn/webp/92577943874f7a81ceae10b1cc7ac0b166ca09c5ab6e5599c4762363bf2ed50a.webp",
+    "https://eco-link.vn/webp/c835dcc6d008635f034e3711c520d5dd315785b1748fa35804a35bd4347d04a3.webp",
+    "https://eco-link.vn/webp/d6f250a4b4df3da9938473306aa441656966c0226b2e4ea45b571394a2e3a6c2.webp",
+    "https://eco-link.vn/webp/f864262f9fa0f2011cec2dd0eb4ca4776daaef9f126d0b457019686879f2da06.webp",
+    "https://eco-link.vn/webp/389e00e24de1b8da71bed1aefdbc535edc64d6cf8769e3f03e0104b777ac449e.webp",
+    "https://eco-link.vn/webp/c42c48c5f1600545fd0bdd6b083593eb4c9ec9b548363e37b002804c8df99d94.webp",
+    "https://eco-link.vn/webp/b44742756bc82667c731a28e710191bf7a1ae321af5031000cb96a8e8f30cc7d.webp",
+    "https://eco-link.vn/webp/a591636b4da1639c2395582979da4c3fd9347518146bab46e3a02e3b813b7f5f.webp"
+   ]
+  },
+  {
+   "label": "news pagination",
+   "images": [
+    "https://eco-link.vn/uploads/products/1798209712562_Eco-ban-phau-tich-benh-pham.svg",
+    "https://eco-link.vn/webp/64f35d2cb93d6688b7529720395c56e086f8b958ca9974cf8663bdbc15d92a87.webp",
+    "https://eco-link.vn/webp/e405d103c0f8712845c60a17be8560268f1b113d6ced022c06e21bc2c8094007.webp",
+    "https://eco-link.vn/webp/92577943874f7a81ceae10b1cc7ac0b166ca09c5ab6e5599c4762363bf2ed50a.webp",
+    "https://eco-link.vn/webp/c835dcc6d008635f034e3711c520d5dd315785b1748fa35804a35bd4347d04a3.webp",
+    "https://eco-link.vn/webp/d6f250a4b4df3da9938473306aa441656966c0226b2e4ea45b571394a2e3a6c2.webp",
+    "https://eco-link.vn/webp/f864262f9fa0f2011cec2dd0eb4ca4776daaef9f126d0b457019686879f2da06.webp",
+    "https://eco-link.vn/webp/389e00e24de1b8da71bed1aefdbc535edc64d6cf8769e3f03e0104b777ac449e.webp",
+    "https://eco-link.vn/webp/c42c48c5f1600545fd0bdd6b083593eb4c9ec9b548363e37b002804c8df99d94.webp",
+    "https://eco-link.vn/webp/b44742756bc82667c731a28e710191bf7a1ae321af5031000cb96a8e8f30cc7d.webp",
+    "https://eco-link.vn/webp/a591636b4da1639c2395582979da4c3fd9347518146bab46e3a02e3b813b7f5f.webp"
+   ]
+  },
+  {
+   "label": "restart CLI",
+   "images": [
+    "https://eco-link.vn/uploads/products/1798209712562_Eco-ban-phau-tich-benh-pham.svg",
+    "https://eco-link.vn/webp/64f35d2cb93d6688b7529720395c56e086f8b958ca9974cf8663bdbc15d92a87.webp",
+    "https://eco-link.vn/webp/e405d103c0f8712845c60a17be8560268f1b113d6ced022c06e21bc2c8094007.webp",
+    "https://eco-link.vn/webp/92577943874f7a81ceae10b1cc7ac0b166ca09c5ab6e5599c4762363bf2ed50a.webp",
+    "https://eco-link.vn/webp/c835dcc6d008635f034e3711c520d5dd315785b1748fa35804a35bd4347d04a3.webp",
+    "https://eco-link.vn/webp/d6f250a4b4df3da9938473306aa441656966c0226b2e4ea45b571394a2e3a6c2.webp",
+    "https://eco-link.vn/webp/f864262f9fa0f2011cec2dd0eb4ca4776daaef9f126d0b457019686879f2da06.webp",
+    "https://eco-link.vn/webp/389e00e24de1b8da71bed1aefdbc535edc64d6cf8769e3f03e0104b777ac449e.webp",
+    "https://eco-link.vn/webp/c42c48c5f1600545fd0bdd6b083593eb4c9ec9b548363e37b002804c8df99d94.webp",
+    "https://eco-link.vn/webp/b44742756bc82667c731a28e710191bf7a1ae321af5031000cb96a8e8f30cc7d.webp",
+    "https://eco-link.vn/webp/a591636b4da1639c2395582979da4c3fd9347518146bab46e3a02e3b813b7f5f.webp"
+   ]
+  },
+  {
+   "label": "idempotent activate",
+   "images": [
+    "https://eco-link.vn/uploads/products/1798209712562_Eco-ban-phau-tich-benh-pham.svg",
+    "https://eco-link.vn/webp/64f35d2cb93d6688b7529720395c56e086f8b958ca9974cf8663bdbc15d92a87.webp",
+    "https://eco-link.vn/webp/e405d103c0f8712845c60a17be8560268f1b113d6ced022c06e21bc2c8094007.webp",
+    "https://eco-link.vn/webp/92577943874f7a81ceae10b1cc7ac0b166ca09c5ab6e5599c4762363bf2ed50a.webp",
+    "https://eco-link.vn/webp/c835dcc6d008635f034e3711c520d5dd315785b1748fa35804a35bd4347d04a3.webp",
+    "https://eco-link.vn/webp/d6f250a4b4df3da9938473306aa441656966c0226b2e4ea45b571394a2e3a6c2.webp",
+    "https://eco-link.vn/webp/f864262f9fa0f2011cec2dd0eb4ca4776daaef9f126d0b457019686879f2da06.webp",
+    "https://eco-link.vn/webp/389e00e24de1b8da71bed1aefdbc535edc64d6cf8769e3f03e0104b777ac449e.webp",
+    "https://eco-link.vn/webp/c42c48c5f1600545fd0bdd6b083593eb4c9ec9b548363e37b002804c8df99d94.webp",
+    "https://eco-link.vn/webp/b44742756bc82667c731a28e710191bf7a1ae321af5031000cb96a8e8f30cc7d.webp",
+    "https://eco-link.vn/webp/a591636b4da1639c2395582979da4c3fd9347518146bab46e3a02e3b813b7f5f.webp"
+   ]
+  }
+ ]
+}

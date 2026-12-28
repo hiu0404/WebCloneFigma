@@ -1,0 +1,3297 @@
+[
+ {
+  "url": "https://bio-optica.it/ftp/Sito/technical_datasheet/Trimmingtech130_en.pdf",
+  "at": "2026-12-28T16:05:03.586057+00:00",
+  "chain": [
+   [
+    200,
+    "https://bio-optica.it/ftp/Sito/technical_datasheet/Trimmingtech130_en.pdf"
+   ]
+  ],
+  "status": 200,
+  "final": "https://bio-optica.it/ftp/Sito/technical_datasheet/Trimmingtech130_en.pdf",
+  "mime": "application/pdf",
+  "range": "",
+  "size": 728524,
+  "sec": 3.61,
+  "pages": [
+   "/san-pham/ban-phau-tich-benh-pham"
+  ],
+  "count": 8,
+  "repaired": false,
+  "sha256": "cdb4c0cf6b860787401390628aba14d30ebe7cba4b043b34a1fecad561cc13e0",
+  "hits": {
+   "Trimming Tech 130": [
+    1
+   ]
+  },
+  "sample": "Datasheet Bio-Optica Milano S.p.A. Via San Faustino 58 - 20134 Milano Phone +39 02.21.27.13.1 - Fax Italia +39 02.21.53.000 - Fax Export +39"
+ },
+ {
+  "url": "https://bio-optica.it/ftp/Sito/technical_datasheet/BPRO450_en.pdf",
+  "at": "2026-12-28T16:05:03.587058+00:00",
+  "chain": [
+   [
+    200,
+    "https://bio-optica.it/ftp/Sito/technical_datasheet/BPRO450_en.pdf"
+   ]
+  ],
+  "status": 200,
+  "final": "https://bio-optica.it/ftp/Sito/technical_datasheet/BPRO450_en.pdf",
+  "mime": "application/pdf",
+  "range": "",
+  "size": 903775,
+  "sec": 8.44,
+  "pages": [
+   "/san-pham/may-xu-ly-mo",
+   "/tin-tuc/ecolink-hoan-thien-lap-dat-may-xu-ly-mo-b-pro450-bio-optica"
+  ],
+  "count": 6,
+  "repaired": false,
+  "sha256": "67a9f37803345e534ddf3452277f0ad36bb476bbff7bd0010d11204a6a0d9754",
+  "hits": {
+   "B-PRO450": [
+    1,
+    2,
+    3,
+    6
+   ]
+  },
+  "sample": "1 Data Sheet Publication date 23/02/20 Bio-Optica Milano S.p.A. Via San Faustino 58 - 20134 Milan - Phone +39 02.21.27.13.1 Fax Italy +39 02"
+ },
+ {
+  "url": "https://bio-optica.it/ftp/Sito/technical_datasheet/Centralina_en.pdf",
+  "at": "2026-12-28T16:05:03.587058+00:00",
+  "chain": [
+   [
+    200,
+    "https://bio-optica.it/ftp/Sito/technical_datasheet/Centralina_en.pdf"
+   ]
+  ],
+  "status": 200,
+  "final": "https://bio-optica.it/ftp/Sito/technical_datasheet/Centralina_en.pdf",
+  "mime": "application/pdf",
+  "range": "",
+  "size": 720631,
+  "sec": 5.86,
+  "pages": [
+   "/san-pham/may-duc-benh-pham"
+  ],
+  "count": 7,
+  "repaired": false,
+  "sha256": "9cd083382f741e3c4a55ac82e3daa79d3439c40256b2b45b2b4f4b0a4bd94da1",
+  "hits": {
+   "BEC150 và BCP170": []
+  },
+  "sample": "1 Data Sheet Release date: 10/13/2026 Rev. 004 Bio-Optica Milano S.p.A. Via San Faustino 58 - 20134 Milano Phone +39 02.21.27.13.1 - Fax Ita"
+ },
+ {
+  "url": "https://bio-optica.it/ftp/Sito/Manuali/eng/Bagno1770.pdf",
+  "at": "2026-12-28T16:05:07.266214+00:00",
+  "chain": [
+   [
+    200,
+    "https://bio-optica.it/ftp/Sito/Manuali/eng/Bagno1770.pdf"
+   ]
+  ],
+  "status": 200,
+  "final": "https://bio-optica.it/ftp/Sito/Manuali/eng/Bagno1770.pdf",
+  "mime": "application/pdf",
+  "range": "",
+  "size": 706400,
+  "sec": 7.48,
+  "pages": [
+   "/san-pham/be-cang-mo"
+  ],
+  "count": 26,
+  "repaired": false,
+  "sha256": "41c7831689197dde5ff935b86e59abb03d10b3cb32397fdcc6b97a9dc3b99ff6",
+  "hits": {
+   "WB1770": [
+    1,
+    14
+   ]
+  },
+  "sample": "Manuale d’uso e tecnico Bagno1770 da sn 2119071343 Bio-Optica Milano S.p.A. Via San Faustino 58 - 20134 Milano Phone +39 02.21.27.13.1 - Fax"
+ },
+ {
+  "url": "https://bio-optica.it/ftp/Sito/technical_datasheet/PiastraCalda_en.pdf",
+  "at": "2026-12-28T16:05:09.459724+00:00",
+  "chain": [
+   [
+    200,
+    "https://bio-optica.it/ftp/Sito/technical_datasheet/PiastraCalda_en.pdf"
+   ]
+  ],
+  "status": 200,
+  "final": "https://bio-optica.it/ftp/Sito/technical_datasheet/PiastraCalda_en.pdf",
+  "mime": "application/pdf",
+  "range": "",
+  "size": 239317,
+  "sec": 7.53,
+  "pages": [
+   "/san-pham/ban-say-tieu-ban"
+  ],
+  "count": 2,
+  "repaired": false,
+  "sha256": "5b8a078eba67680e20cf4622b42b422374ae6b7e1cbdb32aedf29b07847d8412",
+  "hits": {
+   "PC800": [
+    1
+   ]
+  },
+  "sample": "Datasheet Bio-Optica Milano S.p.A. Via San Faustino 58 - 20134 Milano Phone +39 02.21.27.13.1 - Fax Italia +39 02.21.53.000 - Fax Export +39"
+ },
+ {
+  "url": "https://vitro.bio/wp-content/uploads/2026/07/VITROSTAINER-BROCHURE-EN.pdf",
+  "at": "2026-12-28T16:05:12.046834+00:00",
+  "chain": [
+   [
+    200,
+    "https://vitro.bio/wp-content/uploads/2026/07/VITROSTAINER-BROCHURE-EN.pdf"
+   ]
+  ],
+  "status": 200,
+  "final": "https://vitro.bio/wp-content/uploads/2026/07/VITROSTAINER-BROCHURE-EN.pdf",
+  "mime": "application/pdf",
+  "range": "",
+  "size": 1229590,
+  "sec": 2.61,
+  "pages": [
+   "/san-pham/may-nhuom-hoa-mo-mien-dich-tu-dong-vitrostainer"
+  ],
+  "count": 16,
+  "repaired": false,
+  "sha256": "96516d383b80b223f3ce0e9f065071188a0f31a99cea95fdf934e9309e1014fd",
+  "hits": {
+   "VitroStainer 42": [
+    2
+   ]
+  },
+  "sample": "VITROSTAINER VS42 Main Features of the Vitrostainer42 Built-in internal camera in the dispensing arm Innovative multi-dispensing system Wide"
+ },
+ {
+  "url": "https://www.lifem.eu/_soubory/produkty_dokumenty/IPI_Pathomat_Flyer%20English_2023_1_%20print%20version.pdf",
+  "at": "2026-12-28T16:05:14.745501+00:00",
+  "chain": [
+   [
+    200,
+    "https://www.lifem.eu/_soubory/produkty_dokumenty/IPI_Pathomat_Flyer%20English_2023_1_%20print%20version.pdf"
+   ]
+  ],
+  "status": 200,
+  "final": "https://www.lifem.eu/_soubory/produkty_dokumenty/IPI_Pathomat_Flyer%20English_2023_1_%20print%20version.pdf",
+  "mime": "application/pdf",
+  "range": "",
+  "size": 4224207,
+  "sec": 3.33,
+  "pages": [
+   "/san-pham/may-dan-lamen-tu-dong-ipi-pathomat"
+  ],
+  "count": 2,
+  "repaired": false,
+  "sha256": "68d80da52686b2b1958879c5122ec29f64627f70e9aacd37cc6acaaa136a01dc",
+  "hits": {
+   "IPI Pathomat": [
+    1,
+    2
+   ]
+  },
+  "sample": "IPI Pathomat® is THE innovative automatic film coverslipper for optimal use of patented IPI Pathotape® coverslipping film. 100% made and dev"
+ },
+ {
+  "url": "https://bazar.lifem.cz/_soubory/produkty_dokumenty/IPI_Pathoslide_Flyer_English_Rev_22_02.pdf",
+  "at": "2026-12-28T16:05:14.795512+00:00",
+  "chain": [
+   [
+    200,
+    "https://bazar.lifem.cz/_soubory/produkty_dokumenty/IPI_Pathoslide_Flyer_English_Rev_22_02.pdf"
+   ]
+  ],
+  "status": 200,
+  "final": "https://bazar.lifem.cz/_soubory/produkty_dokumenty/IPI_Pathoslide_Flyer_English_Rev_22_02.pdf",
+  "mime": "application/pdf",
+  "range": "",
+  "size": 2874300,
+  "sec": 2.94,
+  "pages": [
+   "/san-pham/may-dan-lamen-tung-lam-ipi-pathoslide"
+  ],
+  "count": 2,
+  "repaired": false,
+  "sha256": "f197053d48be91da1bbbf013c7fb254d3edfe8c8d2b033d0054784e450c8b449",
+  "hits": {
+   "IPI Pathoslide": [
+    1,
+    2
+   ]
+  },
+  "sample": "The world's first single slide automatic film coverslipper Developed and manufactured 100% in Germany, the IPI Pathoslide® fills a gap in th"
+ },
+ {
+  "url": "https://www.hurontechnologies.com/wp-content/uploads/2025/12/2025_LE_Brochure_RUO.pdf",
+  "at": "2026-12-28T16:05:16.989191+00:00",
+  "chain": [
+   [
+    200,
+    "https://www.hurontechnologies.com/wp-content/uploads/2025/12/2025_LE_Brochure_RUO.pdf"
+   ]
+  ],
+  "status": 200,
+  "final": "https://www.hurontechnologies.com/wp-content/uploads/2025/12/2025_LE_Brochure_RUO.pdf",
+  "mime": "application/pdf",
+  "range": "",
+  "size": 405734,
+  "sec": 0.52,
+  "pages": [
+   "/san-pham/may-quet-tieu-ban-tu-dong-tissuescope-le",
+   "/tin-tuc/tissuescope-le-may-quet-tieu-ban-whole-mount"
+  ],
+  "count": 2,
+  "repaired": false,
+  "sha256": "dcf2496ce21c2f0102311cc46dfbe532f9ded46c9130fefc02497a7f83ebd184",
+  "hits": {
+   "TissueScope LE": [
+    1,
+    2
+   ]
+  },
+  "sample": "Please contact sales@hurondigitalpathology.com for information on the use of the product in your facility. The regulatory status of the prod"
+ },
+ {
+  "url": "https://www.hurontechnologies.com/wp-content/uploads/2025/12/2025_LE120_Brochure_RUO.pdf",
+  "at": "2026-12-28T16:05:17.522312+00:00",
+  "chain": [
+   [
+    200,
+    "https://www.hurontechnologies.com/wp-content/uploads/2025/12/2025_LE120_Brochure_RUO.pdf"
+   ]
+  ],
+  "status": 200,
+  "final": "https://www.hurontechnologies.com/wp-content/uploads/2025/12/2025_LE120_Brochure_RUO.pdf",
+  "mime": "application/pdf",
+  "range": "",
+  "size": 399174,
+  "sec": 0.41,
+  "pages": [
+   "/san-pham/may-quet-tieu-ban-tu-dong-tissuescope-le120",
+   "/tin-tuc/tissuescope-le120-may-quet-tieu-ban-120-lam"
+  ],
+  "count": 2,
+  "repaired": false,
+  "sha256": "444697fad23a434b52e1ab8ced2499739c63cc8177db50fed371ceaf63790d4d",
+  "hits": {
+   "TissueScope LE120": [
+    1,
+    2
+   ]
+  },
+  "sample": "Please contact sales@hurondigitalpathology.com for information on the use of the product in your facility. The regulatory status of the prod"
+ },
+ {
+  "url": "https://www.hurontechnologies.com/wp-content/uploads/2026/03/VX504_Brochure_Digital.pdf",
+  "at": "2026-12-28T16:05:17.758365+00:00",
+  "chain": [
+   [
+    200,
+    "https://www.hurontechnologies.com/wp-content/uploads/2026/03/VX504_Brochure_Digital.pdf"
+   ]
+  ],
+  "status": 200,
+  "final": "https://www.hurontechnologies.com/wp-content/uploads/2026/03/VX504_Brochure_Digital.pdf",
+  "mime": "application/pdf",
+  "range": "",
+  "size": 707364,
+  "sec": 0.58,
+  "pages": [
+   "/san-pham/may-quet-tieu-ban-tu-dong-vx504"
+  ],
+  "count": 2,
+  "repaired": false,
+  "sha256": "ff8db672e73ea491b55337590092855f18808408f791a22189d974eb659599b6",
+  "hits": {
+   "VX504": [
+    1
+   ]
+  },
+  "sample": "VX504 Slide Scanner The VX504 sets a new standard for versatility and throughput. With support for multiple objectives and imaging modalitie"
+ },
+ {
+  "url": "https://www.hurontechnologies.com/wp-content/uploads/2026/03/HT540_Brochure_Digital.pdf",
+  "at": "2026-12-28T16:05:17.934395+00:00",
+  "chain": [
+   [
+    200,
+    "https://www.hurontechnologies.com/wp-content/uploads/2026/03/HT540_Brochure_Digital.pdf"
+   ]
+  ],
+  "status": 200,
+  "final": "https://www.hurontechnologies.com/wp-content/uploads/2026/03/HT540_Brochure_Digital.pdf",
+  "mime": "application/pdf",
+  "range": "",
+  "size": 699559,
+  "sec": 0.83,
+  "pages": [
+   "/san-pham/may-quet-tieu-ban-tu-dong-ht540"
+  ],
+  "count": 2,
+  "repaired": false,
+  "sha256": "dd7172da27d6fdc19f2f2e4f67079fbbd7e9688c06ed297bf58a1d2d58254c60",
+  "hits": {
+   "HT540": [
+    1
+   ]
+  },
+  "sample": "HT540 Slide Scanner The HT540 sets new expectations for throughput with its revolutionary patented starwheel technology, a parallelized arch"
+ },
+ {
+  "url": "https://biohiggins.com/wp-content/uploads/2024/01/catalogo-parte1.pdf",
+  "at": "2026-12-28T16:05:18.180069+00:00",
+  "chain": [
+   [
+    206,
+    "https://biohiggins.com/wp-content/uploads/2024/01/catalogo-parte1.pdf"
+   ]
+  ],
+  "status": 206,
+  "final": "https://biohiggins.com/wp-content/uploads/2024/01/catalogo-parte1.pdf",
+  "mime": "application/pdf",
+  "range": "bytes 0-31/61539807",
+  "size": 61539807,
+  "sec": 0.89,
+  "rangeTest": "bytes 0-31/61539807",
+  "full": 200,
+  "pages": [
+   "/san-pham/may-in-ma-vach-cassette-uc-600",
+   "/san-pham/may-in-ma-vach-cassette-uc-160",
+   "/san-pham/may-in-ma-vach-lam-kinh-us-100"
+  ],
+  "count": 77,
+  "repaired": false,
+  "sha256": "20722562b3afc4c5b24a75f4d9b5bdad57b5084df39ff94b5c6a4ec4a48ee807",
+  "hits": {
+   "UC-600": [
+    46
+   ],
+   "UC-160": [
+    46
+   ],
+   "US-100": [
+    45
+   ]
+  },
+  "sample": "www.citotest.com PRODUCTION No. 339 Beihai West Road, Haimen, 226100 Jiangsu, P.R. China Tel. 0086 513 82259348 Fax. 0086 513 82110195 F10, ",
+  "physical": {
+   "45": "80 79 US-100 8004-0102 LASER SLIDE PRINTER Character Technical specification · Simple design, easy use; · High printing speed, 3-5 seconds per slide; · Non contact UV laser technol",
+   "46": "82 81 UC-160 8004-0201 UC-600 8004-0202 LASER CASSETTE PRINTER Character Technical specification Technical specification UC-160 UC-600 · Simple design, easy use; · High printing sp"
+  }
+ },
+ {
+  "url": "https://www.vitomedical.no/wp-content/uploads/2023/01/Citotest-Histopathology-catalogue.pdf",
+  "at": "2026-12-28T16:05:18.335106+00:00",
+  "chain": [
+   [
+    200,
+    "https://www.vitomedical.no/wp-content/uploads/2023/01/Citotest-Histopathology-catalogue.pdf"
+   ]
+  ],
+  "status": 200,
+  "final": "https://www.vitomedical.no/wp-content/uploads/2023/01/Citotest-Histopathology-catalogue.pdf",
+  "mime": "application/pdf",
+  "range": "",
+  "size": 6676525,
+  "sec": 4.0,
+  "pages": [
+   "/san-pham/lam-kinh-tich-dien-duong-pci",
+   "/san-pham/lamen-phu-lam-kinh",
+   "/san-pham/casette-co-nap",
+   "/san-pham/cassette-khong-co-nap",
+   "/san-pham/sap-parafin",
+   "/san-pham/khuon-duc-inox-co-the-tai-su-dung"
+  ],
+  "count": 38,
+  "repaired": false,
+  "sha256": "97a71deb9841a1b53134bd55b120a1619d229119fa55c48f4ab5618644afc728",
+  "hits": {
+   "EM 102": [
+    24,
+    31
+   ],
+   "EM 109": [
+    30
+   ]
+  },
+  "sample": "PRODUCTION No. 339 Beihai West Road, Haimen, 226100 Jiangsu, P.R. China Tel. 0086 513 82259348 Fax. 0086 513 82110195 F10, Building 3, 89 Sh"
+ },
+ {
+  "url": "https://bio-optica.it/ftp/Sito/technical_datasheet/06002_en.pdf",
+  "at": "2026-12-28T16:05:18.781205+00:00",
+  "chain": [
+   [
+    200,
+    "https://bio-optica.it/ftp/Sito/technical_datasheet/06002_en.pdf"
+   ]
+  ],
+  "status": 200,
+  "final": "https://bio-optica.it/ftp/Sito/technical_datasheet/06002_en.pdf",
+  "mime": "application/pdf",
+  "range": "",
+  "size": 203220,
+  "sec": 1.66,
+  "pages": [
+   "/san-pham/mayer-hematoxylin"
+  ],
+  "count": 2,
+  "repaired": false,
+  "sha256": "1af7ccada2120dd11a3aa8ad316acede22d7c15018a486018d800be08ab772b6",
+  "hits": {},
+  "sample": "Bio-Optica Milano S.p.A. Via San Faustino 58 - 20134 Milano Phone +39 02.21.27.13.1 - Fax Italie +39 02.21.53.000 - Fax Export +39 02.21.54."
+ },
+ {
+  "url": "https://bio-optica.it/ftp/Sito/technical_datasheet/10009_en.pdf",
+  "at": "2026-12-28T16:05:19.672116+00:00",
+  "chain": [
+   [
+    200,
+    "https://bio-optica.it/ftp/Sito/technical_datasheet/10009_en.pdf"
+   ]
+  ],
+  "status": 200,
+  "final": "https://bio-optica.it/ftp/Sito/technical_datasheet/10009_en.pdf",
+  "mime": "application/pdf",
+  "range": "",
+  "size": 202841,
+  "sec": 2.34,
+  "pages": [
+   "/san-pham/eosin-y-alcoholic-solution-0-5"
+  ],
+  "count": 2,
+  "repaired": false,
+  "sha256": "9693a70798d6e9b1b18dd0cc101995b3180852d37c2e6edbe59c7a163970a488",
+  "hits": {},
+  "sample": "Bio-Optica Milano S.p.A. Via San Faustino 58 - 20134 Milano Phone +39 02.21.27.13.1 - Fax Italie +39 02.21.53.000 - Fax Export +39 02.21.54."
+ },
+ {
+  "url": "https://bio-optica.it/ftp/Sito/technical_datasheet/12011_en.pdf",
+  "at": "2026-12-28T16:05:20.453518+00:00",
+  "chain": [
+   [
+    200,
+    "https://bio-optica.it/ftp/Sito/technical_datasheet/12011_en.pdf"
+   ]
+  ],
+  "status": 200,
+  "final": "https://bio-optica.it/ftp/Sito/technical_datasheet/12011_en.pdf",
+  "mime": "application/pdf",
+  "range": "",
+  "size": 204574,
+  "sec": 3.77,
+  "pages": [
+   "/san-pham/harris-hematoxylin"
+  ],
+  "count": 2,
+  "repaired": false,
+  "sha256": "2989b81d10c5602f22e5c03815db81a9bbdab5928c312eda20431331dcea0191",
+  "hits": {},
+  "sample": "Bio-Optica Milano S.p.A. Via San Faustino 58 - 20134 Milano Phone +39 02.21.27.13.1 - Fax Italie +39 02.21.53.000 - Fax Export +39 02.21.54."
+ },
+ {
+  "url": "https://bio-optica.it/ftp/Sito/technical_datasheet/12019_en.pdf",
+  "at": "2026-12-28T16:05:22.026896+00:00",
+  "chain": [
+   [
+    200,
+    "https://bio-optica.it/ftp/Sito/technical_datasheet/12019_en.pdf"
+   ]
+  ],
+  "status": 200,
+  "final": "https://bio-optica.it/ftp/Sito/technical_datasheet/12019_en.pdf",
+  "mime": "application/pdf",
+  "range": "",
+  "size": 204532,
+  "sec": 4.05,
+  "pages": [
+   "/san-pham/papanicolaou-ea50"
+  ],
+  "count": 2,
+  "repaired": false,
+  "sha256": "21cdf1bef820be38eb70f509367597c8111f34559d65e3a173fe5e27a871fcdb",
+  "hits": {},
+  "sample": "Bio-Optica Milano S.p.A. Via San Faustino 58 - 20134 Milano Phone +39 02.21.27.13.1 - Fax Italie +39 02.21.53.000 - Fax Export +39 02.21.54."
+ },
+ {
+  "url": "https://bio-optica.it/ftp/Sito/technical_datasheet/12013_en.pdf",
+  "at": "2026-12-28T16:05:22.539226+00:00",
+  "chain": [
+   [
+    200,
+    "https://bio-optica.it/ftp/Sito/technical_datasheet/12013_en.pdf"
+   ]
+  ],
+  "status": 200,
+  "final": "https://bio-optica.it/ftp/Sito/technical_datasheet/12013_en.pdf",
+  "mime": "application/pdf",
+  "range": "",
+  "size": 203924,
+  "sec": 5.05,
+  "pages": [
+   "/san-pham/papanicolaou-og6"
+  ],
+  "count": 2,
+  "repaired": false,
+  "sha256": "e86891cb5199565cd5137ebcb2dc04458b800a73d95455f0e9d578b6e417ae1f",
+  "hits": {},
+  "sample": "Bio-Optica Milano S.p.A. Via San Faustino 58 - 20134 Milano Phone +39 02.21.27.13.1 - Fax Italie +39 02.21.53.000 - Fax Export +39 02.21.54."
+ },
+ {
+  "url": "https://bio-optica.it/ftp/Sito/technical_datasheet/05030_en.pdf",
+  "at": "2026-12-28T16:05:24.232133+00:00",
+  "chain": [
+   [
+    200,
+    "https://bio-optica.it/ftp/Sito/technical_datasheet/05030_en.pdf"
+   ]
+  ],
+  "status": 200,
+  "final": "https://bio-optica.it/ftp/Sito/technical_datasheet/05030_en.pdf",
+  "mime": "application/pdf",
+  "range": "",
+  "size": 201565,
+  "sec": 5.25,
+  "pages": [
+   "/san-pham/dung-dich-periodic-acid-1"
+  ],
+  "count": 2,
+  "repaired": false,
+  "sha256": "c49f4d5cb9c0bc2bd7d8f096af3d2cbb193f36ba26d9def7ca2c28db7b084e24",
+  "hits": {},
+  "sample": "Bio-Optica Milano S.p.A. Via San Faustino 58 - 20134 Milano Phone +39 02.21.27.13.1 - Fax Italie +39 02.21.53.000 - Fax Export +39 02.21.54."
+ },
+ {
+  "url": "https://bio-optica.it/ftp/Sito/technical_datasheet/20001_en.pdf",
+  "at": "2026-12-28T16:05:26.091659+00:00",
+  "chain": [
+   [
+    200,
+    "https://bio-optica.it/ftp/Sito/technical_datasheet/20001_en.pdf"
+   ]
+  ],
+  "status": 200,
+  "final": "https://bio-optica.it/ftp/Sito/technical_datasheet/20001_en.pdf",
+  "mime": "application/pdf",
+  "range": "",
+  "size": 202706,
+  "sec": 5.5,
+  "pages": [
+   "/san-pham/thuoc-thu-schiff-reagent-hotchkiss-mcmanus"
+  ],
+  "count": 2,
+  "repaired": false,
+  "sha256": "741a4a4801ed221f44a26a9d27456a7d521924d52d6a6ef41ddbc62a4336d035",
+  "hits": {},
+  "sample": "Bio-Optica Milano S.p.A. Via San Faustino 58 - 20134 Milano Phone +39 02.21.27.13.1 - Fax Italie +39 02.21.53.000 - Fax Export +39 02.21.54."
+ },
+ {
+  "url": "https://www.hurontechnologies.com/wp-content/uploads/2025/12/2025_iQ_Brochure_RUO.pdf",
+  "at": "2026-12-28T16:05:27.596765+00:00",
+  "chain": [
+   [
+    200,
+    "https://www.hurontechnologies.com/wp-content/uploads/2025/12/2025_iQ_Brochure_RUO.pdf"
+   ]
+  ],
+  "status": 200,
+  "final": "https://www.hurontechnologies.com/wp-content/uploads/2025/12/2025_iQ_Brochure_RUO.pdf",
+  "mime": "application/pdf",
+  "range": "",
+  "size": 515721,
+  "sec": 0.39,
+  "pages": [
+   "/san-pham/may-quet-tieu-ban-tissuescope-iq-huron",
+   "/tin-tuc/tissuescope-iq-may-quet-tieu-ban-400-lam"
+  ],
+  "count": 2,
+  "repaired": false,
+  "sha256": "a314b6254cd68e5df08665aa66c14dfeebf9e278935c77376278ad0cbdd218be",
+  "hits": {
+   "TissueScope iQ": [
+    1,
+    2
+   ]
+  },
+  "sample": "Please contact sales@hurondigitalpathology.com for information on the use of the product in your facility. The regulatory status of the prod"
+ },
+ {
+  "url": "https://bio-optica.it/ftp/Sito/technical_datasheet/Set10-10_en.pdf",
+  "at": "2026-12-28T16:05:28.009866+00:00",
+  "chain": [
+   [
+    200,
+    "https://bio-optica.it/ftp/Sito/technical_datasheet/Set10-10_en.pdf"
+   ]
+  ],
+  "status": 200,
+  "final": "https://bio-optica.it/ftp/Sito/technical_datasheet/Set10-10_en.pdf",
+  "mime": "application/pdf",
+  "range": "",
+  "size": 300294,
+  "sec": 5.34,
+  "pages": [
+   "/san-pham/bo-be-nhuom-lien-hoan-12-be-bio-optica-10-10",
+   "/san-pham/be-nhuom-tieu-ban-300ml-bio-optica-10-30",
+   "/san-pham/gia-nhuom-tieu-ban-25-lam-bio-optica-10-42"
+  ],
+  "count": 3,
+  "repaired": false,
+  "sha256": "8e2a4197c11df7832953ad1ee4e9f0b5a673cf3d94e0f33d3d4857f2d56fd8e7",
+  "hits": {
+   "10-10": [
+    1
+   ],
+   "10-30": [
+    1
+   ],
+   "10-42": [
+    1
+   ]
+  },
+  "sample": "Data Sheet Bio-Optica Milano S.p.A. Via San Faustino 58 - 20134 Milano Phone +39 02.21.27.13.1 - Fax Italia +39 02.21.53.000 - Fax Export +3"
+ },
+ {
+  "url": "https://bio-optica.it/ftp/Sito/technical_datasheet/Trimmingtech150_en.pdf",
+  "at": "2026-12-28T16:05:29.504233+00:00",
+  "chain": [
+   [
+    200,
+    "https://bio-optica.it/ftp/Sito/technical_datasheet/Trimmingtech150_en.pdf"
+   ]
+  ],
+  "status": 200,
+  "final": "https://bio-optica.it/ftp/Sito/technical_datasheet/Trimmingtech150_en.pdf",
+  "mime": "application/pdf",
+  "range": "",
+  "size": 732936,
+  "sec": 6.83,
+  "pages": [
+   "/san-pham/ban-phau-tich-trimming-tech-150"
+  ],
+  "count": 8,
+  "repaired": false,
+  "sha256": "e430d44804d8de03f89a0e0005d7c7649aef192b90a1bc6231d5913dbe71a988",
+  "hits": {
+   "Trimming Tech 150": [
+    1
+   ]
+  },
+  "sample": "Datasheet Bio-Optica Milano S.p.A. Via San Faustino 58 - 20134 Milano Phone +39 02.21.27.13.1 - Fax Italia +39 02.21.53.000 - Fax Export +39"
+ },
+ {
+  "url": "https://bio-optica.it/ftp/Sito/technical_datasheet/Trimmingtech180_en.pdf",
+  "at": "2026-12-28T16:05:31.600488+00:00",
+  "chain": [
+   [
+    200,
+    "https://bio-optica.it/ftp/Sito/technical_datasheet/Trimmingtech180_en.pdf"
+   ]
+  ],
+  "status": 200,
+  "final": "https://bio-optica.it/ftp/Sito/technical_datasheet/Trimmingtech180_en.pdf",
+  "mime": "application/pdf",
+  "range": "",
+  "size": 716502,
+  "sec": 7.69,
+  "pages": [
+   "/san-pham/ban-phau-tich-trimming-tech-180"
+  ],
+  "count": 8,
+  "repaired": false,
+  "sha256": "e26771fa8946649f154f0976298316be8695e5d985f109fcb98f1ff3044b9644",
+  "hits": {
+   "Trimming Tech 180": [
+    1
+   ]
+  },
+  "sample": "Datasheet Bio-Optica Milano S.p.A. Via San Faustino 58 - 20134 Milano Phone +39 02.21.27.13.1 - Fax Italia +39 02.21.53.000 - Fax Export +39"
+ },
+ {
+  "url": "https://bio-optica.it/ftp/Sito/technical_datasheet/SistemaAcquisizioneImmagini_en.pdf",
+  "at": "2026-12-28T16:05:33.357192+00:00",
+  "chain": [
+   [
+    200,
+    "https://bio-optica.it/ftp/Sito/technical_datasheet/SistemaAcquisizioneImmagini_en.pdf"
+   ]
+  ],
+  "status": 200,
+  "final": "https://bio-optica.it/ftp/Sito/technical_datasheet/SistemaAcquisizioneImmagini_en.pdf",
+  "mime": "application/pdf",
+  "range": "",
+  "size": 250451,
+  "sec": 7.62,
+  "pages": [
+   "/san-pham/camera-chup-anh-dai-the-b-macro"
+  ],
+  "count": 3,
+  "repaired": false,
+  "sha256": "050adbff381a565058ea7efd556e1ac80093aeeffb296d5e18eeba8d35ab2ef8",
+  "hits": {
+   "B-MACRO": [
+    1,
+    2
+   ]
+  },
+  "sample": "1 Publication date 14/05/2025 Rev. 001 Bio-Optica Milano S.p.A. Via San Faustino 58 - 20134 Milano Phone +39 02.21.27.13.1 - Fax Italia +39 "
+ },
+ {
+  "url": "https://bio-optica.it/ftp/Sito/technical_datasheet/Bagno100_en.pdf",
+  "at": "2026-12-28T16:05:36.358515+00:00",
+  "chain": [
+   [
+    200,
+    "https://bio-optica.it/ftp/Sito/technical_datasheet/Bagno100_en.pdf"
+   ]
+  ],
+  "status": 200,
+  "final": "https://bio-optica.it/ftp/Sito/technical_datasheet/Bagno100_en.pdf",
+  "mime": "application/pdf",
+  "range": "",
+  "size": 234764,
+  "sec": 6.84,
+  "pages": [
+   "/san-pham/be-cang-mo-tron-wb100"
+  ],
+  "count": 2,
+  "repaired": false,
+  "sha256": "424e28845f1c1da36bbe108f2fb6cd423b71be60cfb16008d9d7281286d5adaf",
+  "hits": {
+   "WB100": [
+    1
+   ]
+  },
+  "sample": "Datasheet Bio-Optica Milano S.p.A. Via San Faustino 58 - 20134 Milano Phone +39 02.21.27.13.1 - Fax Italia +39 02.21.53.000 - Fax Export +39"
+ },
+ {
+  "url": "https://bio-optica.it/ftp/Sito/technical_datasheet/B-PRINT%20C%20TDS_En.pdf",
+  "at": "2026-12-28T16:05:39.310391+00:00",
+  "chain": [
+   [
+    200,
+    "https://bio-optica.it/ftp/Sito/technical_datasheet/B-PRINT%20C%20TDS_En.pdf"
+   ]
+  ],
+  "status": 200,
+  "final": "https://bio-optica.it/ftp/Sito/technical_datasheet/B-PRINT%20C%20TDS_En.pdf",
+  "mime": "application/pdf",
+  "range": "",
+  "size": 357667,
+  "sec": 5.97,
+  "pages": [
+   "/san-pham/may-in-laser-cassette-b-print-c"
+  ],
+  "count": 4,
+  "repaired": false,
+  "sha256": "dc24ae0bc80aed297bd48cff7460848e2ca2ad32080b355deb1978c39d61dc57",
+  "hits": {
+   "B-Print C": []
+  },
+  "sample": "1 Data di pubblicazione 20/05/2025 Rev. 02 Bio-Optica Milano S.p.A. Via San Faustino 58 - 20134 Milano Phone +39 02.21.27.13.1 - Fax Italia "
+ },
+ {
+  "url": "https://downloads.leica-microsystems.com/DVM6/Brochure%20or%20Flyer/DVM6_brochure_EN.pdf",
+  "at": "2026-12-28T16:05:41.003290+00:00",
+  "chain": [
+   [
+    200,
+    "https://downloads.leica-microsystems.com/DVM6/Brochure%20or%20Flyer/DVM6_brochure_EN.pdf"
+   ]
+  ],
+  "status": 200,
+  "final": "https://downloads.leica-microsystems.com/DVM6/Brochure%20or%20Flyer/DVM6_brochure_EN.pdf",
+  "mime": "application/pdf",
+  "range": "",
+  "size": 4982204,
+  "sec": 2.14,
+  "pages": [
+   "/san-pham/kinh-hien-vi-ky-thuat-so-dvm6-a"
+  ],
+  "count": 16,
+  "repaired": false,
+  "sha256": "a24050a830d32eb04c0ba2389e4a10eded3a3aa8f9583a4df901685b9cae8263",
+  "hits": {
+   "DVM6 A": [
+    5,
+    9,
+    10,
+    12,
+    15
+   ]
+  },
+  "sample": "DON'T SEARCH. FIND! The DVM6 digital microscope 2 1 2 Don't search. Find! 4 3 3 PUT AN END TO LONG SEARCHES IMAGE QUALITY See more with cris"
+ },
+ {
+  "url": "https://downloads.leica-microsystems.com/DM4%20B/Brochure%20or%20Flyer/DM4%20B-DM6%20B%20Brochure_EN.pdf",
+  "at": "2026-12-28T16:05:43.187828+00:00",
+  "chain": [
+   [
+    200,
+    "https://downloads.leica-microsystems.com/DM4%20B/Brochure%20or%20Flyer/DM4%20B-DM6%20B%20Brochure_EN.pdf"
+   ]
+  ],
+  "status": 200,
+  "final": "https://downloads.leica-microsystems.com/DM4%20B/Brochure%20or%20Flyer/DM4%20B-DM6%20B%20Brochure_EN.pdf",
+  "mime": "application/pdf",
+  "range": "",
+  "size": 51653575,
+  "sec": 3.16,
+  "pages": [
+   "/san-pham/kinh-hien-vi-thang-dung-dm4-b-dm6-b"
+  ],
+  "count": 16,
+  "repaired": false,
+  "sha256": "90a7837cc332ccbffddf56ace1bdb36990b5ff5931a1181acc02291b8581b222",
+  "hits": {
+   "DM4 B & DM6 B": [
+    1
+   ]
+  },
+  "sample": "From Eye to Insight POWERFUL UPRIGHT MICROSCOPE SOLUTIONS FOR LIFE SCIENCE AND CLINICAL APPLICATIONS DM4 B DM6 B SHORT TRAINING TIME, INTUIT"
+ },
+ {
+  "url": "https://downloads.leica-microsystems.com/Visoria%20B/User%20Manual/Instructions%20Visoria%20B_en.pdf",
+  "at": "2026-12-28T16:05:43.207825+00:00",
+  "chain": [
+   [
+    200,
+    "https://downloads.leica-microsystems.com/Visoria%20B/User%20Manual/Instructions%20Visoria%20B_en.pdf"
+   ]
+  ],
+  "status": 200,
+  "final": "https://downloads.leica-microsystems.com/Visoria%20B/User%20Manual/Instructions%20Visoria%20B_en.pdf",
+  "mime": "application/pdf",
+  "range": "",
+  "size": 5050581,
+  "sec": 3.81,
+  "pages": [
+   "/san-pham/kinh-hien-vi-thang-dung-visoria-b"
+  ],
+  "count": 60,
+  "repaired": false,
+  "sha256": "99419649b340cdc0b02561a9bb02f8fa8cec96ba0991c7dc963b86ce10a6dc7f",
+  "hits": {
+   "Visoria B": [
+    1,
+    3,
+    5,
+    7,
+    9,
+    11,
+    12,
+    13,
+    14,
+    18
+   ]
+  },
+  "sample": "From Eye to Insight Visoria B Instructions for Use 2 ﻿ Copyrights All rights to this documentation are held by ­Leica Microsystems CMS GmbH."
+ },
+ {
+  "url": "https://downloads.leica-microsystems.com/DM500/Brochure%20or%20Flyer/Leica_DM500_DM750_brochure_EN.pdf",
+  "at": "2026-12-28T16:05:45.307792+00:00",
+  "chain": [
+   [
+    200,
+    "https://downloads.leica-microsystems.com/DM500/Brochure%20or%20Flyer/Leica_DM500_DM750_brochure_EN.pdf"
+   ]
+  ],
+  "status": 200,
+  "final": "https://downloads.leica-microsystems.com/DM500/Brochure%20or%20Flyer/Leica_DM500_DM750_brochure_EN.pdf",
+  "mime": "application/pdf",
+  "range": "",
+  "size": 4216195,
+  "sec": 2.41,
+  "pages": [
+   "/san-pham/kinh-hien-vi-thang-dung-dm500"
+  ],
+  "count": 12,
+  "repaired": false,
+  "sha256": "883a06ffd7c8e0b4c3d740d937afc4f125e9a082895e500de81773f4e62896e1",
+  "hits": {
+   "DM500": [
+    1,
+    2,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ]
+  },
+  "sample": "From Eye to Insight Educational Compound Microscopes A NEW GENERATION’S CHOICE OF INNOVATIVE EDUCATIONAL MICROSCOPES Leica DM500 & DM750 2 L"
+ },
+ {
+  "url": "https://downloads.leica-microsystems.com/DM750/Brochure%20or%20Flyer/Leica_DM500_DM750_brochure_EN.pdf",
+  "at": "2026-12-28T16:05:46.481844+00:00",
+  "chain": [
+   [
+    200,
+    "https://downloads.leica-microsystems.com/DM750/Brochure%20or%20Flyer/Leica_DM500_DM750_brochure_EN.pdf"
+   ]
+  ],
+  "status": 200,
+  "final": "https://downloads.leica-microsystems.com/DM750/Brochure%20or%20Flyer/Leica_DM500_DM750_brochure_EN.pdf",
+  "mime": "application/pdf",
+  "range": "",
+  "size": 4216195,
+  "sec": 3.27,
+  "pages": [
+   "/san-pham/kinh-hien-vi-thang-dung-dm750"
+  ],
+  "count": 12,
+  "repaired": false,
+  "sha256": "883a06ffd7c8e0b4c3d740d937afc4f125e9a082895e500de81773f4e62896e1",
+  "hits": {
+   "DM750": [
+    1,
+    2,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ]
+  },
+  "sample": "From Eye to Insight Educational Compound Microscopes A NEW GENERATION’S CHOICE OF INNOVATIVE EDUCATIONAL MICROSCOPES Leica DM500 & DM750 2 L"
+ },
+ {
+  "url": "https://downloads.leica-microsystems.com/Mateo%20FL/Brochure%20or%20Flyer/Mateo%20FL%20Flyer_MC-0010839_EN.pdf",
+  "at": "2026-12-28T16:05:47.164859+00:00",
+  "chain": [
+   [
+    200,
+    "https://downloads.leica-microsystems.com/Mateo%20FL/Brochure%20or%20Flyer/Mateo%20FL%20Flyer_MC-0010839_EN.pdf"
+   ]
+  ],
+  "status": 200,
+  "final": "https://downloads.leica-microsystems.com/Mateo%20FL/Brochure%20or%20Flyer/Mateo%20FL%20Flyer_MC-0010839_EN.pdf",
+  "mime": "application/pdf",
+  "range": "",
+  "size": 4396311,
+  "sec": 3.41,
+  "pages": [
+   "/san-pham/kinh-hien-vi-dao-nguoc-mateo"
+  ],
+  "count": 4,
+  "repaired": false,
+  "sha256": "1b742469c0b4825c80199e3c7fe2ffecfe62653739740bbb6bdde01d1cb68e39",
+  "hits": {
+   "Mateo FL, Mateo TL": []
+  },
+  "sample": "TECHNICAL SPECIFICATIONS Mateo FL base configuration MATEO FL Digital fluorescence inverted microscope for advanced cell culture experiments"
+ },
+ {
+  "url": "https://downloads.leica-microsystems.com/THUNDER%20Imager%20Cell/Brochure%20or%20Flyer/THUNDER_Imagers_Overview_Leaflet_EN.pdf",
+  "at": "2026-12-28T16:05:47.790984+00:00",
+  "chain": [
+   [
+    200,
+    "https://downloads.leica-microsystems.com/THUNDER%20Imager%20Cell/Brochure%20or%20Flyer/THUNDER_Imagers_Overview_Leaflet_EN.pdf"
+   ]
+  ],
+  "status": 200,
+  "final": "https://downloads.leica-microsystems.com/THUNDER%20Imager%20Cell/Brochure%20or%20Flyer/THUNDER_Imagers_Overview_Leaflet_EN.pdf",
+  "mime": "application/pdf",
+  "range": "",
+  "size": 3285845,
+  "sec": 4.84,
+  "pages": [
+   "/san-pham/kinh-hien-vi-dao-nguoc-thunder"
+  ],
+  "count": 4,
+  "repaired": false,
+  "sha256": "9d2a6e40ac01a934c879e685825f7d5b356dafbc6253243b638daead2d926e08",
+  "hits": {
+   "THUNDER": [
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  "sample": "From Eye to Insight THUNDER Imaging Systems Decode 3D Biology in Real Time* * in accordance with ISO/IEC 2382:2015 2 COMPLETE YOUR MULTICOLO"
+ },
+ {
+  "url": "https://downloads.leica-microsystems.com/DM%20IL%20LED/Brochure%20or%20Flyer/Leica_DM_IL_LED-Technical_Data_en.pdf",
+  "at": "2026-12-28T16:05:49.808329+00:00",
+  "chain": [
+   [
+    200,
+    "https://downloads.leica-microsystems.com/DM%20IL%20LED/Brochure%20or%20Flyer/Leica_DM_IL_LED-Technical_Data_en.pdf"
+   ]
+  ],
+  "status": 200,
+  "final": "https://downloads.leica-microsystems.com/DM%20IL%20LED/Brochure%20or%20Flyer/Leica_DM_IL_LED-Technical_Data_en.pdf",
+  "mime": "application/pdf",
+  "range": "",
+  "size": 451813,
+  "sec": 3.22,
+  "pages": [
+   "/san-pham/kinh-hien-vi-dao-nguoc-dm-il-led"
+  ],
+  "count": 4,
+  "repaired": false,
+  "sha256": "1c8c26d6a8d38ce9088b1d6bca20109ab86d4e0c2fb4a63331bfab4ede5825f8",
+  "hits": {
+   "DM IL LED": [
+    1,
+    2,
+    4
+   ]
+  },
+  "sample": "Leica DM IL LED Technical product information Inverted microscope for routine and laboratory microscopy in cell biology and medicine 3 3 1 1"
+ },
+ {
+  "url": "https://downloads.leica-microsystems.com/DMi8%20ID/Brochure%20or%20Flyer/Leica_DMi8_Ind-Brochure_en.pdf",
+  "at": "2026-12-28T16:05:50.586321+00:00",
+  "chain": [
+   [
+    200,
+    "https://downloads.leica-microsystems.com/DMi8%20ID/Brochure%20or%20Flyer/Leica_DMi8_Ind-Brochure_en.pdf"
+   ]
+  ],
+  "status": 200,
+  "final": "https://downloads.leica-microsystems.com/DMi8%20ID/Brochure%20or%20Flyer/Leica_DMi8_Ind-Brochure_en.pdf",
+  "mime": "application/pdf",
+  "range": "",
+  "size": 6308715,
+  "sec": 4.61,
+  "pages": [
+   "/san-pham/kinh-hien-vi-dao-nguoc-dmi8-m-c-a"
+  ],
+  "count": 12,
+  "repaired": false,
+  "sha256": "ffba4b22494949644b70aefa65a497ab347e317561ebf169e8e6f24639d53516",
+  "hits": {
+   "DMi8 M/C/A": [
+    1
+   ]
+  },
+  "sample": "Premium Compound Microscope for Industrial Applications Leica DMi8 M / C / A Invert the Game – And Stay Ahead 2 Leica DMi8 for industrial ap"
+ },
+ {
+  "url": "https://www.lapmaster-wolters.com/assets/catalog/files/Leica_DM_ILM-Brochure_en.pdf",
+  "at": "2026-12-28T16:05:52.636061+00:00",
+  "chain": [
+   [
+    200,
+    "https://www.lapmaster-wolters.com/assets/catalog/files/Leica_DM_ILM-Brochure_en.pdf"
+   ]
+  ],
+  "status": 200,
+  "final": "https://www.lapmaster-wolters.com/assets/catalog/files/Leica_DM_ILM-Brochure_en.pdf",
+  "mime": "application/pdf",
+  "range": "",
+  "size": 809926,
+  "sec": 3.12,
+  "pages": [
+   "/san-pham/kinh-hien-vi-dao-nguoc-dm-ilm"
+  ],
+  "count": 8,
+  "repaired": false,
+  "sha256": "2f919a9eb5016229029214e2a6102d194a6d321c3dce035983670a3e5e1aad2d",
+  "hits": {
+   "DM ILM": [
+    1,
+    2,
+    3,
+    5,
+    6
+   ]
+  },
+  "sample": "Leica DM ILM Inverted Microscope for Material Control Living up to Life 2 Leica DM ILM Molybdenum-silicon material The Leica DM ILM is speci"
+ },
+ {
+  "url": "https://danaherls.scene7.com/is/content/danaher/DMi1_Flyer_EN-kid15260807pdf",
+  "at": "2026-12-28T16:05:53.057155+00:00",
+  "chain": [
+   [
+    200,
+    "https://danaherls.scene7.com/is/content/danaher/DMi1_Flyer_EN-kid15260807pdf"
+   ]
+  ],
+  "status": 200,
+  "final": "https://danaherls.scene7.com/is/content/danaher/DMi1_Flyer_EN-kid15260807pdf",
+  "mime": "application/pdf",
+  "range": "",
+  "size": 1536601,
+  "sec": 1.72,
+  "pages": [
+   "/san-pham/kinh-hien-vi-dao-nguoc-dmi1"
+  ],
+  "count": 2,
+  "repaired": false,
+  "sha256": "531eafcb70e7e26b6b3c0061d350cb7c8cf30a018a512d1f1ec6b3b8c56695bf",
+  "hits": {
+   "DMi1": [
+    1,
+    2
+   ]
+  },
+  "sample": "From Eye to Insight DMi1 for quick check on cell status For basic usage, high quality and easy-to-use product with little maintenance need. "
+ },
+ {
+  "url": "https://downloads.leica-microsystems.com/Ivesta%203/Brochure%20or%20Flyer/Ivesta%203_Industry_brochure_EN.pdf",
+  "at": "2026-12-28T16:05:54.787289+00:00",
+  "chain": [
+   [
+    200,
+    "https://downloads.leica-microsystems.com/Ivesta%203/Brochure%20or%20Flyer/Ivesta%203_Industry_brochure_EN.pdf"
+   ]
+  ],
+  "status": 200,
+  "final": "https://downloads.leica-microsystems.com/Ivesta%203/Brochure%20or%20Flyer/Ivesta%203_Industry_brochure_EN.pdf",
+  "mime": "application/pdf",
+  "range": "",
+  "size": 1331688,
+  "sec": 0.91,
+  "pages": [
+   "/san-pham/kinh-hien-vi-soi-noi-leica-ivesta-3"
+  ],
+  "count": 4,
+  "repaired": false,
+  "sha256": "a33480fa9c713072bff5441be6d5d307e1f943c0adf647d0a254f793cad7b1c1",
+  "hits": {
+   "Ivesta 3": [
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  "sample": "From Eye to Insight STRAIGHTFORWARD. VERSATILE. TRUSTED. Ivesta 3 Greenough stereo microscopes 2 Ivesta 3 Greenough Stereo Microscopes Desig"
+ },
+ {
+  "url": "https://downloads.leica-microsystems.com/LMD6/Brochure%20or%20Flyer/Leica_LMD6-7-Brochure_en.pdf",
+  "at": "2026-12-28T16:05:55.280391+00:00",
+  "chain": [
+   [
+    200,
+    "https://downloads.leica-microsystems.com/LMD6/Brochure%20or%20Flyer/Leica_LMD6-7-Brochure_en.pdf"
+   ]
+  ],
+  "status": 200,
+  "final": "https://downloads.leica-microsystems.com/LMD6/Brochure%20or%20Flyer/Leica_LMD6-7-Brochure_en.pdf",
+  "mime": "application/pdf",
+  "range": "",
+  "size": 4260176,
+  "sec": 2.52,
+  "pages": [
+   "/san-pham/kinh-hien-vi-vi-phau-laser-leica-lmd6",
+   "/san-pham/kinh-hien-vi-vi-phau-laser-leica-lmd7"
+  ],
+  "count": 16,
+  "repaired": false,
+  "sha256": "e1ad3ae4dc0abc1d25fb12fe2fb525f6e0c67d360906a42f16ca1750c94d0a6f",
+  "hits": {
+   "LMD6": [
+    1,
+    3,
+    4,
+    5,
+    7,
+    8,
+    9,
+    10,
+    11,
+    13
+   ],
+   "LMD7": [
+    1,
+    4,
+    5,
+    8,
+    10,
+    11,
+    15
+   ]
+  },
+  "sample": "INDEX From Eye to Insight LEICA LMD6 LEICA LMD7 Laser Microdissection Systems Dissection perfection From Eye to Insight 2 LEICA LASER MICROD"
+ },
+ {
+  "url": "https://downloads.leica-microsystems.com/FS%20M/Brochure%20or%20Flyer/Leica_FS_C-FS_M_Brochure_210x280_en_MC-0000810_2020.05.11.pdf",
+  "at": "2026-12-28T16:05:55.701560+00:00",
+  "chain": [
+   [
+    200,
+    "https://downloads.leica-microsystems.com/FS%20M/Brochure%20or%20Flyer/Leica_FS_C-FS_M_Brochure_210x280_en_MC-0000810_2020.05.11.pdf"
+   ]
+  ],
+  "status": 200,
+  "final": "https://downloads.leica-microsystems.com/FS%20M/Brochure%20or%20Flyer/Leica_FS_C-FS_M_Brochure_210x280_en_MC-0000810_2020.05.11.pdf",
+  "mime": "application/pdf",
+  "range": "",
+  "size": 1001459,
+  "sec": 3.84,
+  "pages": [
+   "/san-pham/kinh-hien-vi-so-sanh-fs-c-fs-m"
+  ],
+  "count": 4,
+  "repaired": false,
+  "sha256": "f6c2034f8762b621a2a2d0f908027fb2434e192866f01df0c2fd8fbdc60d7de0",
+  "hits": {
+   "FS C & FS M": [
+    1
+   ]
+  },
+  "sample": "From Eye to Insight PRECISION AND RELIABILITY FS C & FS M comparison macroscopes for examination of forensic evidence 2 Reveal and identify "
+ },
+ {
+  "url": "https://cdnc.heyzine.com/flip-book/pdf/2be085e3e86a49dfa81949fb7b6a7e52b87166b1.pdf",
+  "at": "2026-12-28T16:05:55.789578+00:00",
+  "chain": [
+   [
+    200,
+    "https://cdnc.heyzine.com/flip-book/pdf/2be085e3e86a49dfa81949fb7b6a7e52b87166b1.pdf"
+   ]
+  ],
+  "status": 200,
+  "final": "https://cdnc.heyzine.com/flip-book/pdf/2be085e3e86a49dfa81949fb7b6a7e52b87166b1.pdf",
+  "mime": "application/pdf",
+  "range": "",
+  "size": 5747404,
+  "sec": 1.05,
+  "pages": [
+   "/san-pham/healthport-minimax",
+   "/san-pham/healthport-lp",
+   "/san-pham/healthport-plp",
+   "/san-pham/healthport-power-ti",
+   "/san-pham/healthport-power-lpt"
+  ],
+  "count": 92,
+  "repaired": false,
+  "sha256": "a5ddfdbb763b3506e862b25d3cf063751f8749f1d3022fed990f2b2797dca155",
+  "hits": {
+   "MINIMAX": [
+    38,
+    43,
+    46
+   ],
+   "LP": [
+    4,
+    5,
+    6,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    18
+   ],
+   "PLP": [
+    38,
+    44,
+    45
+   ],
+   "POWER TI": [
+    38,
+    41
+   ],
+   "POWER LPT": [
+    42
+   ]
+  },
+  "sample": "PRODUCT CATALOGUE Laiyang-Qingdao, China IMT, Faridabad R&D Center, Faridabad SEZ, Jaipur 117, Faridabad 1997 2007 2009 2016 2018 Global Man"
+ },
+ {
+  "url": "https://www.bio-optica.it/",
+  "at": "2026-12-28T16:05:57.136122+00:00",
+  "chain": [
+   [
+    307,
+    "https://www.bio-optica.it/"
+   ],
+   [
+    200,
+    "https://bio-optica.it/"
+   ]
+  ],
+  "status": 200,
+  "final": "https://bio-optica.it/",
+  "mime": "text/html; charset=utf-8",
+  "range": "",
+  "size": 23172,
+  "sec": 2.09,
+  "pages": [
+   "/hang-dai-dien"
+  ],
+  "title": "Bio Optica"
+ },
+ {
+  "url": "https://www.leica-microsystems.com/",
+  "at": "2026-12-28T16:05:57.879752+00:00",
+  "chain": [
+   [
+    301,
+    "https://www.leica-microsystems.com/"
+   ],
+   [
+    200,
+    "https://www.leica-microsystems.com/en"
+   ]
+  ],
+  "status": 200,
+  "final": "https://www.leica-microsystems.com/en",
+  "mime": "text/html; charset=utf-8",
+  "range": "",
+  "size": 33121,
+  "sec": 0.77,
+  "pages": [
+   "/hang-dai-dien"
+  ],
+  "title": "Microscopes and Imaging Systems | Leica Microsystems"
+ },
+ {
+  "url": "https://vitro.bio/",
+  "at": "2026-12-28T16:05:58.652421+00:00",
+  "chain": [
+   [
+    200,
+    "https://vitro.bio/"
+   ]
+  ],
+  "status": 200,
+  "final": "https://vitro.bio/",
+  "mime": "text/html; charset=UTF-8",
+  "range": "",
+  "size": 362228,
+  "sec": 1.7,
+  "pages": [
+   "/hang-dai-dien"
+  ],
+  "title": "Vitro Master Diagnóstica | Reactivos IVD y Equipos"
+ },
+ {
+  "url": "https://www.hurontechnologies.com/",
+  "at": "2026-12-28T16:05:59.219548+00:00",
+  "chain": [
+   [
+    200,
+    "https://www.hurontechnologies.com/"
+   ]
+  ],
+  "status": 200,
+  "final": "https://www.hurontechnologies.com/",
+  "mime": "text/html; charset=UTF-8",
+  "range": "",
+  "size": 59782,
+  "sec": 2.55,
+  "pages": [
+   "/hang-dai-dien"
+  ],
+  "title": "Digital Pathology Solutions - Huron Technologies A cool circle Name"
+ },
+ {
+  "url": "https://www.citotest.com/",
+  "at": "2026-12-28T16:05:59.558530+00:00",
+  "chain": [
+   [
+    200,
+    "https://www.citotest.com/"
+   ]
+  ],
+  "status": 200,
+  "final": "https://www.citotest.com/",
+  "mime": "text/html;charset=utf-8",
+  "range": "",
+  "size": 167659,
+  "sec": 0.64,
+  "pages": [
+   "/hang-dai-dien"
+  ],
+  "title": "Microscope Slides, Microscope Cover Glass, Laboratory supplies, Laboratory consumables, Pathology/Histology Products – Citotest Scientific Co.,Ltd"
+ },
+ {
+  "url": "https://www.p1h.it/en/homepage-new-english/",
+  "at": "2026-12-28T16:06:00.209662+00:00",
+  "chain": [
+   [
+    200,
+    "https://www.p1h.it/en/homepage-new-english/"
+   ]
+  ],
+  "status": 200,
+  "final": "https://www.p1h.it/en/homepage-new-english/",
+  "mime": "text/html; charset=UTF-8",
+  "range": "",
+  "size": 115518,
+  "sec": 1.66,
+  "pages": [
+   "/hang-dai-dien"
+  ],
+  "title": "Homepage New - English - P1H"
+ },
+ {
+  "url": "https://www.rapidlabs.co.uk/",
+  "at": "2026-12-28T16:06:00.376718+00:00",
+  "chain": [
+   [
+    200,
+    "https://www.rapidlabs.co.uk/"
+   ]
+  ],
+  "status": 200,
+  "final": "https://www.rapidlabs.co.uk/",
+  "mime": "text/html; charset=UTF-8",
+  "range": "",
+  "size": 178856,
+  "sec": 1.81,
+  "pages": [
+   "/hang-dai-dien"
+  ],
+  "title": "Rapid Labs is a manufacturer medical diagnostic reagents & vials"
+ },
+ {
+  "url": "https://www.islandpolymer.com/",
+  "at": "2026-12-28T16:06:01.769631+00:00",
+  "chain": [
+   [
+    200,
+    "https://www.islandpolymer.com/"
+   ]
+  ],
+  "status": 200,
+  "final": "https://www.islandpolymer.com/",
+  "mime": "text/html; charset=UTF-8",
+  "range": "",
+  "size": 454909,
+  "sec": 0.48,
+  "pages": [
+   "/hang-dai-dien"
+  ],
+  "title": "Island Polymer Industries GmbH - Manufacturer of Triacetate Film"
+ },
+ {
+  "url": "https://vitro.bio/wp-content/uploads/2026/07/IHQ-ANTIBODIES-FOR-USE-IN-VITROSTAINER_compressed-1.pdf",
+  "at": "2026-12-28T16:06:01.860653+00:00",
+  "chain": [
+   [
+    200,
+    "https://vitro.bio/wp-content/uploads/2026/07/IHQ-ANTIBODIES-FOR-USE-IN-VITROSTAINER_compressed-1.pdf"
+   ]
+  ],
+  "status": 200,
+  "final": "https://vitro.bio/wp-content/uploads/2026/07/IHQ-ANTIBODIES-FOR-USE-IN-VITROSTAINER_compressed-1.pdf",
+  "mime": "application/pdf",
+  "range": "",
+  "size": 158467,
+  "sec": 1.52,
+  "pages": [
+   "/khang-the/khang-the-vitro"
+  ],
+  "count": 9,
+  "repaired": false,
+  "sha256": "b06ad5d2fa61324898acad3db2754442dfb6203d241341daea6e5876441ec06c",
+  "hits": {},
+  "sample": "CLIP/2040R HHF35 POLYCLONAL 5A4 POLYCLONAL POLYCLONAL EP209 13H4 SAA/2868R EP1018Y SP107 29 EP261 POLYCLONAL EP36 LN22 EP35 SP92 EPNCIR111A "
+ },
+ {
+  "url": "https://vitro.bio/wp-content/uploads/2026/07/Panel-Neuropatologia.pdf",
+  "at": "2026-12-28T16:06:02.202744+00:00",
+  "chain": [
+   [
+    200,
+    "https://vitro.bio/wp-content/uploads/2026/07/Panel-Neuropatologia.pdf"
+   ]
+  ],
+  "status": 200,
+  "final": "https://vitro.bio/wp-content/uploads/2026/07/Panel-Neuropatologia.pdf",
+  "mime": "application/pdf",
+  "range": "",
+  "size": 206117,
+  "sec": 2.8,
+  "pages": [
+   "/khang-the/khang-the-vitro/benh-ly-than-kinh"
+  ],
+  "count": 1,
+  "repaired": false,
+  "sha256": "97867fb43e295667fbc838b5a68697a73341cb0a281600c07eea16be52e83ee7",
+  "hits": {},
+  "sample": "CD56/NCAM-1 (123C3) INI1 (BAF47/SNF5) (25/BAF47) PGP 9.5 (Polyclonal) S100 Protein (4C4.9) S100-Beta Protein (SP127) SOX-10 (EP268) Synaptop"
+ },
+ {
+  "url": "https://vitro.bio/en/anatomical-pathology-reagent/anatomical-pathology-immunohistochemistry-reagents-antibodies/",
+  "at": "2026-12-28T16:06:02.254741+00:00",
+  "chain": [
+   [
+    200,
+    "https://vitro.bio/en/anatomical-pathology-reagent/anatomical-pathology-immunohistochemistry-reagents-antibodies/"
+   ]
+  ],
+  "status": 200,
+  "final": "https://vitro.bio/en/anatomical-pathology-reagent/anatomical-pathology-immunohistochemistry-reagents-antibodies/",
+  "mime": "text/html; charset=UTF-8",
+  "range": "",
+  "size": 336125,
+  "sec": 4.44,
+  "pages": [
+   "/khang-the/khang-the-vitro/benh-truyen-nhiem",
+   "/tin-tuc/khang-the-hoa-mo-mien-dich-vitro-tam-nhom-benh-ly"
+  ],
+  "title": "ANATOMICAL PATHOLOGY – IMMUNOHISTOCHEMISTRY REAGENTS – ANTIBODIES - Vitro master diagnóstica",
+  "panels": [
+   [
+    "English Dossier",
+    "/wp-content/uploads/2026/07/IHQ-ANTIBODIES-FOR-USE-IN-VITROSTAINER_compressed-1.pdf"
+   ],
+   [
+    "Download PDF",
+    "/wp-content/uploads/2026/07/Panel-Neuropatologia.pdf"
+   ],
+   [
+    "Download PDF",
+    "/wp-content/uploads/2026/07/Panel-Enfermedades-infecciosas.pdf"
+   ],
+   [
+    "Download PDF",
+    "/wp-content/uploads/2026/07/Panel-Patologia-de-tejidos-blandos.pdf"
+   ],
+   [
+    "Download PDF",
+    "/wp-content/uploads/2026/07/Panel-patologia-de-la-hipofisis.pdf"
+   ],
+   [
+    "Download PDF",
+    "/wp-content/uploads/2026/07/Panel-Patologia-del-tejido-linfatico.pdf"
+   ],
+   [
+    "Download PDF",
+    "/wp-content/uploads/2026/07/Panel-Uropatologia.pdf"
+   ],
+   [
+    "Download PDF",
+    "/wp-content/uploads/2026/07/Panel-Patologia-pleuropulmonar.pdf"
+   ],
+   [
+    "Download PDF",
+    "/wp-content/uploads/2026/07/Panel-Patologia-tiroidea.pdf"
+   ],
+   [
+    "Code of Conduct",
+    "https://vitro.bio/wp-content/uploads/2026/07/codigo-de-conducta.pdf"
+   ]
+  ]
+ },
+ {
+  "url": "https://vitro.bio/wp-content/uploads/2026/07/Panel-Patologia-de-tejidos-blandos.pdf",
+  "at": "2026-12-28T16:06:03.421061+00:00",
+  "chain": [
+   [
+    200,
+    "https://vitro.bio/wp-content/uploads/2026/07/Panel-Patologia-de-tejidos-blandos.pdf"
+   ]
+  ],
+  "status": 200,
+  "final": "https://vitro.bio/wp-content/uploads/2026/07/Panel-Patologia-de-tejidos-blandos.pdf",
+  "mime": "application/pdf",
+  "range": "",
+  "size": 262027,
+  "sec": 4.84,
+  "pages": [
+   "/khang-the/khang-the-vitro/benh-ly-mo-mem"
+  ],
+  "count": 1,
+  "repaired": false,
+  "sha256": "39f9bfabdeb44fa5f17d3b1d1fbeaad44e50ae06e7a318ba85fa087a9f86f682",
+  "hits": {},
+  "sample": "Actin, Muscle Speciﬁc (HHF35) ALK/P80 (5A4) Beta Catenin-1 (EP35) Caldesmon (H-CALD) Calponin (EP63) CD117/C-KIT (EP10) CD31/PECAM-1 (JC/70A"
+ },
+ {
+  "url": "https://vitro.bio/wp-content/uploads/2026/07/Panel-patologia-de-la-hipofisis.pdf",
+  "at": "2026-12-28T16:06:05.000154+00:00",
+  "chain": [
+   [
+    200,
+    "https://vitro.bio/wp-content/uploads/2026/07/Panel-patologia-de-la-hipofisis.pdf"
+   ]
+  ],
+  "status": 200,
+  "final": "https://vitro.bio/wp-content/uploads/2026/07/Panel-patologia-de-la-hipofisis.pdf",
+  "mime": "application/pdf",
+  "range": "",
+  "size": 210084,
+  "sec": 4.8,
+  "pages": [
+   "/khang-the/khang-the-vitro/benh-ly-tuyen-yen"
+  ],
+  "count": 1,
+  "repaired": false,
+  "sha256": "db7a742929296996884116150d0985f84b9cc56d9c6043cac0c877d266c87fdc",
+  "hits": {},
+  "sample": "ACTH (Adrenocorticotropic Hormone) (Polyclonal) CGA (Glycoprotein Hormone Alpha) (EP3373) FSH (Follicle Stimulating Hormone) (EP257) GH (Gro"
+ },
+ {
+  "url": "https://vitro.bio/wp-content/uploads/2026/07/Panel-Patologia-del-tejido-linfatico.pdf",
+  "at": "2026-12-28T16:06:06.706032+00:00",
+  "chain": [
+   [
+    200,
+    "https://vitro.bio/wp-content/uploads/2026/07/Panel-Patologia-del-tejido-linfatico.pdf"
+   ]
+  ],
+  "status": 200,
+  "final": "https://vitro.bio/wp-content/uploads/2026/07/Panel-Patologia-del-tejido-linfatico.pdf",
+  "mime": "application/pdf",
+  "range": "",
+  "size": 289864,
+  "sec": 4.72,
+  "pages": [
+   "/khang-the/khang-the-vitro/benh-ly-mo-lympho"
+  ],
+  "count": 1,
+  "repaired": false,
+  "sha256": "214be38ffaeb5caf4fa67aeb5d432b0a3b300998066153b896d9c245727c5984",
+  "hits": {},
+  "sample": "Adipophilin (Polyclonal) ALK/P80 (5A4) Anexin A1 (29) Bcl-2 (EP36) Bcl-6 (LN22) BOB-1 (SP92) Borrelia Burgdorferi (Polyclonal) CD10 (56C6) C"
+ },
+ {
+  "url": "https://vitro.bio/wp-content/uploads/2026/07/Panel-Uropatologia.pdf",
+  "at": "2026-12-28T16:06:08.271574+00:00",
+  "chain": [
+   [
+    200,
+    "https://vitro.bio/wp-content/uploads/2026/07/Panel-Uropatologia.pdf"
+   ]
+  ],
+  "status": 200,
+  "final": "https://vitro.bio/wp-content/uploads/2026/07/Panel-Uropatologia.pdf",
+  "mime": "application/pdf",
+  "range": "",
+  "size": 269158,
+  "sec": 4.72,
+  "pages": [
+   "/khang-the/khang-the-vitro/benh-ly-tiet-nieu"
+  ],
+  "count": 1,
+  "repaired": false,
+  "sha256": "e0ea0e048f5cef22af326d7eef1960c2b41418a53c79a44677593bb6cd7234f3",
+  "hits": {},
+  "sample": "Alpha-Fetoprotein (EP209) AMACR / p504S (13H4) Androgen Receptor (SP107) C3d Complement Component (Polyclonal) C4d (Polyclonal) Cadherin 6 ("
+ },
+ {
+  "url": "https://vitro.bio/wp-content/uploads/2026/07/Panel-Patologia-pleuropulmonar.pdf",
+  "at": "2026-12-28T16:06:09.796309+00:00",
+  "chain": [
+   [
+    200,
+    "https://vitro.bio/wp-content/uploads/2026/07/Panel-Patologia-pleuropulmonar.pdf"
+   ]
+  ],
+  "status": 200,
+  "final": "https://vitro.bio/wp-content/uploads/2026/07/Panel-Patologia-pleuropulmonar.pdf",
+  "mime": "application/pdf",
+  "range": "",
+  "size": 230135,
+  "sec": 4.69,
+  "pages": [
+   "/khang-the/khang-the-vitro/benh-ly-phoi-mang-phoi"
+  ],
+  "count": 1,
+  "repaired": false,
+  "sha256": "d879b428130cee71c0259b2207d5ecbc65f67ad7cf4937ddb772d714449fd5c7",
+  "hits": {},
+  "sample": "Calretinin (SP13) Cytokeratin 5/6 (EP24+EP67) Cytokeratin 7 (OV-TL12/30) Epithelial Membrane Antigen (EMA) (E29) Epithelial Speciﬁc Antigen "
+ },
+ {
+  "url": "https://vitro.bio/wp-content/uploads/2026/07/Panel-Patologia-tiroidea.pdf",
+  "at": "2026-12-28T16:06:11.437372+00:00",
+  "chain": [
+   [
+    200,
+    "https://vitro.bio/wp-content/uploads/2026/07/Panel-Patologia-tiroidea.pdf"
+   ]
+  ],
+  "status": 200,
+  "final": "https://vitro.bio/wp-content/uploads/2026/07/Panel-Patologia-tiroidea.pdf",
+  "mime": "application/pdf",
+  "range": "",
+  "size": 211200,
+  "sec": 4.56,
+  "pages": [
+   "/khang-the/khang-the-vitro/benh-ly-tuyen-giap"
+  ],
+  "count": 1,
+  "repaired": false,
+  "sha256": "91fa67d5017c8711ab3e4406e4885cb2aadc0d55e98cffc3f1cf25726ac354b0",
+  "hits": {},
+  "sample": "Calcitonin (SP17) Epithelial Membrane Antigen (EMA) (E29) Galectin-3 (B2C10) HBME-1 (HBME-1) PAX-8 (MD-50 also known as MRQ-50) Thyroid / pa"
+ },
+ {
+  "url": "https://www.islandpolymer.com/copy-of-patho-products",
+  "at": "2026-12-28T16:06:12.995707+00:00",
+  "chain": [
+   [
+    200,
+    "https://www.islandpolymer.com/copy-of-patho-products"
+   ]
+  ],
+  "status": 200,
+  "final": "https://www.islandpolymer.com/copy-of-patho-products",
+  "mime": "text/html; charset=UTF-8",
+  "range": "",
+  "size": 630315,
+  "sec": 0.38,
+  "pages": [
+   "/giai-phau-benh/laminating-machine",
+   "/san-pham/may-dan-lamen-tu-dong-ipi-pathomat",
+   "/san-pham/may-dan-lamen-tung-lam-ipi-pathoslide"
+  ],
+  "title": "IPI GmbH - Coverslipping Film for Medical Application"
+ },
+ {
+  "url": "https://bio-optica.it/en/products/143/192/1",
+  "at": "2026-12-28T16:06:13.381795+00:00",
+  "chain": [
+   [
+    200,
+    "https://bio-optica.it/en/products/143/192/1"
+   ]
+  ],
+  "status": 200,
+  "final": "https://bio-optica.it/en/products/143/192/1",
+  "mime": "text/html; charset=utf-8",
+  "range": "",
+  "size": 59227,
+  "sec": 1.28,
+  "pages": [
+   "/san-pham/ban-phau-tich-benh-pham",
+   "/san-pham/ban-phau-tich-trimming-tech-150",
+   "/san-pham/ban-phau-tich-trimming-tech-180"
+  ],
+  "title": "Bio Optica"
+ },
+ {
+  "url": "https://bio-optica.it/en/products/143/195/1",
+  "at": "2026-12-28T16:06:14.487769+00:00",
+  "chain": [
+   [
+    200,
+    "https://bio-optica.it/en/products/143/195/1"
+   ]
+  ],
+  "status": 200,
+  "final": "https://bio-optica.it/en/products/143/195/1",
+  "mime": "text/html; charset=utf-8",
+  "range": "",
+  "size": 36982,
+  "sec": 1.2,
+  "pages": [
+   "/san-pham/may-xu-ly-mo"
+  ],
+  "title": "Bio Optica"
+ },
+ {
+  "url": "https://vitro.bio/en/anatomical-pathology-instrumentation-vitrostainer/",
+  "at": "2026-12-28T16:06:14.660820+00:00",
+  "chain": [
+   [
+    200,
+    "https://vitro.bio/en/anatomical-pathology-instrumentation-vitrostainer/"
+   ]
+  ],
+  "status": 200,
+  "final": "https://vitro.bio/en/anatomical-pathology-instrumentation-vitrostainer/",
+  "mime": "text/html; charset=UTF-8",
+  "range": "",
+  "size": 311035,
+  "sec": 3.03,
+  "pages": [
+   "/san-pham/may-nhuom-hoa-mo-mien-dich-tu-dong-vitrostainer",
+   "/tin-tuc/vitrostainer-42-may-nhuom-hoa-mo-mien-dich-tu-dong"
+  ],
+  "title": "ANATOMICAL PATHOLOGY – INSTRUMENTATION – VITROSTAINER - Vitro master diagnóstica"
+ },
+ {
+  "url": "https://www.islandpolymer.com/copy-of-ipi-pathocut",
+  "at": "2026-12-28T16:06:15.696433+00:00",
+  "chain": [
+   [
+    200,
+    "https://www.islandpolymer.com/copy-of-ipi-pathocut"
+   ]
+  ],
+  "status": 200,
+  "final": "https://www.islandpolymer.com/copy-of-ipi-pathocut",
+  "mime": "text/html; charset=UTF-8",
+  "range": "",
+  "size": 396767,
+  "sec": 0.41,
+  "pages": [
+   "/san-pham/may-dan-lamen-tung-lam-ipi-pathoslide"
+  ],
+  "title": "IPI GmbH - Coverslipping Film for Medical Application"
+ },
+ {
+  "url": "https://www.hurontechnologies.com/tissuescope-le/",
+  "at": "2026-12-28T16:06:16.000509+00:00",
+  "chain": [
+   [
+    200,
+    "https://www.hurontechnologies.com/tissuescope-le/"
+   ]
+  ],
+  "status": 200,
+  "final": "https://www.hurontechnologies.com/tissuescope-le/",
+  "mime": "text/html; charset=UTF-8",
+  "range": "",
+  "size": 59831,
+  "sec": 1.61,
+  "pages": [
+   "/san-pham/may-quet-tieu-ban-tu-dong-tissuescope-le",
+   "/tin-tuc/ecolink-lap-dat-may-quet-tieu-ban-huron-tissuescope-le"
+  ],
+  "title": "TissueScope™ LE Digital Slide Scanner - Huron Technologies A cool circle Name"
+ },
+ {
+  "url": "https://www.hurontechnologies.com/solutions/tissuescope-le120/",
+  "at": "2026-12-28T16:06:16.101299+00:00",
+  "chain": [
+   [
+    200,
+    "https://www.hurontechnologies.com/solutions/tissuescope-le120/"
+   ]
+  ],
+  "status": 200,
+  "final": "https://www.hurontechnologies.com/solutions/tissuescope-le120/",
+  "mime": "text/html; charset=UTF-8",
+  "range": "",
+  "size": 59865,
+  "sec": 2.81,
+  "pages": [
+   "/san-pham/may-quet-tieu-ban-tu-dong-tissuescope-le120"
+  ],
+  "title": "TissueScope™ LE120 Whole Slide Scanner - Digital Pathology - Huron Technologies A cool circle Name"
+ },
+ {
+  "url": "https://www.hurontechnologies.com/vx504/",
+  "at": "2026-12-28T16:06:17.613061+00:00",
+  "chain": [
+   [
+    200,
+    "https://www.hurontechnologies.com/vx504/"
+   ]
+  ],
+  "status": 200,
+  "final": "https://www.hurontechnologies.com/vx504/",
+  "mime": "text/html; charset=UTF-8",
+  "range": "",
+  "size": 70595,
+  "sec": 2.59,
+  "pages": [
+   "/san-pham/may-quet-tieu-ban-tu-dong-vx504"
+  ],
+  "title": "VX504 Whole Slide Scanner for Digital Pathology - Huron Technologies A cool circle Name"
+ },
+ {
+  "url": "https://www.hurontechnologies.com/ht540/",
+  "at": "2026-12-28T16:06:17.697097+00:00",
+  "chain": [
+   [
+    200,
+    "https://www.hurontechnologies.com/ht540/"
+   ]
+  ],
+  "status": 200,
+  "final": "https://www.hurontechnologies.com/ht540/",
+  "mime": "text/html; charset=UTF-8",
+  "range": "",
+  "size": 70934,
+  "sec": 3.75,
+  "pages": [
+   "/san-pham/may-quet-tieu-ban-tu-dong-ht540"
+  ],
+  "title": "HT540 High-Throughput Digital Slide Scanner - Huron Technologies A cool circle Name"
+ },
+ {
+  "url": "https://www.citotest.com/Laser-Cassette-Printer-pd795833098.html",
+  "at": "2026-12-28T16:06:18.910766+00:00",
+  "chain": [
+   [
+    200,
+    "https://www.citotest.com/Laser-Cassette-Printer-pd795833098.html"
+   ]
+  ],
+  "status": 200,
+  "final": "https://www.citotest.com/Laser-Cassette-Printer-pd795833098.html",
+  "mime": "text/html;charset=utf-8",
+  "range": "",
+  "size": 169052,
+  "sec": 0.83,
+  "pages": [
+   "/san-pham/may-in-ma-vach-cassette-uc-600"
+  ],
+  "title": "Laser Cassette Printer - Buy Laser Cassette Printer Product on 江苏世泰实验器材有限公司 Citotest Scientific Co.,Ltd"
+ },
+ {
+  "url": "https://www.citotest.com/Laser-Cassette-Printer-pd756833098.html",
+  "at": "2026-12-28T16:06:19.737246+00:00",
+  "chain": [
+   [
+    200,
+    "https://www.citotest.com/Laser-Cassette-Printer-pd756833098.html"
+   ]
+  ],
+  "status": 200,
+  "final": "https://www.citotest.com/Laser-Cassette-Printer-pd756833098.html",
+  "mime": "text/html;charset=utf-8",
+  "range": "",
+  "size": 164305,
+  "sec": 0.58,
+  "pages": [
+   "/san-pham/may-in-ma-vach-cassette-uc-160",
+   "/tin-tuc/lap-dat-may-in-cassette-citotest-uc-160"
+  ],
+  "title": "Laser Cassette Printer - Buy Laser Cassette Printer Product on 江苏世泰实验器材有限公司 Citotest Scientific Co.,Ltd"
+ },
+ {
+  "url": "https://www.citotest.com/Laser-Slide-Printer-pd767833098.html",
+  "at": "2026-12-28T16:06:20.204346+00:00",
+  "chain": [
+   [
+    200,
+    "https://www.citotest.com/Laser-Slide-Printer-pd767833098.html"
+   ]
+  ],
+  "status": 200,
+  "final": "https://www.citotest.com/Laser-Slide-Printer-pd767833098.html",
+  "mime": "text/html;charset=utf-8",
+  "range": "",
+  "size": 168732,
+  "sec": 0.88,
+  "pages": [
+   "/san-pham/may-in-ma-vach-lam-kinh-us-100",
+   "/tin-tuc/lap-dat-may-in-lam-kinh-citotest-us-100"
+  ],
+  "title": "Laser Slide Printer - Buy Laser Slide Printer Product on 江苏世泰实验器材有限公司 Citotest Scientific Co.,Ltd"
+ },
+ {
+  "url": "https://www.citotest.com/PCI-Microscope-Slides-NEWLY-UPGRADED-SLIDE-pd526927768.html",
+  "at": "2026-12-28T16:06:20.313767+00:00",
+  "chain": [
+   [
+    200,
+    "https://www.citotest.com/PCI-Microscope-Slides-NEWLY-UPGRADED-SLIDE-pd526927768.html"
+   ]
+  ],
+  "status": 200,
+  "final": "https://www.citotest.com/PCI-Microscope-Slides-NEWLY-UPGRADED-SLIDE-pd526927768.html",
+  "mime": "text/html;charset=utf-8",
+  "range": "",
+  "size": 183085,
+  "sec": 1.62,
+  "pages": [
+   "/san-pham/lam-kinh-tich-dien-duong-pci",
+   "/tin-tuc/lam-kinh-tich-dien-duong-pci-citotest-dung-cho-nhuom-ihc-nhu-the-nao"
+  ],
+  "title": ""
+ },
+ {
+  "url": "https://www.citotest.com/EstaGlas-Microscope-Cover-Glass-pd48926927.html",
+  "at": "2026-12-28T16:06:21.088928+00:00",
+  "chain": [
+   [
+    200,
+    "https://www.citotest.com/EstaGlas-Microscope-Cover-Glass-pd48926927.html"
+   ]
+  ],
+  "status": 200,
+  "final": "https://www.citotest.com/EstaGlas-Microscope-Cover-Glass-pd48926927.html",
+  "mime": "text/html;charset=utf-8",
+  "range": "",
+  "size": 164017,
+  "sec": 1.58,
+  "pages": [
+   "/san-pham/lamen-phu-lam-kinh"
+  ],
+  "title": "EstaGlas Microscope Cover Glass - Buy super white (CSW) glass Product on Citotest Labware Manufacturing Co.,Ltd"
+ },
+ {
+  "url": "https://www.citotest.com/EM-102-Tissue-Processing-Embedding-Cassettes-pd42170927.html",
+  "at": "2026-12-28T16:06:21.441738+00:00",
+  "chain": [
+   [
+    200,
+    "https://www.citotest.com/EM-102-Tissue-Processing-Embedding-Cassettes-pd42170927.html"
+   ]
+  ],
+  "status": 200,
+  "final": "https://www.citotest.com/EM-102-Tissue-Processing-Embedding-Cassettes-pd42170927.html",
+  "mime": "text/html;charset=utf-8",
+  "range": "",
+  "size": 177094,
+  "sec": 2.02,
+  "pages": [
+   "/san-pham/casette-co-nap"
+  ],
+  "title": "EM 102 Tissue Processing/Embedding Cassettes - Buy EM 102 Tissue Processing/Embedding Cassettes Product on Citotest Labware Manufacturing Co.,Ltd"
+ },
+ {
+  "url": "https://www.citotest.com/EM-109-Tissue-Processing-Embedding-Cassettes-pd46409927.html",
+  "at": "2026-12-28T16:06:21.952484+00:00",
+  "chain": [
+   [
+    200,
+    "https://www.citotest.com/EM-109-Tissue-Processing-Embedding-Cassettes-pd46409927.html"
+   ]
+  ],
+  "status": 200,
+  "final": "https://www.citotest.com/EM-109-Tissue-Processing-Embedding-Cassettes-pd46409927.html",
+  "mime": "text/html;charset=utf-8",
+  "range": "",
+  "size": 177166,
+  "sec": 2.28,
+  "pages": [
+   "/san-pham/cassette-khong-co-nap"
+  ],
+  "title": "EM 109 Tissue Processing/Embedding Cassettes - Buy EM 109 Tissue Processing/Embedding Cassettes Product on Citotest Labware Manufacturing Co.,Ltd"
+ },
+ {
+  "url": "https://www.citotest.com/Paraffin-Wax-pd49535817.html",
+  "at": "2026-12-28T16:06:22.665974+00:00",
+  "chain": [
+   [
+    200,
+    "https://www.citotest.com/Paraffin-Wax-pd49535817.html"
+   ]
+  ],
+  "status": 200,
+  "final": "https://www.citotest.com/Paraffin-Wax-pd49535817.html",
+  "mime": "text/html;charset=utf-8",
+  "range": "",
+  "size": 176465,
+  "sec": 2.38,
+  "pages": [
+   "/san-pham/sap-parafin"
+  ],
+  "title": "HistoPlast Paraffin Wax - Buy HistoPlast Paraffin Wax Product on Citotest Labware Manufacturing Co.,Ltd"
+ },
+ {
+  "url": "https://www.citotest.com/Reusable-Base-Molds-pd43945817.html",
+  "at": "2026-12-28T16:06:23.455311+00:00",
+  "chain": [
+   [
+    200,
+    "https://www.citotest.com/Reusable-Base-Molds-pd43945817.html"
+   ]
+  ],
+  "status": 200,
+  "final": "https://www.citotest.com/Reusable-Base-Molds-pd43945817.html",
+  "mime": "text/html;charset=utf-8",
+  "range": "",
+  "size": 175971,
+  "sec": 2.36,
+  "pages": [
+   "/san-pham/khuon-duc-inox-co-the-tai-su-dung"
+  ],
+  "title": "Reusable Base Molds - Buy Reusable Base Molds Product on Citotest Labware Manufacturing Co.,Ltd"
+ },
+ {
+  "url": "https://bio-optica.it/en/products/137/161/1",
+  "at": "2026-12-28T16:06:24.238488+00:00",
+  "chain": [
+   [
+    200,
+    "https://bio-optica.it/en/products/137/161/1"
+   ]
+  ],
+  "status": 200,
+  "final": "https://bio-optica.it/en/products/137/161/1",
+  "mime": "text/html; charset=utf-8",
+  "range": "",
+  "size": 70803,
+  "sec": 1.33,
+  "pages": [
+   "/san-pham/mayer-hematoxylin"
+  ],
+  "title": "Bio Optica"
+ },
+ {
+  "url": "https://bio-optica.it/en/products/137/162/1",
+  "at": "2026-12-28T16:06:25.040109+00:00",
+  "chain": [
+   [
+    200,
+    "https://bio-optica.it/en/products/137/162/1"
+   ]
+  ],
+  "status": 200,
+  "final": "https://bio-optica.it/en/products/137/162/1",
+  "mime": "text/html; charset=utf-8",
+  "range": "",
+  "size": 61575,
+  "sec": 2.19,
+  "pages": [
+   "/san-pham/eosin-y-alcoholic-solution-0-5"
+  ],
+  "title": "Bio Optica"
+ },
+ {
+  "url": "https://www.hurontechnologies.com/tissuescope-iq/",
+  "at": "2026-12-28T16:06:25.568138+00:00",
+  "chain": [
+   [
+    200,
+    "https://www.hurontechnologies.com/tissuescope-iq/"
+   ]
+  ],
+  "status": 200,
+  "final": "https://www.hurontechnologies.com/tissuescope-iq/",
+  "mime": "text/html; charset=UTF-8",
+  "range": "",
+  "size": 50855,
+  "sec": 1.33,
+  "pages": [
+   "/san-pham/may-quet-tieu-ban-tissuescope-iq-huron"
+  ],
+  "title": "TissueScope™ iQ Whole Slide Scanner - Huron Technologies A cool circle Name"
+ },
+ {
+  "url": "https://bio-optica.it/en/news/detail/1212",
+  "at": "2026-12-28T16:06:25.827183+00:00",
+  "chain": [
+   [
+    200,
+    "https://bio-optica.it/en/news/detail/1212"
+   ]
+  ],
+  "status": 200,
+  "final": "https://bio-optica.it/en/news/detail/1212",
+  "mime": "text/html; charset=utf-8",
+  "range": "",
+  "size": 21047,
+  "sec": 2.42,
+  "pages": [
+   "/san-pham/camera-chup-anh-dai-the-b-macro"
+  ],
+  "title": "Bio Optica"
+ },
+ {
+  "url": "https://bio-optica.it/en/search/6773",
+  "at": "2026-12-28T16:06:26.897817+00:00",
+  "chain": [
+   [
+    200,
+    "https://bio-optica.it/en/search/6773"
+   ]
+  ],
+  "status": 200,
+  "final": "https://bio-optica.it/en/search/6773",
+  "mime": "text/html; charset=utf-8",
+  "range": "",
+  "size": 24831,
+  "sec": 2.89,
+  "pages": [
+   "/san-pham/be-cang-mo-tron-wb100"
+  ],
+  "title": "Bio Optica"
+ },
+ {
+  "url": "https://bio-optica.it/en/news/detail/1303",
+  "at": "2026-12-28T16:06:27.233888+00:00",
+  "chain": [
+   [
+    200,
+    "https://bio-optica.it/en/news/detail/1303"
+   ]
+  ],
+  "status": 200,
+  "final": "https://bio-optica.it/en/news/detail/1303",
+  "mime": "text/html; charset=utf-8",
+  "range": "",
+  "size": 21936,
+  "sec": 3.58,
+  "pages": [
+   "/san-pham/may-in-laser-cassette-b-print-c"
+  ],
+  "title": "Bio Optica"
+ },
+ {
+  "url": "https://www.leica-microsystems.com/en/products/microscopes/family/leica-dvm6",
+  "at": "2026-12-28T16:06:28.253702+00:00",
+  "chain": [
+   [
+    200,
+    "https://www.leica-microsystems.com/en/products/microscopes/family/leica-dvm6"
+   ]
+  ],
+  "status": 200,
+  "final": "https://www.leica-microsystems.com/en/products/microscopes/family/leica-dvm6",
+  "mime": "text/html; charset=utf-8",
+  "range": "",
+  "size": 127032,
+  "sec": 1.84,
+  "pages": [
+   "/san-pham/kinh-hien-vi-ky-thuat-so-dvm6-a",
+   "/tin-tuc/ecolink-ban-giao-kinh-hien-vi-ky-thuat-so-leica-dvm6-a"
+  ],
+  "title": "DVM6 Digital microscope | Products | Leica Microsystems"
+ },
+ {
+  "url": "https://www.leica-microsystems.com/en/products/microscopes/family/dm4-b-and-dm6-b-upright-microscopes",
+  "at": "2026-12-28T16:06:29.788385+00:00",
+  "chain": [
+   [
+    200,
+    "https://www.leica-microsystems.com/en/products/microscopes/family/dm4-b-and-dm6-b-upright-microscopes"
+   ]
+  ],
+  "status": 200,
+  "final": "https://www.leica-microsystems.com/en/products/microscopes/family/dm4-b-and-dm6-b-upright-microscopes",
+  "mime": "text/html; charset=utf-8",
+  "range": "",
+  "size": 56679,
+  "sec": 1.38,
+  "pages": [
+   "/san-pham/kinh-hien-vi-thang-dung-dm4-b-dm6-b"
+  ],
+  "title": "DM4 B & DM6 B Upright Microscopes | Products | Leica Microsystems"
+ },
+ {
+  "url": "https://www.leica-microsystems.com/en/products/microscopes/family/visoria-b",
+  "at": "2026-12-28T16:06:30.096455+00:00",
+  "chain": [
+   [
+    200,
+    "https://www.leica-microsystems.com/en/products/microscopes/family/visoria-b"
+   ]
+  ],
+  "status": 200,
+  "final": "https://www.leica-microsystems.com/en/products/microscopes/family/visoria-b",
+  "mime": "text/html; charset=utf-8",
+  "range": "",
+  "size": 86657,
+  "sec": 2.09,
+  "pages": [
+   "/san-pham/kinh-hien-vi-thang-dung-visoria-b"
+  ],
+  "title": "Visoria B Laboratory Microscope | Products | Leica Microsystems"
+ },
+ {
+  "url": "https://www.leica-microsystems.com/en/products/microscopes/family/leica-dm500",
+  "at": "2026-12-28T16:06:30.816958+00:00",
+  "chain": [
+   [
+    200,
+    "https://www.leica-microsystems.com/en/products/microscopes/family/leica-dm500"
+   ]
+  ],
+  "status": 200,
+  "final": "https://www.leica-microsystems.com/en/products/microscopes/family/leica-dm500",
+  "mime": "text/html; charset=utf-8",
+  "range": "",
+  "size": 92144,
+  "sec": 2.45,
+  "pages": [
+   "/san-pham/kinh-hien-vi-thang-dung-dm500"
+  ],
+  "title": "DM500 Binocular Educational Microscope | Products | Leica Microsystems"
+ },
+ {
+  "url": "https://www.leica-microsystems.com/en/products/microscopes/family/leica-dm750",
+  "at": "2026-12-28T16:06:31.162030+00:00",
+  "chain": [
+   [
+    200,
+    "https://www.leica-microsystems.com/en/products/microscopes/family/leica-dm750"
+   ]
+  ],
+  "status": 200,
+  "final": "https://www.leica-microsystems.com/en/products/microscopes/family/leica-dm750",
+  "mime": "text/html; charset=utf-8",
+  "range": "",
+  "size": 126457,
+  "sec": 3.19,
+  "pages": [
+   "/san-pham/kinh-hien-vi-thang-dung-dm750"
+  ],
+  "title": "DM750 Binocular Microscope for Postdocs in Life Sciences | Products | Leica Microsystems"
+ },
+ {
+  "url": "https://www.leica-microsystems.com/en/products/microscopes/family/mateo",
+  "at": "2026-12-28T16:06:32.193201+00:00",
+  "chain": [
+   [
+    200,
+    "https://www.leica-microsystems.com/en/products/microscopes/family/mateo"
+   ]
+  ],
+  "status": 200,
+  "final": "https://www.leica-microsystems.com/en/products/microscopes/family/mateo",
+  "mime": "text/html; charset=utf-8",
+  "range": "",
+  "size": 115924,
+  "sec": 3.36,
+  "pages": [
+   "/san-pham/kinh-hien-vi-dao-nguoc-mateo"
+  ],
+  "title": "Mateo Digital Microscopes | Products | Leica Microsystems"
+ },
+ {
+  "url": "https://www.leica-microsystems.com/en/products/microscopes/family/thunder-imager-cell",
+  "at": "2026-12-28T16:06:33.270674+00:00",
+  "chain": [
+   [
+    200,
+    "https://www.leica-microsystems.com/en/products/microscopes/family/thunder-imager-cell"
+   ]
+  ],
+  "status": 200,
+  "final": "https://www.leica-microsystems.com/en/products/microscopes/family/thunder-imager-cell",
+  "mime": "text/html; charset=utf-8",
+  "range": "",
+  "size": 95976,
+  "sec": 3.69,
+  "pages": [
+   "/san-pham/kinh-hien-vi-dao-nguoc-thunder"
+  ],
+  "title": "THUNDER Imager Cell | Products | Leica Microsystems"
+ },
+ {
+  "url": "https://www.leica-microsystems.com/en/products/microscopes/family/leica-dm-il-led",
+  "at": "2026-12-28T16:06:34.348979+00:00",
+  "chain": [
+   [
+    200,
+    "https://www.leica-microsystems.com/en/products/microscopes/family/leica-dm-il-led"
+   ]
+  ],
+  "status": 200,
+  "final": "https://www.leica-microsystems.com/en/products/microscopes/family/leica-dm-il-led",
+  "mime": "text/html; charset=utf-8",
+  "range": "",
+  "size": 70216,
+  "sec": 3.67,
+  "pages": [
+   "/san-pham/kinh-hien-vi-dao-nguoc-dm-il-led"
+  ],
+  "title": "DM IL LED Inverted Laboratory Microscope | Products | Leica Microsystems"
+ },
+ {
+  "url": "https://www.leica-microsystems.com/en/products/microscopes/family/dmi8",
+  "at": "2026-12-28T16:06:35.553953+00:00",
+  "chain": [
+   [
+    200,
+    "https://www.leica-microsystems.com/en/products/microscopes/family/dmi8"
+   ]
+  ],
+  "status": 200,
+  "final": "https://www.leica-microsystems.com/en/products/microscopes/family/dmi8",
+  "mime": "text/html; charset=utf-8",
+  "range": "",
+  "size": 102462,
+  "sec": 3.59,
+  "pages": [
+   "/san-pham/kinh-hien-vi-dao-nguoc-dmi8-m-c-a"
+  ],
+  "title": "DMi8 Inverted Microscope | Products | Leica Microsystems"
+ },
+ {
+  "url": "https://www.leica-microsystems.com/en/products/microscopes/family/leica-dmi8-id",
+  "at": "2026-12-28T16:06:36.953842+00:00",
+  "chain": [
+   [
+    200,
+    "https://www.leica-microsystems.com/en/products/microscopes/family/leica-dmi8-id"
+   ]
+  ],
+  "status": 200,
+  "final": "https://www.leica-microsystems.com/en/products/microscopes/family/leica-dmi8-id",
+  "mime": "text/html; charset=utf-8",
+  "range": "",
+  "size": 72467,
+  "sec": 3.12,
+  "pages": [
+   "/san-pham/kinh-hien-vi-dao-nguoc-dmi8-m-c-a"
+  ],
+  "title": "Leica DMi8 M / C / A Inverted Microscopes for Industry | Products | Leica Microsystems"
+ },
+ {
+  "url": "https://www.leica-microsystems.com/en/products/microscopes/family/leica-dm-ilm",
+  "at": "2026-12-28T16:06:38.024507+00:00",
+  "chain": [
+   [
+    200,
+    "https://www.leica-microsystems.com/en/products/microscopes/family/leica-dm-ilm"
+   ]
+  ],
+  "status": 200,
+  "final": "https://www.leica-microsystems.com/en/products/microscopes/family/leica-dm-ilm",
+  "mime": "text/html; charset=utf-8",
+  "range": "",
+  "size": 26066,
+  "sec": 3.2,
+  "pages": [
+   "/san-pham/kinh-hien-vi-dao-nguoc-dm-ilm"
+  ],
+  "title": "DM ILM Inverted contrasting microscope Leica DM ILM | Products | Leica Microsystems"
+ },
+ {
+  "url": "https://www.leica-microsystems.com/en/products/microscopes/family/leica-dmi1",
+  "at": "2026-12-28T16:06:39.147909+00:00",
+  "chain": [
+   [
+    200,
+    "https://www.leica-microsystems.com/en/products/microscopes/family/leica-dmi1"
+   ]
+  ],
+  "status": 200,
+  "final": "https://www.leica-microsystems.com/en/products/microscopes/family/leica-dmi1",
+  "mime": "text/html; charset=utf-8",
+  "range": "",
+  "size": 86785,
+  "sec": 3.0,
+  "pages": [
+   "/san-pham/kinh-hien-vi-dao-nguoc-dmi1"
+  ],
+  "title": "DMi1 Inverted Microscope for Cell Culture | Products | Leica Microsystems"
+ },
+ {
+  "url": "https://www.leica-microsystems.com/en/products/microscopes/family/ivesta-3",
+  "at": "2026-12-28T16:06:40.084314+00:00",
+  "chain": [
+   [
+    200,
+    "https://www.leica-microsystems.com/en/products/microscopes/family/ivesta-3"
+   ]
+  ],
+  "status": 200,
+  "final": "https://www.leica-microsystems.com/en/products/microscopes/family/ivesta-3",
+  "mime": "text/html; charset=utf-8",
+  "range": "",
+  "size": 142497,
+  "sec": 3.56,
+  "pages": [
+   "/san-pham/kinh-hien-vi-soi-noi-leica-ivesta-3"
+  ],
+  "title": "Ivesta 3 Greenough Stereo Microscopes | Products | Leica Microsystems"
+ },
+ {
+  "url": "https://www.leica-microsystems.com/en/products/microscopes/family/leica-lmd7",
+  "at": "2026-12-28T16:06:41.219106+00:00",
+  "chain": [
+   [
+    200,
+    "https://www.leica-microsystems.com/en/products/microscopes/family/leica-lmd7"
+   ]
+  ],
+  "status": 200,
+  "final": "https://www.leica-microsystems.com/en/products/microscopes/family/leica-lmd7",
+  "mime": "text/html; charset=utf-8",
+  "range": "",
+  "size": 151982,
+  "sec": 3.72,
+  "pages": [
+   "/san-pham/kinh-hien-vi-vi-phau-laser-leica-lmd6",
+   "/san-pham/kinh-hien-vi-vi-phau-laser-leica-lmd7"
+  ],
+  "title": "Leica LMD Systems Laser Microdissection Microscopes | Products | Leica Microsystems"
+ },
+ {
+  "url": "https://www.leica-microsystems.com/en/products/microscopes/family/leica-fs-c",
+  "at": "2026-12-28T16:06:42.154908+00:00",
+  "chain": [
+   [
+    200,
+    "https://www.leica-microsystems.com/en/products/microscopes/family/leica-fs-c"
+   ]
+  ],
+  "status": 200,
+  "final": "https://www.leica-microsystems.com/en/products/microscopes/family/leica-fs-c",
+  "mime": "text/html; charset=utf-8",
+  "range": "",
+  "size": 30413,
+  "sec": 3.99,
+  "pages": [
+   "/san-pham/kinh-hien-vi-so-sanh-fs-c-fs-m",
+   "/tin-tuc/ecolink-ban-giao-lap-dat-kinh-hien-vi-so-sanh-leica-fs-c"
+  ],
+  "title": "FS C & FS M Comparison Macroscope | Products | Leica Microsystems"
+ },
+ {
+  "url": "https://www.p1h.it/en/2022/05/20/healthport-minimax-2/",
+  "at": "2026-12-28T16:06:43.645303+00:00",
+  "chain": [
+   [
+    200,
+    "https://www.p1h.it/en/2022/05/20/healthport-minimax-2/"
+   ]
+  ],
+  "status": 200,
+  "final": "https://www.p1h.it/en/2022/05/20/healthport-minimax-2/",
+  "mime": "text/html; charset=UTF-8",
+  "range": "",
+  "size": 97296,
+  "sec": 1.23,
+  "pages": [
+   "/san-pham/healthport-minimax"
+  ],
+  "title": "HEALTHPORT - MINIMAX - P1H"
+ },
+ {
+  "url": "https://www.p1h.it/en/2022/05/23/healthport-lp/",
+  "at": "2026-12-28T16:06:44.875293+00:00",
+  "chain": [
+   [
+    200,
+    "https://www.p1h.it/en/2022/05/23/healthport-lp/"
+   ]
+  ],
+  "status": 200,
+  "final": "https://www.p1h.it/en/2022/05/23/healthport-lp/",
+  "mime": "text/html; charset=UTF-8",
+  "range": "",
+  "size": 96724,
+  "sec": 1.19,
+  "pages": [
+   "/san-pham/healthport-lp"
+  ],
+  "title": "HEALTHPORT LP - P1H"
+ },
+ {
+  "url": "https://www.p1h.it/en/2022/06/14/healthport-plp/",
+  "at": "2026-12-28T16:06:44.949307+00:00",
+  "chain": [
+   [
+    200,
+    "https://www.p1h.it/en/2022/06/14/healthport-plp/"
+   ]
+  ],
+  "status": 200,
+  "final": "https://www.p1h.it/en/2022/06/14/healthport-plp/",
+  "mime": "text/html; charset=UTF-8",
+  "range": "",
+  "size": 100615,
+  "sec": 2.59,
+  "pages": [
+   "/san-pham/healthport-plp"
+  ],
+  "title": "HEALTHPORT - PLP - P1H"
+ },
+ {
+  "url": "https://www.p1h.it/en/2022/05/23/healthport-power-ti-2/",
+  "at": "2026-12-28T16:06:46.073218+00:00",
+  "chain": [
+   [
+    200,
+    "https://www.p1h.it/en/2022/05/23/healthport-power-ti-2/"
+   ]
+  ],
+  "status": 200,
+  "final": "https://www.p1h.it/en/2022/05/23/healthport-power-ti-2/",
+  "mime": "text/html; charset=UTF-8",
+  "range": "",
+  "size": 99010,
+  "sec": 2.94,
+  "pages": [
+   "/san-pham/healthport-power-ti"
+  ],
+  "title": "HEALTHPORT - POWER TI - P1H"
+ },
+ {
+  "url": "https://www.p1h.it/en/2022/05/23/healthport-power-lpt-2/",
+  "at": "2026-12-28T16:06:46.137233+00:00",
+  "chain": [
+   [
+    200,
+    "https://www.p1h.it/en/2022/05/23/healthport-power-lpt-2/"
+   ]
+  ],
+  "status": 200,
+  "final": "https://www.p1h.it/en/2022/05/23/healthport-power-lpt-2/",
+  "mime": "text/html; charset=UTF-8",
+  "range": "",
+  "size": 97275,
+  "sec": 4.05,
+  "pages": [
+   "/san-pham/healthport-power-lpt"
+  ],
+  "title": "HEALTHPORT - POWER LPT - P1H"
+ },
+ {
+  "url": "https://www.leica-microsystems.com/company/news/news-details/ai-powered-workflows-developed-for-advanced-cell-culture-research/",
+  "at": "2026-12-28T16:06:47.546789+00:00",
+  "chain": [
+   [
+    301,
+    "https://www.leica-microsystems.com/company/news/news-details/ai-powered-workflows-developed-for-advanced-cell-culture-research/"
+   ],
+   [
+    200,
+    "https://www.leica-microsystems.com/en/company/news-events/news/ai-powered-workflows-developed-for-advanced-cell-culture-research"
+   ]
+  ],
+  "status": 200,
+  "final": "https://www.leica-microsystems.com/en/company/news-events/news/ai-powered-workflows-developed-for-advanced-cell-culture-research",
+  "mime": "text/html; charset=utf-8",
+  "range": "",
+  "size": 18553,
+  "sec": 0.77,
+  "pages": [
+   "/tin-tuc/leica-mateo-fl-kinh-hien-vi-huynh-quang-nuoi-cay-te-bao"
+  ],
+  "title": "AI-powered workflows developed for advanced cell culture research | Leica Microsystems"
+ },
+ {
+  "url": "https://www.leica-microsystems.com/company/news/news-details/make-checking-cells-simple-with-mateo-tl-digital-microscope-from-leica-microsystems/",
+  "at": "2026-12-28T16:06:48.315946+00:00",
+  "chain": [
+   [
+    301,
+    "https://www.leica-microsystems.com/company/news/news-details/make-checking-cells-simple-with-mateo-tl-digital-microscope-from-leica-microsystems/"
+   ],
+   [
+    200,
+    "https://www.leica-microsystems.com/en/company/news-events/news/make-checking-cells-simple-with-mateo-tl-digital-microscope-from-leica-microsystems"
+   ]
+  ],
+  "status": 200,
+  "final": "https://www.leica-microsystems.com/en/company/news-events/news/make-checking-cells-simple-with-mateo-tl-digital-microscope-from-leica-microsystems",
+  "mime": "text/html; charset=utf-8",
+  "range": "",
+  "size": 18952,
+  "sec": 1.22,
+  "pages": [
+   "/tin-tuc/leica-mateo-tl-kinh-hien-vi-dao-nguoc-nuoi-cay-te-bao"
+  ],
+  "title": "Make checking cells simple with Mateo TL digital microscope from Leica Microsystems | Leica Microsystems"
+ },
+ {
+  "url": "https://www.leica-microsystems.com/company/news/news-details/new-upright-microscopes-for-enhanced-user-efficiency-and-comfort/",
+  "at": "2026-12-28T16:06:49.006400+00:00",
+  "chain": [
+   [
+    301,
+    "https://www.leica-microsystems.com/company/news/news-details/new-upright-microscopes-for-enhanced-user-efficiency-and-comfort/"
+   ],
+   [
+    200,
+    "https://www.leica-microsystems.com/en/company/news-events/news/new-upright-microscopes-for-enhanced-user-efficiency-and-comfort"
+   ]
+  ],
+  "status": 200,
+  "final": "https://www.leica-microsystems.com/en/company/news-events/news/new-upright-microscopes-for-enhanced-user-efficiency-and-comfort",
+  "mime": "text/html; charset=utf-8",
+  "range": "",
+  "size": 15830,
+  "sec": 1.08,
+  "pages": [
+   "/tin-tuc/leica-visoria-b-kinh-hien-vi-dung-mo-benh-hoc"
+  ],
+  "title": "New upright microscopes for enhanced user efficiency and comfort | Leica Microsystems"
+ },
+ {
+  "url": "https://www.hurontechnologies.com/solutions/",
+  "at": "2026-12-28T16:06:49.534703+00:00",
+  "chain": [
+   [
+    200,
+    "https://www.hurontechnologies.com/solutions/"
+   ]
+  ],
+  "status": 200,
+  "final": "https://www.hurontechnologies.com/solutions/",
+  "mime": "text/html; charset=UTF-8",
+  "range": "",
+  "size": 55638,
+  "sec": 1.38,
+  "pages": [
+   "/tin-tuc/so-sanh-tissuescope-iq-le-le120-may-quet-tieu-ban"
+  ],
+  "title": "Digital Pathology Microscope Slide Scanners - Huron Technologies A cool circle Name"
+ },
+ {
+  "url": "https://vitro.bio/en/anatomical-pathology-reagent/anatomical-pathology-immunohistochemistry-reagents/cellular-pathology-immunohistochemistry-reagents-detection-system/",
+  "at": "2026-12-28T16:06:50.085852+00:00",
+  "chain": [
+   [
+    200,
+    "https://vitro.bio/en/anatomical-pathology-reagent/anatomical-pathology-immunohistochemistry-reagents/cellular-pathology-immunohistochemistry-reagents-detection-system/"
+   ]
+  ],
+  "status": 200,
+  "final": "https://vitro.bio/en/anatomical-pathology-reagent/anatomical-pathology-immunohistochemistry-reagents/cellular-pathology-immunohistochemistry-reagents-detection-system/",
+  "mime": "text/html; charset=UTF-8",
+  "range": "",
+  "size": 308379,
+  "sec": 1.61,
+  "pages": [
+   "/tin-tuc/he-phat-hien-ihc-vitro-hrp-ap-nhuom-kep"
+  ],
+  "title": "CELLULAR PATHOLOGY – IMMUNOHISTOCHEMISTRY REAGENTS – DETECTION SYSTEM - Vitro master diagnóstica"
+ },
+ {
+  "url": "https://www.citotest.com/EM-106-Tissue-Processing-Embedding-Cassettes-pd40519927.html",
+  "at": "2026-12-28T16:06:50.199878+00:00",
+  "chain": [
+   [
+    200,
+    "https://www.citotest.com/EM-106-Tissue-Processing-Embedding-Cassettes-pd40519927.html"
+   ]
+  ],
+  "status": 200,
+  "final": "https://www.citotest.com/EM-106-Tissue-Processing-Embedding-Cassettes-pd40519927.html",
+  "mime": "text/html;charset=utf-8",
+  "range": "",
+  "size": 178211,
+  "sec": 0.8,
+  "pages": [
+   "/tin-tuc/cassette-mo-hoc-citotest-co-nap-luu-y-khi-chon-cho-xu-ly-va-duc-mau"
+  ],
+  "title": "EM 106 Tissue Processing/Embedding Cassettes - Buy EM 106 Tissue Processing/Embedding Cassettes Product on Citotest Labware Manufacturing Co.,Ltd"
+ },
+ {
+  "url": "https://www.citotest.com/Microscope-Slides-pl40012186.html",
+  "at": "2026-12-28T16:06:50.916446+00:00",
+  "chain": [
+   [
+    200,
+    "https://www.citotest.com/Microscope-Slides-pl40012186.html"
+   ]
+  ],
+  "status": 200,
+  "final": "https://www.citotest.com/Microscope-Slides-pl40012186.html",
+  "mime": "text/html;charset=utf-8",
+  "range": "",
+  "size": 131144,
+  "sec": 0.88,
+  "pages": [
+   "/tin-tuc/lam-kinh-hien-vi-citotest-chon-loai-phu-hop-cho-phong-xet-nghiem"
+  ],
+  "title": "Microscope Slides, Microscope Slides Products, Microscope Slides Manufacturers, Microscope Slides Suppliers and Exporters - 江苏世泰实验器材有限公司 Citotest Scientific Co.,Ltd"
+ },
+ {
+  "url": "https://bio-optica.it/it/news/detail/1356",
+  "at": "2026-12-28T16:06:51.009467+00:00",
+  "chain": [
+   [
+    200,
+    "https://bio-optica.it/it/news/detail/1356"
+   ]
+  ],
+  "status": 200,
+  "final": "https://bio-optica.it/it/news/detail/1356",
+  "mime": "text/html; charset=utf-8",
+  "range": "",
+  "size": 24589,
+  "sec": 1.92,
+  "pages": [
+   "/tin-tuc/trimming-tech-khong-gian-cat-dai-the-an-toan"
+  ],
+  "title": "Bio Optica"
+ },
+ {
+  "url": "https://bio-optica.it/it/news/detail/1352",
+  "at": "2026-12-28T16:06:51.706223+00:00",
+  "chain": [
+   [
+    200,
+    "https://bio-optica.it/it/news/detail/1352"
+   ]
+  ],
+  "status": 200,
+  "final": "https://bio-optica.it/it/news/detail/1352",
+  "mime": "text/html; charset=utf-8",
+  "range": "",
+  "size": 22531,
+  "sec": 3.52,
+  "pages": [
+   "/tin-tuc/b-pro450-ket-noi-lis-truy-xuat-quy-trinh-xu-ly-mo"
+  ],
+  "title": "Bio Optica"
+ },
+ {
+  "url": "https://bio-optica.it/it/news/detail/1330",
+  "at": "2026-12-28T16:06:51.788226+00:00",
+  "chain": [
+   [
+    200,
+    "https://bio-optica.it/it/news/detail/1330"
+   ]
+  ],
+  "status": 200,
+  "final": "https://bio-optica.it/it/news/detail/1330",
+  "mime": "text/html; charset=utf-8",
+  "range": "",
+  "size": 22694,
+  "sec": 4.49,
+  "pages": [
+   "/tin-tuc/dung-dich-dan-lamen-b-mount-tieu-ban-mo-hoc"
+  ],
+  "title": "Bio Optica"
+ },
+ {
+  "url": "https://bio-optica.it/it/news/detail/1304",
+  "at": "2026-12-28T16:06:52.929257+00:00",
+  "chain": [
+   [
+    200,
+    "https://bio-optica.it/it/news/detail/1304"
+   ]
+  ],
+  "status": 200,
+  "final": "https://bio-optica.it/it/news/detail/1304",
+  "mime": "text/html; charset=utf-8",
+  "range": "",
+  "size": 22301,
+  "sec": 4.41,
+  "pages": [
+   "/tin-tuc/may-in-cassette-laser-uv-b-print-c-ma-qr-ket-noi-lis"
+  ],
+  "title": "Bio Optica"
+ },
+ {
+  "url": "https://bio-optica.it/it/news/detail/1224",
+  "at": "2026-12-28T16:06:55.221811+00:00",
+  "chain": [
+   [
+    200,
+    "https://bio-optica.it/it/news/detail/1224"
+   ]
+  ],
+  "status": 200,
+  "final": "https://bio-optica.it/it/news/detail/1224",
+  "mime": "text/html; charset=utf-8",
+  "range": "",
+  "size": 21912,
+  "sec": 3.17,
+  "pages": [
+   "/tin-tuc/bo-dung-cu-kham-nghiem-tu-thi-bio-optica-phap-y"
+  ],
+  "title": "Bio Optica"
+ },
+ {
+  "url": "https://bio-optica.it/it/news/detail/1188",
+  "at": "2026-12-28T16:06:56.278842+00:00",
+  "chain": [
+   [
+    200,
+    "https://bio-optica.it/it/news/detail/1188"
+   ]
+  ],
+  "status": 200,
+  "final": "https://bio-optica.it/it/news/detail/1188",
+  "mime": "text/html; charset=utf-8",
+  "range": "",
+  "size": 21393,
+  "sec": 3.42,
+  "pages": [
+   "/tin-tuc/bo-xu-ly-su-co-tran-formalin-hoa-chat-phong-xet-nghiem"
+  ],
+  "title": "Bio Optica"
+ },
+ {
+  "url": "https://bio-optica.it/it/news/detail/1184",
+  "at": "2026-12-28T16:06:57.330200+00:00",
+  "chain": [
+   [
+    200,
+    "https://bio-optica.it/it/news/detail/1184"
+   ]
+  ],
+  "status": 200,
+  "final": "https://bio-optica.it/it/news/detail/1184",
+  "mime": "text/html; charset=utf-8",
+  "range": "",
+  "size": 20573,
+  "sec": 3.72,
+  "pages": [
+   "/tin-tuc/tu-luu-tru-histocolor-lam-kinh-block-paraffin"
+  ],
+  "title": "Bio Optica"
+ },
+ {
+  "url": "https://bio-optica.it/it/news/detail/1179",
+  "at": "2026-12-28T16:06:58.396108+00:00",
+  "chain": [
+   [
+    200,
+    "https://bio-optica.it/it/news/detail/1179"
+   ]
+  ],
+  "status": 200,
+  "final": "https://bio-optica.it/it/news/detail/1179",
+  "mime": "text/html; charset=utf-8",
+  "range": "",
+  "size": 21241,
+  "sec": 4.22,
+  "pages": [
+   "/tin-tuc/tram-duc-block-paraffin-bec150-bcp170-bcp230"
+  ],
+  "title": "Bio Optica"
+ },
+ {
+  "url": "https://bio-optica.it/it/news/detail/1165",
+  "at": "2026-12-28T16:06:59.713133+00:00",
+  "chain": [
+   [
+    200,
+    "https://bio-optica.it/it/news/detail/1165"
+   ]
+  ],
+  "status": 200,
+  "final": "https://bio-optica.it/it/news/detail/1165",
+  "mime": "text/html; charset=utf-8",
+  "range": "",
+  "size": 21168,
+  "sec": 4.0,
+  "pages": [
+   "/tin-tuc/lam-kinh-mo-hoc-dong-goi-50-chiec"
+  ],
+  "title": "Bio Optica"
+ },
+ {
+  "url": "https://bio-optica.it/it/news/detail/1160",
+  "at": "2026-12-28T16:07:01.054743+00:00",
+  "chain": [
+   [
+    200,
+    "https://bio-optica.it/it/news/detail/1160"
+   ]
+  ],
+  "status": 200,
+  "final": "https://bio-optica.it/it/news/detail/1160",
+  "mime": "text/html; charset=utf-8",
+  "range": "",
+  "size": 21106,
+  "sec": 3.75,
+  "pages": [
+   "/tin-tuc/bo-nhuom-dac-biet-bio-optica-uk-neqas"
+  ],
+  "title": "Bio Optica"
+ },
+ {
+  "url": "https://bio-optica.it/it/news/detail/1157",
+  "at": "2026-12-28T16:07:02.619010+00:00",
+  "chain": [
+   [
+    200,
+    "https://bio-optica.it/it/news/detail/1157"
+   ]
+  ],
+  "status": 200,
+  "final": "https://bio-optica.it/it/news/detail/1157",
+  "mime": "text/html; charset=utf-8",
+  "range": "",
+  "size": 21598,
+  "sec": 4.14,
+  "pages": [
+   "/tin-tuc/klessidra-20-emo-fix-co-dinh-mau-tuy-xuong"
+  ],
+  "title": "Bio Optica"
+ },
+ {
+  "url": "https://bio-optica.it/it/news/detail/1135",
+  "at": "2026-12-28T16:07:03.704975+00:00",
+  "chain": [
+   [
+    200,
+    "https://bio-optica.it/it/news/detail/1135"
+   ]
+  ],
+  "status": 200,
+  "final": "https://bio-optica.it/it/news/detail/1135",
+  "mime": "text/html; charset=utf-8",
+  "range": "",
+  "size": 20593,
+  "sec": 4.09,
+  "pages": [
+   "/tin-tuc/emo-fix-dung-dich-co-dinh-mo-tao-mau"
+  ],
+  "title": "Bio Optica"
+ },
+ {
+  "url": "https://bio-optica.it/it/news/detail/1114",
+  "at": "2026-12-28T16:07:04.794556+00:00",
+  "chain": [
+   [
+    200,
+    "https://bio-optica.it/it/news/detail/1114"
+   ]
+  ],
+  "status": 200,
+  "final": "https://bio-optica.it/it/news/detail/1114",
+  "mime": "text/html; charset=utf-8",
+  "range": "",
+  "size": 20752,
+  "sec": 4.05,
+  "pages": [
+   "/tin-tuc/muc-danh-dau-dien-cat-bio-marking-dyes"
+  ],
+  "title": "Bio Optica"
+ },
+ {
+  "url": "https://bio-optica.it/it/news/detail/1109",
+  "at": "2026-12-28T16:07:06.748252+00:00",
+  "chain": [
+   [
+    200,
+    "https://bio-optica.it/it/news/detail/1109"
+   ]
+  ],
+  "status": 200,
+  "final": "https://bio-optica.it/it/news/detail/1109",
+  "mime": "text/html; charset=utf-8",
+  "range": "",
+  "size": 20878,
+  "sec": 3.16,
+  "pages": [
+   "/tin-tuc/myelodec-mercury-free-co-dinh-khu-voi-tuy-xuong"
+  ],
+  "title": "Bio Optica"
+ },
+ {
+  "url": "https://bio-optica.it/it/news/detail/1077",
+  "at": "2026-12-28T16:07:07.800354+00:00",
+  "chain": [
+   [
+    200,
+    "https://bio-optica.it/it/news/detail/1077"
+   ]
+  ],
+  "status": 200,
+  "final": "https://bio-optica.it/it/news/detail/1077",
+  "mime": "text/html; charset=utf-8",
+  "range": "",
+  "size": 19922,
+  "sec": 3.39,
+  "pages": [
+   "/tin-tuc/paraffin-rfid-cho-may-xu-ly-mo-b-pro450"
+  ],
+  "title": "Bio Optica"
+ },
+ {
+  "url": "https://bio-optica.it/it/news/detail/1074",
+  "at": "2026-12-28T16:07:08.852267+00:00",
+  "chain": [
+   [
+    200,
+    "https://bio-optica.it/it/news/detail/1074"
+   ]
+  ],
+  "status": 200,
+  "final": "https://bio-optica.it/it/news/detail/1074",
+  "mime": "text/html; charset=utf-8",
+  "range": "",
+  "size": 23358,
+  "sec": 3.38,
+  "pages": [
+   "/tin-tuc/khu-nuoc-mo-day-nong-do-con-b-pro450"
+  ],
+  "title": "Bio Optica"
+ },
+ {
+  "url": "https://bio-optica.it/it/news/detail/1069",
+  "at": "2026-12-28T16:07:09.920204+00:00",
+  "chain": [
+   [
+    200,
+    "https://bio-optica.it/it/news/detail/1069"
+   ]
+  ],
+  "status": 200,
+  "final": "https://bio-optica.it/it/news/detail/1069",
+  "mime": "text/html; charset=utf-8",
+  "range": "",
+  "size": 22193,
+  "sec": 3.56,
+  "pages": [
+   "/tin-tuc/bo-nhuom-dac-biet-giai-phau-benh"
+  ],
+  "title": "Bio Optica"
+ },
+ {
+  "url": "https://bio-optica.it/it/news/detail/923",
+  "at": "2026-12-28T16:07:11.186040+00:00",
+  "chain": [
+   [
+    200,
+    "https://bio-optica.it/it/news/detail/923"
+   ]
+  ],
+  "status": 200,
+  "final": "https://bio-optica.it/it/news/detail/923",
+  "mime": "text/html; charset=utf-8",
+  "range": "",
+  "size": 20191,
+  "sec": 3.36,
+  "pages": [
+   "/tin-tuc/mucicarmine-thuoc-nhuom-mucin-mo-hoc"
+  ],
+  "title": "Bio Optica"
+ },
+ {
+  "url": "https://bio-optica.it/it/news/detail/917",
+  "at": "2026-12-28T16:07:12.225994+00:00",
+  "chain": [
+   [
+    200,
+    "https://bio-optica.it/it/news/detail/917"
+   ]
+  ],
+  "status": 200,
+  "final": "https://bio-optica.it/it/news/detail/917",
+  "mime": "text/html; charset=utf-8",
+  "range": "",
+  "size": 20289,
+  "sec": 3.36,
+  "pages": [
+   "/tin-tuc/bo-nhuom-giemsa-hai-ung-dung-may-tu-dong"
+  ],
+  "title": "Bio Optica"
+ },
+ {
+  "url": "https://bio-optica.it/it/news/detail/896",
+  "at": "2026-12-28T16:07:13.487178+00:00",
+  "chain": [
+   [
+    200,
+    "https://bio-optica.it/it/news/detail/896"
+   ]
+  ],
+  "status": 200,
+  "final": "https://bio-optica.it/it/news/detail/896",
+  "mime": "text/html; charset=utf-8",
+  "range": "",
+  "size": 19997,
+  "sec": 3.16,
+  "pages": [
+   "/tin-tuc/ma-qr-nhan-bio-optica-tra-cuu-tai-lieu-ky-thuat"
+  ],
+  "title": "Bio Optica"
+ },
+ {
+  "url": "https://bio-optica.it/it/news/detail/821",
+  "at": "2026-12-28T16:07:14.549866+00:00",
+  "chain": [
+   [
+    200,
+    "https://bio-optica.it/it/news/detail/821"
+   ]
+  ],
+  "status": 200,
+  "final": "https://bio-optica.it/it/news/detail/821",
+  "mime": "text/html; charset=utf-8",
+  "range": "",
+  "size": 22077,
+  "sec": 3.12,
+  "pages": [
+   "/tin-tuc/vat-tu-mau-dai-the-kich-thuoc-lon-macrosection"
+  ],
+  "title": "Bio Optica"
+ },
+ {
+  "url": "https://bio-optica.it/it/news/detail/838",
+  "at": "2026-12-28T16:07:15.587963+00:00",
+  "chain": [
+   [
+    200,
+    "https://bio-optica.it/it/news/detail/838"
+   ]
+  ],
+  "status": 200,
+  "final": "https://bio-optica.it/it/news/detail/838",
+  "mime": "text/html; charset=utf-8",
+  "range": "",
+  "size": 19926,
+  "sec": 3.14,
+  "pages": [
+   "/tin-tuc/tram-nhuom-dan-lam-tu-dong-aus240-cvr909-plus"
+  ],
+  "title": "Bio Optica"
+ },
+ {
+  "url": "https://bio-optica.it/it/news/detail/801",
+  "at": "2026-12-28T16:07:16.641976+00:00",
+  "chain": [
+   [
+    200,
+    "https://bio-optica.it/it/news/detail/801"
+   ]
+  ],
+  "status": 200,
+  "final": "https://bio-optica.it/it/news/detail/801",
+  "mime": "text/html; charset=utf-8",
+  "range": "",
+  "size": 24183,
+  "sec": 3.36,
+  "pages": [
+   "/tin-tuc/aus240-plus-giao-dien-theo-doi-khay-thuoc-thu"
+  ],
+  "title": "Bio Optica"
+ },
+ {
+  "url": "https://bio-optica.it/it/news/detail/770",
+  "at": "2026-12-28T16:07:17.675554+00:00",
+  "chain": [
+   [
+    200,
+    "https://bio-optica.it/it/news/detail/770"
+   ]
+  ],
+  "status": 200,
+  "final": "https://bio-optica.it/it/news/detail/770",
+  "mime": "text/html; charset=utf-8",
+  "range": "",
+  "size": 25720,
+  "sec": 3.66,
+  "pages": [
+   "/tin-tuc/dung-dich-vat-tu-te-bao-hoc-nhuom-pap"
+  ],
+  "title": "Bio Optica"
+ },
+ {
+  "url": "https://bio-optica.it/it/news/detail/756",
+  "at": "2026-12-28T16:07:18.723420+00:00",
+  "chain": [
+   [
+    200,
+    "https://bio-optica.it/it/news/detail/756"
+   ]
+  ],
+  "status": 200,
+  "final": "https://bio-optica.it/it/news/detail/756",
+  "mime": "text/html; charset=utf-8",
+  "range": "",
+  "size": 24323,
+  "sec": 3.86,
+  "pages": [
+   "/tin-tuc/be-trai-lat-cat-wb1770-phong-mo-hoc"
+  ],
+  "title": "Bio Optica"
+ },
+ {
+  "url": "https://bio-optica.it/it/news/detail/751",
+  "at": "2026-12-28T16:07:20.010461+00:00",
+  "chain": [
+   [
+    200,
+    "https://bio-optica.it/it/news/detail/751"
+   ]
+  ],
+  "status": 200,
+  "final": "https://bio-optica.it/it/news/detail/751",
+  "mime": "text/html; charset=utf-8",
+  "range": "",
+  "size": 28723,
+  "sec": 3.64,
+  "pages": [
+   "/tin-tuc/dung-dich-nhuom-he-pha-san-mo-hoc"
+  ],
+  "title": "Bio Optica"
+ }
+]
