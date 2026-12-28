@@ -1,3 +1,4 @@
+import { publicCode } from './catalogDisplay.js'
 // Keep the schema used in server-rendered HTML and client navigation identical.
 // Prices are not displayed on the detail page, so this page is not a public offer.
 
@@ -28,7 +29,7 @@ function containsTokens(haystack, needle) {
 export function buildProductHeading(name, model, brand, customName) {
   if (String(customName || '').trim()) return String(customName).trim()
   const heading = String(name || '').trim()
-  const identifier = String(model || '').trim()
+  const identifier = publicCode(model)
   const maker = String(brand || '').trim()
   const nameTokens = tokens(heading)
   const modelTokens = tokens(identifier)
@@ -113,8 +114,8 @@ export function buildProductSeoSchema(product, siteUrl, breadcrumbs = []) {
     url: canonical,
     mainEntityOfPage: { '@id': canonical },
     ...(image ? { image: images } : {}),
-    ...(product.sku ? { sku: product.sku } : {}),
-    ...(product.model ? { model: product.model } : {}),
+    ...(publicCode(product.sku) ? { sku: publicCode(product.sku) } : {}),
+    ...(publicCode(product.model) ? { model: publicCode(product.model) } : {}),
     ...(product.brand ? { brand: { '@type': 'Brand', name: product.brand } } : {}),
   }
   return {

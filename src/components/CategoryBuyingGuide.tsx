@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { buyingGuides, type BuyingGuide } from '../data/category-buying-guides.js'
+import { type BuyingGuide } from '../data/category-buying-guides.js'
 import { initialDetail } from '../lib/initialDetail'
 import { apiUrl } from '../lib/apiClient'
 import styles from './CategoryLandingIntro.module.css'
@@ -8,7 +8,7 @@ import styles from './CategoryLandingIntro.module.css'
 export function CategoryBuyingGuide({ canonical }: {canonical: string}) {
   const [loaded, setLoaded] = useState<{path: string; guide: BuyingGuide} | null>(null)
   useEffect(() => {
-    if (!Object.hasOwn(buyingGuides, canonical)) return
+    if (canonical.split('/').length < 3) return
     const controller = new AbortController()
     fetch(apiUrl('/api/public/category-guide?path=' + encodeURIComponent(canonical)), {signal: controller.signal})
       .then(response => response.ok ? response.json() : null)

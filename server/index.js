@@ -1,3 +1,5 @@
+import { validateGuide } from './guide-editor.js'
+import { revisionStore, revise, fingerprint, validTime, digest } from './public-revisions.js'
 import { withDocumentDefaults } from './catalog-document-defaults.js'
 import { resolveBuyingGuide, buyingGuides } from '../src/data/category-buying-guides.js'
 import { correctPublicCatalog } from './phase4-catalog.js'
@@ -476,7 +478,7 @@ function readProducts() {
 }
 
 function writeProducts(list) {
-  fs.writeFileSync(productsFile, JSON.stringify(list, null, 2), 'utf-8')
+  writeJsonFileAtomic(productsFile, list)
 }
 
 function normalizeBrands(list) {
@@ -534,7 +536,7 @@ function readMicroscopeCategories() {
   const parsed = readJsonFile(microscopeCategoriesFile, [])
   if (Array.isArray(parsed) && parsed.length > 0) return normalizeMicroscopeCategories(parsed)
   const seeded = normalizeMicroscopeCategories(defaultMicroscopeCategories)
-  writeMicroscopeCategories(seeded)
+  if (initializingCatalog) writeMicroscopeCategories(seeded)
   return seeded
 }
 
@@ -811,6 +813,7 @@ function cloneCategories(categories) {
   }))
 }
 
+let initializingCatalog = false
 function readCategories() {
   const parsed = readJsonFile(categoriesFile, [])
   if (Array.isArray(parsed) && parsed.length > 0) {
@@ -845,11 +848,11 @@ function readCategories() {
         changed = true
       }
     }
-    if (changed) writeCategories(categories)
+    if (changed && initializingCatalog) writeCategories(categories)
     return cloneCategories(categories)
   }
   const seeded = cloneCategories(defaultCategories)
-  writeCategories(seeded)
+  if (initializingCatalog) writeCategories(seeded)
   return seeded
 }
 
@@ -1075,7 +1078,9 @@ function seoProduct(type, record, categories = [], microscopeCategories = []) {
   }
 }
 
+let renderingBatch
 function allSeoProducts({ activeOnly = false } = {}) {
+  if (renderingBatch?.products) return activeOnly ? renderingBatch.active : renderingBatch.products
   const categories = readCategories()
   const microscopeCategories = normalizeMicroscopeCategories(readJsonFile(microscopeCategoriesFile, []))
   const records = [
@@ -1084,6 +1089,7 @@ function allSeoProducts({ activeOnly = false } = {}) {
     ...readForensicProducts().map((item) => seoProduct('forensic', item, categories)),
     ...readPiccProducts().map((item) => seoProduct('picc', item, categories)),
   ]
+  if (renderingBatch) { renderingBatch.products = records; renderingBatch.active = records.filter(p=>p.status==='active') }
   return activeOnly ? records.filter((item) => item.status === 'active') : records
 }
 
@@ -1124,11 +1130,13 @@ function canonicalRelatedProductUrl(article, products) {
 }
 
 function publicCatalog() {
+  if (renderingBatch?.catalog) return renderingBatch.catalog
   const all = allSeoProducts()
   const products = all.filter(p=>p.status === 'active' && !p.editorial?.noindex && !antibodyPanelPath(p))
   const articles = newsStore.published().filter(article => !article.editorial?.noindex).map(article => ({
     ...publicImages(article), relatedProductUrl: canonicalRelatedProductUrl(article, all),
   }))
+  if (renderingBatch) renderingBatch.catalog = {products,articles}
   return { products, articles }
 }
 
@@ -1523,9 +1531,9 @@ function publicProductLinksForPath(pathName) {
   const links = new Map()
   for (const product of products) {
     const href = antibodyPanelPath(product) || product.canonicalPath
-    if (!links.has(href)) links.set(href, { href, name: product.name })
+    if (!links.has(href)) links.set(href, { href, name: product.name, model: product.model, code: product.sku, chemical: product.category==='chemicals', order: product.sortOrder, image: productSeoImageUrls({imageUrl:product.imageUrl},SITE_URL)[0], featured: product.type==='product' && product.featured })
   }
-  return [...links.values()]
+  return [...links.values()].sort((a,b)=>(a.order??Infinity)-(b.order??Infinity))
 }
 
 function publicCategoryLinksForPath(pathName) {
@@ -1583,21 +1591,36 @@ const categoryHeadings = {
   '/kinh-hien-vi': 'Kính hiển vi',
 }
 
-function categoryGuide(path) {
-  if (!Object.hasOwn(buyingGuides, path)) return null
-  const { products, articles } = publicCatalog()
-  const [base, slug] = path.slice(1).split('/')
-  const group = { 'giai-phau-benh': 'equipment', 'hoa-chat': 'chemicals', 'vat-tu-tieu-hao': 'consumables' }[base]
-  const category = group && readCategories().find(item => item.slug === group && item.status === 'active')
-    ?.children.find(item => item.slug === slug && item.status === 'active')
-  return resolveBuyingGuide(path, products.filter(p => !p.editorial?.noindex),
-    articles.filter(a => !a.editorial?.noindex), category?.description)
-}
 
+const guideFile = path.join(dataDir,'category-guides.json')
+function guideInfo(route) {
+  if (!publicCategorySubpagePattern.test(route)) return null
+  const parts=route.split('/')
+  const parent=Object.keys(publicCategoryBases).find(k=>publicCategoryBases[k]==='/'+parts[1])
+  const children=readCategories().find(c=>c.slug===parent && c.status==='active')?.children || []
+  const list=parts[1]==='kinh-hien-vi'?readMicroscopeCategories():children.flatMap(c=>[c,...(c.children||[])])
+  const category=list.find(c=>c.slug===parts.at(-1)&&c.status==='active')
+  if (!category) return null
+  const key=(parent || 'microscopes')+':'+category.id
+  const template=Object.keys(buyingGuides).find(p=>p.split('/')[1]===parts[1]&&p.endsWith('/'+category.id)) || route
+  return {key,template,description:category.description}
+}
+function categoryGuide(route, saved=readJsonFile(guideFile,{})) {
+  const info=guideInfo(route)
+  if(!info)return null
+  const override=saved[info.key]
+  const defaults=buyingGuides[info.template]
+  if(!override&&!defaults)return null
+  const {products,articles}=publicCatalog()
+  const guide=resolveBuyingGuide(route,products,articles,override?'':info.description,{...defaults,...override})
+  const valid=renderingBatch?.urls || sitemapEntries().urls
+  guide.links=guide.links.filter(l=>!l.href.startsWith('/')||valid.has(l.href))
+  return guide
+}
 app.get('/api/public/category-guide', (req, res) => {
   const guide = typeof req.query.path === 'string' && categoryGuide(req.query.path)
-  if (!guide) return res.status(404).json({ error: 'Guide not found' })
-  return res.json(guide)
+  if (!guide) return res.json(null)
+  return res.set('Cache-Control','no-cache').json(guide)
 })
 
 function categoryHtml(path, title, description, products, categories, guide = categoryGuide(path)) {
@@ -1646,13 +1669,13 @@ const publicPolicySeo = {
   'ho-tro-truc-tuyen': ['Hình thức hỗ trợ trực tuyến', 'Các kênh tư vấn sản phẩm, hướng dẫn sử dụng và tiếp nhận yêu cầu kỹ thuật tại Ecolink.'],
 }
 
-app.get('/sitemap.xml', (_req, res) => {
-  res.set('Cache-Control', 'no-store')
+function sitemapEntries() {
+  const keys = new Map()
   const urls = new Map()
   const images = new Map()
-  const add = (pathName, lastmod) => {
-    const date = new Date(lastmod)
-    urls.set(pathName, lastmod && Number.isFinite(date.getTime()) && date <= new Date() ? date.toISOString() : null)
+  const add = (pathName, lastmod, id = pathName) => {
+    keys.set(pathName,id)
+    urls.set(pathName, validTime(lastmod))
   }
   ;['/', '/gioi-thieu', '/tin-tuc', '/san-pham', '/giai-phau-benh', '/vat-tu-tieu-hao', '/hoa-chat', '/khang-the', '/kinh-hien-vi', '/hoi-suc-tich-cuc', '/giam-dinh-hinh-su', '/lien-he', '/chinh-sach', '/chinh-sach-bao-mat', '/hang-dai-dien', '/dich-vu-ho-tro'].forEach((pathName) => add(pathName))
   for (const slug of Object.keys(publicPolicySeo)) add(`/chinh-sach/${slug}`)
@@ -1684,7 +1707,7 @@ app.get('/sitemap.xml', (_req, res) => {
   for (const product of activeProducts) {
     // Group cards have dedicated panel pages, listed above in this sitemap.
     if (!antibodyPanelPath(product) && !product.editorial?.noindex) {
-      add(product.canonicalPath, product.updatedAt)
+      add(product.canonicalPath, null, product.type + ':' + product.id)
       const productImages = productSeoImageUrls(publicImages(product), SITE_URL)
       if (productImages.length) images.set(product.canonicalPath, productImages)
     }
@@ -1692,12 +1715,22 @@ app.get('/sitemap.xml', (_req, res) => {
   for (const article of newsStore.published()) {
     if (article.editorial?.noindex) continue
     const articlePath = `/tin-tuc/${encodeURIComponent(article.slug)}`
-    add(articlePath, article.updatedAt || article.createdAt || article.publishedAt)
+    add(articlePath, article.updatedAt || article.publishedAt, 'article:' + article.id)
     const image = buildArticleSeoSchema(publicImages(article), SITE_URL)['@graph'][0].image
     if (image) images.set(articlePath, [image])
   }
   for (let page = 2; page <= Math.ceil(newsStore.published().length / 6); page += 1) add(`/tin-tuc?page=${page}`)
-  const body = [...urls.entries()].map(([pathName, lastmod]) => {
+  return { urls, images, keys }
+}
+
+const revisions = revisionStore(dataDir)
+app.get('/sitemap.xml', (_req, res) => {
+  res.set('Cache-Control', 'no-store')
+  const {urls,images,keys} = sitemapEntries()
+  const state = revisions.read()
+  const body = [...urls.keys()].map(pathName => {
+    const version = state?.[keys.get(pathName)]
+    const lastmod = version?.url === pathName && validTime(version.modified)
     const pageImages = images.get(pathName) || []
     return `  <url><loc>${escapeHtml(`${SITE_URL}${pathName}`)}</loc>${lastmod ? `<lastmod>${lastmod}</lastmod>` : ''}${pageImages.map((image) => `<image:image><image:loc>${escapeHtml(image)}</image:loc></image:image>`).join('')}</url>`
   }).join('\n')
@@ -1752,6 +1785,52 @@ app.get('/san-pham/:slug', (req, res, next) => {
   if (panelPath) return res.redirect(301, panelPath)
   if (product && req.params.slug !== product.slug) return res.redirect(301, product.canonicalPath)
   return next()
+})
+
+// Acquire before reading the editable collection, not just around rename.
+app.use((req,res,next)=>{
+  if (!['POST','PUT','DELETE','PATCH'].includes(req.method) ||
+      !/^\/api\/(?:products(?!\/upload-image)|categories|microscopes|microscope-categories|forensic-products|picc-products|brands|admin\/(?:news|guides))(?:\/|$)/.test(req.path)) return next()
+  return requireAdminApi(req,res,()=>revisions.exclusive(()=>{
+    const before = revisions.read() || revise(null, publicVersions())
+    const send = res.end
+    res.end = function (...args) {
+      res.end = send
+      if (res.statusCode >= 200 && res.statusCode < 300) {
+        const after = revise(before,publicVersions(),Date.now())
+        if (digest(before)!==digest(after)) revisions.save(after)
+      }
+      return send.apply(this,args)
+    }
+    return next()
+  }))
+})
+
+app.get('/api/admin/guides',requireAdminApi,(_req,res)=>{
+  const saved=readJsonFile(guideFile,{})
+  const list=[...sitemapEntries().urls.keys()].flatMap(route=>{
+    const info=guideInfo(route)
+    if(!info)return []
+    const guide=categoryGuide(route,saved)
+    return [{route,guide,revision:digest([saved[info.key],guide])}]
+  })
+  res.set('Cache-Control','private, no-store').json(list)
+})
+app.put('/api/admin/guides',requireAdminApi,(req,res)=>{
+  const {route,revision,guide}=req.body || {}
+  const paths=sitemapEntries().urls
+  const info=paths.has(route)&&guideInfo(route)
+  if(!info)return res.sendStatus(404)
+  const all=readJsonFile(guideFile,{})
+  const previous=categoryGuide(route,all)
+  if(revision!==digest([all[info.key],previous]))return res.status(409).json({error:'Nội dung đã thay đổi. Hãy tải lại trước khi lưu.'})
+  let next
+  try {next=validateGuide(guide,route,paths,publicCatalog())}
+  catch {return res.status(400).json({error:'Vui lòng kiểm tra nội dung, độ dài và liên kết.'})}
+  all[info.key]=next
+  writeJsonFileAtomic(guideFile,all)
+  const current=categoryGuide(route,all)
+  return res.json({route,guide:current,revision:digest([next,current])})
 })
 
 app.get('/api/categories', (_req, res) => {
@@ -1940,21 +2019,21 @@ app.post('/api/products', requireAdminApi, (req, res) => {
       id,
       title,
       ...categoryPayload,
-      imageUrl,
-      imageUrls: normalizedImageUrls,
-      installationPhotos: normalizeInstallationPhotos(installationPhotos),
+      imageUrl: imageUrl === undefined ? list[idx].imageUrl : imageUrl,
+      imageUrls: imageUrls === undefined ? list[idx].imageUrls : normalizedImageUrls,
+      installationPhotos: installationPhotos === undefined ? list[idx].installationPhotos : normalizeInstallationPhotos(installationPhotos),
       highlights: highlights === undefined ? list[idx].highlights : normalizeProductHighlights(highlights),
       editorial: editorialFields(req.body.editorial, list[idx].editorial),
       faqs: faqs === undefined ? list[idx].faqs : normalizeProductFaqs(faqs),
       shortDescription,
       price,
-      sku,
+      sku: sku === undefined ? list[idx].sku : sku,
       model: model === undefined ? list[idx].model : String(model || '').trim().slice(0, 180) || undefined,
       brand,
       origin,
       description,
       specs,
-      pdfUrl,
+      pdfUrl: pdfUrl === undefined ? list[idx].pdfUrl : pdfUrl,
       manufacturerUrl: manufacturerUrl === undefined ? list[idx].manufacturerUrl : normalizeManufacturerUrl(manufacturerUrl),
       youtubeUrl,
       slug: resolvedSlug,
@@ -2502,7 +2581,17 @@ if (isProd && fs.existsSync(path.join(distDir, 'index.html'))) {
       }
     },
   }))
-  app.use((req, res, next) => {
+  app.use(renderPublicPage)
+}
+
+function missingPage(res) {
+  const page=fs.readFileSync(path.join(distDir,'index.html'),'utf8')
+    .replace('<title>Ecolink</title>','<title>Không tìm thấy trang | Ecolink</title><meta name="robots" content="noindex,follow">')
+    .replace('<div id="root"></div>','<div id="root"><main><h1>Không tìm thấy trang</h1><a href="/san-pham">Xem danh mục sản phẩm</a></main></div>')
+  return res.set('X-Robots-Tag','noindex').set('Cache-Control','no-store').status(404).type('html').send(page)
+}
+
+function renderPublicPage(req, res, next) {
     if (req.method !== 'GET' && req.method !== 'HEAD') return next()
     if (req.path.startsWith('/api') || req.path.startsWith('/uploads')) return next()
     const match = req.originalUrl.split('?')[0].match(/^\/san-pham\/([^/]+)$/)
@@ -2512,15 +2601,15 @@ if (isProd && fs.existsSync(path.join(distDir, 'index.html'))) {
     if (article && newsMatch[1] !== article.slug) return res.redirect(301, '/tin-tuc/' + encodeURIComponent(article.slug))
     const categorySeo = publicCategorySubpagePattern.test(req.path)
       ? resolvePublicCategorySeo(req.path, readCategories(), readMicroscopeCategories()) : null
-    if (!product && match) return res.set('X-Robots-Tag','noindex').status(404).sendFile(path.join(distDir, 'index.html'))
-    if (!article && newsMatch) return res.set('X-Robots-Tag','noindex').status(404).sendFile(path.join(distDir, 'index.html'))
+    if (!product && match) return missingPage(res)
+    if (!article && newsMatch) return missingPage(res)
     if (!product && !article && !categorySeo && !staticSeo[req.path]
       && req.path !== '/san-pham-chi-tiet' && req.path !== '/LaserSlide'
       && !/^\/admin(?:\/|$)/.test(req.path)) {
       res.set('X-Robots-Tag', 'noindex')
-      return res.set('X-Robots-Tag','noindex').status(404).sendFile(path.join(distDir, 'index.html'))
+      return missingPage(res)
     }
-    let html = fs.readFileSync(path.join(distDir, 'index.html'), 'utf-8')
+    let html = fs.readFileSync(path.join(isProd ? distDir : root, 'index.html'), 'utf-8')
     if ((product || article)?.editorial?.noindex || (req.path === '/tin-tuc' && (req.query.q || req.query.category))) {
       res.set('X-Robots-Tag','noindex, follow')
       html = html.replace('</head>', '<meta name="robots" content="noindex,follow"></head>')
@@ -2577,7 +2666,7 @@ if (isProd && fs.existsSync(path.join(distDir, 'index.html'))) {
       html = html.replace('<title>Ecolink</title>', () => `<title>${escapeHtml(title)}</title>`)
       html = html.replace('</head>', () => `${head}</head>`)
       if (req.path === '/tin-tuc') {
-        html = html.replace('<div id="root"></div>', () => `<div id="root">${renderNewsIndexInitialHtml(newsStore.published(), newsPage)}</div>`)
+        html = html.replace('<div id="root"></div>', () => `<div id="root">${renderNewsIndexInitialHtml(newsStore.published().map(item=>publicImages(item)), newsPage)}</div>`)
       } else if (req.path === '/san-pham' || Object.values(publicCategoryBases).includes(req.path) || req.path === '/kinh-hien-vi' || req.path === '/khang-the/khang-the-vitro') {
         const heading = req.path === '/giai-phau-benh' ? 'Thiết bị giải phẫu bệnh' : title.split(' | ')[0]
         html = html.replace('<div id="root"></div>', () => `<div id="root">${categoryHtml(req.path, heading, description, publicProductLinksForPath(req.path), publicCategoryLinksForPath(req.path))}</div>`)
@@ -2589,7 +2678,7 @@ if (isProd && fs.existsSync(path.join(distDir, 'index.html'))) {
         html = html.replace('<div id="root"></div>', () => `<div id="root">${renderStaticInitialHtml(req.path, title, description, {
           heading: vitroPanelNames[panelSlug] || ({'/gioi-thieu':'GIỚI THIỆU ECOLINK','/lien-he':'Liên hệ'})[req.path],
           products: req.path === '/' ? publicProductLinksForPath('/san-pham') : [],
-          articles: req.path === '/' ? newsStore.published().map((article) => ({ name: article.title, href: `/tin-tuc/${encodeURIComponent(article.slug)}` })) : [],
+          articles: req.path === '/' ? newsStore.published().map((article) => ({ name: article.title, featured:article.featured, image: publicImages(article).imageUrl, href: `/tin-tuc/${encodeURIComponent(article.slug)}` })) : [],
           brands: req.path === '/hang-dai-dien' ? readBrands().filter((brand) => brand.status === 'active') : [],
           policies: req.path === '/chinh-sach' ? policies.map((policy) => ({ name: policy.title, href: `/chinh-sach/${policy.slug}` })) : [],
           policy: policySlug ? policies.find((policy) => policy.slug === policySlug) : null,
@@ -2603,16 +2692,83 @@ if (isProd && fs.existsSync(path.join(distDir, 'index.html'))) {
       html = html.replace('</head>', '<meta name="robots" content="noindex,follow"></head>')
     }
     html = html.replace('</head>', () => `<script type="application/ld+json" data-ecolink-organization="true">${JSON.stringify(buildOrganizationSeoSchema(SITE_URL)).replace(/</g, '\\u003c')}</script><script type="application/ld+json" data-ecolink-website="true">${JSON.stringify(buildWebsiteSeoSchema(SITE_URL)).replace(/</g, '\\u003c')}</script></head>`)
-    res.type('html').send(html)
-  })
+    if (renderingBatch) return html
+    res.set('Cache-Control','no-cache').type('html').send(html)
+}
+function publicVersions() {
+  renderingBatch = {}
+  try {
+    const {urls,keys}=sitemapEntries()
+    renderingBatch.urls=urls
+    return [...urls].map(([url,initial])=>{
+      const page = new URL(url,SITE_URL)
+      const req = {method:'GET',path:page.pathname,originalUrl:url,query:Object.fromEntries(page.searchParams)}
+      const html=renderPublicPage(req,{set(){return this}},()=>{throw Error('Not rendered: '+url)})
+      return {key:keys.get(url),url,initial,hash:fingerprint(html)}
+    })
+  } finally { renderingBatch = undefined }
 }
 
+// CLI runs under the same lock as admin. A deploy supplies its real activation
+// instant once. Ordinary processes never substitute their boot time.
+const action=process.argv[2]
+if (!action) revisions.exclusive(()=>{
+  initializingCatalog = true
+  try {readCategories();readMicroscopeCategories()} finally {initializingCatalog = false}
+})
+if (['--preview','--activate','--seed','--rollback'].includes(action)) {
+  revisions.exclusive(()=>{
+    const old = revisions.read()
+    const entries=publicVersions()
+    const journal=path.join(dataDir,'release-revisions.json')
+    if(action==='--rollback'){
+      const {before,after}=JSON.parse(fs.readFileSync(journal,'utf8'))
+      const restored={...old}
+      for(const key of new Set([...Object.keys(before),...Object.keys(after)])){
+        if(JSON.stringify(old?.[key])!==JSON.stringify(after[key]))continue
+        if(before[key])restored[key]=before[key]
+        else delete restored[key]
+      }
+      revisions.save(restored)
+      return
+    }
+    if(action==='--seed'){
+      if(old) return
+      const baseline=JSON.parse(fs.readFileSync(process.argv[3],'utf8'))
+      // An optional, operator-reviewed list of verified publication dates.
+      // Never restore a stale date after the underlying page changed.
+      const proof=process.argv[4]?JSON.parse(fs.readFileSync(process.argv[4],'utf8')):{}
+      for(const [url,p] of Object.entries(proof)){
+        if(!baseline[url] || p.hash!==baseline[url].hash || !validTime(p.date) || !p.evidence?.trim())throw Error('Invalid date evidence '+url)
+      }
+      const records=entries.filter(e=>Object.hasOwn(baseline,e.url)).map(e=>({...e,hash:baseline[e.url].hash,
+        initial:proof[e.url]?.date ?? (e.key.startsWith('article:')?baseline[e.url].date:null)}))
+      if(records.length!==Object.keys(baseline).length)throw Error('Baseline paths changed')
+      revisions.save(revise(null,records))
+      return
+    }
+    if(!old)throw Error('Seed public revisions first')
+    const token=digest([old,entries.map(({key,url,hash})=>[key,url,hash])])
+    if(action==='--activate' && process.argv[3] && process.argv[3]!==token)throw Error('Public data changed since preview')
+    const after=revise(old,entries,action==='--activate'?new Date().toISOString():null)
+    const changed=Object.keys(after).filter(k=>after[k].hash!==old[k]?.hash || after[k].url!==old[k]?.url)
+    console.log(JSON.stringify({token,changed:changed.map(k=>after[k].url),removed:Object.keys(old).filter(k=>!after[k]).map(k=>old[k].url)}))
+    if(action==='--activate' && digest(after)!==digest(old)){
+      writeJsonFileAtomic(journal,{before:old,after})
+      revisions.save(after)
+    }
+  })
+} else {
+if (isProd && fs.existsSync(path.join(distDir,'index.html'))) revisions.exclusive(()=>{
+  if (!revisions.read()) revisions.save(revise(null,publicVersions()))
+})
 const port = Number(process.env.API_PORT) || 5175
 const bindHost = process.env.API_HOST || '0.0.0.0'
 app.listen(port, bindHost, () => {
-  console.log(`API server running on http://0.0.0.0:${port}`)
+  console.log(`API server running on http://${bindHost}:${port}`)
   logAdminAuthStartup()
   if (isProd && fs.existsSync(path.join(distDir, 'index.html'))) {
     console.log('Serving SPA from dist/')
   }
 })
+}

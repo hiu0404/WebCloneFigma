@@ -3,9 +3,9 @@ import { categoryLandingCopy } from '../data/categoryLandingCopy'
 import { CategoryBuyingGuide } from './CategoryBuyingGuide'
 import styles from './CategoryLandingIntro.module.css'
 
-export function CategoryLandingIntro({ canonical }: { canonical: string }) {
+export function CategoryLandingIntro({ canonical, deferGuide }: { canonical: string; deferGuide?: boolean }) {
   const copy = categoryLandingCopy[canonical]
-  if (!copy) return <CategoryBuyingGuide canonical={canonical} />
+  if (!copy) return deferGuide ? null : <CategoryBuyingGuide canonical={canonical} />
 
   return <section className={styles.intro} aria-label="Hướng dẫn chọn sản phẩm">
     {copy.intro && <p>{copy.intro}</p>}

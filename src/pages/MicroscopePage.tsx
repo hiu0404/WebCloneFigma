@@ -1,3 +1,4 @@
+import { CategoryBuyingGuide } from '../components/CategoryBuyingGuide'
 import { useEffect, useMemo, useState } from 'react'
 import { useParams } from 'react-router-dom'
 import { FigmaImage } from '../components/FigmaImage'
@@ -126,7 +127,7 @@ const MicroscopePage = () => {
                     </div>
                 </section>
         <h1 className={styles.title}>{selectedTitle}</h1>
-        <CategoryLandingIntro canonical={canonical} />
+        <CategoryLandingIntro canonical={canonical} deferGuide />
 
         <div className={styles.categorypage}>
           <ProductCategorySidebar
@@ -160,6 +161,7 @@ const MicroscopePage = () => {
             )}
           </section>
         </div>
+        <CategoryBuyingGuide canonical={canonical} />
       </main>
     </div>
   )

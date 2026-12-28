@@ -1,3 +1,4 @@
+import {phase5Guides} from './phase5-guides.js'
 // Curated defaults. Product and article targets use catalog IDs.
 const pathomat = { productId: 'beuvhzwx91j1', label: 'IPI Pathomat' }
 const pathoslide = { productId: 'qz22b9zwuw5h', label: 'IPI Pathoslide' }
@@ -5,6 +6,7 @@ const pap = { articleId: 'c67180c1-0329-4a6d-952c-345805a01722', label: 'Chọn 
 const he = { articleId: 'e62f68b8-ff89-4848-ae25-3e2f97555bee', label: 'Dung dịch nhuộm H&E pha sẵn' }
 const sourceIpi = { href: 'https://www.islandpolymer.com/copy-of-patho-products', label: 'Dòng thiết bị dán phim của IPI' }
 export const buyingGuides = {
+  ...phase5Guides,
   '/giai-phau-benh/laminating-machine': {
     heading: 'Máy dán lam kính là gì?',
     intro: 'Máy dán lam kính (coverslipper), thường gọi là máy dán lamen tự động, phủ lớp bảo vệ lên mẫu nằm trên lam kính sau nhuộm. Lam kính mang mẫu, còn lớp phủ là lá kính mỏng hoặc màng phim tùy công nghệ của máy.',
@@ -47,7 +49,7 @@ export const buyingGuides = {
   '/giai-phau-benh/laser-cassette': {
     heading: 'Chọn máy in theo cassette đang dùng',
     intro: 'Đối chiếu bề mặt ghi, kiểu mã và mẫu cassette thực tế. Gửi một mẫu nhãn cùng yêu cầu tích hợp để kiểm tra khả năng đọc mã trong hệ thống hiện tại.',
-    links: [{href:'/vat-tu-tieu-hao/cassette',label:'Các loại cassette mô học'}],
+    links: [{articleId:'c94a0cb3-2b1d-4142-875d-3f59b6523f75',label:'Tìm hiểu riêng về máy B-PRINT C của Bio-Optica'}, {href:'/vat-tu-tieu-hao/cassette',label:'Các loại cassette mô học'}],
   },
   '/giai-phau-benh/may-in-lam-kinh': {
     heading: 'Đối chiếu lam và mã trước khi chọn máy in',
@@ -66,13 +68,13 @@ export const buyingGuides = {
   },
 }
 
-export function resolveBuyingGuide(path, products, articles, introOverride) {
-  const guide = buyingGuides[path]
+export function resolveBuyingGuide(path, products, articles, introOverride, override) {
+  const guide = override || buyingGuides[path]
   if (!guide) return null
   const resolve = ref => {
     if (ref.href) return ref
     const p = products.find(item => item.id === ref.productId)
-    const a = articles.find(item => item.id === ref.articleId || item.slug === ref.articleSlug)
+    const a = articles.find(item => item.id === ref.articleId || (ref.articleSlug && item.slug === ref.articleSlug))
     const href = p?.canonicalPath || (a ? '/tin-tuc/' + encodeURIComponent(a.slug) : '')
     return href ? { href, label: ref.label } : null
   }
@@ -80,7 +82,7 @@ export function resolveBuyingGuide(path, products, articles, introOverride) {
   return {
     ...guide,
     intro: introOverride?.trim() || guide.intro,
-    links: guide.links.map(resolve).filter(Boolean),
+    links: [...new Map(guide.links.map(resolve).filter(link => link && link.href !== path).map(link => [link.href,link])).values()],
     comparison: columns?.every(Boolean) ? { ...guide.comparison, columns } : undefined,
   }
 }

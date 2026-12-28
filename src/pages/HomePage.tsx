@@ -1,3 +1,4 @@
+import { ModelRow } from '../components/ModelRow'
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import {
@@ -264,7 +265,7 @@ export function HomePage() {
                   <div className={styles.productInfo}>
                     <h3>{item.title}</h3>
                     <dl className={styles.productMeta}>
-                      <div><dt>Model:</dt><dd>{item.sku || 'Đang cập nhật'}</dd></div>
+                      <ModelRow item={item} />
                       <div><dt>Hãng sx:</dt><dd>{item.brand || 'Đang cập nhật'}</dd></div>
                     </dl>
                     <span className={styles.productDetailLink}>

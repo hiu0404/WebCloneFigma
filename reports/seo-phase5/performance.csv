@@ -1,0 +1,25 @@
+﻿Build,px,URL,N,LCP ms,CLS,loadEventEnd ms
+local-before,390,/giai-phau-benh/tissue-processing,3,484,0,83.89999997615814
+local-before,390,/,3,340,0,103.80000001192093
+local-before,390,/giai-phau-benh/laminating-machine,3,508,0,111.90000003576279
+local-before,390,/hoa-chat/nhuom-thuong-quy,3,508,0,105.10000002384186
+local-before,390,/tin-tuc/khu-nuoc-mo-day-nong-do-con-b-pro450,3,464,0,81.30000001192093
+local-before,390,/san-pham/may-xu-ly-mo,3,496,0,105.19999998807907
+local-before,1366,/giai-phau-benh/tissue-processing,3,504,0.044209948337139246,85.19999998807907
+local-before,1366,/,3,444,0.02342606149341142,162.60000002384186
+local-before,1366,/giai-phau-benh/laminating-machine,3,524,0.02934569066908598,112.80000001192093
+local-before,1366,/hoa-chat/nhuom-thuong-quy,3,524,0.025423840072908113,105.5
+local-before,1366,/tin-tuc/khu-nuoc-mo-day-nong-do-con-b-pro450,3,472,0.02342606149341142,80.90000003576279
+local-before,1366,/san-pham/may-xu-ly-mo,3,540,0.080853198262267,115.09999996423721
+local-after,390,/giai-phau-benh/tissue-processing,3,572,0,174
+local-after,390,/,3,364,0,117.39999997615814
+local-after,390,/giai-phau-benh/laminating-machine,3,536,0,133.5999999642372
+local-after,390,/hoa-chat/nhuom-thuong-quy,3,556,0,161.5
+local-after,390,/tin-tuc/khu-nuoc-mo-day-nong-do-con-b-pro450,3,468,0,85.5
+local-after,390,/san-pham/may-xu-ly-mo,3,512,0,111
+local-after,1366,/giai-phau-benh/tissue-processing,3,540,0.044209948337139246,124.89999997615814
+local-after,1366,/,3,396,0.02342606149341142,98.80000001192093
+local-after,1366,/giai-phau-benh/laminating-machine,3,540,0.02934569066908598,119.5
+local-after,1366,/hoa-chat/nhuom-thuong-quy,3,512,0.025423840072908113,115.39999997615814
+local-after,1366,/tin-tuc/khu-nuoc-mo-day-nong-do-con-b-pro450,3,480,0.02342606149341142,78.69999998807907
+local-after,1366,/san-pham/may-xu-ly-mo,3,536,0.02342606149341142,106.30000001192093

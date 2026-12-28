@@ -1,0 +1,702 @@
+[
+ {
+  "source": "https://vitro.bio/wp-content/uploads/2026/07/Panel-Enfermedades-infecciosas.pdf",
+  "kind": "pdf",
+  "status": 200,
+  "mime": "application/pdf",
+  "final": "https://vitro.bio/wp-content/uploads/2026/07/Panel-Enfermedades-infecciosas.pdf",
+  "bytes": 221578,
+  "signature": true,
+  "pages": 1,
+  "matches": {},
+  "heading": "CD56/NCAM-1 (123C3) CGA (Glycoprotein Hormone Alpha) (EP3373) Chromogranin A (LK2H10) Glucagon (EP74) Insulin "
+ },
+ {
+  "source": "https://bazar.lifem.cz/_soubory/produkty_dokumenty/IPI_Pathoslide_Flyer_English_Rev_22_02.pdf",
+  "kind": "pdf",
+  "status": 200,
+  "mime": "application/pdf",
+  "final": "https://bazar.lifem.cz/_soubory/produkty_dokumenty/IPI_Pathoslide_Flyer_English_Rev_22_02.pdf",
+  "bytes": 2874300,
+  "signature": true,
+  "pages": 2,
+  "matches": {
+   "1": [
+    "Pathoslide"
+   ],
+   "2": [
+    "Pathoslide"
+   ]
+  },
+  "heading": "The world's first single slide automatic film coverslipper Developed and manufactured 100% in Germany, the IPI"
+ },
+ {
+  "source": "https://bio-optica.it/ftp/Sito/technical_datasheet/05030_en.pdf",
+  "kind": "pdf",
+  "status": 200,
+  "mime": "application/pdf",
+  "final": "https://bio-optica.it/ftp/Sito/technical_datasheet/05030_en.pdf",
+  "bytes": 201565,
+  "signature": true,
+  "pages": 2,
+  "matches": {
+   "1": [
+    "05-05030",
+    "Mayer",
+    "Periodic acid",
+    "Schiff",
+    "periodic acid"
+   ]
+  },
+  "heading": "Bio-Optica Milano S.p.A. Via San Faustino 58 - 20134 Milano Phone +39 02.21.27.13.1 - Fax Italie +39 02.21.53."
+ },
+ {
+  "source": "https://bio-optica.it/ftp/Sito/technical_datasheet/06002_en.pdf",
+  "kind": "pdf",
+  "status": 200,
+  "mime": "application/pdf",
+  "final": "https://bio-optica.it/ftp/Sito/technical_datasheet/06002_en.pdf",
+  "bytes": 203220,
+  "signature": true,
+  "pages": 2,
+  "matches": {
+   "1": [
+    "05-06002",
+    "Hematoxylin",
+    "Mayer",
+    "eosin",
+    "hematoxylin",
+    "paraffin"
+   ],
+   "2": [
+    "05-6",
+    "hematoxylin"
+   ]
+  },
+  "heading": "Bio-Optica Milano S.p.A. Via San Faustino 58 - 20134 Milano Phone +39 02.21.27.13.1 - Fax Italie +39 02.21.53."
+ },
+ {
+  "source": "https://bio-optica.it/ftp/Sito/technical_datasheet/10009_en.pdf",
+  "kind": "pdf",
+  "status": 200,
+  "mime": "application/pdf",
+  "final": "https://bio-optica.it/ftp/Sito/technical_datasheet/10009_en.pdf",
+  "bytes": 202841,
+  "signature": true,
+  "pages": 2,
+  "matches": {
+   "1": [
+    "05-10009",
+    "Eosin",
+    "Haematoxylin",
+    "Mayer",
+    "eosin"
+   ],
+   "2": [
+    "Eosin",
+    "Haematoxylin",
+    "Harris",
+    "eosin",
+    "haematoxylin"
+   ]
+  },
+  "heading": "Bio-Optica Milano S.p.A. Via San Faustino 58 - 20134 Milano Phone +39 02.21.27.13.1 - Fax Italie +39 02.21.53."
+ },
+ {
+  "source": "https://bio-optica.it/ftp/Sito/technical_datasheet/12011_en.pdf",
+  "kind": "pdf",
+  "status": 200,
+  "mime": "application/pdf",
+  "final": "https://bio-optica.it/ftp/Sito/technical_datasheet/12011_en.pdf",
+  "bytes": 204574,
+  "signature": true,
+  "pages": 2,
+  "matches": {
+   "1": [
+    "05-12011",
+    "EA50",
+    "Haematoxylin",
+    "Harris",
+    "OG 6",
+    "OG6",
+    "haematoxylin",
+    "hematoxylin"
+   ],
+   "2": [
+    "05-6",
+    "Haematoxylin"
+   ]
+  },
+  "heading": "Bio-Optica Milano S.p.A. Via San Faustino 58 - 20134 Milano Phone +39 02.21.27.13.1 - Fax Italie +39 02.21.53."
+ },
+ {
+  "source": "https://bio-optica.it/ftp/Sito/technical_datasheet/12013_en.pdf",
+  "kind": "pdf",
+  "status": 200,
+  "mime": "application/pdf",
+  "final": "https://bio-optica.it/ftp/Sito/technical_datasheet/12013_en.pdf",
+  "bytes": 203924,
+  "signature": true,
+  "pages": 2,
+  "matches": {
+   "1": [
+    "05-12013",
+    "EA50",
+    "Haematoxylin",
+    "Harris",
+    "OG 6",
+    "OG6",
+    "haematoxylin"
+   ]
+  },
+  "heading": "Bio-Optica Milano S.p.A. Via San Faustino 58 - 20134 Milano Phone +39 02.21.27.13.1 - Fax Italie +39 02.21.53."
+ },
+ {
+  "source": "https://bio-optica.it/ftp/Sito/technical_datasheet/12019_en.pdf",
+  "kind": "pdf",
+  "status": 200,
+  "mime": "application/pdf",
+  "final": "https://bio-optica.it/ftp/Sito/technical_datasheet/12019_en.pdf",
+  "bytes": 204532,
+  "signature": true,
+  "pages": 2,
+  "matches": {
+   "1": [
+    "05-12019",
+    "EA 50",
+    "EA50",
+    "Haematoxylin",
+    "Harris",
+    "OG 6",
+    "OG6",
+    "haematoxylin"
+   ],
+   "2": [
+    "Eosin"
+   ]
+  },
+  "heading": "Bio-Optica Milano S.p.A. Via San Faustino 58 - 20134 Milano Phone +39 02.21.27.13.1 - Fax Italie +39 02.21.53."
+ },
+ {
+  "source": "https://bio-optica.it/ftp/Sito/technical_datasheet/20001_en.pdf",
+  "kind": "pdf",
+  "status": 200,
+  "mime": "application/pdf",
+  "final": "https://bio-optica.it/ftp/Sito/technical_datasheet/20001_en.pdf",
+  "bytes": 202706,
+  "signature": true,
+  "pages": 2,
+  "matches": {
+   "1": [
+    "05-20001",
+    "Mayer",
+    "Periodic acid",
+    "Schiff",
+    "periodic acid"
+   ]
+  },
+  "heading": "Bio-Optica Milano S.p.A. Via San Faustino 58 - 20134 Milano Phone +39 02.21.27.13.1 - Fax Italie +39 02.21.53."
+ },
+ {
+  "source": "https://bio-optica.it/ftp/Sito/technical_datasheet/BPRO450_en.pdf",
+  "kind": "pdf",
+  "status": 200,
+  "mime": "application/pdf",
+  "final": "https://bio-optica.it/ftp/Sito/technical_datasheet/BPRO450_en.pdf",
+  "bytes": 903775,
+  "signature": true,
+  "pages": 6,
+  "matches": {
+   "1": [
+    "B-PRO450",
+    "Rev. 05"
+   ],
+   "2": [
+    "B-PRO450",
+    "Rev. 05",
+    "paraffin"
+   ],
+   "3": [
+    "B-PRO450",
+    "Paraffin",
+    "Rev. 05",
+    "paraffin"
+   ],
+   "4": [
+    "Rev. 05",
+    "paraffin"
+   ],
+   "5": [
+    "Rev. 05",
+    "paraffin"
+   ],
+   "6": [
+    "B-PRO450",
+    "Paraffin",
+    "Rev. 05"
+   ]
+  },
+  "heading": "1 Data Sheet Publication date 23/02/20 Bio-Optica Milano S.p.A. Via San Faustino 58 - 20134 Milan - Phone +39 "
+ },
+ {
+  "source": "https://downloads.leica-microsystems.com/DM%20IL%20LED/Brochure%20or%20Flyer/Leica_DM_IL_LED-Technical_Data_en.pdf",
+  "kind": "pdf",
+  "status": 200,
+  "mime": "application/pdf",
+  "final": "https://downloads.leica-microsystems.com/DM%20IL%20LED/Brochure%20or%20Flyer/Leica_DM_IL_LED-Technical_Data_en.pdf",
+  "bytes": 451813,
+  "signature": true,
+  "pages": 4,
+  "matches": {
+   "1": [
+    "DM IL LED"
+   ],
+   "2": [
+    "DM IL LED",
+    "DMIL LED"
+   ],
+   "4": [
+    "DM IL LED"
+   ]
+  },
+  "heading": "Leica DM IL LED Technical product information Inverted microscope for routine and laboratory microscopy in cel"
+ },
+ {
+  "source": "https://downloads.leica-microsystems.com/DM500/Brochure%20or%20Flyer/Leica_DM500_DM750_brochure_EN.pdf",
+  "kind": "pdf",
+  "status": 200,
+  "mime": "application/pdf",
+  "final": "https://downloads.leica-microsystems.com/DM500/Brochure%20or%20Flyer/Leica_DM500_DM750_brochure_EN.pdf",
+  "bytes": 4216195,
+  "signature": true,
+  "pages": 12,
+  "matches": {
+   "1": [
+    "DM500",
+    "DM750"
+   ],
+   "2": [
+    "DM500",
+    "DM750"
+   ],
+   "4": [
+    "DM500",
+    "DM750"
+   ],
+   "5": [
+    "DM500",
+    "DM750"
+   ],
+   "6": [
+    "DM500",
+    "DM750"
+   ],
+   "7": [
+    "DM500",
+    "DM750"
+   ],
+   "8": [
+    "DM500",
+    "DM750"
+   ],
+   "9": [
+    "DM500",
+    "DM750"
+   ],
+   "10": [
+    "DM500",
+    "DM750"
+   ],
+   "11": [
+    "DM500",
+    "DM750"
+   ]
+  },
+  "heading": "From Eye to Insight Educational Compound Microscopes A NEW GENERATION’S CHOICE OF INNOVATIVE EDUCATIONAL MICRO"
+ },
+ {
+  "source": "https://downloads.leica-microsystems.com/DM750/Brochure%20or%20Flyer/Leica_DM500_DM750_brochure_EN.pdf",
+  "kind": "pdf",
+  "status": 200,
+  "mime": "application/pdf",
+  "final": "https://downloads.leica-microsystems.com/DM750/Brochure%20or%20Flyer/Leica_DM500_DM750_brochure_EN.pdf",
+  "bytes": 4216195,
+  "signature": true,
+  "pages": 12,
+  "matches": {
+   "1": [
+    "DM500",
+    "DM750"
+   ],
+   "2": [
+    "DM500",
+    "DM750"
+   ],
+   "4": [
+    "DM500",
+    "DM750"
+   ],
+   "5": [
+    "DM500",
+    "DM750"
+   ],
+   "6": [
+    "DM500",
+    "DM750"
+   ],
+   "7": [
+    "DM500",
+    "DM750"
+   ],
+   "8": [
+    "DM500",
+    "DM750"
+   ],
+   "9": [
+    "DM500",
+    "DM750"
+   ],
+   "10": [
+    "DM500",
+    "DM750"
+   ],
+   "11": [
+    "DM500",
+    "DM750"
+   ]
+  },
+  "heading": "From Eye to Insight Educational Compound Microscopes A NEW GENERATION’S CHOICE OF INNOVATIVE EDUCATIONAL MICRO"
+ },
+ {
+  "source": "https://downloads.leica-microsystems.com/DMi8%20ID/Brochure%20or%20Flyer/Leica_DMi8_Ind-Brochure_en.pdf",
+  "kind": "pdf",
+  "status": 200,
+  "mime": "application/pdf",
+  "final": "https://downloads.leica-microsystems.com/DMi8%20ID/Brochure%20or%20Flyer/Leica_DMi8_Ind-Brochure_en.pdf",
+  "bytes": 6308715,
+  "signature": true,
+  "pages": 12,
+  "matches": {
+   "1": [
+    "DMi8"
+   ],
+   "2": [
+    "DMi8"
+   ],
+   "3": [
+    "DMi8"
+   ],
+   "4": [
+    "DMi8"
+   ],
+   "5": [
+    "DMi8"
+   ],
+   "7": [
+    "DMi8"
+   ],
+   "8": [
+    "DMi8"
+   ],
+   "10": [
+    "DMi8"
+   ],
+   "11": [
+    "DMi8",
+    "Dmi8"
+   ]
+  },
+  "heading": "Premium Compound Microscope for Industrial Applications Leica DMi8 M / C / A Invert the Game – And Stay Ahead"
+ },
+ {
+  "source": "https://downloads.leica-microsystems.com/Mateo%20FL/Brochure%20or%20Flyer/Mateo%20FL%20Flyer_MC-0010839_EN.pdf",
+  "kind": "pdf",
+  "status": 200,
+  "mime": "application/pdf",
+  "final": "https://downloads.leica-microsystems.com/Mateo%20FL/Brochure%20or%20Flyer/Mateo%20FL%20Flyer_MC-0010839_EN.pdf",
+  "bytes": 4396311,
+  "signature": true,
+  "pages": 4,
+  "matches": {
+   "1": [
+    "MATEO FL",
+    "Mateo FL"
+   ],
+   "2": [
+    "Mateo FL"
+   ],
+   "3": [
+    "Mateo FL"
+   ],
+   "4": [
+    "MATEO FL",
+    "Mateo FL",
+    "THUNDER"
+   ]
+  },
+  "heading": "TECHNICAL SPECIFICATIONS Mateo FL base configuration MATEO FL Digital fluorescence inverted microscope for adv"
+ },
+ {
+  "source": "https://downloads.leica-microsystems.com/THUNDER%20Imager%20Cell/Brochure%20or%20Flyer/THUNDER_Imagers_Overview_Leaflet_EN.pdf",
+  "kind": "pdf",
+  "status": 200,
+  "mime": "application/pdf",
+  "final": "https://downloads.leica-microsystems.com/THUNDER%20Imager%20Cell/Brochure%20or%20Flyer/THUNDER_Imagers_Overview_Leaflet_EN.pdf",
+  "bytes": 3285845,
+  "signature": true,
+  "pages": 4,
+  "matches": {
+   "1": [
+    "THUNDER"
+   ],
+   "2": [
+    "THUNDER"
+   ],
+   "3": [
+    "THUNDER"
+   ],
+   "4": [
+    "THUNDER",
+    "thunder"
+   ]
+  },
+  "heading": "From Eye to Insight THUNDER Imaging Systems Decode 3D Biology in Real Time* * in accordance with ISO/IEC 2382:"
+ },
+ {
+  "source": "https://eco-link.vn/uploads/1798181125181_Scan_0012.pdf",
+  "kind": "pdf",
+  "status": 200,
+  "mime": "application/pdf",
+  "final": "https://eco-link.vn/uploads/1798181125181_Scan_0012.pdf",
+  "bytes": 392101,
+  "signature": true,
+  "pages": 1,
+  "matches": {},
+  "heading": "C6NG TY c6 PHAN DAU TU vA PHAT TRaN ECOLINK CONG HO AXA HOI CHU NGHiA vl 8T NAM DOc Bp – TV do – H9nh phac S6 "
+ },
+ {
+  "source": "https://www.hurontechnologies.com/wp-content/uploads/2025/12/2025_LE120_Brochure_RUO.pdf",
+  "kind": "pdf",
+  "status": 200,
+  "mime": "application/pdf",
+  "final": "https://www.hurontechnologies.com/wp-content/uploads/2025/12/2025_LE120_Brochure_RUO.pdf",
+  "bytes": 399174,
+  "signature": true,
+  "pages": 2,
+  "matches": {
+   "1": [
+    "LE120",
+    "TissueScope"
+   ],
+   "2": [
+    "LE120",
+    "TissueScope"
+   ]
+  },
+  "heading": "Please contact sales@hurondigitalpathology.com for information on the use of the product in your facility. The"
+ },
+ {
+  "source": "https://www.hurontechnologies.com/wp-content/uploads/2025/12/2025_LE_Brochure_RUO.pdf",
+  "kind": "pdf",
+  "status": 200,
+  "mime": "application/pdf",
+  "final": "https://www.hurontechnologies.com/wp-content/uploads/2025/12/2025_LE_Brochure_RUO.pdf",
+  "bytes": 405734,
+  "signature": true,
+  "pages": 2,
+  "matches": {
+   "1": [
+    "LE",
+    "TissueScope"
+   ],
+   "2": [
+    "LE",
+    "TissueScope"
+   ]
+  },
+  "heading": "Please contact sales@hurondigitalpathology.com for information on the use of the product in your facility. The"
+ },
+ {
+  "source": "https://www.hurontechnologies.com/wp-content/uploads/2025/12/2025_iQ_Brochure_RUO.pdf",
+  "kind": "pdf",
+  "status": 200,
+  "mime": "application/pdf",
+  "final": "https://www.hurontechnologies.com/wp-content/uploads/2025/12/2025_iQ_Brochure_RUO.pdf",
+  "bytes": 515721,
+  "signature": true,
+  "pages": 2,
+  "matches": {
+   "1": [
+    "TissueScope",
+    "iQ"
+   ],
+   "2": [
+    "TissueScope",
+    "iQ"
+   ]
+  },
+  "heading": "Please contact sales@hurondigitalpathology.com for information on the use of the product in your facility. The"
+ },
+ {
+  "source": "https://www.hurontechnologies.com/wp-content/uploads/2026/03/HT540_Brochure_Digital.pdf",
+  "kind": "pdf",
+  "status": 200,
+  "mime": "application/pdf",
+  "final": "https://www.hurontechnologies.com/wp-content/uploads/2026/03/HT540_Brochure_Digital.pdf",
+  "bytes": 699559,
+  "signature": true,
+  "pages": 2,
+  "matches": {
+   "1": [
+    "HT540"
+   ]
+  },
+  "heading": "HT540 Slide Scanner The HT540 sets new expectations for throughput with its revolutionary patented starwheel t"
+ },
+ {
+  "source": "https://www.hurontechnologies.com/wp-content/uploads/2026/03/VX504_Brochure_Digital.pdf",
+  "kind": "pdf",
+  "status": 200,
+  "mime": "application/pdf",
+  "final": "https://www.hurontechnologies.com/wp-content/uploads/2026/03/VX504_Brochure_Digital.pdf",
+  "bytes": 707364,
+  "signature": true,
+  "pages": 2,
+  "matches": {
+   "1": [
+    "VX504"
+   ]
+  },
+  "heading": "VX504 Slide Scanner The VX504 sets a new standard for versatility and throughput. With support for multiple ob"
+ },
+ {
+  "source": "https://www.lifem.eu/_soubory/produkty_dokumenty/IPI_Pathomat_Flyer%20English_2023_1_%20print%20version.pdf",
+  "kind": "pdf",
+  "status": 200,
+  "mime": "application/pdf",
+  "final": "https://www.lifem.eu/_soubory/produkty_dokumenty/IPI_Pathomat_Flyer%20English_2023_1_%20print%20version.pdf",
+  "bytes": 4224207,
+  "signature": true,
+  "pages": 2,
+  "matches": {
+   "1": [
+    "Pathomat"
+   ],
+   "2": [
+    "Pathomat"
+   ]
+  },
+  "heading": "IPI Pathomat® is THE innovative automatic film coverslipper for optimal use of patented IPI Pathotape® coversl"
+ },
+ {
+  "source": "https://www.vitomedical.no/wp-content/uploads/2023/01/Citotest-Histopathology-catalogue.pdf",
+  "kind": "pdf",
+  "status": 200,
+  "mime": "application/pdf",
+  "final": "https://www.vitomedical.no/wp-content/uploads/2023/01/Citotest-Histopathology-catalogue.pdf",
+  "bytes": 6676525,
+  "signature": true,
+  "pages": 38,
+  "matches": {
+   "2": [
+    "Base Molds",
+    "COVER GLASS",
+    "Cover Glass",
+    "PCI",
+    "Paraffin"
+   ],
+   "4": [
+    "PCI"
+   ],
+   "8": [
+    "Paraffin"
+   ],
+   "11": [
+    "PCI"
+   ],
+   "12": [
+    "PCI"
+   ],
+   "13": [
+    "PCI"
+   ],
+   "21": [
+    "COVER GLASS",
+    "Cover Glass",
+    "cover glass"
+   ],
+   "22": [
+    "COVER GLASS",
+    "Cover Glass",
+    "cover glass"
+   ],
+   "23": [
+    "COVER GLASS",
+    "Cover Glass",
+    "cover glass"
+   ],
+   "24": [
+    "EM 102"
+   ],
+   "30": [
+    "EM 109",
+    "EM109"
+   ],
+   "31": [
+    "Base Molds",
+    "EM102"
+   ],
+   "32": [
+    "Base Molds",
+    "paraffin"
+   ],
+   "33": [
+    "paraffin"
+   ],
+   "37": [
+    "Paraffin",
+    "paraffin"
+   ],
+   "38": [
+    "paraffin"
+   ]
+  },
+  "heading": "PRODUCTION No. 339 Beihai West Road, Haimen, 226100 Jiangsu, P.R. China Tel. 0086 513 82259348 Fax. 0086 513 8"
+ },
+ {
+  "source": "https://bio-optica.it/ftp/Sito/images/Bottiglie_cito.jpg",
+  "kind": "image",
+  "status": 200,
+  "mime": "image/jpeg",
+  "final": "https://bio-optica.it/ftp/Sito/images/Bottiglie_cito.jpg",
+  "bytes": 17903,
+  "pixels": [
+   200,
+   200
+  ]
+ },
+ {
+  "source": "https://bio-optica.it/ftp/Sito/images/PiastreCalde.jpg",
+  "kind": "image",
+  "status": 200,
+  "mime": "image/jpeg",
+  "final": "https://bio-optica.it/ftp/Sito/images/PiastreCalde.jpg",
+  "bytes": 9033,
+  "pixels": [
+   200,
+   200
+  ]
+ },
+ {
+  "source": "https://bio-optica.it/ftp/Sito/images/Set10-10.jpg",
+  "kind": "image",
+  "status": 200,
+  "mime": "image/jpeg",
+  "final": "https://bio-optica.it/ftp/Sito/images/Set10-10.jpg",
+  "bytes": 10225,
+  "pixels": [
+   200,
+   200
+  ]
+ }
+]

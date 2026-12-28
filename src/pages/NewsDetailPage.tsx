@@ -61,7 +61,7 @@ function NewsArticleView({ slug }: { slug: string }) {
   }, [slug,initial])
 
   return <div className={styles.page}>
-    <SeoHead robots={fields?.noindex ? 'noindex,follow' : undefined} title={article ? fields?.seoTitle || `${heading} | Ecolink` : 'Tin tức | Ecolink'} description={fields?.seoDescription || article?.excerpt || 'Tin tức và cập nhật từ Ecolink.'} canonical={`/tin-tuc/${article?.slug || slug}`} image={fields?.ogImage || article?.imageUrl || undefined} jsonLd={article ? buildArticleSeoSchema(article, window.location.origin) : undefined} />
+    <SeoHead robots={fields?.noindex || (!loading && !article) ? 'noindex,follow' : undefined} title={article ? fields?.seoTitle || `${heading} | Ecolink` : 'Tin tức | Ecolink'} description={fields?.seoDescription || article?.excerpt || 'Tin tức và cập nhật từ Ecolink.'} canonical={`/tin-tuc/${article?.slug || slug}`} image={fields?.ogImage || article?.imageUrl || undefined} jsonLd={article ? buildArticleSeoSchema(article, window.location.origin) : undefined} />
     <main className={`${styles.content} ${article?.attachmentUrl ? styles.noticeContent : ''}`}>
       <nav className={styles.breadcrumb} aria-label="Đường dẫn trang"><Link to="/">Trang chủ</Link><span>›</span><Link to="/tin-tuc">Tin tức</Link><span>›</span><span aria-current="page">{heading || 'Bài viết'}</span></nav>
       {loading ? <p>Đang tải bài viết...</p> : error || !article ? <div className={styles.empty}><h1>Không tìm thấy bài viết</h1><Link to="/tin-tuc"><FiArrowLeft /> Quay lại tin tức</Link></div> :

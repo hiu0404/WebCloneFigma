@@ -1,3 +1,5 @@
+import { categorySnippets } from '../src/data/category-snippets.js'
+import { newsPages, documentLabel } from '../src/lib/catalogDisplay.js'
 import { buildProductHeading, productSeoImageUrls } from '../src/lib/productSeoSchema.js'
 import { productFaqs } from '../src/lib/productFaqContent.js'
 
@@ -16,9 +18,9 @@ export function escapeSeoHtml(value) {
   })[char])
 }
 
-function categoryDescription(category) {
+function categoryDescription(category, path) {
   return (String(category.description || '').replace(/\s+/g, ' ').trim()
-    || `Danh mục ${category.label} tại Ecolink. Xem các sản phẩm đang được giới thiệu.`).slice(0, 160)
+    || categorySnippets[path] || `Danh mục ${category.label} tại Ecolink. Xem các sản phẩm đang được giới thiệu.`).slice(0, 160)
 }
 
 export function resolvePublicCategorySeo(pathname, categories, microscopeCategories) {
@@ -31,10 +33,10 @@ export function resolvePublicCategorySeo(pathname, categories, microscopeCategor
     const parent = active.find((item) => item.slug === parts[1] && !item.parentSlug)
     if (parts.length === 3) {
       const child = active.find((item) => item.slug === parts[2] && item.parentSlug === parts[1])
-      if (child && parent) return { title: `${child.label} | Ecolink`, description: categoryDescription(child) }
+      if (child && parent) return { title: `${child.label} | Ecolink`, description: categoryDescription(child, pathname) }
       return { redirect: parent ? `${base}/${parent.slug}` : base }
     }
-    if (parent) return { title: `${parent.label} | Ecolink`, description: categoryDescription(parent) }
+    if (parent) return { title: `${parent.label} | Ecolink`, description: categoryDescription(parent, pathname) }
     return { redirect: base }
   }
 
@@ -47,14 +49,14 @@ export function resolvePublicCategorySeo(pathname, categories, microscopeCategor
   if (!child && parentSlug === 'intensive-care') {
     const nested = parent?.children?.filter(c=>c.status === 'active').flatMap(c=>c.children || [])
       .find(c=>c.slug === parts[1] && c.status === 'active')
-    if (nested) return { title: nested.label + ' | Ecolink', description:categoryDescription(nested) }
+    if (nested) return { title: nested.label + ' | Ecolink', description:categoryDescription(nested, pathname) }
   }
   if (!child) return { redirect: base }
   if (pathname === '/giai-phau-benh/laminating-machine') return {
     title: 'Máy dán lamen tự động cho giải phẫu bệnh, vi thể | Ecolink',
     description: 'Tìm máy dán lamen, máy dán lam kính tự động cho giải phẫu bệnh và giám định vi thể. Xem model, cách chọn theo số lam mỗi ca và yêu cầu tư vấn.',
   }
-  return { title: `${child.label} | Ecolink`, description: categoryDescription(child) }
+  return { title: `${child.label} | Ecolink`, description: categoryDescription(child, pathname) }
 }
 
 function newsContentHtml(content) {
@@ -90,17 +92,22 @@ export function renderNewsInitialHtml(article) {
   return `<main class="seo-initial-article" style="max-width:960px;margin:32px auto;padding:0 24px;line-height:1.7"><nav><a href="/">Trang chủ</a> › <a href="/tin-tuc">Tin tức</a></nav><article><h1>${escapeSeoHtml(fields.heading || article.title)}</h1><p>${byline}</p>${article.attachmentUrl ? '' : '<p>' + escapeSeoHtml(article.excerpt) + '</p>'}${photo}${newsContentHtml(article.content)}${productLink}${links}${source}${attachment}</article></main>`
 }
 
+function thumbnail(src) {
+  return /^(?:\/(?!\/)|https?:\/\/)/i.test(src || '')
+    ? '<img width="76" height="54" loading="lazy" style="vertical-align:middle;object-fit:contain;margin-right:8px" alt="" src="'+escapeSeoHtml(src)+'">' : ''
+}
+
 export function renderNewsIndexInitialHtml(articles, requestedPage = 1, pageSize = 6) {
   const published = (Array.isArray(articles) ? articles : [])
     .filter((article) => article?.status === 'published' && article?.slug && article?.title)
   const totalPages = Math.max(1, Math.ceil(published.length / pageSize))
   const page = Math.min(Math.max(Number(requestedPage) || 1, 1), totalPages)
   const cards = published.slice((page - 1) * pageSize, page * pageSize)
-    .map((article) => `<article style="padding:20px 0;border-bottom:1px solid #dbe7ed"><p>${escapeSeoHtml(article.category || 'Tin tức')} · ${escapeSeoHtml(article.publishedAt || '')}</p><h2><a href="/tin-tuc/${encodeURIComponent(article.slug)}">${escapeSeoHtml(article.title)}</a></h2><p>${escapeSeoHtml(article.excerpt || '')}</p></article>`)
+    .map((article) => `<article style="padding:20px 0;border-bottom:1px solid #dbe7ed"><p>${thumbnail(article.imageUrl)}${escapeSeoHtml(article.category || 'Tin tức')} · ${escapeSeoHtml(article.publishedAt || '')}</p><h2><a href="/tin-tuc/${encodeURIComponent(article.slug)}">${escapeSeoHtml(article.title)}</a></h2><p>${escapeSeoHtml(article.excerpt || '')}</p></article>`)
     .join('')
   const pageHref = (value) => value === 1 ? '/tin-tuc' : `/tin-tuc?page=${value}`
   const pagination = totalPages > 1
-    ? `<nav aria-label="Phân trang tin tức" style="display:flex;gap:20px;margin-top:24px">${page > 1 ? `<a href="${pageHref(page - 1)}">Trang trước</a>` : ''}${page < totalPages ? `<a href="${pageHref(page + 1)}">Trang sau</a>` : ''}</nav>` : ''
+    ? `<nav aria-label="Phân trang tin tức" style="display:flex;flex-wrap:wrap;gap:14px;margin-top:24px">${page > 1 ? `<a href="${pageHref(page - 1)}">Trang trước</a>` : ''}${newsPages(page,totalPages).map(n=>'<a href="'+pageHref(n)+'" aria-label="Trang '+n+'"'+(n===page?' aria-current="page"':'')+'>'+n+'</a>').join('')}${page < totalPages ? `<a href="${pageHref(page + 1)}">Trang sau</a>` : ''}</nav>` : ''
   return `<main class="seo-initial-news" style="max-width:1100px;margin:32px auto;padding:0 24px;line-height:1.7"><nav><a href="/">Trang chủ</a> › Tin tức</nav><h1>Tin tức và cập nhật từ Ecolink${page > 1 ? ` - Trang ${page}` : ''}</h1><p>Thông tin về thiết bị, sản phẩm và giải pháp do Ecolink giới thiệu.</p><section aria-label="Bài viết trang ${page}">${cards}</section>${pagination}</main>`
 }
 
@@ -113,7 +120,7 @@ export function renderProductInitialHtml(product, siteUrl = 'https://eco-link.vn
   const model = product.model || product.sku
   const breadcrumbs = (product.breadcrumbs || [{name:'Trang chủ',path:'/'},{name:'Sản phẩm',path:'/san-pham'}])
     .filter(c=>c.path !== product.canonicalPath).map(c=>'<a href="' + escapeSeoHtml(c.path) + '">' + escapeSeoHtml(c.name) + '</a>').join(' › ')
-  const pdf = /^(?:\/(?!\/)|https:\/\/)/i.test(product.pdfUrl) ? '<p><a href="' + escapeSeoHtml(product.pdfUrl) + '">Tải tài liệu kỹ thuật</a></p>' : ''
+  const pdf = /^(?:\/(?!\/)|https:\/\/)/i.test(product.pdfUrl) ? '<p><a href="' + escapeSeoHtml(product.pdfUrl) + '">' + documentLabel(product.pdfUrl) + '</a></p>' : ''
   const image = String(product.imageUrl || '').trim()
   const safeImage = (image.startsWith('/') && !image.startsWith('//')) || /^https:\/\//i.test(image) ? image : ''
   const preferredImage = productSeoImageUrls(product, siteUrl)[0] || ''
@@ -128,10 +135,10 @@ export function renderProductInitialHtml(product, siteUrl = 'https://eco-link.vn
     return `<div><h3>${escapeSeoHtml(item.question)}</h3><p>${escapeSeoHtml(item.answer)}${sourceUrl ? ` <a href="${escapeSeoHtml(sourceUrl)}" rel="noopener noreferrer">Nguồn tham khảo</a>` : ''}</p></div>`
   }).join('')
   const relatedProducts = (related.products || []).filter((item) => item?.name && /^\/san-pham\/[^/]/.test(item.href || ''))
-    .map((item) => `<li><a href="${escapeSeoHtml(item.href)}">${escapeSeoHtml(item.name)}</a></li>`).join('')
+    .map((item) => `<li><a href="${escapeSeoHtml(item.href)}">${item.featured ? thumbnail(item.image) : ''}${escapeSeoHtml(item.name)}</a></li>`).join('')
   const relatedArticles = (related.articles || []).filter((item) => item?.name && /^\/tin-tuc\/[^/]/.test(item.href || ''))
     .map((item) => `<li><a href="${escapeSeoHtml(item.href)}">${escapeSeoHtml(item.name)}</a></li>`).join('')
-  return `<main class="seo-initial-product" style="max-width:960px;margin:32px auto;padding:0 24px;line-height:1.7"><nav>${breadcrumbs} › ${title}</nav><article><h1>${title}</h1>${model ? `<p>${product.model ? 'Model' : 'Mã sản phẩm'}: ${escapeSeoHtml(model)}</p>` : ''}${identity ? `<p>${identity}</p>` : ''}${safeImage ? `<img src="${escapeSeoHtml(safeImage)}" alt="${escapeSeoHtml(product.editorial?.imageAlt) || title}" style="display:block;max-width:360px;max-height:280px;object-fit:contain" fetchpriority="high">` : ''}${summary ? `<p>${summary}</p>` : ''}${highlights.length ? `<h2>Điểm nổi bật</h2><ul>${highlights.map((item) => `<li>${escapeSeoHtml(item)}</li>`).join('')}</ul>` : ''}${description ? `<h2>Mô tả sản phẩm</h2>${description}` : ''}${specs.length ? `<h2>Thông số kỹ thuật</h2><ul>${specs.map((line) => `<li>${escapeSeoHtml(line)}</li>`).join('')}</ul>` : ''}${additionalImage ? `<h2>Hình ảnh lắp đặt thực tế</h2><img src="${escapeSeoHtml(additionalImage)}" alt="${title} tại vị trí lắp đặt" style="display:block;max-width:360px;max-height:280px;object-fit:contain" loading="lazy">` : ''}${pdf}${safeManufacturerUrl ? `<p><a href="${escapeSeoHtml(safeManufacturerUrl)}" rel="noopener noreferrer">Thông tin từ nhà sản xuất</a></p>` : ''}${faqs ? `<section><h2>Câu hỏi thường gặp</h2>${faqs}</section>` : ''}${relatedProducts ? `<section><h2>Sản phẩm liên quan</h2><ul>${relatedProducts}</ul></section>` : ''}${relatedArticles ? `<section><h2>Bài viết liên quan</h2><ul>${relatedArticles}</ul></section>` : ''}</article><p><a href="/lien-he">Liên hệ tư vấn và yêu cầu báo giá</a></p></main>`
+  return `<main class="seo-initial-product" style="max-width:960px;margin:32px auto;padding:0 24px;line-height:1.7"><nav>${breadcrumbs} › ${title}</nav><article><h1>${title}</h1>${model ? `<p>${product.model ? 'Model' : product.category === 'chemicals' ? 'Mã REF' : 'Mã sản phẩm'}: ${escapeSeoHtml(model)}</p>` : ''}${identity ? `<p>${identity}</p>` : ''}${safeImage ? `<img src="${escapeSeoHtml(safeImage)}" alt="${escapeSeoHtml(product.editorial?.imageAlt) || title}" style="display:block;max-width:min(100%,360px);max-height:280px;object-fit:contain" fetchpriority="high">` : ''}${summary ? `<p>${summary}</p>` : ''}${highlights.length ? `<h2>Điểm nổi bật</h2><ul>${highlights.map((item) => `<li>${escapeSeoHtml(item)}</li>`).join('')}</ul>` : ''}${description ? `<h2>Mô tả sản phẩm</h2>${description}` : ''}${specs.length ? `<h2>Thông số kỹ thuật</h2><ul>${specs.map((line) => `<li>${escapeSeoHtml(line)}</li>`).join('')}</ul>` : ''}${additionalImage ? `<h2>Hình ảnh lắp đặt thực tế</h2><img src="${escapeSeoHtml(additionalImage)}" alt="${title} tại vị trí lắp đặt" style="display:block;max-width:min(100%,360px);max-height:280px;object-fit:contain" loading="lazy">` : ''}${pdf}${safeManufacturerUrl ? `<p><a href="${escapeSeoHtml(safeManufacturerUrl)}" rel="noopener noreferrer">Xem thông tin hãng</a></p>` : ''}${faqs ? `<section><h2>Câu hỏi thường gặp</h2>${faqs}</section>` : ''}${relatedProducts ? `<section><h2>Sản phẩm liên quan</h2><ul>${relatedProducts}</ul></section>` : ''}${relatedArticles ? `<section><h2>Bài viết liên quan</h2><ul>${relatedArticles}</ul></section>` : ''}</article><p><a href="/lien-he">Liên hệ tư vấn và yêu cầu báo giá</a></p></main>`
 }
 
 export function renderBuyingGuide(guide) {
@@ -147,7 +154,7 @@ export function renderBuyingGuide(guide) {
 export function renderCategoryInitialHtml(title, description, products = [], categories = [], guide = null) {
   const links = (Array.isArray(products) ? products : [])
     .filter((product) => product?.name && /^\/(?:san-pham|khang-the)\/[^/]/.test(product.href || ''))
-    .map((product) => `<li><a href="${escapeSeoHtml(product.href)}">${escapeSeoHtml(product.name)}</a></li>`)
+    .map((product) => `<li><a href="${escapeSeoHtml(product.href)}">${escapeSeoHtml(product.name)}</a>${product.model ? ` · Model ${escapeSeoHtml(product.model)}` : product.code ? ` · ${product.chemical?'Mã REF':'Mã sản phẩm'} ${escapeSeoHtml(product.code)}` : ''}</li>`)
     .join('')
   const categoryLinks = (Array.isArray(categories) ? categories : [])
     .filter((category) => category?.name && /^\/(?:giai-phau-benh|vat-tu-tieu-hao|hoa-chat|khang-the|giam-dinh-hinh-su|hoi-suc-tich-cuc|kinh-hien-vi)\b/.test(category.href || ''))
@@ -172,8 +179,9 @@ export function renderStaticInitialHtml(pathName, title, description, options = 
     { href: '/khang-the', name: 'Kháng thể' },
     { href: '/hoi-suc-tich-cuc', name: 'Đường tiếp cận mạch máu' },
   ])
-  const products = linkList((options.products || []).slice(0, 12))
-  const articles = linkList((options.articles || []).slice(0, 6))
+  const byFeature = items => [...(items || [])].sort((a,b)=>Number(!!b.featured)-Number(!!a.featured))
+  const products = linkList(byFeature(options.products).slice(0, 12))
+  const articles = linkList(byFeature(options.articles).slice(0, 6))
   const policies = linkList(options.policies || [])
   const coreLinks = linkList([
     { href: '/gioi-thieu', name: 'Giới thiệu Ecolink' },

@@ -1,0 +1,100 @@
+[
+  {
+    "input": "http://127.0.0.1:8571/san-pham/kiem-tra-seo-url-khong-ton-tai-20261225",
+    "hops": [
+      [
+        "http://127.0.0.1:8571/san-pham/kiem-tra-seo-url-khong-ton-tai-20261225",
+        404
+      ]
+    ],
+    "first": 404,
+    "final": 404,
+    "url": "http://127.0.0.1:8571/san-pham/kiem-tra-seo-url-khong-ton-tai-20261225",
+    "robots": "noindex noindex,follow"
+  },
+  {
+    "input": "http://127.0.0.1:8571/kiem-tra-seo-khong-ton-tai-20261225",
+    "hops": [
+      [
+        "http://127.0.0.1:8571/kiem-tra-seo-khong-ton-tai-20261225",
+        404
+      ]
+    ],
+    "first": 404,
+    "final": 404,
+    "url": "http://127.0.0.1:8571/kiem-tra-seo-khong-ton-tai-20261225",
+    "robots": "noindex noindex,follow"
+  },
+  {
+    "input": "http://127.0.0.1:8571/giai-phau-benh/",
+    "hops": [
+      [
+        "http://127.0.0.1:8571/giai-phau-benh/",
+        301
+      ],
+      [
+        "http://127.0.0.1:8571/giai-phau-benh",
+        200
+      ]
+    ],
+    "first": 301,
+    "final": 200,
+    "url": "http://127.0.0.1:8571/giai-phau-benh",
+    "robots": ""
+  },
+  {
+    "input": "http://127.0.0.1:8571/san-pham/may-xu-ly-mo/",
+    "hops": [
+      [
+        "http://127.0.0.1:8571/san-pham/may-xu-ly-mo/",
+        301
+      ],
+      [
+        "http://127.0.0.1:8571/san-pham/may-xu-ly-mo",
+        200
+      ]
+    ],
+    "first": 301,
+    "final": 200,
+    "url": "http://127.0.0.1:8571/san-pham/may-xu-ly-mo",
+    "robots": ""
+  },
+  {
+    "input": "http://eco-link.vn/",
+    "result": "N/A edge"
+  },
+  {
+    "input": "https://www.eco-link.vn/",
+    "result": "N/A edge"
+  },
+  {
+    "input": "https://www.eco-link.vn/san-pham/may-xu-ly-mo",
+    "result": "N/A edge"
+  },
+  {
+    "input": "http://127.0.0.1:8571/cassette-nhua-co-nap-lo-nho/",
+    "hops": [
+      [
+        "http://127.0.0.1:8571/cassette-nhua-co-nap-lo-nho/",
+        404
+      ]
+    ],
+    "first": 404,
+    "final": 404,
+    "url": "http://127.0.0.1:8571/cassette-nhua-co-nap-lo-nho/",
+    "robots": "noindex"
+  },
+  {
+    "input": "http://127.0.0.1:8571/cassette-nhua-co-nap-lo-nho",
+    "hops": [
+      [
+        "http://127.0.0.1:8571/cassette-nhua-co-nap-lo-nho",
+        404
+      ]
+    ],
+    "first": 404,
+    "final": 404,
+    "url": "http://127.0.0.1:8571/cassette-nhua-co-nap-lo-nho",
+    "robots": "noindex"
+  }
+]

@@ -1,0 +1,7 @@
+CODE_ONLY_MODEL_JSONLD ["/san-pham","/giai-phau-benh","/giai-phau-benh/immunohistochemistry","/san-pham/may-nhuom-hoa-mo-mien-dich-tu-dong-vitrostainer"]
+DM4_PDF_ONLY; IMAGE_ON ["/san-pham","/giai-phau-benh","/giai-phau-benh/immunohistochemistry","/san-pham/may-nhuom-hoa-mo-mien-dich-tu-dong-vitrostainer","/tin-tuc/vitrostainer-42-may-nhuom-hoa-mo-mien-dich-tu-dong"]
+FAQ_ONLY, NOOP, CONCURRENT_REF_PDF_OK
+GUIDE_CAS_ESCAPE_400_409_OK
+DRAFT_PUBLISH_PAGE8_MOVE_HIDE_RESTORE_OK
+RESTART_XML_IDENTICAL_OK
+ADMIN_RUNTIME_OK

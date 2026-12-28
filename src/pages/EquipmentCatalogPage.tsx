@@ -1,3 +1,4 @@
+import { ModelRow } from '../components/ModelRow'
 import { useEffect, useMemo, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { FigmaImage } from '../components/FigmaImage'
@@ -94,7 +95,7 @@ export function EquipmentCatalogPage({ categorySlug }: Props) {
           <div className={styles.benefitItem}><span>☎</span><div><strong>Hỗ trợ kỹ thuật 24/7</strong><small>Đồng hành cùng bạn</small></div></div>
         </section>
         <h1 className={styles.title}>{title}</h1>
-        <CategoryLandingIntro canonical={canonical} />
+        <CategoryLandingIntro canonical={canonical} deferGuide />
         <div className={styles.categorypage}>
           <ProductCategorySidebar activeGroup="equipment" selectedSlug={selectedSlug} subcategories={childCategories} subcategoryUrl={equipmentCategoryUrl} counts={counts} categories={categories} />
           <section className={styles.content}>
@@ -107,7 +108,7 @@ export function EquipmentCatalogPage({ categorySlug }: Props) {
                   <div className={styles.productcardContent}>
                     <h3>{item.title}</h3>
                     <dl className={styles.equipmentMeta}>
-                      <div><dt>Model</dt><dd>{item.model || item.sku || 'Đang cập nhật'}</dd></div>
+                      <ModelRow item={item} />
                       <div><dt>Hãng sản xuất</dt><dd>{item.brand || 'Đang cập nhật'}</dd></div>
                     </dl>
                     <span className={styles.detailButton}>Xem chi tiết <b>→</b></span>
@@ -117,7 +118,7 @@ export function EquipmentCatalogPage({ categorySlug }: Props) {
             ) : <div className={styles.emptyState}>Chưa có sản phẩm trong danh mục này.</div>}
           </section>
         </div>
-        {selectedSlug === 'laminating-machine' && <CategoryBuyingGuide canonical={canonical} />}
+        <CategoryBuyingGuide canonical={canonical} />
       </main>
     </div>
   )

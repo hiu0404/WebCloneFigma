@@ -11,7 +11,7 @@ export const VITRO_ANTIBODY_PANELS = [
   {
     slug: 'benh-truyen-nhiem', title: 'Bệnh truyền nhiễm', original: 'Infectious Diseases',
     description: 'Nhóm kháng thể phục vụ khảo sát tác nhân nhiễm trùng trong mô.',
-    pdf: 'https://vitro.bio/wp-content/uploads/2026/07/Panel-Enfermedades-infecciosas.pdf',
+    pdf: '',
   },
   {
     slug: 'benh-ly-mo-mem', title: 'Bệnh lý mô mềm', original: 'Soft Tissue Pathology',

@@ -1,0 +1,1446 @@
+[
+ {
+  "width": 360,
+  "javaScriptEnabled": false,
+  "path": "/giai-phau-benh/trimmingtech",
+  "open": true,
+  "content": true,
+  "oneHeading": true,
+  "overflow": false
+ },
+ {
+  "width": 360,
+  "javaScriptEnabled": false,
+  "path": "/giai-phau-benh/tissue-processing",
+  "open": true,
+  "content": true,
+  "oneHeading": true,
+  "overflow": false
+ },
+ {
+  "width": 360,
+  "javaScriptEnabled": false,
+  "path": "/giai-phau-benh/casting",
+  "open": true,
+  "content": true,
+  "oneHeading": true,
+  "overflow": false
+ },
+ {
+  "width": 360,
+  "javaScriptEnabled": false,
+  "path": "/giai-phau-benh/tissue-tension",
+  "open": true,
+  "content": true,
+  "oneHeading": true,
+  "overflow": false
+ },
+ {
+  "width": 360,
+  "javaScriptEnabled": false,
+  "path": "/giai-phau-benh/drying-table",
+  "open": true,
+  "content": true,
+  "oneHeading": true,
+  "overflow": false
+ },
+ {
+  "width": 360,
+  "javaScriptEnabled": false,
+  "path": "/vat-tu-tieu-hao/lam-kinh",
+  "open": true,
+  "content": true,
+  "oneHeading": true,
+  "overflow": false
+ },
+ {
+  "width": 360,
+  "javaScriptEnabled": false,
+  "path": "/vat-tu-tieu-hao/lamen-phu-tieu-ban",
+  "open": true,
+  "content": true,
+  "oneHeading": true,
+  "overflow": false
+ },
+ {
+  "width": 360,
+  "javaScriptEnabled": false,
+  "path": "/vat-tu-tieu-hao/nen-hat-tinh-khiet",
+  "open": true,
+  "content": true,
+  "oneHeading": true,
+  "overflow": false
+ },
+ {
+  "width": 360,
+  "javaScriptEnabled": false,
+  "path": "/vat-tu-tieu-hao/khuon-duc-inox",
+  "open": true,
+  "content": true,
+  "oneHeading": true,
+  "overflow": false
+ },
+ {
+  "width": 360,
+  "javaScriptEnabled": false,
+  "path": "/vat-tu-tieu-hao/be-nhuom-tieu-ban",
+  "open": true,
+  "content": true,
+  "oneHeading": true,
+  "overflow": false
+ },
+ {
+  "width": 360,
+  "javaScriptEnabled": false,
+  "path": "/giam-dinh-hinh-su/giam-dinh-truyen-thong-co-hoc-sung-dan",
+  "open": true,
+  "content": true,
+  "oneHeading": true,
+  "overflow": false
+ },
+ {
+  "width": 360,
+  "javaScriptEnabled": false,
+  "path": "/hoi-suc-tich-cuc/duong-truyen-trung-tam",
+  "open": true,
+  "content": true,
+  "oneHeading": true,
+  "overflow": false
+ },
+ {
+  "width": 360,
+  "javaScriptEnabled": false,
+  "path": "/kinh-hien-vi/light-microscopes/kinh-hien-vi-thang-dung",
+  "open": true,
+  "content": true,
+  "oneHeading": true,
+  "overflow": false
+ },
+ {
+  "width": 360,
+  "javaScriptEnabled": false,
+  "path": "/kinh-hien-vi/light-microscopes/kinh-hien-vi-dao-nguoc",
+  "open": true,
+  "content": true,
+  "oneHeading": true,
+  "overflow": false
+ },
+ {
+  "width": 360,
+  "javaScriptEnabled": false,
+  "path": "/kinh-hien-vi/digital-microscopes",
+  "open": true,
+  "content": true,
+  "oneHeading": true,
+  "overflow": false
+ },
+ {
+  "width": 360,
+  "javaScriptEnabled": false,
+  "path": "/kinh-hien-vi/light-microscopes/kinh-hien-vi-soi-noi",
+  "open": true,
+  "content": true,
+  "oneHeading": true,
+  "overflow": false
+ },
+ {
+  "width": 360,
+  "javaScriptEnabled": false,
+  "path": "/hoa-chat/nhuom-thuong-quy",
+  "refs": 2,
+  "fake": false,
+  "overflow": false
+ },
+ {
+  "width": 360,
+  "javaScriptEnabled": false,
+  "path": "/giai-phau-benh/laminating-machine",
+  "table": [
+   312,
+   312,
+   "auto"
+  ],
+  "overflow": false
+ },
+ {
+  "width": 360,
+  "javaScriptEnabled": false,
+  "path": "/khang-the/khang-the-vitro/benh-truyen-nhiem",
+  "panel": true,
+  "contact": 1,
+  "overflow": false
+ },
+ {
+  "width": 360,
+  "javaScriptEnabled": true,
+  "path": "/giai-phau-benh/trimmingtech",
+  "open": true,
+  "content": true,
+  "oneHeading": true,
+  "overflow": false
+ },
+ {
+  "width": 360,
+  "javaScriptEnabled": true,
+  "path": "/giai-phau-benh/tissue-processing",
+  "open": true,
+  "content": true,
+  "oneHeading": true,
+  "overflow": false
+ },
+ {
+  "width": 360,
+  "javaScriptEnabled": true,
+  "path": "/giai-phau-benh/casting",
+  "open": true,
+  "content": true,
+  "oneHeading": true,
+  "overflow": false
+ },
+ {
+  "width": 360,
+  "javaScriptEnabled": true,
+  "path": "/giai-phau-benh/tissue-tension",
+  "open": true,
+  "content": true,
+  "oneHeading": true,
+  "overflow": false
+ },
+ {
+  "width": 360,
+  "javaScriptEnabled": true,
+  "path": "/giai-phau-benh/drying-table",
+  "open": true,
+  "content": true,
+  "oneHeading": true,
+  "overflow": false
+ },
+ {
+  "width": 360,
+  "javaScriptEnabled": true,
+  "path": "/vat-tu-tieu-hao/lam-kinh",
+  "open": true,
+  "content": true,
+  "oneHeading": true,
+  "overflow": false
+ },
+ {
+  "width": 360,
+  "javaScriptEnabled": true,
+  "path": "/vat-tu-tieu-hao/lamen-phu-tieu-ban",
+  "open": true,
+  "content": true,
+  "oneHeading": true,
+  "overflow": false
+ },
+ {
+  "width": 360,
+  "javaScriptEnabled": true,
+  "path": "/vat-tu-tieu-hao/nen-hat-tinh-khiet",
+  "open": true,
+  "content": true,
+  "oneHeading": true,
+  "overflow": false
+ },
+ {
+  "width": 360,
+  "javaScriptEnabled": true,
+  "path": "/vat-tu-tieu-hao/khuon-duc-inox",
+  "open": true,
+  "content": true,
+  "oneHeading": true,
+  "overflow": false
+ },
+ {
+  "width": 360,
+  "javaScriptEnabled": true,
+  "path": "/vat-tu-tieu-hao/be-nhuom-tieu-ban",
+  "open": true,
+  "content": true,
+  "oneHeading": true,
+  "overflow": false
+ },
+ {
+  "width": 360,
+  "javaScriptEnabled": true,
+  "path": "/giam-dinh-hinh-su/giam-dinh-truyen-thong-co-hoc-sung-dan",
+  "open": true,
+  "content": true,
+  "oneHeading": true,
+  "overflow": false
+ },
+ {
+  "width": 360,
+  "javaScriptEnabled": true,
+  "path": "/hoi-suc-tich-cuc/duong-truyen-trung-tam",
+  "open": true,
+  "content": true,
+  "oneHeading": true,
+  "overflow": false
+ },
+ {
+  "width": 360,
+  "javaScriptEnabled": true,
+  "path": "/kinh-hien-vi/light-microscopes/kinh-hien-vi-thang-dung",
+  "open": true,
+  "content": true,
+  "oneHeading": true,
+  "overflow": false
+ },
+ {
+  "width": 360,
+  "javaScriptEnabled": true,
+  "path": "/kinh-hien-vi/light-microscopes/kinh-hien-vi-dao-nguoc",
+  "open": true,
+  "content": true,
+  "oneHeading": true,
+  "overflow": false
+ },
+ {
+  "width": 360,
+  "javaScriptEnabled": true,
+  "path": "/kinh-hien-vi/digital-microscopes",
+  "open": true,
+  "content": true,
+  "oneHeading": true,
+  "overflow": false
+ },
+ {
+  "width": 360,
+  "javaScriptEnabled": true,
+  "path": "/kinh-hien-vi/light-microscopes/kinh-hien-vi-soi-noi",
+  "open": true,
+  "content": true,
+  "oneHeading": true,
+  "overflow": false
+ },
+ {
+  "width": 360,
+  "javaScriptEnabled": true,
+  "path": "/hoa-chat/nhuom-thuong-quy",
+  "refs": 2,
+  "fake": false,
+  "overflow": false
+ },
+ {
+  "width": 360,
+  "javaScriptEnabled": true,
+  "path": "/giai-phau-benh/laminating-machine",
+  "table": [
+   290,
+   290,
+   "auto"
+  ],
+  "overflow": false
+ },
+ {
+  "width": 360,
+  "javaScriptEnabled": true,
+  "path": "/khang-the/khang-the-vitro/benh-truyen-nhiem",
+  "panel": true,
+  "contact": 0,
+  "overflow": false
+ },
+ {
+  "width": 360,
+  "action": "menu, search and return to category",
+  "menu": "keyboard",
+  "search": "/san-pham/mayer-hematoxylin",
+  "product": {
+   "canonical": [
+    "http://127.0.0.1:8571/san-pham/mayer-hematoxylin"
+   ],
+   "h1": 1,
+   "types": [
+    "Organization",
+    "WebSite",
+    "WebPage",
+    "Product",
+    "BreadcrumbList"
+   ]
+  }
+ },
+ {
+  "width": 390,
+  "javaScriptEnabled": false,
+  "path": "/giai-phau-benh/trimmingtech",
+  "open": true,
+  "content": true,
+  "oneHeading": true,
+  "overflow": false
+ },
+ {
+  "width": 390,
+  "javaScriptEnabled": false,
+  "path": "/giai-phau-benh/tissue-processing",
+  "open": true,
+  "content": true,
+  "oneHeading": true,
+  "overflow": false
+ },
+ {
+  "width": 390,
+  "javaScriptEnabled": false,
+  "path": "/giai-phau-benh/casting",
+  "open": true,
+  "content": true,
+  "oneHeading": true,
+  "overflow": false
+ },
+ {
+  "width": 390,
+  "javaScriptEnabled": false,
+  "path": "/giai-phau-benh/tissue-tension",
+  "open": true,
+  "content": true,
+  "oneHeading": true,
+  "overflow": false
+ },
+ {
+  "width": 390,
+  "javaScriptEnabled": false,
+  "path": "/giai-phau-benh/drying-table",
+  "open": true,
+  "content": true,
+  "oneHeading": true,
+  "overflow": false
+ },
+ {
+  "width": 390,
+  "javaScriptEnabled": false,
+  "path": "/vat-tu-tieu-hao/lam-kinh",
+  "open": true,
+  "content": true,
+  "oneHeading": true,
+  "overflow": false
+ },
+ {
+  "width": 390,
+  "javaScriptEnabled": false,
+  "path": "/vat-tu-tieu-hao/lamen-phu-tieu-ban",
+  "open": true,
+  "content": true,
+  "oneHeading": true,
+  "overflow": false
+ },
+ {
+  "width": 390,
+  "javaScriptEnabled": false,
+  "path": "/vat-tu-tieu-hao/nen-hat-tinh-khiet",
+  "open": true,
+  "content": true,
+  "oneHeading": true,
+  "overflow": false
+ },
+ {
+  "width": 390,
+  "javaScriptEnabled": false,
+  "path": "/vat-tu-tieu-hao/khuon-duc-inox",
+  "open": true,
+  "content": true,
+  "oneHeading": true,
+  "overflow": false
+ },
+ {
+  "width": 390,
+  "javaScriptEnabled": false,
+  "path": "/vat-tu-tieu-hao/be-nhuom-tieu-ban",
+  "open": true,
+  "content": true,
+  "oneHeading": true,
+  "overflow": false
+ },
+ {
+  "width": 390,
+  "javaScriptEnabled": false,
+  "path": "/giam-dinh-hinh-su/giam-dinh-truyen-thong-co-hoc-sung-dan",
+  "open": true,
+  "content": true,
+  "oneHeading": true,
+  "overflow": false
+ },
+ {
+  "width": 390,
+  "javaScriptEnabled": false,
+  "path": "/hoi-suc-tich-cuc/duong-truyen-trung-tam",
+  "open": true,
+  "content": true,
+  "oneHeading": true,
+  "overflow": false
+ },
+ {
+  "width": 390,
+  "javaScriptEnabled": false,
+  "path": "/kinh-hien-vi/light-microscopes/kinh-hien-vi-thang-dung",
+  "open": true,
+  "content": true,
+  "oneHeading": true,
+  "overflow": false
+ },
+ {
+  "width": 390,
+  "javaScriptEnabled": false,
+  "path": "/kinh-hien-vi/light-microscopes/kinh-hien-vi-dao-nguoc",
+  "open": true,
+  "content": true,
+  "oneHeading": true,
+  "overflow": false
+ },
+ {
+  "width": 390,
+  "javaScriptEnabled": false,
+  "path": "/kinh-hien-vi/digital-microscopes",
+  "open": true,
+  "content": true,
+  "oneHeading": true,
+  "overflow": false
+ },
+ {
+  "width": 390,
+  "javaScriptEnabled": false,
+  "path": "/kinh-hien-vi/light-microscopes/kinh-hien-vi-soi-noi",
+  "open": true,
+  "content": true,
+  "oneHeading": true,
+  "overflow": false
+ },
+ {
+  "width": 390,
+  "javaScriptEnabled": false,
+  "path": "/hoa-chat/nhuom-thuong-quy",
+  "refs": 2,
+  "fake": false,
+  "overflow": false
+ },
+ {
+  "width": 390,
+  "javaScriptEnabled": false,
+  "path": "/giai-phau-benh/laminating-machine",
+  "table": [
+   342,
+   342,
+   "auto"
+  ],
+  "overflow": false
+ },
+ {
+  "width": 390,
+  "javaScriptEnabled": false,
+  "path": "/khang-the/khang-the-vitro/benh-truyen-nhiem",
+  "panel": true,
+  "contact": 1,
+  "overflow": false
+ },
+ {
+  "width": 390,
+  "javaScriptEnabled": true,
+  "path": "/giai-phau-benh/trimmingtech",
+  "open": true,
+  "content": true,
+  "oneHeading": true,
+  "overflow": false
+ },
+ {
+  "width": 390,
+  "javaScriptEnabled": true,
+  "path": "/giai-phau-benh/tissue-processing",
+  "open": true,
+  "content": true,
+  "oneHeading": true,
+  "overflow": false
+ },
+ {
+  "width": 390,
+  "javaScriptEnabled": true,
+  "path": "/giai-phau-benh/casting",
+  "open": true,
+  "content": true,
+  "oneHeading": true,
+  "overflow": false
+ },
+ {
+  "width": 390,
+  "javaScriptEnabled": true,
+  "path": "/giai-phau-benh/tissue-tension",
+  "open": true,
+  "content": true,
+  "oneHeading": true,
+  "overflow": false
+ },
+ {
+  "width": 390,
+  "javaScriptEnabled": true,
+  "path": "/giai-phau-benh/drying-table",
+  "open": true,
+  "content": true,
+  "oneHeading": true,
+  "overflow": false
+ },
+ {
+  "width": 390,
+  "javaScriptEnabled": true,
+  "path": "/vat-tu-tieu-hao/lam-kinh",
+  "open": true,
+  "content": true,
+  "oneHeading": true,
+  "overflow": false
+ },
+ {
+  "width": 390,
+  "javaScriptEnabled": true,
+  "path": "/vat-tu-tieu-hao/lamen-phu-tieu-ban",
+  "open": true,
+  "content": true,
+  "oneHeading": true,
+  "overflow": false
+ },
+ {
+  "width": 390,
+  "javaScriptEnabled": true,
+  "path": "/vat-tu-tieu-hao/nen-hat-tinh-khiet",
+  "open": true,
+  "content": true,
+  "oneHeading": true,
+  "overflow": false
+ },
+ {
+  "width": 390,
+  "javaScriptEnabled": true,
+  "path": "/vat-tu-tieu-hao/khuon-duc-inox",
+  "open": true,
+  "content": true,
+  "oneHeading": true,
+  "overflow": false
+ },
+ {
+  "width": 390,
+  "javaScriptEnabled": true,
+  "path": "/vat-tu-tieu-hao/be-nhuom-tieu-ban",
+  "open": true,
+  "content": true,
+  "oneHeading": true,
+  "overflow": false
+ },
+ {
+  "width": 390,
+  "javaScriptEnabled": true,
+  "path": "/giam-dinh-hinh-su/giam-dinh-truyen-thong-co-hoc-sung-dan",
+  "open": true,
+  "content": true,
+  "oneHeading": true,
+  "overflow": false
+ },
+ {
+  "width": 390,
+  "javaScriptEnabled": true,
+  "path": "/hoi-suc-tich-cuc/duong-truyen-trung-tam",
+  "open": true,
+  "content": true,
+  "oneHeading": true,
+  "overflow": false
+ },
+ {
+  "width": 390,
+  "javaScriptEnabled": true,
+  "path": "/kinh-hien-vi/light-microscopes/kinh-hien-vi-thang-dung",
+  "open": true,
+  "content": true,
+  "oneHeading": true,
+  "overflow": false
+ },
+ {
+  "width": 390,
+  "javaScriptEnabled": true,
+  "path": "/kinh-hien-vi/light-microscopes/kinh-hien-vi-dao-nguoc",
+  "open": true,
+  "content": true,
+  "oneHeading": true,
+  "overflow": false
+ },
+ {
+  "width": 390,
+  "javaScriptEnabled": true,
+  "path": "/kinh-hien-vi/digital-microscopes",
+  "open": true,
+  "content": true,
+  "oneHeading": true,
+  "overflow": false
+ },
+ {
+  "width": 390,
+  "javaScriptEnabled": true,
+  "path": "/kinh-hien-vi/light-microscopes/kinh-hien-vi-soi-noi",
+  "open": true,
+  "content": true,
+  "oneHeading": true,
+  "overflow": false
+ },
+ {
+  "width": 390,
+  "javaScriptEnabled": true,
+  "path": "/hoa-chat/nhuom-thuong-quy",
+  "refs": 2,
+  "fake": false,
+  "overflow": false
+ },
+ {
+  "width": 390,
+  "javaScriptEnabled": true,
+  "path": "/giai-phau-benh/laminating-machine",
+  "table": [
+   320,
+   320,
+   "auto"
+  ],
+  "overflow": false
+ },
+ {
+  "width": 390,
+  "javaScriptEnabled": true,
+  "path": "/khang-the/khang-the-vitro/benh-truyen-nhiem",
+  "panel": true,
+  "contact": 0,
+  "overflow": false
+ },
+ {
+  "width": 390,
+  "action": "menu, search and return to category",
+  "menu": "keyboard",
+  "search": "/san-pham/mayer-hematoxylin",
+  "product": {
+   "canonical": [
+    "http://127.0.0.1:8571/san-pham/mayer-hematoxylin"
+   ],
+   "h1": 1,
+   "types": [
+    "Organization",
+    "WebSite",
+    "WebPage",
+    "Product",
+    "BreadcrumbList"
+   ]
+  }
+ },
+ {
+  "width": 768,
+  "javaScriptEnabled": false,
+  "path": "/giai-phau-benh/trimmingtech",
+  "open": true,
+  "content": true,
+  "oneHeading": true,
+  "overflow": false
+ },
+ {
+  "width": 768,
+  "javaScriptEnabled": false,
+  "path": "/giai-phau-benh/tissue-processing",
+  "open": true,
+  "content": true,
+  "oneHeading": true,
+  "overflow": false
+ },
+ {
+  "width": 768,
+  "javaScriptEnabled": false,
+  "path": "/giai-phau-benh/casting",
+  "open": true,
+  "content": true,
+  "oneHeading": true,
+  "overflow": false
+ },
+ {
+  "width": 768,
+  "javaScriptEnabled": false,
+  "path": "/giai-phau-benh/tissue-tension",
+  "open": true,
+  "content": true,
+  "oneHeading": true,
+  "overflow": false
+ },
+ {
+  "width": 768,
+  "javaScriptEnabled": false,
+  "path": "/giai-phau-benh/drying-table",
+  "open": true,
+  "content": true,
+  "oneHeading": true,
+  "overflow": false
+ },
+ {
+  "width": 768,
+  "javaScriptEnabled": false,
+  "path": "/vat-tu-tieu-hao/lam-kinh",
+  "open": true,
+  "content": true,
+  "oneHeading": true,
+  "overflow": false
+ },
+ {
+  "width": 768,
+  "javaScriptEnabled": false,
+  "path": "/vat-tu-tieu-hao/lamen-phu-tieu-ban",
+  "open": true,
+  "content": true,
+  "oneHeading": true,
+  "overflow": false
+ },
+ {
+  "width": 768,
+  "javaScriptEnabled": false,
+  "path": "/vat-tu-tieu-hao/nen-hat-tinh-khiet",
+  "open": true,
+  "content": true,
+  "oneHeading": true,
+  "overflow": false
+ },
+ {
+  "width": 768,
+  "javaScriptEnabled": false,
+  "path": "/vat-tu-tieu-hao/khuon-duc-inox",
+  "open": true,
+  "content": true,
+  "oneHeading": true,
+  "overflow": false
+ },
+ {
+  "width": 768,
+  "javaScriptEnabled": false,
+  "path": "/vat-tu-tieu-hao/be-nhuom-tieu-ban",
+  "open": true,
+  "content": true,
+  "oneHeading": true,
+  "overflow": false
+ },
+ {
+  "width": 768,
+  "javaScriptEnabled": false,
+  "path": "/giam-dinh-hinh-su/giam-dinh-truyen-thong-co-hoc-sung-dan",
+  "open": true,
+  "content": true,
+  "oneHeading": true,
+  "overflow": false
+ },
+ {
+  "width": 768,
+  "javaScriptEnabled": false,
+  "path": "/hoi-suc-tich-cuc/duong-truyen-trung-tam",
+  "open": true,
+  "content": true,
+  "oneHeading": true,
+  "overflow": false
+ },
+ {
+  "width": 768,
+  "javaScriptEnabled": false,
+  "path": "/kinh-hien-vi/light-microscopes/kinh-hien-vi-thang-dung",
+  "open": true,
+  "content": true,
+  "oneHeading": true,
+  "overflow": false
+ },
+ {
+  "width": 768,
+  "javaScriptEnabled": false,
+  "path": "/kinh-hien-vi/light-microscopes/kinh-hien-vi-dao-nguoc",
+  "open": true,
+  "content": true,
+  "oneHeading": true,
+  "overflow": false
+ },
+ {
+  "width": 768,
+  "javaScriptEnabled": false,
+  "path": "/kinh-hien-vi/digital-microscopes",
+  "open": true,
+  "content": true,
+  "oneHeading": true,
+  "overflow": false
+ },
+ {
+  "width": 768,
+  "javaScriptEnabled": false,
+  "path": "/kinh-hien-vi/light-microscopes/kinh-hien-vi-soi-noi",
+  "open": true,
+  "content": true,
+  "oneHeading": true,
+  "overflow": false
+ },
+ {
+  "width": 768,
+  "javaScriptEnabled": false,
+  "path": "/hoa-chat/nhuom-thuong-quy",
+  "refs": 2,
+  "fake": false,
+  "overflow": false
+ },
+ {
+  "width": 768,
+  "javaScriptEnabled": false,
+  "path": "/giai-phau-benh/laminating-machine",
+  "table": [
+   720,
+   720,
+   "auto"
+  ],
+  "overflow": false
+ },
+ {
+  "width": 768,
+  "javaScriptEnabled": false,
+  "path": "/khang-the/khang-the-vitro/benh-truyen-nhiem",
+  "panel": true,
+  "contact": 1,
+  "overflow": false
+ },
+ {
+  "width": 768,
+  "javaScriptEnabled": true,
+  "path": "/giai-phau-benh/trimmingtech",
+  "open": true,
+  "content": true,
+  "oneHeading": true,
+  "overflow": false
+ },
+ {
+  "width": 768,
+  "javaScriptEnabled": true,
+  "path": "/giai-phau-benh/tissue-processing",
+  "open": true,
+  "content": true,
+  "oneHeading": true,
+  "overflow": false
+ },
+ {
+  "width": 768,
+  "javaScriptEnabled": true,
+  "path": "/giai-phau-benh/casting",
+  "open": true,
+  "content": true,
+  "oneHeading": true,
+  "overflow": false
+ },
+ {
+  "width": 768,
+  "javaScriptEnabled": true,
+  "path": "/giai-phau-benh/tissue-tension",
+  "open": true,
+  "content": true,
+  "oneHeading": true,
+  "overflow": false
+ },
+ {
+  "width": 768,
+  "javaScriptEnabled": true,
+  "path": "/giai-phau-benh/drying-table",
+  "open": true,
+  "content": true,
+  "oneHeading": true,
+  "overflow": false
+ },
+ {
+  "width": 768,
+  "javaScriptEnabled": true,
+  "path": "/vat-tu-tieu-hao/lam-kinh",
+  "open": true,
+  "content": true,
+  "oneHeading": true,
+  "overflow": false
+ },
+ {
+  "width": 768,
+  "javaScriptEnabled": true,
+  "path": "/vat-tu-tieu-hao/lamen-phu-tieu-ban",
+  "open": true,
+  "content": true,
+  "oneHeading": true,
+  "overflow": false
+ },
+ {
+  "width": 768,
+  "javaScriptEnabled": true,
+  "path": "/vat-tu-tieu-hao/nen-hat-tinh-khiet",
+  "open": true,
+  "content": true,
+  "oneHeading": true,
+  "overflow": false
+ },
+ {
+  "width": 768,
+  "javaScriptEnabled": true,
+  "path": "/vat-tu-tieu-hao/khuon-duc-inox",
+  "open": true,
+  "content": true,
+  "oneHeading": true,
+  "overflow": false
+ },
+ {
+  "width": 768,
+  "javaScriptEnabled": true,
+  "path": "/vat-tu-tieu-hao/be-nhuom-tieu-ban",
+  "open": true,
+  "content": true,
+  "oneHeading": true,
+  "overflow": false
+ },
+ {
+  "width": 768,
+  "javaScriptEnabled": true,
+  "path": "/giam-dinh-hinh-su/giam-dinh-truyen-thong-co-hoc-sung-dan",
+  "open": true,
+  "content": true,
+  "oneHeading": true,
+  "overflow": false
+ },
+ {
+  "width": 768,
+  "javaScriptEnabled": true,
+  "path": "/hoi-suc-tich-cuc/duong-truyen-trung-tam",
+  "open": true,
+  "content": true,
+  "oneHeading": true,
+  "overflow": false
+ },
+ {
+  "width": 768,
+  "javaScriptEnabled": true,
+  "path": "/kinh-hien-vi/light-microscopes/kinh-hien-vi-thang-dung",
+  "open": true,
+  "content": true,
+  "oneHeading": true,
+  "overflow": false
+ },
+ {
+  "width": 768,
+  "javaScriptEnabled": true,
+  "path": "/kinh-hien-vi/light-microscopes/kinh-hien-vi-dao-nguoc",
+  "open": true,
+  "content": true,
+  "oneHeading": true,
+  "overflow": false
+ },
+ {
+  "width": 768,
+  "javaScriptEnabled": true,
+  "path": "/kinh-hien-vi/digital-microscopes",
+  "open": true,
+  "content": true,
+  "oneHeading": true,
+  "overflow": false
+ },
+ {
+  "width": 768,
+  "javaScriptEnabled": true,
+  "path": "/kinh-hien-vi/light-microscopes/kinh-hien-vi-soi-noi",
+  "open": true,
+  "content": true,
+  "oneHeading": true,
+  "overflow": false
+ },
+ {
+  "width": 768,
+  "javaScriptEnabled": true,
+  "path": "/hoa-chat/nhuom-thuong-quy",
+  "refs": 2,
+  "fake": false,
+  "overflow": false
+ },
+ {
+  "width": 768,
+  "javaScriptEnabled": true,
+  "path": "/giai-phau-benh/laminating-machine",
+  "table": [
+   678,
+   678,
+   "auto"
+  ],
+  "overflow": false
+ },
+ {
+  "width": 768,
+  "javaScriptEnabled": true,
+  "path": "/khang-the/khang-the-vitro/benh-truyen-nhiem",
+  "panel": true,
+  "contact": 0,
+  "overflow": false
+ },
+ {
+  "width": 768,
+  "action": "menu, search and return to category",
+  "menu": "keyboard",
+  "search": "/san-pham/mayer-hematoxylin",
+  "product": {
+   "canonical": [
+    "http://127.0.0.1:8571/san-pham/mayer-hematoxylin"
+   ],
+   "h1": 1,
+   "types": [
+    "Organization",
+    "WebSite",
+    "WebPage",
+    "Product",
+    "BreadcrumbList"
+   ]
+  }
+ },
+ {
+  "width": 1366,
+  "javaScriptEnabled": false,
+  "path": "/giai-phau-benh/trimmingtech",
+  "open": true,
+  "content": true,
+  "oneHeading": true,
+  "overflow": false
+ },
+ {
+  "width": 1366,
+  "javaScriptEnabled": false,
+  "path": "/giai-phau-benh/tissue-processing",
+  "open": true,
+  "content": true,
+  "oneHeading": true,
+  "overflow": false
+ },
+ {
+  "width": 1366,
+  "javaScriptEnabled": false,
+  "path": "/giai-phau-benh/casting",
+  "open": true,
+  "content": true,
+  "oneHeading": true,
+  "overflow": false
+ },
+ {
+  "width": 1366,
+  "javaScriptEnabled": false,
+  "path": "/giai-phau-benh/tissue-tension",
+  "open": true,
+  "content": true,
+  "oneHeading": true,
+  "overflow": false
+ },
+ {
+  "width": 1366,
+  "javaScriptEnabled": false,
+  "path": "/giai-phau-benh/drying-table",
+  "open": true,
+  "content": true,
+  "oneHeading": true,
+  "overflow": false
+ },
+ {
+  "width": 1366,
+  "javaScriptEnabled": false,
+  "path": "/vat-tu-tieu-hao/lam-kinh",
+  "open": true,
+  "content": true,
+  "oneHeading": true,
+  "overflow": false
+ },
+ {
+  "width": 1366,
+  "javaScriptEnabled": false,
+  "path": "/vat-tu-tieu-hao/lamen-phu-tieu-ban",
+  "open": true,
+  "content": true,
+  "oneHeading": true,
+  "overflow": false
+ },
+ {
+  "width": 1366,
+  "javaScriptEnabled": false,
+  "path": "/vat-tu-tieu-hao/nen-hat-tinh-khiet",
+  "open": true,
+  "content": true,
+  "oneHeading": true,
+  "overflow": false
+ },
+ {
+  "width": 1366,
+  "javaScriptEnabled": false,
+  "path": "/vat-tu-tieu-hao/khuon-duc-inox",
+  "open": true,
+  "content": true,
+  "oneHeading": true,
+  "overflow": false
+ },
+ {
+  "width": 1366,
+  "javaScriptEnabled": false,
+  "path": "/vat-tu-tieu-hao/be-nhuom-tieu-ban",
+  "open": true,
+  "content": true,
+  "oneHeading": true,
+  "overflow": false
+ },
+ {
+  "width": 1366,
+  "javaScriptEnabled": false,
+  "path": "/giam-dinh-hinh-su/giam-dinh-truyen-thong-co-hoc-sung-dan",
+  "open": true,
+  "content": true,
+  "oneHeading": true,
+  "overflow": false
+ },
+ {
+  "width": 1366,
+  "javaScriptEnabled": false,
+  "path": "/hoi-suc-tich-cuc/duong-truyen-trung-tam",
+  "open": true,
+  "content": true,
+  "oneHeading": true,
+  "overflow": false
+ },
+ {
+  "width": 1366,
+  "javaScriptEnabled": false,
+  "path": "/kinh-hien-vi/light-microscopes/kinh-hien-vi-thang-dung",
+  "open": true,
+  "content": true,
+  "oneHeading": true,
+  "overflow": false
+ },
+ {
+  "width": 1366,
+  "javaScriptEnabled": false,
+  "path": "/kinh-hien-vi/light-microscopes/kinh-hien-vi-dao-nguoc",
+  "open": true,
+  "content": true,
+  "oneHeading": true,
+  "overflow": false
+ },
+ {
+  "width": 1366,
+  "javaScriptEnabled": false,
+  "path": "/kinh-hien-vi/digital-microscopes",
+  "open": true,
+  "content": true,
+  "oneHeading": true,
+  "overflow": false
+ },
+ {
+  "width": 1366,
+  "javaScriptEnabled": false,
+  "path": "/kinh-hien-vi/light-microscopes/kinh-hien-vi-soi-noi",
+  "open": true,
+  "content": true,
+  "oneHeading": true,
+  "overflow": false
+ },
+ {
+  "width": 1366,
+  "javaScriptEnabled": false,
+  "path": "/hoa-chat/nhuom-thuong-quy",
+  "refs": 2,
+  "fake": false,
+  "overflow": false
+ },
+ {
+  "width": 1366,
+  "javaScriptEnabled": false,
+  "path": "/giai-phau-benh/laminating-machine",
+  "table": [
+   912,
+   912,
+   "auto"
+  ],
+  "overflow": false
+ },
+ {
+  "width": 1366,
+  "javaScriptEnabled": false,
+  "path": "/khang-the/khang-the-vitro/benh-truyen-nhiem",
+  "panel": true,
+  "contact": 1,
+  "overflow": false
+ },
+ {
+  "width": 1366,
+  "javaScriptEnabled": true,
+  "path": "/giai-phau-benh/trimmingtech",
+  "open": true,
+  "content": true,
+  "oneHeading": true,
+  "overflow": false
+ },
+ {
+  "width": 1366,
+  "javaScriptEnabled": true,
+  "path": "/giai-phau-benh/tissue-processing",
+  "open": true,
+  "content": true,
+  "oneHeading": true,
+  "overflow": false
+ },
+ {
+  "width": 1366,
+  "javaScriptEnabled": true,
+  "path": "/giai-phau-benh/casting",
+  "open": true,
+  "content": true,
+  "oneHeading": true,
+  "overflow": false
+ },
+ {
+  "width": 1366,
+  "javaScriptEnabled": true,
+  "path": "/giai-phau-benh/tissue-tension",
+  "open": true,
+  "content": true,
+  "oneHeading": true,
+  "overflow": false
+ },
+ {
+  "width": 1366,
+  "javaScriptEnabled": true,
+  "path": "/giai-phau-benh/drying-table",
+  "open": true,
+  "content": true,
+  "oneHeading": true,
+  "overflow": false
+ },
+ {
+  "width": 1366,
+  "javaScriptEnabled": true,
+  "path": "/vat-tu-tieu-hao/lam-kinh",
+  "open": true,
+  "content": true,
+  "oneHeading": true,
+  "overflow": false
+ },
+ {
+  "width": 1366,
+  "javaScriptEnabled": true,
+  "path": "/vat-tu-tieu-hao/lamen-phu-tieu-ban",
+  "open": true,
+  "content": true,
+  "oneHeading": true,
+  "overflow": false
+ },
+ {
+  "width": 1366,
+  "javaScriptEnabled": true,
+  "path": "/vat-tu-tieu-hao/nen-hat-tinh-khiet",
+  "open": true,
+  "content": true,
+  "oneHeading": true,
+  "overflow": false
+ },
+ {
+  "width": 1366,
+  "javaScriptEnabled": true,
+  "path": "/vat-tu-tieu-hao/khuon-duc-inox",
+  "open": true,
+  "content": true,
+  "oneHeading": true,
+  "overflow": false
+ },
+ {
+  "width": 1366,
+  "javaScriptEnabled": true,
+  "path": "/vat-tu-tieu-hao/be-nhuom-tieu-ban",
+  "open": true,
+  "content": true,
+  "oneHeading": true,
+  "overflow": false
+ },
+ {
+  "width": 1366,
+  "javaScriptEnabled": true,
+  "path": "/giam-dinh-hinh-su/giam-dinh-truyen-thong-co-hoc-sung-dan",
+  "open": true,
+  "content": true,
+  "oneHeading": true,
+  "overflow": false
+ },
+ {
+  "width": 1366,
+  "javaScriptEnabled": true,
+  "path": "/hoi-suc-tich-cuc/duong-truyen-trung-tam",
+  "open": true,
+  "content": true,
+  "oneHeading": true,
+  "overflow": false
+ },
+ {
+  "width": 1366,
+  "javaScriptEnabled": true,
+  "path": "/kinh-hien-vi/light-microscopes/kinh-hien-vi-thang-dung",
+  "open": true,
+  "content": true,
+  "oneHeading": true,
+  "overflow": false
+ },
+ {
+  "width": 1366,
+  "javaScriptEnabled": true,
+  "path": "/kinh-hien-vi/light-microscopes/kinh-hien-vi-dao-nguoc",
+  "open": true,
+  "content": true,
+  "oneHeading": true,
+  "overflow": false
+ },
+ {
+  "width": 1366,
+  "javaScriptEnabled": true,
+  "path": "/kinh-hien-vi/digital-microscopes",
+  "open": true,
+  "content": true,
+  "oneHeading": true,
+  "overflow": false
+ },
+ {
+  "width": 1366,
+  "javaScriptEnabled": true,
+  "path": "/kinh-hien-vi/light-microscopes/kinh-hien-vi-soi-noi",
+  "open": true,
+  "content": true,
+  "oneHeading": true,
+  "overflow": false
+ },
+ {
+  "width": 1366,
+  "javaScriptEnabled": true,
+  "path": "/hoa-chat/nhuom-thuong-quy",
+  "refs": 2,
+  "fake": false,
+  "overflow": false
+ },
+ {
+  "width": 1366,
+  "javaScriptEnabled": true,
+  "path": "/giai-phau-benh/laminating-machine",
+  "table": [
+   1621,
+   1621,
+   "auto"
+  ],
+  "overflow": false
+ },
+ {
+  "width": 1366,
+  "javaScriptEnabled": true,
+  "path": "/khang-the/khang-the-vitro/benh-truyen-nhiem",
+  "panel": true,
+  "contact": 0,
+  "overflow": false
+ },
+ {
+  "width": 1366,
+  "action": "menu, search and return to category",
+  "menu": "desktop",
+  "search": "/san-pham/mayer-hematoxylin",
+  "product": {
+   "canonical": [
+    "http://127.0.0.1:8571/san-pham/mayer-hematoxylin"
+   ],
+   "h1": 1,
+   "types": [
+    "Organization",
+    "WebSite",
+    "WebPage",
+    "Product",
+    "BreadcrumbList"
+   ]
+  }
+ }
+]

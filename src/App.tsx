@@ -1,5 +1,6 @@
+import { SeoHead } from './components/SeoHead'
 import { lazy, Suspense } from 'react'
-import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom'
+import { BrowserRouter, Link, Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import { FigmaScaledLayout } from './layouts/FigmaScaledLayout'
 import { HomePage } from './pages/HomePage'
 import { RequireAdmin } from './pages/admin/RequireAdmin'
@@ -142,6 +143,13 @@ export default function App() {
           <Route path="/GiamDinhSinhHoc" element={<Navigate to="/giam-dinh-hinh-su/giam-dinh-sinh-hoc" replace />} />
           <Route path="/GiamDinhADN" element={<Navigate to="/giam-dinh-hinh-su/giam-dinh-adn" replace />} />
         </Route>
+        <Route element={<FigmaScaledLayout />}>
+          <Route path="*" element={<main style={{maxWidth:960,margin:'48px auto',padding:'0 24px'}}>
+            <SeoHead title="Không tìm thấy trang | Ecolink" description="Đường dẫn không còn tồn tại trên website Ecolink." robots="noindex,follow" />
+            <h1>Không tìm thấy trang</h1>
+            <p>Bạn có thể <Link to="/san-pham">xem danh mục sản phẩm</Link> hoặc <Link to="/">trở về trang chủ</Link>.</p>
+          </main>} />
+        </Route>
         <Route path="/admin/login" element={<AdminLoginPage />} />
         <Route element={<RequireAdmin />}>
           <Route path="/admin" element={<AdminLayout />}>
@@ -168,7 +176,7 @@ export default function App() {
             <Route path="settings" element={<AdminSimplePage title="Cài đặt" description="Khu vực cấu hình hệ thống admin." />} />
           </Route>
         </Route>
-        <Route path="*" element={<Navigate to="/" replace />} />
+
       </Routes></Suspense>
       </LanguageProvider>
     </BrowserRouter>

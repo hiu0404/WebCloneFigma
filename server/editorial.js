@@ -53,6 +53,8 @@ const readingCategories = [
   [/CVR909/i, 'laminating-machine', '/giai-phau-benh/laminating-machine', 'Máy dán lamen'],
 ]
 const articleProducts = {
+  '1106e18b-3bea-4df5-9a04-1c256eb68cb9': ['esa97g9i6in7'],
+  '1af0ed70-d6f4-4269-b698-bde421db5dd5': ['2h8mq1ca68s4'],
   'c67180c1-0329-4a6d-952c-345805a01722': ['sn5f1w9dscvm', 'vsgqfr2txkb5', '7x7nztsispg8'],
   'e62f68b8-ff89-4848-ae25-3e2f97555bee': ['hb7dhxb3cotn', 't03d173qc7so'],
   'ebe65379-f2ef-438f-9c13-2539126e9627': ['u4apz8mzvuqd'],
@@ -110,6 +112,7 @@ export function collectionSchema(site, path, name, products) {
     isPartOf: {'@id':site + '/#website'},
     ...(products.length ? {mainEntity:{'@type':'ItemList', itemListElement: products.map((p,i)=>({
       '@type':'ListItem', position:i+1, name:p.name, url:new URL(p.href,site).href,
+      ...(/^(?:\/(?!\/)|https?:\/\/)/i.test(p.image || '') ? {image:new URL(p.image,site).href} : {}),
     }))}} : {}),
   }
 }

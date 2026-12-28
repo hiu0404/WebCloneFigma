@@ -1,4 +1,6 @@
-﻿import { useEffect, useMemo, useState } from 'react'
+import { ModelRow } from '../components/ModelRow'
+import { CategoryBuyingGuide } from '../components/CategoryBuyingGuide'
+import { useEffect, useMemo, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { FigmaImage } from '../components/FigmaImage'
 import styles from './ConsumablesPage.module.css'
@@ -123,7 +125,7 @@ export function ConsumablesPage() {
                     </div>
                 </section>
         <h1 className={styles.title}>{selectedTitle}</h1>
-        <CategoryLandingIntro canonical={canonical} />
+        <CategoryLandingIntro canonical={canonical} deferGuide />
 
         <div className={styles.categorypage}>
           <ProductCategorySidebar activeGroup="consumables" selectedSlug={selectedGroup} subcategories={childCategories} subcategoryUrl={(slug) => `/vat-tu-tieu-hao/${slug}`} counts={groupCounts} categories={categories} />
@@ -148,7 +150,7 @@ export function ConsumablesPage() {
                       <div className={styles.productcardContent}>
                         <h3>{item.title}</h3>
                         <dl className={styles.equipmentMeta}>
-                          <div><dt>Model</dt><dd>{item.sku || 'Đang cập nhật'}</dd></div>
+                          <ModelRow item={item} />
                           <div><dt>Hãng sản xuất</dt><dd>{item.brand || 'Đang cập nhật'}</dd></div>
                         </dl>
                         <span className={styles.detailButton}>Xem chi tiết <b>→</b></span>
@@ -162,6 +164,7 @@ export function ConsumablesPage() {
             )}
           </section>
         </div>
+        <CategoryBuyingGuide canonical={canonical} />
       </main>
     </div>
   )

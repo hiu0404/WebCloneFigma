@@ -1,0 +1,158 @@
+path,type,depth,model,faq_h3,pdf,related_paths
+/,other,0,,,,
+/gioi-thieu,other,1,,,,
+/tin-tuc,other,1,,,,
+/san-pham,other,2,,,,
+/giai-phau-benh,other,1,,,,
+/vat-tu-tieu-hao,other,1,,,,
+/hoa-chat,other,1,,,,
+/khang-the,other,1,,,,
+/kinh-hien-vi,other,1,,,,
+/hoi-suc-tich-cuc,other,1,,,,
+/giam-dinh-hinh-su,other,1,,,,
+/lien-he,other,1,,,,
+/chinh-sach,other,1,,,,
+/chinh-sach-bao-mat,other,1,,,,
+/hang-dai-dien,other,1,,,,
+/dich-vu-ho-tro,other,1,,,,
+/chinh-sach/dieu-khoan-su-dung,other,2,,,,
+/chinh-sach/chinh-sach-noi-dung,other,2,,,,
+/chinh-sach/tiep-nhan-va-giai-quyet-khieu-nai,other,2,,,,
+/chinh-sach/chinh-sach-gia,other,2,,,,
+/chinh-sach/chinh-sach-thanh-toan,other,2,,,,
+/chinh-sach/dieu-kien-cung-cap,other,2,,,,
+/chinh-sach/giao-hang-doi-tra-hoan-tien,other,2,,,,
+/chinh-sach/ho-tro-truc-tuyen,other,2,,,,
+/khang-the/khang-the-vitro,other,2,,,,
+/khang-the/khang-the-vitro/benh-ly-than-kinh,other,2,,,,
+/khang-the/khang-the-vitro/benh-truyen-nhiem,other,2,,,,
+/khang-the/khang-the-vitro/benh-ly-mo-mem,other,2,,,,
+/khang-the/khang-the-vitro/benh-ly-tuyen-yen,other,2,,,,
+/khang-the/khang-the-vitro/benh-ly-mo-lympho,other,2,,,,
+/khang-the/khang-the-vitro/benh-ly-tiet-nieu,other,2,,,,
+/khang-the/khang-the-vitro/benh-ly-phoi-mang-phoi,other,2,,,,
+/khang-the/khang-the-vitro/benh-ly-tuyen-giap,other,2,,,,
+/giai-phau-benh/trimmingtech,other,2,,,,
+/giai-phau-benh/tissue-processing,other,2,,,,
+/giai-phau-benh/casting,other,2,,,,
+/giai-phau-benh/tissue-tension,other,2,,,,
+/giai-phau-benh/drying-table,other,2,,,,
+/giai-phau-benh/immunohistochemistry,other,2,,,,
+/giai-phau-benh/laminating-machine,other,2,,,,
+/giai-phau-benh/scaning,other,2,,,,
+/giai-phau-benh/laser-cassette,other,2,,,,
+/giai-phau-benh/may-in-lam-kinh,other,2,,,,
+/vat-tu-tieu-hao/lam-kinh,other,2,,,,
+/vat-tu-tieu-hao/lamen-phu-tieu-ban,other,2,,,,
+/vat-tu-tieu-hao/cassette,other,2,,,,
+/vat-tu-tieu-hao/nen-hat-tinh-khiet,other,2,,,,
+/vat-tu-tieu-hao/khuon-duc-inox,other,2,,,,
+/vat-tu-tieu-hao/be-nhuom-tieu-ban,other,2,,,,
+/hoa-chat/nhuom-thuong-quy,other,2,,,,
+/giam-dinh-hinh-su/giam-dinh-truyen-thong-co-hoc-sung-dan,other,2,,,,
+/hoi-suc-tich-cuc/duong-truyen-trung-tam,other,2,,,,
+/kinh-hien-vi/light-microscopes,other,2,,,,
+/kinh-hien-vi/light-microscopes/kinh-hien-vi-thang-dung,other,3,,,,
+/kinh-hien-vi/light-microscopes/kinh-hien-vi-dao-nguoc,other,3,,,,
+/kinh-hien-vi/digital-microscopes,other,2,,,,
+/kinh-hien-vi/light-microscopes/kinh-hien-vi-soi-noi,other,3,,,,
+/san-pham/ban-phau-tich-benh-pham,product,1,TrimmingTech130,5,1,/tin-tuc/trimming-tech-khong-gian-cat-dai-the-an-toan
+/san-pham/may-xu-ly-mo,product,1,B-PRO450,5,1,/tin-tuc/ecolink-hoan-thien-lap-dat-may-xu-ly-mo-b-pro450-bio-optica /tin-tuc/b-pro450-ket-noi-lis-truy-xuat-quy-trinh-xu-ly-mo /tin-tuc/paraffin-rfid-cho-may-xu-ly-mo-b-pro450
+/san-pham/may-duc-benh-pham,product,1,BEC150-170,5,1,/tin-tuc/tram-duc-block-paraffin-bec150-bcp170-bcp230
+/san-pham/be-cang-mo,product,1,WB1770,4,1,/tin-tuc/be-trai-lat-cat-wb1770-phong-mo-hoc
+/san-pham/ban-say-tieu-ban,product,1,PC800,4,1,
+/san-pham/may-nhuom-hoa-mo-mien-dich-tu-dong-vitrostainer,product,1,VitroStainer 42,5,1,/tin-tuc/vitrostainer-42-may-nhuom-hoa-mo-mien-dich-tu-dong
+/san-pham/may-dan-lamen-tu-dong-ipi-pathomat,product,1,IPI Pathomat,5,1,
+/san-pham/may-dan-lamen-tung-lam-ipi-pathoslide,product,1,IPI Pathoslide,3,1,
+/san-pham/may-quet-tieu-ban-tu-dong-tissuescope-le,product,1,TissueScope LE,5,1,/tin-tuc/so-sanh-tissuescope-iq-le-le120-may-quet-tieu-ban /tin-tuc/tissuescope-le-may-quet-tieu-ban-whole-mount
+/san-pham/may-quet-tieu-ban-tu-dong-tissuescope-le120,product,1,TissueScope LE120,3,1,/tin-tuc/so-sanh-tissuescope-iq-le-le120-may-quet-tieu-ban /tin-tuc/tissuescope-le120-may-quet-tieu-ban-120-lam
+/san-pham/may-quet-tieu-ban-tu-dong-vx504,product,1,VX504,5,1,
+/san-pham/may-quet-tieu-ban-tu-dong-ht540,product,1,HT540,6,1,
+/san-pham/may-in-ma-vach-cassette-uc-600,product,2,UC-600,6,0,
+/san-pham/may-in-ma-vach-cassette-uc-160,product,2,UC-160,6,0,
+/san-pham/may-in-ma-vach-lam-kinh-us-100,product,2,US-100,5,0,
+/san-pham/lam-kinh-tich-dien-duong-pci,product,2,,4,0,/tin-tuc/lam-kinh-tich-dien-duong-pci-citotest-dung-cho-nhuom-ihc-nhu-the-nao /tin-tuc/lam-kinh-hien-vi-citotest-chon-loai-phu-hop-cho-phong-xet-nghiem
+/san-pham/lamen-phu-lam-kinh,product,2,,4,0,
+/san-pham/casette-co-nap,product,2,,4,0,/tin-tuc/cassette-mo-hoc-citotest-co-nap-luu-y-khi-chon-cho-xu-ly-va-duc-mau
+/san-pham/cassette-khong-co-nap,product,2,,3,0,
+/san-pham/sap-parafin,product,2,,3,0,
+/san-pham/khuon-duc-inox-co-the-tai-su-dung,product,2,,4,0,
+/san-pham/mayer-hematoxylin,product,2,,3,1,/tin-tuc/dung-dich-nhuom-he-pha-san-mo-hoc
+/san-pham/eosin-y-alcoholic-solution-0-5,product,2,,3,1,/tin-tuc/dung-dich-nhuom-he-pha-san-mo-hoc
+/san-pham/harris-hematoxylin,product,2,,3,1,/tin-tuc/dung-dich-vat-tu-te-bao-hoc-nhuom-pap
+/san-pham/papanicolaou-ea50,product,2,,3,1,/tin-tuc/dung-dich-vat-tu-te-bao-hoc-nhuom-pap
+/san-pham/papanicolaou-og6,product,2,,3,1,/tin-tuc/dung-dich-vat-tu-te-bao-hoc-nhuom-pap
+/san-pham/dung-dich-periodic-acid-1,product,2,,3,1,
+/san-pham/thuoc-thu-schiff-reagent-hotchkiss-mcmanus,product,2,,3,1,
+/san-pham/may-quet-tieu-ban-tissuescope-iq-huron,product,2,TissueScope iQ,3,1,/tin-tuc/so-sanh-tissuescope-iq-le-le120-may-quet-tieu-ban /tin-tuc/tissuescope-iq-may-quet-tieu-ban-400-lam
+/san-pham/bo-be-nhuom-lien-hoan-12-be-bio-optica-10-10,product,2,10-10,4,1,
+/san-pham/be-nhuom-tieu-ban-300ml-bio-optica-10-30,product,2,10-30,4,1,
+/san-pham/gia-nhuom-tieu-ban-25-lam-bio-optica-10-42,product,2,10-42,3,1,
+/san-pham/kinh-hien-vi-ky-thuat-so-dvm6-a,product,2,DVM6 A,5,1,
+/san-pham/kinh-hien-vi-thang-dung-dm4-b-dm6-b,product,2,DM4 B & DM6 B,5,1,
+/san-pham/kinh-hien-vi-thang-dung-visoria-b,product,2,Visoria B,5,1,/tin-tuc/leica-visoria-b-kinh-hien-vi-dung-mo-benh-hoc
+/san-pham/kinh-hien-vi-thang-dung-dm500,product,2,DM500,5,1,
+/san-pham/kinh-hien-vi-thang-dung-dm750,product,2,DM750,4,1,
+/san-pham/kinh-hien-vi-dao-nguoc-mateo,product,2,"Mateo FL, Mateo TL",5,1,/tin-tuc/leica-mateo-fl-kinh-hien-vi-huynh-quang-nuoi-cay-te-bao /tin-tuc/leica-mateo-tl-kinh-hien-vi-dao-nguoc-nuoi-cay-te-bao
+/san-pham/kinh-hien-vi-dao-nguoc-thunder,product,2,THUNDER,4,1,
+/san-pham/kinh-hien-vi-dao-nguoc-dm-il-led,product,2,DM IL LED,4,1,
+/san-pham/kinh-hien-vi-dao-nguoc-dmi8-m-c-a,product,2,DMi8 M/C/A,5,1,
+/san-pham/kinh-hien-vi-dao-nguoc-dm-ilm,product,2,DM ILM,4,0,
+/san-pham/kinh-hien-vi-dao-nguoc-dmi1,product,2,DMi1,5,1,
+/san-pham/kinh-hien-vi-soi-noi-leica-ivesta-3,product,2,Ivesta 3,4,1,
+/san-pham/kinh-hien-vi-vi-phau-laser-leica-lmd6,product,2,LMD6,4,1,
+/san-pham/kinh-hien-vi-vi-phau-laser-leica-lmd7,product,2,LMD7,4,1,
+/san-pham/kinh-hien-vi-so-sanh-fs-c-fs-m,product,2,FS C & FS M,5,1,/tin-tuc/ecolink-ban-giao-lap-dat-kinh-hien-vi-so-sanh-leica-fs-c
+/san-pham/healthport-minimax,product,2,MINIMAX,4,0,
+/san-pham/healthport-lp,product,2,LP,4,0,
+/san-pham/healthport-plp,product,2,PLP,4,0,
+/san-pham/healthport-power-ti,product,2,POWER TI,4,0,
+/san-pham/healthport-power-lpt,product,2,POWER LPT,4,0,
+/tin-tuc/thong-bao-thu-hoi-ban-cong-bo-tieu-chuan-ap-dung-thiet-bi-y-te-loai-a,article,1,,,,
+/tin-tuc/ecolink-hoan-thien-lap-dat-may-xu-ly-mo-b-pro450-bio-optica,article,1,,,,/san-pham/may-xu-ly-mo
+/tin-tuc/ecolink-ban-giao-lap-dat-kinh-hien-vi-so-sanh-leica-fs-c,article,1,,,,/san-pham/kinh-hien-vi-so-sanh-fs-c-fs-m
+/tin-tuc/leica-mateo-fl-kinh-hien-vi-huynh-quang-nuoi-cay-te-bao,article,1,,,,/san-pham/kinh-hien-vi-dao-nguoc-mateo
+/tin-tuc/leica-mateo-tl-kinh-hien-vi-dao-nguoc-nuoi-cay-te-bao,article,1,,,,/san-pham/kinh-hien-vi-dao-nguoc-mateo
+/tin-tuc/leica-visoria-b-kinh-hien-vi-dung-mo-benh-hoc,article,1,,,,/san-pham/kinh-hien-vi-thang-dung-visoria-b
+/tin-tuc/so-sanh-tissuescope-iq-le-le120-may-quet-tieu-ban,article,2,,,,/san-pham/may-quet-tieu-ban-tu-dong-tissuescope-le /san-pham/may-quet-tieu-ban-tu-dong-tissuescope-le120 /san-pham/may-quet-tieu-ban-tissuescope-iq-huron
+/tin-tuc/tissuescope-le120-may-quet-tieu-ban-120-lam,article,2,,,,/san-pham/may-quet-tieu-ban-tu-dong-tissuescope-le120
+/tin-tuc/tissuescope-le-may-quet-tieu-ban-whole-mount,article,2,,,,/san-pham/may-quet-tieu-ban-tu-dong-tissuescope-le
+/tin-tuc/tissuescope-iq-may-quet-tieu-ban-400-lam,article,3,,,,/san-pham/may-quet-tieu-ban-tissuescope-iq-huron
+/tin-tuc/he-phat-hien-ihc-vitro-hrp-ap-nhuom-kep,article,3,,,,
+/tin-tuc/vitrostainer-42-may-nhuom-hoa-mo-mien-dich-tu-dong,article,2,,,,/san-pham/may-nhuom-hoa-mo-mien-dich-tu-dong-vitrostainer
+/tin-tuc/khang-the-hoa-mo-mien-dich-vitro-tam-nhom-benh-ly,article,3,,,,
+/tin-tuc/cassette-mo-hoc-citotest-co-nap-luu-y-khi-chon-cho-xu-ly-va-duc-mau,article,3,,,,/san-pham/casette-co-nap
+/tin-tuc/lam-kinh-tich-dien-duong-pci-citotest-dung-cho-nhuom-ihc-nhu-the-nao,article,3,,,,/san-pham/lam-kinh-tich-dien-duong-pci
+/tin-tuc/lam-kinh-hien-vi-citotest-chon-loai-phu-hop-cho-phong-xet-nghiem,article,3,,,,/san-pham/lam-kinh-tich-dien-duong-pci
+/tin-tuc/trimming-tech-khong-gian-cat-dai-the-an-toan,article,2,,,,/san-pham/ban-phau-tich-benh-pham
+/tin-tuc/b-pro450-ket-noi-lis-truy-xuat-quy-trinh-xu-ly-mo,article,2,,,,/san-pham/may-xu-ly-mo
+/tin-tuc/dung-dich-dan-lamen-b-mount-tieu-ban-mo-hoc,article,4,,,,
+/tin-tuc/may-in-cassette-laser-uv-b-print-c-ma-qr-ket-noi-lis,article,5,,,,
+/tin-tuc/bo-dung-cu-kham-nghiem-tu-thi-bio-optica-phap-y,article,5,,,,
+/tin-tuc/bo-xu-ly-su-co-tran-formalin-hoa-chat-phong-xet-nghiem,article,5,,,,
+/tin-tuc/tu-luu-tru-histocolor-lam-kinh-block-paraffin,article,5,,,,
+/tin-tuc/tram-duc-block-paraffin-bec150-bcp170-bcp230,article,2,,,,/san-pham/may-duc-benh-pham
+/tin-tuc/lam-kinh-mo-hoc-dong-goi-50-chiec,article,4,,,,
+/tin-tuc/bo-nhuom-dac-biet-bio-optica-uk-neqas,article,6,,,,
+/tin-tuc/klessidra-20-emo-fix-co-dinh-mau-tuy-xuong,article,6,,,,
+/tin-tuc/emo-fix-dung-dich-co-dinh-mo-tao-mau,article,6,,,,
+/tin-tuc/muc-danh-dau-dien-cat-bio-marking-dyes,article,3,,,,
+/tin-tuc/myelodec-mercury-free-co-dinh-khu-voi-tuy-xuong,article,6,,,,
+/tin-tuc/paraffin-rfid-cho-may-xu-ly-mo-b-pro450,article,2,,,,/san-pham/may-xu-ly-mo
+/tin-tuc/khu-nuoc-mo-day-nong-do-con-b-pro450,article,2,,,,
+/tin-tuc/bo-nhuom-dac-biet-giai-phau-benh,article,7,,,,
+/tin-tuc/mucicarmine-thuoc-nhuom-mucin-mo-hoc,article,7,,,,
+/tin-tuc/bo-nhuom-giemsa-hai-ung-dung-may-tu-dong,article,4,,,,
+/tin-tuc/ma-qr-nhan-bio-optica-tra-cuu-tai-lieu-ky-thuat,article,7,,,,
+/tin-tuc/vat-tu-mau-dai-the-kich-thuoc-lon-macrosection,article,3,,,,
+/tin-tuc/tram-nhuom-dan-lam-tu-dong-aus240-cvr909-plus,article,3,,,,
+/tin-tuc/aus240-plus-giao-dien-theo-doi-khay-thuoc-thu,article,4,,,,
+/tin-tuc/dung-dich-vat-tu-te-bao-hoc-nhuom-pap,article,3,,,,/san-pham/harris-hematoxylin /san-pham/papanicolaou-ea50 /san-pham/papanicolaou-og6
+/tin-tuc/be-trai-lat-cat-wb1770-phong-mo-hoc,article,2,,,,/san-pham/be-cang-mo
+/tin-tuc/dung-dich-nhuom-he-pha-san-mo-hoc,article,3,,,,/san-pham/mayer-hematoxylin /san-pham/eosin-y-alcoholic-solution-0-5
+/tin-tuc?page=2,other,2,,,,
+/tin-tuc?page=3,other,3,,,,
+/tin-tuc?page=4,other,4,,,,
+/tin-tuc?page=5,other,5,,,,
+/tin-tuc?page=6,other,6,,,,
+/tin-tuc?page=7,other,7,,,,

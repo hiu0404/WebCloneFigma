@@ -1,3 +1,4 @@
+import { ModelRow } from '../ModelRow'
 import type { Microscope } from '../../data/microscopes'
 import styles from '../../pages/ConsumablesPage.module.css'
 import { Link } from 'react-router-dom'
@@ -20,7 +21,7 @@ export function MicroscopeCard({ microscope }: Props) {
       <div className={styles.productcardContent}>
         <h3>{microscope.name}</h3>
         <dl className={styles.equipmentMeta}>
-          <div><dt>Model</dt><dd>{microscope.model || 'Đang cập nhật'}</dd></div>
+          <ModelRow item={microscope} />
           <div><dt>Hãng sản xuất</dt><dd>{microscope.brand || 'Đang cập nhật'}</dd></div>
         </dl>
         <span className={styles.detailButton}>Xem chi tiết <b>→</b></span>

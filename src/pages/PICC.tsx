@@ -1,3 +1,5 @@
+import { ModelRow } from '../components/ModelRow'
+import { CategoryBuyingGuide } from '../components/CategoryBuyingGuide'
 import { useEffect, useMemo, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { FigmaImage } from '../components/FigmaImage'
@@ -160,7 +162,7 @@ export default function PICC() {
                     <div className={styles.productcardContent}>
                       <h3>{item.name}</h3>
                       <dl className={styles.equipmentMeta}>
-                        <div><dt>Model</dt><dd>{item.model || 'Đang cập nhật'}</dd></div>
+                        <ModelRow item={item} />
                         <div><dt>Danh mục</dt><dd>{getChildCategoryLabel(categories, PARENT_SLUG, item.categorySlug)}</dd></div>
                       </dl>
                       <span className={styles.detailButton}>Xem chi tiết <b>→</b></span>
@@ -173,6 +175,7 @@ export default function PICC() {
             )}
           </section>
         </div>
+        <CategoryBuyingGuide canonical={canonical} />
       </main>
     </div>
   )

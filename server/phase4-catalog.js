@@ -1,3 +1,4 @@
+import { publicCode } from '../src/lib/catalogDisplay.js'
 // Exact corrections for existing catalog records. Public reads never rewrite runtime data.
 const legacyModels = {
   mkkxn56lp8qp: 'TrimmingTech130',
@@ -22,7 +23,7 @@ const bproLanding = 'https://landing.bio-optica.it/tissue-processor-b-pro450/'
 const bproPdf = 'https://bio-optica.it/ftp/Sito/technical_datasheet/BPRO450_en.pdf'
 
 export function correctPublicCatalog(item, hasUpload) {
-  const next = { ...item }
+  const next = { ...item, model: publicCode(item.model) || undefined, sku: publicCode(item.sku) || undefined }
   if (!next.model && Object.hasOwn(legacyModels, item.id) && item.sku === legacyModels[item.id]) next.model = item.sku
   if (item.id === 'u4apz8mzvuqd') {
     for (const field of ['name', 'title', 'seoName', 'seoTitle']) {
@@ -36,6 +37,9 @@ export function correctPublicCatalog(item, hasUpload) {
     }
   }
   if (next.brand?.toLowerCase() === 'bio-optica') next.brand = 'Bio-Optica'
+  if (item.id === 'kvns9yu4lmqy' && item.manufacturerUrl === 'https://vitro.bio/en/instrumentacion-anatomia-patologica/') {
+    next.manufacturerUrl = 'https://vitro.bio/en/anatomical-pathology-instrumentation-vitrostainer/'
+  }
   const images = lmdImages[item.id]
   if (images) {
     const [file, replacement] = images

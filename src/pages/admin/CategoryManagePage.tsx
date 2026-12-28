@@ -1,3 +1,4 @@
+import { GuideManager } from './GuideManager'
 import { useEffect, useMemo, useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { FiEdit2, FiEye, FiEyeOff, FiPlus, FiRefreshCw, FiTrash2 } from 'react-icons/fi'
@@ -259,6 +260,7 @@ export function CategoryManagePage() {
 
   return (
     <div className={styles.stack}>
+      <GuideManager />
       <section className={styles.panel}>
         <div className={styles.panelHeader}>
           <div>

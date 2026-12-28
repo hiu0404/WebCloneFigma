@@ -1,3 +1,4 @@
+import { documentLabel } from '../lib/catalogDisplay.js'
 import { initialDetail } from '../lib/initialDetail'
 import { useEffect, useMemo, useState } from 'react'
 import { createPortal } from 'react-dom'
@@ -258,7 +259,8 @@ export function ProductDetailPage() {
           <div className={styles.emptyState}>Đang tải sản phẩm...</div>
         ) : !product ? (
           <div className={styles.emptyState}>
-            Không tìm thấy sản phẩm. <Link to="/san-pham">Quay lại danh sách sản phẩm</Link>
+            <SeoHead title="Không tìm thấy sản phẩm | Ecolink" description="Sản phẩm không có trong danh mục hiện tại." robots="noindex,follow" />
+            <h1>Không tìm thấy sản phẩm</h1> <Link to="/san-pham">Quay lại danh sách sản phẩm</Link>
           </div>
         ) : (
           <>
@@ -291,6 +293,7 @@ export function ProductDetailPage() {
 
                   <div className={styles.summary}>
                     <h1>{buildProductHeading(product.title, product.model || product.sku, product.brand, product.seoName)}</h1>
+                    {product.sku && !product.model && <p>{product.category === 'chemicals' ? 'Mã REF' : 'Mã sản phẩm'} {product.sku}</p>}
                     {product.brand || product.origin ? <div className={styles.brandOrigin}>
                       {[product.brand, product.origin].filter(Boolean).join(' | ')}
                     </div> : null}
@@ -308,10 +311,10 @@ export function ProductDetailPage() {
                       <button className={styles.primaryButton} type="button" onClick={() => setQuoteFor(requestKey)}>Yêu cầu báo giá <FiArrowRight aria-hidden="true" /></button>
                       {product.pdfUrl ? (
                         <a className={styles.secondaryButton} href={product.pdfUrl} target="_blank" rel="noreferrer">
-                          <FiDownload aria-hidden="true" /> Tải tài liệu kỹ thuật
+                          <FiDownload aria-hidden="true" /> {documentLabel(product.pdfUrl)}
                         </a>
                       ) : <Link className={styles.secondaryButton} to="/lien-he"><FiFileText aria-hidden="true" /> Yêu cầu tài liệu</Link>}
-                      {product.manufacturerUrl !== product.pdfUrl && product.manufacturerUrl?.startsWith('https://') ? <a className={styles.secondaryButton} href={product.manufacturerUrl} target="_blank" rel="noopener noreferrer"><FiFileText aria-hidden="true" /> Thông tin từ nhà sản xuất</a> : null}
+                      {product.manufacturerUrl !== product.pdfUrl && product.manufacturerUrl?.startsWith('https://') ? <a className={styles.secondaryButton} href={product.manufacturerUrl} target="_blank" rel="noopener noreferrer"><FiFileText aria-hidden="true" /> Xem thông tin hãng</a> : null}
                     </div>
                   </div>
                 </section>

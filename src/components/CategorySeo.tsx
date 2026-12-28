@@ -1,3 +1,4 @@
+import { categorySnippets } from '../data/category-snippets'
 import { SeoHead } from './SeoHead'
 import { SITE_NAME } from '../lib/seo'
 import type { BreadcrumbItem } from './Breadcrumb'
@@ -12,7 +13,7 @@ function categorySeoDescription(title: string, description?: string) {
 export function CategorySeo({ title, description, canonical, image, breadcrumbs, noindex }: Props) {
   const landing = categoryLandingCopy[canonical]
   const fullTitle = landing?.seoTitle || `${title} | ${SITE_NAME}`
-  const text = landing?.description || categorySeoDescription(title, description)
+  const text = landing?.description || categorySeoDescription(title, description?.trim() || categorySnippets[canonical])
   const site = typeof window === 'undefined' ? 'https://eco-link.vn' : window.location.origin
   return <SeoHead title={fullTitle} description={text} canonical={canonical} image={image} robots={noindex ? 'noindex,follow' : undefined} jsonLd={{
     '@context': 'https://schema.org', '@graph': [{

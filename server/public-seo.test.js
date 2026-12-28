@@ -129,7 +129,7 @@ test('product HTML exposes verified details and escapes untrusted text', () => {
   const html = renderProductInitialHtml(enriched)
   assert.match(html, /Plan 1 Health/)
   assert.match(html, /21 × 16 mm/)
-  assert.match(html, /Thông tin từ nhà sản xuất/)
+  assert.match(html, /Xem thông tin hãng/)
   assert.match(html, /&lt;script&gt;bad&lt;\/script&gt;/)
   assert.doesNotMatch(html, /<script>/)
   const edited = withVerifiedProductContent({ id: 'i7cozpddj7xf', specs: 'Thông số do quản trị viên xác nhận' })

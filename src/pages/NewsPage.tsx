@@ -1,3 +1,4 @@
+import { newsPages } from '../lib/catalogDisplay.js'
 import { useEffect, useState } from 'react'
 import { FiChevronDown, FiSearch } from 'react-icons/fi'
 import { Link, useSearchParams } from 'react-router-dom'
@@ -121,7 +122,7 @@ export default function NewsPage() {
             </section>
             {totalPages > 1 && <nav className={styles.pagination} aria-label="Phân trang tin tức">
               {currentPage === 1 ? <span aria-disabled="true" aria-label="Trang trước">‹</span> : <Link to={pageHref(currentPage - 1)} onClick={() => window.scrollTo({ top: 0, behavior: 'auto' })} aria-label="Trang trước">‹</Link>}
-              {Array.from({ length: totalPages }, (_, index) => index + 1).map((page) =>
+              {newsPages(currentPage,totalPages).map((page) =>
                 <Link key={page} to={pageHref(page)} onClick={() => window.scrollTo({ top: 0, behavior: 'auto' })} aria-label={`Trang ${page}`}
                   aria-current={page === currentPage ? 'page' : undefined} className={page === currentPage ? styles.activePage : undefined}>
                   {page}

@@ -1,3 +1,4 @@
+import { ModelRow } from '../components/ModelRow'
 import { useEffect, useMemo, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { FigmaImage } from '../components/FigmaImage'
@@ -148,7 +149,7 @@ export function ChemicalsPage() {
                       <div className={styles.productcardContent}>
                         <h3>{item.title}</h3>
                         <dl className={styles.equipmentMeta}>
-                          <div><dt>Model</dt><dd>{item.sku || 'Đang cập nhật'}</dd></div>
+                          <ModelRow item={item} chemical />
                           <div><dt>Hãng sản xuất</dt><dd>{item.brand || 'Đang cập nhật'}</dd></div>
                         </dl>
                         <span className={styles.detailButton}>Xem chi tiết <b>→</b></span>
