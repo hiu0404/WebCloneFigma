@@ -119,6 +119,11 @@ th {
 .product-guide :is(ul, ol) { margin: .45em 0; padding-left: 1.35em; }
 .product-guide li { margin: .3em 0; }
 .product-guide a { color: #075f88; text-decoration: underline; text-underline-offset: .18em; }
+.product-guide nav a { text-decoration: none; }
+@media (hover: hover) {
+  .product-guide nav a:hover { color: #103f65; text-decoration: none; }
+}
+.product-guide nav a:focus-visible { outline: 2px solid #10769e; outline-offset: 3px; }
 .product-guide :is(section,h3) { scroll-margin-top: 130px; }
 .product-guide h2 { font-size: 1.42em; color: #123f6b; line-height: 1.35; margin: 1.65em 0 .6em; }
 .product-guide h3 { font-size: 1.13em; color: #105673; line-height: 1.45; margin: 1.25em 0 .45em; }

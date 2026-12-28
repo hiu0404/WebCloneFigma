@@ -16,7 +16,7 @@ export function buildArticleSeoSchema(article, siteUrl = 'https://eco-link.vn') 
   const person = (name, role) => ({ '@type':'Person', name, ...(role ? { jobTitle:role } : {}) })
   const published = /^\d{4}-\d{2}-\d{2}$/.test(String(article.publishedAt || ''))
     ? `${article.publishedAt}T00:00:00+07:00` : undefined
-  const modifiedDate = new Date(article.updatedAt || article.createdAt || article.publishedAt)
+  const modifiedDate = new Date(article.publicModifiedAt || article.updatedAt || article.createdAt || article.publishedAt)
   const modified = Number.isNaN(modifiedDate.getTime()) ? undefined : modifiedDate.toISOString()
   let image
   const source = article.imageUrl || attachmentPreview(article) || fields.ogImage

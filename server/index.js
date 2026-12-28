@@ -1,7 +1,8 @@
+import { publicProductDisplay } from './public-product-display.js'
 import { sharingImage, breadcrumbSchema, vitroPath, vitroTrail, vitroDossier } from '../src/lib/publicSeo.js'
 import { histologyDescription, histologyFilterUrl, histologyIntro, histologyLabel, histologyNote, histologyPath, histologyTitle, visibleEquipment } from '../src/data/forensicHistology.js'
 import { validateGuide } from './guide-editor.js'
-import { revisionStore, revise, fingerprint, validTime, digest } from './public-revisions.js'
+import { publicLastmod, revisionStore, revise, fingerprint, validTime, digest } from './public-revisions.js'
 import { withDocumentDefaults } from './catalog-document-defaults.js'
 import { resolveBuyingGuide, buyingGuides } from '../src/data/category-buying-guides.js'
 import { correctPublicCatalog } from './phase4-catalog.js'
@@ -1137,8 +1138,11 @@ function publicCatalog() {
   if (renderingBatch?.catalog) return renderingBatch.catalog
   const all = allSeoProducts()
   const products = all.filter(p=>p.status === 'active' && !p.editorial?.noindex && !antibodyPanelPath(p))
+  // During fingerprinting dates are excluded. Never feed a new timestamp back into the ledger.
+  const state = renderingBatch ? null : revisions.read()
   const articles = newsStore.published().filter(article => !article.editorial?.noindex).map(article => ({
     ...publicImages(article), relatedProductUrl: canonicalRelatedProductUrl(article, all),
+    publicModifiedAt: publicLastmod(state, 'article:' + article.id, '/tin-tuc/' + encodeURIComponent(article.slug)),
   }))
   if (renderingBatch) renderingBatch.catalog = {products,articles}
   return { products, articles }
@@ -1153,7 +1157,8 @@ function publicNewsArticle(article) {
 function publicProductDetail(product) {
   const { products, articles } = publicCatalog()
   const visible = productProfile(publicCatalogItem(product), products)
-  return { ...visible, breadcrumbs: productSeoBreadcrumbs(visible), related: productRelations(visible, products, articles) }
+  const detail = publicProductDisplay({ ...visible, related: productRelations(visible, products, articles) })
+  return { ...detail, breadcrumbs: productSeoBreadcrumbs(detail) }
 }
 
 function publicCatalogItem(record) {
@@ -1784,8 +1789,7 @@ app.get('/sitemap.xml', (_req, res) => {
   const {urls,images,keys} = sitemapEntries()
   const state = revisions.read()
   const body = [...urls.keys()].map(pathName => {
-    const version = state?.[keys.get(pathName)]
-    const lastmod = version?.url === pathName && validTime(version.modified)
+    const lastmod = publicLastmod(state, keys.get(pathName), pathName)
     const pageImages = images.get(pathName) || []
     return `  <url><loc>${escapeHtml(`${SITE_URL}${pathName}`)}</loc>${lastmod ? `<lastmod>${lastmod}</lastmod>` : ''}${pageImages.map((image) => `<image:image><image:loc>${escapeHtml(image)}</image:loc></image:image>`).join('')}</url>`
   }).join('\n')

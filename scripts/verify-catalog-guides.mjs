@@ -45,8 +45,8 @@ for(const [slug,entry] of Object.entries(entries)){
   })
   const products=graph.filter(o=>o['@type']==='Product')
   assert.equal(products.length,1,slug)
-  if (entry.sku) assert.equal(products[0].sku,entry.sku,slug)
-  if (entry.mpn) assert.equal(products[0].mpn,entry.mpn,slug)
+  assert.equal(products[0].sku,undefined,slug)
+  assert.equal(products[0].mpn,undefined,slug)
   assert.deepEqual(products[0].additionalProperty.map(p=>[p.name,p.value]),guide.specs.slice(2),slug)
   faqCount+=detail.faqs.length
 }

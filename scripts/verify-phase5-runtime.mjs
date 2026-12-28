@@ -159,8 +159,9 @@ try {
   const changed=await pages()
   assert.ok(changed['/san-pham/'+vit.slug]!==afterFaq['/san-pham/'+vit.slug])
   const chemical=await (await request('/san-pham/'+chem.slug)).text()
-  assert.ok(chemical.includes('TEST-REF-123') && chemical.includes(docPath))
-  assert.ok(chemical.includes('Mã REF'))
+  assert.ok(!chemical.includes('TEST-REF-123') && chemical.includes(docPath))
+  assert.ok(!chemical.includes('Mã REF'))
+  assert.equal((await (await request('/api/products',{headers:{cookie}})).json()).find(p=>p.id===chem.id).sku, 'TEST-REF-123')
   console.log('FAQ_ONLY, NOOP, CONCURRENT_REF_PDF_OK')
   const route='/giai-phau-benh/tissue-processing'
   const endpoint='/api/admin/guides'
@@ -182,6 +183,23 @@ try {
   assert.equal((await request('/tin-tuc/'+news.slug)).status,404)
   const live={...news,status:'published'}
   await editNews(live)
+  const checkArticle = async slug => {
+    const url='/tin-tuc/'+slug
+    const stamp=(await pages())[url]
+    const detail=await (await request('/api/news/'+slug)).json()
+    const html=await (await request(url)).text()
+    const article=[...html.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>(.*?)<\/script>/gs)]
+      .flatMap(m=>JSON.parse(m[1])['@graph']||[]).find(n=>n['@type']==='Article')
+    assert.ok(stamp && stamp !== '-')
+    assert.equal(detail.publicModifiedAt,stamp)
+    assert.equal(article.dateModified,stamp)
+    return stamp
+  }
+  const publishedStamp=await checkArticle(news.slug)
+  await editNews(live)
+  assert.equal(await checkArticle(news.slug),publishedStamp)
+  await editNews({...live,content:'Nội dung bài viết đã thay đổi trên bản sao.'})
+  assert.ok(Date.parse(await checkArticle(news.slug))>Date.parse(publishedStamp))
   const added=await pages()
   const pageCount = pages => Math.ceil(Object.keys(pages).filter(url => url.startsWith('/tin-tuc/')).length / 6)
   const pageUrls = pages => Object.keys(pages).filter(url => url.startsWith('/tin-tuc?page=')).sort()
@@ -190,6 +208,7 @@ try {
   assert.ok(added['/tin-tuc?page=' + pageCount(added)])
   const moved={...live,slug:news.slug+'-2'}
   await editNews(moved)
+  await checkArticle(moved.slug)
   const old=await request('/tin-tuc/'+news.slug,{redirect:'manual'})
   assert.equal(old.status,301)
   assert.ok(old.headers.get('location').endsWith('/tin-tuc/'+moved.slug))
@@ -198,6 +217,8 @@ try {
   assert.deepEqual(pageUrls(await pages()), pageUrls(beforeDraft))
   await editNews(moved)
   assert.ok((await pages())['/tin-tuc/'+moved.slug])
+  await checkArticle(moved.slug)
+  console.log('ARTICLE_LASTMOD_SCHEMA_OK')
   console.log('DRAFT_PUBLISH_PAGINATION_MOVE_HIDE_RESTORE_OK')
   const product = rows.find(x=>x.id==='mkkxn56lp8qp')
   assert.ok(product)

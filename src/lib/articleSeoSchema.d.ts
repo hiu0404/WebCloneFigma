@@ -5,6 +5,7 @@ export type SeoArticleInput = {
   excerpt: string
   category: string
   publishedAt?: string
+  publicModifiedAt?: string | null
   createdAt?: number
   updatedAt?: number
   imageUrl?: string

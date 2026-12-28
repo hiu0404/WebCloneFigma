@@ -41,6 +41,11 @@ export function revise(previous, entries, publishedAt, now=Date.now()) {
     return [key,{url,hash,modified}]
   }))
 }
+export function publicLastmod(state, key, url) {
+  const record = state?.[key]
+  return record?.url === url ? validTime(record.modified) : null
+}
+
 export function revisionStore(dir) {
   const file=path.join(dir,'public-revisions.json')
   const lock=file+'.lock'

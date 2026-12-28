@@ -2,7 +2,7 @@ import { publicCode } from '../src/lib/catalogDisplay.js'
 // Exact corrections for existing catalog records. Public reads never rewrite runtime data.
 const legacyModels = {
   mkkxn56lp8qp: 'TrimmingTech130',
-  hteisb71v0nc: 'BEC150-170',
+
   '7jmcy66xtmse': 'WB1770',
   '6ee8xhiah749': 'PC800',
   kvns9yu4lmqy: 'VitroStainer 42',
@@ -25,6 +25,10 @@ const bproPdf = 'https://bio-optica.it/ftp/Sito/technical_datasheet/BPRO450_en.p
 export function correctPublicCatalog(item, hasUpload) {
   const next = { ...item, model: publicCode(item.model) || undefined, sku: publicCode(item.sku) || undefined }
   if (!next.model && Object.hasOwn(legacyModels, item.id) && item.sku === legacyModels[item.id]) next.model = item.sku
+  // Bio-Optica Centralina, Rev. 003 p. 1: two modules, not one combined order number.
+  if (item.id === 'hteisb71v0nc' && item.sku === 'BEC150-170' && (!next.model || next.model === item.sku)) {
+    next.model = 'BEC150 và BCP170'
+  }
   if (item.id === 'u4apz8mzvuqd') {
     for (const field of ['name', 'title', 'seoName', 'seoTitle']) {
       if (typeof next[field] === 'string') next[field] = next[field].replace(/^Casette có nắp\b/iu, 'Cassette có nắp')

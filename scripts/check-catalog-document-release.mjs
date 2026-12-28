@@ -26,13 +26,14 @@ for (const [id,entry] of Object.entries(defaults)) {
   assert.equal(item.id,id)
   if (pdfUrl) {assert.equal(item.pdfUrl,pdfUrl,slug); pdfs++}
   if (sku || model) {
-    if (sku) assert.equal(item.sku, sku)
-    if (model) assert.equal(item.model, model)
+    // These four entries carry consumable order references, not equipment models.
+    assert.equal(item.sku, undefined, slug)
+    if (model) assert.equal(item.model, undefined, slug)
     const html = await (await get('/san-pham/'+slug)).text()
     const schema = html.match(/data-ecolink-seo="true">(.*?)<\/script>/s)?.[1]
     const product = JSON.parse(schema)['@graph'].find(node=>node['@type']==='Product')
-    if (sku) assert.equal(product.sku, sku)
-    if (model) assert.equal(product.model, model)
+    assert.equal(product.sku, undefined, slug)
+    if (model) assert.equal(product.model, undefined, slug)
     assert.ok(item.faqs.length)
     identifiers++
   }

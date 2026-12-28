@@ -8,9 +8,9 @@ import { renderProductInitialHtml, renderBuyingGuide } from './public-seo.js'
 import { resolveBuyingGuide } from '../src/data/category-buying-guides.js'
 import { articleRelations, productRelations } from './editorial.js'
 
-test('13 verified model codes match both initial HTML and Product schema', () => {
+test('12 verified model codes match both initial HTML and Product schema', () => {
   const codes = {
-    mkkxn56lp8qp:'TrimmingTech130', hteisb71v0nc:'BEC150-170', '7jmcy66xtmse':'WB1770',
+    mkkxn56lp8qp:'TrimmingTech130', '7jmcy66xtmse':'WB1770',
     '6ee8xhiah749':'PC800', kvns9yu4lmqy:'VitroStainer 42', '6pgnovr83cvu':'VX504',
     c9lrs814ek2f:'HT540', x5naegdv6pws:'UC-600', '2i1pwglz90ka':'UC-160',
     '167ag83tli52':'US-100', rlxp45qtnhur:'10-10', nadf5ia2f5eu:'10-30', '67k4r3zk9a23':'10-42',

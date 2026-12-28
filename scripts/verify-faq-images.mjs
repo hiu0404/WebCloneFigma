@@ -1,3 +1,4 @@
+import { displayFaqs } from '../server/public-product-display.js'
 // Verify real HTTP responses against the release and the local CMS, without posting data.
 import fs from 'node:fs'
 import assert from 'node:assert/strict'
@@ -28,7 +29,7 @@ for (const id of ids) {
   const product = await (await read(base + '/api/public/products/' + slug)).json()
   assert.equal(product.id, id)
   const visible = normalizeProductFaqs(expected.faqs).filter(f => f.enabled)
-  assert.deepEqual(product.faqs, visible, page.path)
+  assert.deepEqual(product.faqs, displayFaqs(visible), page.path)
   const suppressed = Boolean(expected.editorial?.suppressFaq || (expected.faqs?.length && !visible.length))
   assert.equal(Boolean(product.editorial?.suppressFaq), suppressed, page.path)
   const questions = productFaqs(product).map(f => f.question)
