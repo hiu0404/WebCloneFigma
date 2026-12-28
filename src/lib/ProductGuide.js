@@ -9,12 +9,12 @@ function comparison(columns, rows, label) {
 
 // Keep commercial names together without changing the text indexed by crawlers.
 export function GuideHeading({ title }) {
-  return h(Fragment, null, title.split(/(\b\w{1,8}-\w{1,8}\b)/).map((part, index) =>
+  return h(Fragment, null, title.split(/(\bTrimming Tech 1[58]0\b|\bB-Print C\b|\b\w{1,8}-\w{1,8}\b)/).map((part, index) =>
     index % 2 ? h('span', { key:index, style:{ whiteSpace:'nowrap' } }, part) : part))
 }
 
 export function ProductGuide({ guide, contact }) {
-  const actions = guide.mobileContact && contact && h('div', { className:'guide-mobile-contact' },
+  const actions = guide.mobileContact && contact && h('div', { className:'guide-mobile-contact', 'data-inline-contact':guide.inlineContact || undefined },
     h('a', { href:contact.phoneHref }, 'Gọi ' + contact.phoneDisplay),
     h('a', { href:'#bao-gia' }, 'Báo giá'))
   const content = h('article', { className: 'product-guide' },

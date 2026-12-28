@@ -61,5 +61,5 @@ for (const page of products) {
     answers++
   }
 }
-assert.equal(answers, 229)
+assert.equal(answers, 237)
 console.log('NEWS_ARTICLES', articles.length, 'LOCAL_WEBP', images, 'PRODUCTS', products.length, 'FAQ_SOURCES', answers)

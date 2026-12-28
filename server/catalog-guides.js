@@ -1,3 +1,4 @@
+import { detailedPathology } from './bio-optica-four.js'
 import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 
@@ -63,6 +64,8 @@ function pathologyProfile(item, catalog) {
     ? catalog.filter(p=>p.id!==item.id && p.status==='active' && !p.editorial?.noindex &&
       p.categorySlug===item.categorySlug && p.brand===item.brand && p.equipmentScope==='pathology')
       .map(p=>[p.canonicalPath,p.seoName || p.name]) : []
+  const enhanced = detailedPathology(item,parts,specs,links)
+  if (enhanced) return enhanced
   const sections = [
     {id:'tong-quan',title:'Ứng dụng của '+item.model+' trong giải phẫu bệnh',blocks:parts.slice(0,1)},
     ...(parts[1] ? [{id:'lua-chon',title:headings[0],blocks:[parts[1]]}] : []),

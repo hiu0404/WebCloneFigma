@@ -125,3 +125,5 @@ body:has([data-hotline-visible]) .hotline { display: none; }
 @media (max-width: 1024px) {
   body:has(:global(.guide-mobile-contact)) .hotline { display: none; }
 }
+
+body:has([data-inline-contact]) .hotline { display: none; }

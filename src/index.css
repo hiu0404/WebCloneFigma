@@ -183,3 +183,10 @@ th {
     text-wrap: balance;
   }
 }
+
+/* Long specification tables need the full viewport when scrolling. */
+.guide-mobile-contact[data-inline-contact] { position: static; }
+@media (min-width: 1025px) {
+  .guide-mobile-contact[data-inline-contact] { display: flex; flex-wrap: wrap; gap: 1.5em; margin: 1em 0; }
+  .guide-mobile-contact[data-inline-contact] a { color: #075f88; font-weight: 600; }
+}

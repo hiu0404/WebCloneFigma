@@ -6,6 +6,7 @@ export type Guide = {
   mpn?: string
   includeSku?: boolean
   mobileContact?: boolean
+  inlineContact?: boolean
   category: string
   facts: Pair[]
   specs: Pair[]

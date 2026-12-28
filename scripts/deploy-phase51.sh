@@ -1,16 +1,15 @@
 #!/usr/bin/env bash
-# Separate pathology equipment from the histology catalogue. Run from the VPS checkout only.
+# Refresh four pathology profiles in an isolated stage, with guarded CMS activation.
 set -Eeuo pipefail
 umask 077
 RELEASE=${1:?missing pinned release}
-BASE=36177ae58ae0d3e30d0ca95042a381d90ff4e15c
-FIRST_SCOPE=2af6b40813cadad294527783116117d989204d2b
+BASE=7b8d0ef857709237675e6c1632e4bff95ccbe571
 LOOPBACK=http://127.0.0.1:5175
-trap 'echo "PATHOLOGY_FIVE_STOP line=$LINENO"' ERR
+trap 'echo "BIO4_STOP line=$LINENO"' ERR
 cd /root/WebCloneFigma || exit 1
 PREDECESSOR=$(git rev-parse HEAD)
-if [[ "$PREDECESSOR" != "$BASE" && "$PREDECESSOR" != "$FIRST_SCOPE" ]]; then
-  echo "PATHOLOGY_FIVE_STOP unexpected version $PREDECESSOR"
+if [[ "$PREDECESSOR" != "$BASE" ]]; then
+  echo "BIO4_STOP unexpected version $PREDECESSOR"
   exit 1
 fi
 git status --short --branch -uno
@@ -39,7 +38,7 @@ test "$(git rev-parse "$RELEASE^{commit}")" = "$RELEASE"
 git merge-base --is-ancestor "$PREDECESSOR" "$RELEASE"
 git diff --quiet "$PREDECESSOR" "$RELEASE" -- package.json package-lock.json server/data public/uploads .env .env.local
 for f in $(git diff --name-only --diff-filter=A "$PREDECESSOR" "$RELEASE"); do
-  if test -e "$f" || test -L "$f"; then echo "PATHOLOGY_FIVE_STOP path already exists: $f"; exit 1; fi
+  if test -e "$f" || test -L "$f"; then echo "BIO4_STOP path already exists: $f"; exit 1; fi
 done
 git diff --cached --quiet
 git diff --quiet HEAD -- . ':(exclude)package-lock.json'
@@ -63,9 +62,9 @@ space_guard() {
   [[ "$available" =~ ^[0-9]+$ && "$planned" =~ ^[0-9]+$ ]] || return 1
   # KiB: keep 1 GiB free even during recovery, plus 10% for allocation overhead.
   required=$((planned + (planned + 9) / 10 + 1048576))
-  printf 'PATHOLOGY_FIVE_SPACE %s free_KiB=%s required_KiB=%s\n' "$phase" "$available" "$required"
+  printf 'BIO4_SPACE %s free_KiB=%s required_KiB=%s\n' "$phase" "$available" "$required"
   if ((available < required)); then
-    echo "PATHOLOGY_FIVE_STOP insufficient disk space at $phase (short by $((required - available)) KiB)"
+    echo "BIO4_STOP insufficient disk space at $phase (short by $((required - available)) KiB)"
     return 1
   fi
 }
@@ -73,19 +72,20 @@ free_kib() { df -Pk /root | awk 'END {print $4}'; }
 stream_kib() { wc -c | awk '{printf "%.0f\n", int(($1+1023)/1024)}'; }
 runtime_excludes=(--exclude=./.git --exclude=./node_modules)
 test "$(stat -c %d .)" = "$(stat -c %d /root)"
-runtime_kib=$(tar "${runtime_excludes[@]}" -cf - . -C /etc nginx | stream_kib)
-source_kib=$(git archive HEAD | stream_kib)
+runtime_kib=$(tar "${runtime_excludes[@]}" -czf - . -C /etc nginx | stream_kib)
+source_kib=$(git archive --format=tar.gz HEAD | stream_kib)
 stage_kib=$(git archive "$RELEASE" | stream_kib)
 data_kib=$(tar -cf - server/data public/uploads | stream_kib)
 dist_kib=$(tar -cf - dist | stream_kib)
 # Full runtime + git source, extracted verification copy, stage source/data,
 # new build + retained assets, recovery tar, and 384 MiB for npm/build/logs.
-backup_kib=$((runtime_kib + source_kib + data_kib + dist_kib))
+# Compare dist directly with the full archive. Extract only index.html for the later recheck.
+backup_kib=$((runtime_kib + source_kib + data_kib + 16384))
 build_kib=$((stage_kib + data_kib + 2 * dist_kib + 393216))
 recovery_kib=$((data_kib + 65536))
 available=$(free_kib)
 space_guard backup "$available" "$((backup_kib + build_kib + recovery_kib))"
-B=$(mktemp -d /root/ecolink-pathology-five.XXXXXXXX)
+B=$(mktemp -d /root/ecolink-bio4.XXXXXXXX)
 printf '%s\n' "$B"
 git rev-parse HEAD > "$B/previous"
 git branch --show-current > "$B/branch"
@@ -105,13 +105,14 @@ find server/data public/uploads -type f -print0 | sort -z | xargs -0 -r sha256su
 sha256sum package-lock.json .env.local > "$B/locked.sha256"
 if test -f .env; then sha256sum .env >> "$B/locked.sha256"; fi
 mkdir "$B/verify"
-tar -xzf "$B/runtime.tgz" -C "$B/verify" ./server/data ./public/uploads ./.env.local ./package-lock.json ./dist
+tar -xzf "$B/runtime.tgz" -C "$B/verify" ./server/data ./public/uploads ./.env.local ./package-lock.json ./dist/index.html
+tar -dzf "$B/runtime.tgz" ./dist
 if test -f .env; then tar -xzf "$B/runtime.tgz" -C "$B/verify" ./.env; fi
 (cd "$B/verify" && sha256sum --quiet -c "$B/state.sha256" && sha256sum --quiet -c "$B/locked.sha256")
 grep -vE '  server/data/products\.json$|  server/data/(public|release)-revisions\.json$' "$B/state.sha256" > "$B/preserved.sha256"
 grep -v '  server/data/admin-auth\.log$' "$B/preserved.sha256" > "$B/stable.sha256"
 cmp dist/index.html "$B/verify/dist/index.html"
-echo "PATHOLOGY_FIVE_BACKUP_OK $B"
+echo "BIO4_BACKUP_OK $B"
 
 available=$(free_kib)
 space_guard staging "$available" "$((build_kib + recovery_kib))"
@@ -132,7 +133,7 @@ site=https://eco-link.vn
 node "$S/scripts/phase5-baseline.mjs" "$LOOPBACK" "$B/old.json" "$site"
 (
   cd "$S"
-  node scripts/pathology-release.mjs "$B/verify/server/data/products.json"
+  node scripts/bio4-release.mjs "$B/verify/server/data/products.json"
   umask 022
   npm run lint > "$B/lint.log"
   node --test server/*.test.js src/lib/*.test.js > "$B/test.log"
@@ -144,9 +145,9 @@ node "$S/scripts/phase5-baseline.mjs" "$LOOPBACK" "$B/old.json" "$site"
   token=$(node -p 'require(process.argv[1]).token' "$B/preview.json")
   node server/index.js --activate "$token" > "$B/trial.json"
   cmp "$B/preview.json" "$B/trial.json"
-  node scripts/check-lastmod.mjs "$B/old.json" "$B/preview.json" server/data/public-revisions.json --ledger --pathology
+  node scripts/check-lastmod.mjs "$B/old.json" "$B/preview.json" server/data/public-revisions.json --ledger
 )
-node "$S/scripts/verify-public-display.mjs" --preview "$B/preview.json" "$PREDECESSOR"
+node "$S/scripts/verify-public-display.mjs" --preview "$B/preview.json"
 tail -n 8 "$B/test.log"
 node -e 'const a=JSON.parse(require("fs").readFileSync(process.argv[1]));if(a.length!==21||!a.some(i=>i.pages===8&&i.file.endsWith(".gif")))process.exit(1);console.log("MEDIA_OK",a.length)' "$B/media.log"
 cp -an dist/assets/. "$S/dist/assets/"
@@ -171,6 +172,7 @@ cp -an dist/assets/. "$S/dist/assets/"
   node scripts/check-catalog-document-release.mjs "$stage_url"
   node scripts/check-histology.mjs "$stage_url"
   node scripts/verify-tt130.mjs "$stage_url"
+  node scripts/verify-bio4.mjs "$stage_url"
   node scripts/verify-bpro450.mjs "$stage_url"
   node scripts/verify-catalog-guides.mjs "$stage_url"
   node scripts/verify-faq-images.mjs "$backup/staging-seo.json"
@@ -198,9 +200,9 @@ cmp dist/index.html "$B/verify/dist/index.html"
 # belongs to this release. Never restore an old CMS database over new edits.
 rollback() {
   trap - EXIT ERR HUP INT TERM
-  echo "PATHOLOGY_FIVE_FAILED backup=$B"
+  echo "BIO4_FAILED backup=$B"
   umask 077
-  [[ "$B" =~ ^/root/ecolink-pathology-five\.[a-zA-Z0-9]+$ ]]
+  [[ "$B" =~ ^/root/ecolink-bio4\.[a-zA-Z0-9]+$ ]]
   sha256sum -c "$B/archive.sha256"
   old=$(cat "$B/previous")
   release=$(cat "$B/release")
@@ -222,7 +224,7 @@ rollback() {
       cp -p "$B/verify/$j" "$R/old-journal"
       mv "$R/old-journal" "$j"
     fi
-    node scripts/pathology-release.mjs "$B/verify/server/data/products.json" --restore
+    node scripts/bio4-release.mjs "$B/verify/server/data/products.json" --restore
     git switch --no-overwrite-ignore "$branch"
   fi
   if test -d "$B/previous-dist"; then
@@ -234,7 +236,7 @@ rollback() {
   pm2 restart webclonefigma >/dev/null
   curl -fsS --retry 6 --retry-connrefused --max-time 25 https://eco-link.vn/sitemap.xml > "$R/sitemap.xml"
   test "$(git rev-parse HEAD)" = "$old"
-  printf 'PATHOLOGY_FIVE_ROLLBACK_OK %s\n' "$old"
+  printf 'BIO4_ROLLBACK_OK %s\n' "$old"
   exit 1
 }
 available=$(free_kib)
@@ -245,8 +247,8 @@ pm2 stop webclonefigma >/dev/null
 find server/data public/uploads -type f -print0 | sort -z | xargs -0 -r sha256sum > "$B/stopped"
 cmp "$B/state.sha256" "$B/stopped"
 umask 022
-git switch --no-overwrite-ignore -c "release/pathology-five-${RELEASE:0:10}-${B##*.}" "$RELEASE"
-(umask 077; node scripts/pathology-release.mjs "$B/verify/server/data/products.json")
+git switch --no-overwrite-ignore -c "release/bio4-${RELEASE:0:10}-${B##*.}" "$RELEASE"
+(umask 077; node scripts/bio4-release.mjs "$B/verify/server/data/products.json")
 cmp server/data/products.json "$S/server/data/products.json"
 mv dist "$B/previous-dist"
 mv "$S/dist" dist
@@ -262,7 +264,7 @@ pm2 restart webclonefigma >/dev/null
 umask 077
 curl -fsS --retry 6 --retry-connrefused --max-time 25 "$LOOPBACK/sitemap.xml" > "$B/live.xml"
 curl -fsS --retry 6 --retry-connrefused --max-time 25 "$site/admin" -o "$B/admin.html"
-printf 'PATHOLOGY_FIVE_CHECK_PUBLIC %s\n' "$(git rev-parse HEAD)"
+printf 'BIO4_CHECK_PUBLIC %s\n' "$(git rev-parse HEAD)"
 for i in 1 2; do
   curl -fsS --max-time 30 "$site/sitemap.xml" -o "$B/site$i.xml"
   cmp "$B/live.xml" "$B/site$i.xml"
@@ -279,6 +281,7 @@ node scripts/verify-public-display.mjs "$B/public.json"
 node scripts/check-catalog-document-release.mjs "$site"
 node scripts/check-histology.mjs "$site"
 node scripts/verify-tt130.mjs "$site"
+node scripts/verify-bio4.mjs "$site"
 node scripts/verify-bpro450.mjs "$site"
 node scripts/verify-catalog-guides.mjs "$site"
 node -e 'const a=require(process.argv[1]),b=require(process.argv[2]);if(!Object.keys(a).every(p=>b.pages.some(x=>x.path===p)))process.exit(1)' "$B/old.json" "$B/public.json"
@@ -290,11 +293,11 @@ sha256sum --quiet -c "$B/locked.sha256"
 test "$(git rev-parse HEAD)" = "$RELEASE"
 
 node scripts/phase5-baseline.mjs "$LOOPBACK" "$B/new.json" "$site"
-node scripts/check-lastmod.mjs "$B/old.json" "$B/preview.json" "$B/new.json" --pathology
+node scripts/check-lastmod.mjs "$B/old.json" "$B/preview.json" "$B/new.json"
 nginx -t
 node -e '
 const list=JSON.parse(require("child_process").execFileSync("pm2",["jlist"],{encoding:"utf8"})).filter(x=>x.name==="webclonefigma")
 if(!list.length||list.some(p=>p.pm2_env.status!=="online"||p.pm2_env.pm_cwd!==process.cwd())) process.exit(1)
 console.log("PM2 workers",list.length)'
 trap - EXIT HUP INT TERM
-echo "PATHOLOGY_FIVE_OK $RELEASE backup=$B"
+echo "BIO4_OK $RELEASE backup=$B"
