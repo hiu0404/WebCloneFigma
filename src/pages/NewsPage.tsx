@@ -17,7 +17,7 @@ function normalizeSearch(value: string) {
 function NewsCard({ article }: { article: NewsArticle }) {
   const body = <>
     <div className={styles.imageFrame}>
-      {article.imageUrl ? <FigmaImage className={styles.newsImage} src={article.imageUrl} alt="" loading="lazy" /> :
+      {article.imageUrl ? <FigmaImage className={styles.newsImage} src={article.imageUrl} alt={article.editorial?.imageAlt?.trim() || article.title} loading="lazy" /> :
         <div className={styles.imagePlaceholder} aria-hidden="true">ECOLINK</div>}
     </div>
     <div className={styles.newsBody}>
@@ -30,7 +30,7 @@ function NewsCard({ article }: { article: NewsArticle }) {
   const url = newsHref(article)
   return /^https?:\/\//i.test(url) ?
     <a className={styles.newsCard} href={url} target="_blank" rel="noopener noreferrer" aria-label={`${article.title} (mở trang mới)`}>{body}</a> :
-    <Link className={styles.newsCard} to={url}>{body}</Link>
+    <Link className={styles.newsCard} to={url} aria-label={article.title}>{body}</Link>
 }
 
 export default function NewsPage() {

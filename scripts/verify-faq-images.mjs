@@ -39,14 +39,16 @@ console.log('FAQ products:', matched, 'New answers:', count, 'Added or repaired 
 if (matched !== ids.length) console.warn('REVIEW: check edited, hidden or inactive products:', ids.length - matched)
 const hashes = Object.values(json('server/media-sources.json'))
 let bytes = 0
-for (const hash of hashes) {
-  const url = base + '/webp/' + hash + '.webp'
+for (const entry of hashes) {
+  const format = entry.format || 'webp'
+  const file = (entry.sha256 || entry) + '.' + format
+  const url = base + '/webp/' + file
   const image = imageChecks.find(item => item.url === url)
   assert.ok(image && image.status === 200, 'Missing from image audit: ' + url)
   const response = await read(url)
-  assert.match(response.headers.get('content-type') || '', /^image\/webp/)
+  assert.equal(response.headers.get('content-type')?.split(';')[0], 'image/' + format)
   const data = Buffer.from(await response.arrayBuffer())
-  assert.ok(data.length < 1000000 && data.equals(fs.readFileSync(path.join(root,'dist/webp',hash+'.webp'))), url)
+  assert.ok(data.length < 1000000 && data.equals(fs.readFileSync(path.join(root,'dist/webp',file))), url)
   bytes += data.length
 }
-console.log('WebP checked:',hashes.length,'Total bytes:',bytes)
+console.log('Optimized images checked:',hashes.length,'Total bytes:',bytes)

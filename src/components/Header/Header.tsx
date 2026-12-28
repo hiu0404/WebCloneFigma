@@ -243,7 +243,7 @@ export function Header() {
               type="search"
               enterKeyHint="search"
               autoComplete="off"
-              placeholder="Tìm kiếm sản phẩm, model, hãng..."
+              placeholder="Tìm sản phẩm, mã máy…"
               aria-label="Tìm kiếm sản phẩm"
               aria-expanded={open}
               aria-controls="header-search-results"

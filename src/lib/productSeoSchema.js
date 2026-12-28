@@ -62,15 +62,24 @@ export function buildProductHeading(name, model, brand, customName) {
   return maker && !alreadyNamed ? `${withModel} – ${maker}` : withModel
 }
 
+function conciseDescription(text) {
+  if (text.length <= 160) return text
+  const cut = text.slice(0, 159)
+  const sentence = cut.match(/^(.{70,}[.!?])\s/u)
+  if (sentence) return sentence[1]
+  const words = cut.replace(/\s+\S*$/u, '').replace(/[\s,;:–-]+$/u, '')
+  return (words === cut ? cut.replace(/[\uD800-\uDBFF]$/, '') : words) + '…'
+}
+
 export function buildProductSeoDescription(name, description, customDescription) {
   const custom = String(customDescription || '').replace(/\s+/g, ' ').trim()
-  if (custom) return custom.slice(0, 160)
+  if (custom) return conciseDescription(custom)
   const productName = String(name || '').trim()
   const detail = String(description || '').replace(/\s+/g, ' ').trim()
-  if (!detail) return `Thông tin sản phẩm ${productName} tại Ecolink.`.slice(0, 160)
+  if (!detail) return conciseDescription(`Thông tin sản phẩm ${productName} tại Ecolink.`)
   const prefix = productName && !detail.toLocaleLowerCase('vi').includes(productName.toLocaleLowerCase('vi'))
     ? `${productName}: ` : ''
-  return `${prefix}${detail}`.slice(0, 160)
+  return conciseDescription(prefix + detail)
 }
 
 export function productSeoImageUrls(product, siteUrl) {

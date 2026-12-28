@@ -34,7 +34,7 @@
   {
     "slug": "chinh-sach-noi-dung",
     "title": "Chính sách nội dung",
-    "summary": "Nguồn nội dung, cách sử dụng hình ảnh và giới hạn của thông tin kỹ thuật trên website.",
+    "summary": "Nguồn nội dung, cách sử dụng hình ảnh và giới hạn của thông tin kỹ thuật trên website Ecolink.",
     "sections": [
       {
         "heading": "Nguồn và mục đích nội dung",
@@ -111,7 +111,7 @@
   {
     "slug": "chinh-sach-thanh-toan",
     "title": "Chính sách thanh toán",
-    "summary": "Thanh toán theo thông tin trong báo giá hoặc hợp đồng; website không thu tiền trực tuyến.",
+    "summary": "Thanh toán theo thông tin trong báo giá hoặc hợp đồng; website Ecolink không thu tiền trực tuyến.",
     "sections": [
       {
         "heading": "Phương thức thanh toán",
@@ -136,7 +136,7 @@
   {
     "slug": "dieu-kien-cung-cap",
     "title": "Điều kiện và hạn chế cung cấp",
-    "summary": "Thông tin về khả năng cung cấp, cấu hình, phạm vi giao hàng và điều kiện sử dụng.",
+    "summary": "Thông tin về khả năng cung cấp, cấu hình, phạm vi giao hàng và điều kiện sử dụng sản phẩm Ecolink.",
     "sections": [
       {
         "heading": "Khả năng cung cấp",
@@ -187,7 +187,7 @@
   {
     "slug": "ho-tro-truc-tuyen",
     "title": "Hình thức hỗ trợ trực tuyến",
-    "summary": "Các kênh tư vấn sản phẩm, hướng dẫn sử dụng và tiếp nhận yêu cầu kỹ thuật.",
+    "summary": "Các kênh tư vấn sản phẩm, hướng dẫn sử dụng và tiếp nhận yêu cầu kỹ thuật tại Ecolink.",
     "sections": [
       {
         "heading": "Kênh hỗ trợ",

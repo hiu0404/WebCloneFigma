@@ -17,10 +17,12 @@ export function withCatalogAdditions(item, { publicView = false } = {}) {
   const useAnswers = !item.faqs?.length && !item.editorial?.suppressFaq
   // Only substitute a previously verified broken URL on the public surface.
   const useDocument = entry.documentUrl && (!item.pdfUrl || (publicView && item.pdfUrl === entry.replacesUrl))
-  if (!useAnswers && !useDocument) return item
+  const useSummary = publicView && entry.seoDescription && !item.seoDescription?.trim()
+  if (!useAnswers && !useDocument && !useSummary) return item
   return {
     ...item,
     ...(useAnswers ? { faqs: entry.faqs.map(faq => ({ sourceUrl: entry.sourceUrl, ...faq, enabled: true })) } : {}),
+    ...(useSummary ? { seoDescription: entry.seoDescription } : {}),
     ...(useDocument ? { pdfUrl: entry.documentUrl } : {}),
   }
 }
@@ -28,8 +30,9 @@ export function withCatalogAdditions(item, { publicView = false } = {}) {
 // Vite can also run without the optional media build. Fall back to CMS URLs in that case.
 export function createPublicImages(root) {
   const variants = new Map()
-  for (const [url, hash] of Object.entries(sources)) {
-    const web = '/webp/' + hash + '.webp'
+  for (const [url, entry] of Object.entries(sources)) {
+    const hash = entry.sha256 || entry
+    const web = '/webp/' + hash + '.' + (entry.format || 'webp')
     const file = path.join(root, 'public', url)
     if (fs.existsSync(path.join(root, 'dist', web)) && fs.existsSync(file) &&
         createHash('sha256').update(fs.readFileSync(file)).digest('hex') === hash) {

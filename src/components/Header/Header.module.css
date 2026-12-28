@@ -69,6 +69,7 @@
 .search input::-webkit-search-cancel-button { display: none; }
 
 .search .submitSearch {
+  grid-column: 3;
   display: grid;
   place-items: center;
   height: 100%;
@@ -461,7 +462,8 @@
   }
 
   .search input {
-    padding: 0 calc(18px / var(--figma-scale, 1));
+    width: 100%;
+    padding: 0 calc(6px / var(--figma-scale, 1)) 0 calc(16px / var(--figma-scale, 1));
     font-size: max(16px, calc(14px / var(--figma-scale, 1)));
   }
 

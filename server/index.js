@@ -55,6 +55,7 @@ const adminAuditLogFile = path.join(dataDir, 'admin-auth.log')
 const contactMessagesFile = path.join(dataDir, 'contact-messages.json')
 const distDir = path.join(root, 'dist')
 const vitroAntibodyNamesFile = path.join(root, 'src', 'data', 'vitroAntibodyNames.json')
+const pageDescriptions = JSON.parse(fs.readFileSync(new URL('../src/data/pageDescriptions.json', import.meta.url)))
 const sitePoliciesFile = path.join(root, 'src', 'data', 'sitePolicies.json')
 
 const runtimeJsonFiles = [
@@ -1658,16 +1659,7 @@ const vitroPanelNames = {
   'benh-ly-tuyen-giap': 'Bệnh lý tuyến giáp',
 }
 
-const publicPolicySeo = {
-  'dieu-khoan-su-dung': ['Điều khoản sử dụng', 'Phạm vi sử dụng website, thông tin sản phẩm và cách hình thành giao dịch với Ecolink.'],
-  'chinh-sach-noi-dung': ['Chính sách nội dung', 'Nguồn nội dung, cách sử dụng hình ảnh và giới hạn của thông tin kỹ thuật trên website Ecolink.'],
-  'tiep-nhan-va-giai-quyet-khieu-nai': ['Tiếp nhận và giải quyết phản ánh, yêu cầu, khiếu nại', 'Kênh liên hệ và các bước Ecolink xử lý phản ánh về sản phẩm, giao nhận hoặc dịch vụ.'],
-  'chinh-sach-gia': ['Chính sách giá và báo giá', 'Cách Ecolink xác nhận giá, cấu hình và các chi phí liên quan trước khi khách hàng đặt mua.'],
-  'chinh-sach-thanh-toan': ['Chính sách thanh toán', 'Thanh toán theo thông tin trong báo giá hoặc hợp đồng; website Ecolink không thu tiền trực tuyến.'],
-  'dieu-kien-cung-cap': ['Điều kiện và hạn chế cung cấp', 'Thông tin về khả năng cung cấp, cấu hình, phạm vi giao hàng và điều kiện sử dụng sản phẩm Ecolink.'],
-  'giao-hang-doi-tra-hoan-tien': ['Giao hàng, kiểm hàng, đổi trả và hoàn tiền', 'Cách xác nhận giao nhận, kiểm tra hàng và xử lý trường hợp sai lệch hoặc hư hỏng.'],
-  'ho-tro-truc-tuyen': ['Hình thức hỗ trợ trực tuyến', 'Các kênh tư vấn sản phẩm, hướng dẫn sử dụng và tiếp nhận yêu cầu kỹ thuật tại Ecolink.'],
-}
+const publicPolicySeo = Object.fromEntries(readJsonFile(sitePoliciesFile, []).map(({slug,title,summary}) => [slug, [title,summary]]))
 
 function sitemapEntries() {
   const keys = new Map()
@@ -2548,9 +2540,9 @@ const staticSeo = {
   '/chinh-sach-bao-mat': ['Chính sách bảo mật thông tin khách hàng | Ecolink', 'Tìm hiểu Ecolink thu thập, sử dụng, lưu giữ và bảo vệ thông tin khách hàng khi truy cập website, gửi yêu cầu tư vấn hoặc báo giá.'],
   '/chinh-sach': ['Chính sách và điều khoản | Ecolink', 'Xem điều khoản sử dụng, chính sách giá, thanh toán, giao nhận, đổi trả, bảo mật và hỗ trợ khách hàng của Ecolink.'],
   ...Object.fromEntries(Object.entries(publicPolicySeo).map(([slug, [title, description]]) => [`/chinh-sach/${slug}`, [`${title} | Ecolink`, description]])),
-  '/dich-vu-ho-tro': ['Dịch vụ hỗ trợ | Ecolink', 'Tìm hiểu dịch vụ tư vấn, lắp đặt, vận hành và bảo trì thiết bị của Ecolink. Liên hệ để gửi yêu cầu hỗ trợ.'],
+  '/dich-vu-ho-tro': ['Dịch vụ hỗ trợ | Ecolink', pageDescriptions['/dich-vu-ho-tro']],
   '/giai-phau-benh': ['Thiết bị giải phẫu bệnh: xử lý mô, nhuộm và quét tiêu bản | Ecolink', 'Khám phá thiết bị giải phẫu bệnh tại Ecolink: máy xử lý mô, nhuộm hóa mô miễn dịch, in mã vạch lam kính và quét tiêu bản. Xem model và yêu cầu báo giá.'],
-  '/giam-dinh-hinh-su': ['Giám định, khoa học, kỹ thuật, hình sự | Ecolink', 'Xem các sản phẩm giám định hình sự đang được giới thiệu tại Ecolink.'],
+  '/giam-dinh-hinh-su': ['Giám định, khoa học, kỹ thuật, hình sự | Ecolink', pageDescriptions['/giam-dinh-hinh-su']],
   '/kinh-hien-vi': ['Kính hiển vi quang học, kỹ thuật số và soi nổi | Ecolink', 'Xem các dòng kính hiển vi quang học, kỹ thuật số và soi nổi tại Ecolink. So sánh model, ứng dụng và cấu hình trước khi gửi yêu cầu tư vấn.'],
   '/vat-tu-tieu-hao': ['Vật tư tiêu hao mô học: lam kính, cassette, lamen | Ecolink', 'Xem lam kính, cassette mô, lamen và vật tư tiêu hao phục vụ giải phẫu bệnh tại Ecolink. Kiểm tra model, tính tương thích và gửi yêu cầu báo giá.'],
   '/hoa-chat': ['Hóa chất mô học và tế bào học: H&E, PAP, PAS | Ecolink', 'Tìm hóa chất cho mô học và tế bào học tại Ecolink, gồm Hematoxylin, Eosin, PAP và thuốc thử PAS. Đối chiếu quy cách, tài liệu hãng và yêu cầu báo giá.'],
@@ -2562,7 +2554,7 @@ const staticSeo = {
       ? `Tìm hiểu nhóm kháng thể ${name.toLocaleLowerCase('vi')} của Vitro và gửi yêu cầu tư vấn tại Ecolink.`
       : `Xem danh sách kháng thể ${name.toLocaleLowerCase('vi')} theo tài liệu Vitro và gửi yêu cầu báo giá từng kháng thể tại Ecolink.`],
   ])),
-  '/hoi-suc-tich-cuc': ['Đường tiếp cận mạch máu | Ecolink', 'Xem các sản phẩm đường tiếp cận mạch máu đang được giới thiệu tại Ecolink.'],
+  '/hoi-suc-tich-cuc': ['Đường tiếp cận mạch máu | Ecolink', pageDescriptions['/hoi-suc-tich-cuc']],
   '/hang-dai-dien': ['Hãng đại diện | Ecolink', 'Xem các hãng và đối tác đang được giới thiệu trên website Ecolink, cùng thông tin về lĩnh vực sản phẩm của từng hãng.'],
   '/tin-tuc': ['Tin tức và cập nhật | Ecolink', 'Tin tức về sản phẩm, thiết bị và giải pháp được Ecolink giới thiệu trong lĩnh vực khoa học và y tế.'],
   '/tim-kiem': ['Tìm kiếm | Ecolink', 'Tìm thiết bị, vật tư tiêu hao, hóa chất, kháng thể và bài viết giải pháp tại Ecolink.'],
@@ -2572,7 +2564,7 @@ if (isProd && fs.existsSync(path.join(distDir, 'index.html'))) {
   app.use(express.static(distDir, {
     index: false,
     setHeaders(res, filePath) {
-      if (/^[a-f0-9]{64}\.webp$/.test(path.basename(filePath)) && path.dirname(filePath) === path.join(distDir, 'webp')) {
+      if (/^[a-f0-9]{64}\.(?:webp|png|gif)$/.test(path.basename(filePath)) && path.dirname(filePath) === path.join(distDir, 'webp')) {
         res.setHeader('Cache-Control', 'public, max-age=31536000, immutable')
       }
       if (filePath.startsWith(`${path.join(distDir, 'assets')}${path.sep}`)

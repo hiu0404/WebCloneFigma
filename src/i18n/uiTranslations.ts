@@ -20,7 +20,7 @@ export const uiTranslations: Record<string, string> = {
   'Đường truyền ngoại vi': 'Peripheral access',
   'Đường truyền trung tâm': 'Central venous access',
   'Kháng thể Vitro': 'Vitro antibodies',
-  'Tìm kiếm sản phẩm, model, hãng...': 'Search products, models, brands...',
+  'Tìm sản phẩm, mã máy…': 'Product or model…',
   'Tìm kiếm sản phẩm': 'Search products',
   'Tìm kiếm': 'Search',
   'Không tìm thấy sản phẩm phù hợp': 'No matching products found',

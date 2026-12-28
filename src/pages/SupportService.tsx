@@ -1,3 +1,4 @@
+import pageDescriptions from '../data/pageDescriptions.json'
 import {
   FiArrowRight, FiCalendar, FiCheckCircle, FiChevronDown, FiClipboard,
   FiFileText, FiHeadphones, FiMail, FiPackage, FiPhoneCall, FiRefreshCw,
@@ -83,7 +84,7 @@ const documentRequests = [
 export default function SupportService() {
   return (
     <div className={styles.page}>
-      <SeoHead title="Dịch vụ hỗ trợ | Ecolink" description="Ecolink hỗ trợ tư vấn, lắp đặt, hướng dẫn vận hành, bảo trì và xử lý sự cố thiết bị. Gửi yêu cầu để nhận phương án phù hợp." canonical="/dich-vu-ho-tro" />
+      <SeoHead title="Dịch vụ hỗ trợ | Ecolink" description={pageDescriptions['/dich-vu-ho-tro']} canonical="/dich-vu-ho-tro" />
 
       <section className={styles.hero} aria-labelledby="support-title">
         <div className={styles.heroContent}>

@@ -1,0 +1,245 @@
+#!/usr/bin/env bash
+# Phase 5.1 in-place upgrade. Run from the VPS checkout only.
+set -Eeuo pipefail
+umask 077
+RELEASE=${1:?missing pinned release}
+PREDECESSOR=c581fd484d73e72a30fe6ecbe295f54379473582
+LOOPBACK=http://127.0.0.1:5175
+trap 'echo "PHASE51_STOP line=$LINENO"' ERR
+cd /root/WebCloneFigma || exit 1
+git status --short --branch -uno
+git rev-parse HEAD
+git diff --stat -- package-lock.json
+df -h .
+du -sh server/data public/uploads dist
+date -u
+nginx -t
+node -e '
+const list=JSON.parse(require("child_process").execFileSync("pm2",["jlist"],{encoding:"utf8"})).filter(x=>x.name==="webclonefigma")
+if(!list.length||list.some(p=>p.pm2_env.status!=="online"||p.pm2_env.pm_cwd!==process.cwd())) process.exit(1)
+console.log("PM2 workers",list.length)'
+
+links=$(find server/data public/uploads dist -type l -print -quit)
+test -z "$links"
+test ! -L dist
+test ! -L .env.local
+test ! -L .env
+test "$(df -Pk /root | awk 'END{print $4}')" -gt "$((5*$(du -sk . | cut -f1)+1048576))"
+
+test -n "$RELEASE"
+[[ "$RELEASE" =~ ^[a-f0-9]{40}$ && "$PREDECESSOR" =~ ^[a-f0-9]{40}$ ]]
+[[ "$LOOPBACK" =~ ^http://127\.0\.0\.1:[0-9]+$ ]]
+test "$(git rev-parse HEAD)" = "$PREDECESSOR"
+test "$(git rev-parse "$RELEASE^{commit}")" = "$RELEASE"
+git merge-base --is-ancestor "$PREDECESSOR" "$RELEASE"
+git diff --quiet "$PREDECESSOR" "$RELEASE" -- package.json package-lock.json server/data public/uploads .env .env.local
+git diff --cached --quiet
+git diff --quiet HEAD -- . ':(exclude)package-lock.json'
+test -s server/data/admin-auth.json
+test -s .env.local
+test -s dist/index.html
+test -d public/uploads
+test ! -L public/uploads
+test ! -L server/data
+test ! -e server/data/public-revisions.json.lock
+test -s server/data/public-revisions.json
+test -s server/data/release-revisions.json
+test -x node_modules/.bin/vite
+umask 077
+exec 9>/root/.ecolink-phase3.lock
+flock -n 9
+B=$(mktemp -d /root/ecolink-phase51.XXXXXXXX)
+printf '%s\n' "$B"
+git rev-parse HEAD > "$B/previous"
+git branch --show-current > "$B/branch"
+test -s "$B/branch"
+printf '%s\n' "$RELEASE" > "$B/release"
+git status --porcelain > "$B/status"
+git diff --binary HEAD > "$B/working.patch"
+git archive --format=tar.gz HEAD > "$B/source.tgz"
+pm2 jlist > "$B/pm2.json"
+if test -f /root/.pm2/dump.pm2; then cp -p /root/.pm2/dump.pm2 "$B/"; fi
+tar --exclude=./.git --exclude=./node_modules -czf "$B/runtime.tgz" . -C /etc nginx
+tar -tzf "$B/runtime.tgz" > "$B/archive-list"
+tar -tzf "$B/source.tgz" >/dev/null
+sha256sum "$B/runtime.tgz" "$B/source.tgz" > "$B/archive.sha256"
+sha256sum -c "$B/archive.sha256"
+find server/data public/uploads -type f -print0 | sort -z | xargs -0 -r sha256sum > "$B/state.sha256"
+sha256sum package-lock.json .env.local > "$B/locked.sha256"
+if test -f .env; then sha256sum .env >> "$B/locked.sha256"; fi
+mkdir "$B/verify"
+tar -xzf "$B/runtime.tgz" -C "$B/verify" ./server/data ./public/uploads ./.env.local ./package-lock.json ./dist
+if test -f .env; then tar -xzf "$B/runtime.tgz" -C "$B/verify" ./.env; fi
+(cd "$B/verify" && sha256sum --quiet -c "$B/state.sha256" && sha256sum --quiet -c "$B/locked.sha256")
+grep -vE '  server/data/(public|release)-revisions\.json$' "$B/state.sha256" > "$B/preserved.sha256"
+grep -v '  server/data/admin-auth\.log$' "$B/preserved.sha256" > "$B/stable.sha256"
+cmp dist/index.html "$B/verify/dist/index.html"
+echo "PHASE51_BACKUP_OK $B"
+
+S="$B/stage"
+mkdir "$S"
+git archive "$RELEASE" | tar -xf - -C "$S"
+ln -s "$PWD/node_modules" "$S/node_modules"
+cp -p .env.local "$S/"
+if test -f .env; then cp -p .env "$S/"; fi
+mkdir -p "$S/server/data" "$S/public"
+cp -a "$B/verify/public/uploads" "$S/public/"
+for f in products news categories microscope-categories microscopes forensic-products picc-products brands; do
+  cp -p "$B/verify/server/data/$f.json" "$S/server/data/"
+done
+cp -p "$B/verify/server/data/public-revisions.json" "$S/server/data/"
+if test -f "$B/verify/server/data/category-guides.json"; then cp -p "$B/verify/server/data/category-guides.json" "$S/server/data/"; fi
+site=https://eco-link.vn
+node "$S/scripts/phase5-baseline.mjs" "$LOOPBACK" "$B/old.json" "$site"
+(
+  cd "$S"
+  umask 022
+  npm run lint > "$B/lint.log"
+  node --test server/*.test.js src/lib/*.test.js > "$B/test.log"
+  npm run build > "$B/build.log"
+  npm ci --prefix scripts/media --include=optional --ignore-scripts --no-audit --no-fund --prefer-offline --offline=false
+  node scripts/media/build.mjs > "$B/media.log"
+  export NODE_ENV=production SITE_URL="$site"
+  node server/index.js --preview > "$B/preview.json"
+)
+node -e 'const x=require(process.argv[1]);console.log("PAGES_CHANGED",x.changed.length,"REMOVED",x.removed.length);if(x.removed.length)process.exit(1)' "$B/preview.json"
+tail -n 8 "$B/test.log"
+node -e 'const a=JSON.parse(require("fs").readFileSync(process.argv[1]));if(a.length!==21||!a.some(i=>i.pages===8&&i.file.endsWith(".gif")))process.exit(1);console.log("MEDIA_OK",a.length)' "$B/media.log"
+cp -an dist/assets/. "$S/dist/assets/"
+(
+  cd "$S"
+  backup="$B"
+  stage_url=http://127.0.0.1:18294
+  API_HOST=127.0.0.1 API_PORT=18294 SITE_URL="$stage_url" NODE_ENV=production node server/index.js > "$backup/staging.log" 2>&1 &
+  stage_pid=$!
+  trap 'kill "$stage_pid" 2>/dev/null || true' EXIT
+  ready=0
+  for attempt in {1..15}; do
+    kill -0 "$stage_pid"
+    if curl -fs --max-time 4 "$stage_url/robots.txt" -o /dev/null; then ready=1; break; fi
+    sleep 1
+  done
+  test "$ready" = 1
+  node scripts/audit_public_seo.mjs "$stage_url" --json "$backup/staging-seo.json"
+  node scripts/check-catalog-document-release.mjs "$stage_url"
+  node scripts/verify-faq-images.mjs "$backup/staging-seo.json"
+  node -e 'const a=require(process.argv[1]),b=require(process.argv[2]);if(!Object.keys(a).every(p=>b.pages.some(x=>x.path===p)))process.exit(1)' "$B/old.json" "$B/staging-seo.json"
+)
+for f in categories microscope-categories; do
+  cmp "$B/verify/server/data/$f.json" "$S/server/data/$f.json"
+done
+
+test "$(git rev-parse HEAD)" = "$PREDECESSOR"
+git diff --cached --quiet
+git diff --quiet HEAD -- . ':(exclude)package-lock.json'
+sha256sum --quiet -c "$B/locked.sha256"
+find server/data public/uploads -type f -print0 | sort -z | xargs -0 -r sha256sum > "$B/current.sha256"
+cmp "$B/state.sha256" "$B/current.sha256"
+node "$S/scripts/phase5-baseline.mjs" "$LOOPBACK" "$B/recheck.json" "$site"
+cmp "$B/old.json" "$B/recheck.json"
+token=$(node -p 'require(process.argv[1]).token' "$B/preview.json")
+[[ "$token" =~ ^[a-f0-9]{64}$ ]]
+test "$(stat -c %d dist)" = "$(stat -c %d "$S/dist")"
+test "$(git branch --show-current)" = "$(cat "$B/branch")"
+cmp dist/index.html "$B/verify/dist/index.html"
+
+# Keep edits made during smoke tests. Only reverse our activation if its journal
+# belongs to this release. Never restore an old CMS database over new edits.
+rollback() {
+  trap - EXIT ERR HUP INT TERM
+  echo "PHASE51_FAILED backup=$B"
+  umask 077
+  [[ "$B" =~ ^/root/ecolink-phase51\.[a-zA-Z0-9]+$ ]]
+  sha256sum -c "$B/archive.sha256"
+  old=$(cat "$B/previous")
+  release=$(cat "$B/release")
+  branch=$(cat "$B/branch")
+  test "$(git rev-parse "$branch")" = "$old"
+  head=$(git rev-parse HEAD)
+  [[ "$head" == "$release" || "$head" == "$old" ]]
+  git diff --quiet HEAD -- . ':(exclude)package-lock.json'
+  pm2 stop webclonefigma >/dev/null
+  R=$(mktemp -d "$B/revert.XXXXXXXX")
+  tar -czf "$R/latest.tgz" server/data public/uploads
+  tar -tzf "$R/latest.tgz" >/dev/null
+  if test "$head" = "$release"; then
+    j=server/data/release-revisions.json
+    if test -f "$j" && ! cmp -s "$j" "$B/verify/$j"; then
+      node -e 'require("node:assert/strict").deepEqual(require(process.argv[1]).before, require(process.argv[2]))' "$PWD/$j" "$B/verify/server/data/public-revisions.json"
+      test ! -e server/data/public-revisions.json.lock
+      NODE_ENV=production SITE_URL=https://eco-link.vn node server/index.js --rollback
+      cp -p "$B/verify/$j" "$R/old-journal"
+      mv "$R/old-journal" "$j"
+    fi
+    git switch --no-overwrite-ignore "$branch"
+  fi
+  if test -d "$B/previous-dist"; then
+    if test -d dist; then mv dist "$R/new-dist"; fi
+    mv "$B/previous-dist" dist
+  fi
+  test -s dist/index.html
+  sha256sum --quiet -c "$B/locked.sha256"
+  pm2 restart webclonefigma >/dev/null
+  curl -fsS --retry 6 --retry-connrefused --max-time 25 https://eco-link.vn/sitemap.xml > "$R/sitemap.xml"
+  test "$(git rev-parse HEAD)" = "$old"
+  printf 'PHASE51_ROLLBACK_OK %s\n' "$old"
+  exit 1
+}
+trap rollback EXIT
+trap 'exit 1' HUP INT TERM
+pm2 stop webclonefigma >/dev/null
+find server/data public/uploads -type f -print0 | sort -z | xargs -0 -r sha256sum > "$B/stopped"
+cmp "$B/state.sha256" "$B/stopped"
+umask 022
+git switch --no-overwrite-ignore -c "release/seo-phase51-${RELEASE:0:10}-${B##*.}" "$RELEASE"
+mv dist "$B/previous-dist"
+mv "$S/dist" dist
+export SITE_URL="$site" NODE_ENV=production
+node server/index.js --activate "$token" > "$B/applied.json"
+cmp "$B/preview.json" "$B/applied.json"
+test "$(git rev-parse HEAD)" = "$RELEASE"
+sha256sum --quiet -c "$B/locked.sha256"
+sha256sum --quiet -c "$B/preserved.sha256"
+node server/index.js --preview > "$B/check.json"
+node -e 'const x=require(process.argv[1]);if(x.changed.length||x.removed.length)process.exit(1)' "$B/check.json"
+pm2 restart webclonefigma >/dev/null
+umask 077
+curl -fsS --retry 6 --retry-connrefused --max-time 25 "$LOOPBACK/sitemap.xml" > "$B/live.xml"
+curl -fsS --retry 6 --retry-connrefused --max-time 25 "$site/admin" -o "$B/admin.html"
+printf 'PHASE51_CHECK_PUBLIC %s\n' "$(git rev-parse HEAD)"
+for i in 1 2; do
+  curl -fsS --max-time 30 "$site/sitemap.xml" -o "$B/site$i.xml"
+  cmp "$B/live.xml" "$B/site$i.xml"
+done
+asset=$(grep -oE '/assets/index-[[:alnum:]_-]+\.js' dist/index.html | head -1)
+test -n "$asset"
+grep -Fq "$asset" "$B/admin.html"
+curl -fsS --max-time 30 "$site$asset" -o "$B/live.js"
+cmp "dist$asset" "$B/live.js"
+node scripts/audit_public_seo.mjs "$site" --json "$B/public.json"
+node scripts/check-catalog-document-release.mjs "$site"
+node -e 'const a=require(process.argv[1]),b=require(process.argv[2]);if(!Object.keys(a).every(p=>b.pages.some(x=>x.path===p)))process.exit(1)' "$B/old.json" "$B/public.json"
+sha256sum --quiet -c "$B/stable.sha256"
+f=server/data/admin-auth.log
+if test -f "$B/verify/$f"; then cmp -n "$(stat -c %s "$B/verify/$f")" "$B/verify/$f" "$f"; fi
+sha256sum --quiet -c "$B/locked.sha256"
+test "$(git rev-parse HEAD)" = "$RELEASE"
+
+node scripts/phase5-baseline.mjs "$LOOPBACK" "$B/new.json" "$site"
+node - "$B/old.json" "$B/new.json" "$B/preview.json" <<'VERIFY'
+const [before,after,preview]=process.argv.slice(2).map(f=>require(f))
+const changed=new Set(preview.changed)
+for(const [url,old] of Object.entries(before)){
+  const next=after[url]
+  if(!next || (old.hash!==next.hash && !changed.has(url)) ||
+     (changed.has(url) ? !next.date : next.date!==old.date)) throw Error("Check sitemap "+url)
+}
+console.log("SITEMAP_OK",Object.keys(after).length,"UPDATED",changed.size)
+VERIFY
+nginx -t
+node -e '
+const list=JSON.parse(require("child_process").execFileSync("pm2",["jlist"],{encoding:"utf8"})).filter(x=>x.name==="webclonefigma")
+if(!list.length||list.some(p=>p.pm2_env.status!=="online"||p.pm2_env.pm_cwd!==process.cwd())) process.exit(1)
+console.log("PM2 workers",list.length)'
+trap - EXIT HUP INT TERM
+echo "PHASE51_OK $RELEASE backup=$B"

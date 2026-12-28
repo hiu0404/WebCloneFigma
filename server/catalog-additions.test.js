@@ -57,7 +57,7 @@ test('an absent derivative or a replaced upload keeps its CMS URL', t => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(),'ecolink-media-'))
   t.after(() => fs.rmSync(dir, {recursive:true,force:true}))
   const sources = JSON.parse(fs.readFileSync(new URL('./media-sources.json', import.meta.url)))
-  assert.equal(new Set(Object.values(sources)).size, 19)
+  assert.equal(new Set(Object.values(sources).map(entry=>entry.sha256 || entry)).size, 21)
   const [url, hash] = Object.entries(sources)[0]
   const item = { imageUrl:url, installationPhotos:[{url, caption:'Caption'}] }
   assert.deepEqual(createPublicImages(dir)(item),item)

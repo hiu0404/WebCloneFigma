@@ -92,9 +92,9 @@ export function renderNewsInitialHtml(article) {
   return `<main class="seo-initial-article" style="max-width:960px;margin:32px auto;padding:0 24px;line-height:1.7"><nav><a href="/">Trang chủ</a> › <a href="/tin-tuc">Tin tức</a></nav><article><h1>${escapeSeoHtml(fields.heading || article.title)}</h1><p>${byline}</p>${article.attachmentUrl ? '' : '<p>' + escapeSeoHtml(article.excerpt) + '</p>'}${photo}${newsContentHtml(article.content)}${productLink}${links}${source}${attachment}</article></main>`
 }
 
-function thumbnail(src) {
+function thumbnail(src, alt) {
   return /^(?:\/(?!\/)|https?:\/\/)/i.test(src || '')
-    ? '<img width="76" height="54" loading="lazy" style="vertical-align:middle;object-fit:contain;margin-right:8px" alt="" src="'+escapeSeoHtml(src)+'">' : ''
+    ? '<img width="76" height="54" loading="lazy" style="vertical-align:middle;object-fit:contain;margin-right:8px" alt="'+escapeSeoHtml(alt)+'" src="'+escapeSeoHtml(src)+'">' : ''
 }
 
 export function renderNewsIndexInitialHtml(articles, requestedPage = 1, pageSize = 6) {
@@ -103,7 +103,7 @@ export function renderNewsIndexInitialHtml(articles, requestedPage = 1, pageSize
   const totalPages = Math.max(1, Math.ceil(published.length / pageSize))
   const page = Math.min(Math.max(Number(requestedPage) || 1, 1), totalPages)
   const cards = published.slice((page - 1) * pageSize, page * pageSize)
-    .map((article) => `<article style="padding:20px 0;border-bottom:1px solid #dbe7ed"><p>${thumbnail(article.imageUrl)}${escapeSeoHtml(article.category || 'Tin tức')} · ${escapeSeoHtml(article.publishedAt || '')}</p><h2><a href="/tin-tuc/${encodeURIComponent(article.slug)}">${escapeSeoHtml(article.title)}</a></h2><p>${escapeSeoHtml(article.excerpt || '')}</p></article>`)
+    .map((article) => `<article style="padding:20px 0;border-bottom:1px solid #dbe7ed"><p>${thumbnail(article.imageUrl, article.editorial?.imageAlt?.trim() || article.title)}${escapeSeoHtml(article.category || 'Tin tức')} · ${escapeSeoHtml(article.publishedAt || '')}</p><h2><a href="/tin-tuc/${encodeURIComponent(article.slug)}">${escapeSeoHtml(article.title)}</a></h2><p>${escapeSeoHtml(article.excerpt || '')}</p></article>`)
     .join('')
   const pageHref = (value) => value === 1 ? '/tin-tuc' : `/tin-tuc?page=${value}`
   const pagination = totalPages > 1
@@ -135,7 +135,7 @@ export function renderProductInitialHtml(product, siteUrl = 'https://eco-link.vn
     return `<div><h3>${escapeSeoHtml(item.question)}</h3><p>${escapeSeoHtml(item.answer)}${sourceUrl ? ` <a href="${escapeSeoHtml(sourceUrl)}" rel="noopener noreferrer">Nguồn tham khảo</a>` : ''}</p></div>`
   }).join('')
   const relatedProducts = (related.products || []).filter((item) => item?.name && /^\/san-pham\/[^/]/.test(item.href || ''))
-    .map((item) => `<li><a href="${escapeSeoHtml(item.href)}">${item.featured ? thumbnail(item.image) : ''}${escapeSeoHtml(item.name)}</a></li>`).join('')
+    .map((item) => `<li><a href="${escapeSeoHtml(item.href)}">${item.featured ? thumbnail(item.image, item.alt?.trim() || item.name) : ''}${escapeSeoHtml(item.name)}</a></li>`).join('')
   const relatedArticles = (related.articles || []).filter((item) => item?.name && /^\/tin-tuc\/[^/]/.test(item.href || ''))
     .map((item) => `<li><a href="${escapeSeoHtml(item.href)}">${escapeSeoHtml(item.name)}</a></li>`).join('')
   return `<main class="seo-initial-product" style="max-width:960px;margin:32px auto;padding:0 24px;line-height:1.7"><nav>${breadcrumbs} › ${title}</nav><article><h1>${title}</h1>${model ? `<p>${product.model ? 'Model' : product.category === 'chemicals' ? 'Mã REF' : 'Mã sản phẩm'}: ${escapeSeoHtml(model)}</p>` : ''}${identity ? `<p>${identity}</p>` : ''}${safeImage ? `<img src="${escapeSeoHtml(safeImage)}" alt="${escapeSeoHtml(product.editorial?.imageAlt) || title}" style="display:block;max-width:min(100%,360px);max-height:280px;object-fit:contain" fetchpriority="high">` : ''}${summary ? `<p>${summary}</p>` : ''}${highlights.length ? `<h2>Điểm nổi bật</h2><ul>${highlights.map((item) => `<li>${escapeSeoHtml(item)}</li>`).join('')}</ul>` : ''}${description ? `<h2>Mô tả sản phẩm</h2>${description}` : ''}${specs.length ? `<h2>Thông số kỹ thuật</h2><ul>${specs.map((line) => `<li>${escapeSeoHtml(line)}</li>`).join('')}</ul>` : ''}${additionalImage ? `<h2>Hình ảnh lắp đặt thực tế</h2><img src="${escapeSeoHtml(additionalImage)}" alt="${title} tại vị trí lắp đặt" style="display:block;max-width:min(100%,360px);max-height:280px;object-fit:contain" loading="lazy">` : ''}${pdf}${safeManufacturerUrl ? `<p><a href="${escapeSeoHtml(safeManufacturerUrl)}" rel="noopener noreferrer">Xem thông tin hãng</a></p>` : ''}${faqs ? `<section><h2>Câu hỏi thường gặp</h2>${faqs}</section>` : ''}${relatedProducts ? `<section><h2>Sản phẩm liên quan</h2><ul>${relatedProducts}</ul></section>` : ''}${relatedArticles ? `<section><h2>Bài viết liên quan</h2><ul>${relatedArticles}</ul></section>` : ''}</article><p><a href="/lien-he">Liên hệ tư vấn và yêu cầu báo giá</a></p></main>`
