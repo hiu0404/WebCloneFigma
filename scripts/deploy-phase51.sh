@@ -30,7 +30,6 @@ test -z "$links"
 test ! -L dist
 test ! -L .env.local
 test ! -L .env
-test "$(df -Pk /root | awk 'END{print $4}')" -gt "$((5*$(du -sk . | cut -f1)+1048576))"
 
 test -n "$RELEASE"
 [[ "$RELEASE" =~ ^[a-f0-9]{40}$ && "$PREDECESSOR" =~ ^[a-f0-9]{40}$ ]]
@@ -57,6 +56,35 @@ test -x node_modules/.bin/vite
 umask 077
 exec 9>/root/.ecolink-phase3.lock
 flock -n 9
+# Measure the actual backup inputs. The repository history and installed root
+# dependencies are neither archived nor duplicated by this release.
+space_guard() {
+  local phase=$1 available=$2 planned=$3 required
+  [[ "$available" =~ ^[0-9]+$ && "$planned" =~ ^[0-9]+$ ]] || return 1
+  # KiB: keep 1 GiB free even during recovery, plus 10% for allocation overhead.
+  required=$((planned + (planned + 9) / 10 + 1048576))
+  printf 'PATHOLOGY_FIVE_SPACE %s free_KiB=%s required_KiB=%s\n' "$phase" "$available" "$required"
+  if ((available < required)); then
+    echo "PATHOLOGY_FIVE_STOP insufficient disk space at $phase (short by $((required - available)) KiB)"
+    return 1
+  fi
+}
+free_kib() { df -Pk /root | awk 'END {print $4}'; }
+stream_kib() { wc -c | awk '{printf "%.0f\n", int(($1+1023)/1024)}'; }
+runtime_excludes=(--exclude=./.git --exclude=./node_modules)
+test "$(stat -c %d .)" = "$(stat -c %d /root)"
+runtime_kib=$(tar "${runtime_excludes[@]}" -cf - . -C /etc nginx | stream_kib)
+source_kib=$(git archive HEAD | stream_kib)
+stage_kib=$(git archive "$RELEASE" | stream_kib)
+data_kib=$(tar -cf - server/data public/uploads | stream_kib)
+dist_kib=$(tar -cf - dist | stream_kib)
+# Full runtime + git source, extracted verification copy, stage source/data,
+# new build + retained assets, recovery tar, and 384 MiB for npm/build/logs.
+backup_kib=$((runtime_kib + source_kib + data_kib + dist_kib))
+build_kib=$((stage_kib + data_kib + 2 * dist_kib + 393216))
+recovery_kib=$((data_kib + 65536))
+available=$(free_kib)
+space_guard backup "$available" "$((backup_kib + build_kib + recovery_kib))"
 B=$(mktemp -d /root/ecolink-pathology-five.XXXXXXXX)
 printf '%s\n' "$B"
 git rev-parse HEAD > "$B/previous"
@@ -68,7 +96,7 @@ git diff --binary HEAD > "$B/working.patch"
 git archive --format=tar.gz HEAD > "$B/source.tgz"
 pm2 jlist > "$B/pm2.json"
 if test -f /root/.pm2/dump.pm2; then cp -p /root/.pm2/dump.pm2 "$B/"; fi
-tar --exclude=./.git --exclude=./node_modules -czf "$B/runtime.tgz" . -C /etc nginx
+tar "${runtime_excludes[@]}" -czf "$B/runtime.tgz" . -C /etc nginx
 tar -tzf "$B/runtime.tgz" > "$B/archive-list"
 tar -tzf "$B/source.tgz" >/dev/null
 sha256sum "$B/runtime.tgz" "$B/source.tgz" > "$B/archive.sha256"
@@ -85,6 +113,8 @@ grep -v '  server/data/admin-auth\.log$' "$B/preserved.sha256" > "$B/stable.sha2
 cmp dist/index.html "$B/verify/dist/index.html"
 echo "PATHOLOGY_FIVE_BACKUP_OK $B"
 
+available=$(free_kib)
+space_guard staging "$available" "$((build_kib + recovery_kib))"
 S="$B/stage"
 mkdir "$S"
 git archive "$RELEASE" | tar -xf - -C "$S"
@@ -207,6 +237,8 @@ rollback() {
   printf 'PATHOLOGY_FIVE_ROLLBACK_OK %s\n' "$old"
   exit 1
 }
+available=$(free_kib)
+space_guard activation "$available" "$recovery_kib"
 trap rollback EXIT
 trap 'exit 1' HUP INT TERM
 pm2 stop webclonefigma >/dev/null
