@@ -1,3 +1,4 @@
+import { breadcrumbSchema, vitroTrail, vitroPath, vitroDossier as dossier } from '../lib/publicSeo'
 import { Link } from 'react-router-dom'
 import { SeoHead } from '../components/SeoHead'
 import {
@@ -8,7 +9,6 @@ import {
 import styles from './VitroAntibodiesStandalonePage.module.css'
 
 const media = 'https://vitro.bio/wp-content/uploads/2026'
-const dossier = `${media}/07/IHQ-ANTIBODIES-FOR-USE-IN-VITROSTAINER_compressed-1.pdf`
 const detectionSystem = 'https://vitro.bio/en/anatomical-pathology-reagent/anatomical-pathology-immunohistochemistry-reagents/cellular-pathology-immunohistochemistry-reagents-detection-system/'
 const anapath = 'https://vitro.bio/en/pathological-anatomy-anapath-software/'
 
@@ -87,8 +87,7 @@ export function VitroAntibodiesStandalonePage() {
           url: window.location.origin + '/khang-the/khang-the-vitro',
           '@id': window.location.origin + '/khang-the/khang-the-vitro',
           isPartOf:{'@id':window.location.origin + '/#website'},
-        }]}}
-        image="/assetsFull/vitro-antibody-hero-leica.png"
+        }, breadcrumbSchema(window.location.origin, vitroPath, vitroTrail())]}}
       />
       <main className={styles.page}>
 

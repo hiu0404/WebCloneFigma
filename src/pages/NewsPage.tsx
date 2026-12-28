@@ -1,3 +1,4 @@
+import { attachmentPreview } from '../lib/articleSeoSchema'
 import { newsPages } from '../lib/catalogDisplay.js'
 import { useEffect, useState } from 'react'
 import { FiChevronDown, FiSearch } from 'react-icons/fi'
@@ -15,9 +16,10 @@ function normalizeSearch(value: string) {
 }
 
 function NewsCard({ article }: { article: NewsArticle }) {
+  const image = article.imageUrl || attachmentPreview(article)
   const body = <>
     <div className={styles.imageFrame}>
-      {article.imageUrl ? <FigmaImage className={styles.newsImage} src={article.imageUrl} alt={article.editorial?.imageAlt?.trim() || article.title} loading="lazy" /> :
+      {image ? <FigmaImage className={styles.newsImage} src={image} alt={article.editorial?.imageAlt?.trim() || article.title} loading="lazy" /> :
         <div className={styles.imagePlaceholder} aria-hidden="true">ECOLINK</div>}
     </div>
     <div className={styles.newsBody}>

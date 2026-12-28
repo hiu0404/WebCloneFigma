@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
-# Sitemap revision update. Run from the VPS checkout only.
+# SEO and GEO parity update. Run from the VPS checkout only.
 set -Eeuo pipefail
 umask 077
 RELEASE=${1:?missing pinned release}
-PREDECESSOR=041f0db89c538702a982028e58aae4c6748f4f08
+PREDECESSOR=ea955794d0a65ae2612db0bb893ac8dc3df1f3a0
 LOOPBACK=http://127.0.0.1:5175
-trap 'echo "LASTMOD_STOP line=$LINENO"' ERR
+trap 'echo "SEO_PARITY_STOP line=$LINENO"' ERR
 cd /root/WebCloneFigma || exit 1
 git status --short --branch -uno
 git rev-parse HEAD
@@ -48,7 +48,7 @@ test -x node_modules/.bin/vite
 umask 077
 exec 9>/root/.ecolink-phase3.lock
 flock -n 9
-B=$(mktemp -d /root/ecolink-lastmod.XXXXXXXX)
+B=$(mktemp -d /root/ecolink-seo-parity.XXXXXXXX)
 printf '%s\n' "$B"
 git rev-parse HEAD > "$B/previous"
 git branch --show-current > "$B/branch"
@@ -74,7 +74,7 @@ if test -f .env; then tar -xzf "$B/runtime.tgz" -C "$B/verify" ./.env; fi
 grep -vE '  server/data/(public|release)-revisions\.json$' "$B/state.sha256" > "$B/preserved.sha256"
 grep -v '  server/data/admin-auth\.log$' "$B/preserved.sha256" > "$B/stable.sha256"
 cmp dist/index.html "$B/verify/dist/index.html"
-echo "LASTMOD_BACKUP_OK $B"
+echo "SEO_PARITY_BACKUP_OK $B"
 
 S="$B/stage"
 mkdir "$S"
@@ -125,6 +125,7 @@ cp -an dist/assets/. "$S/dist/assets/"
   done
   test "$ready" = 1
   node scripts/audit_public_seo.mjs "$stage_url" --json "$backup/staging-seo.json"
+  node scripts/verify-seo-release.mjs "$backup/staging-seo.json"
   node scripts/check-catalog-document-release.mjs "$stage_url"
   node scripts/check-histology.mjs "$stage_url"
   node scripts/verify-faq-images.mjs "$backup/staging-seo.json"
@@ -152,9 +153,9 @@ cmp dist/index.html "$B/verify/dist/index.html"
 # belongs to this release. Never restore an old CMS database over new edits.
 rollback() {
   trap - EXIT ERR HUP INT TERM
-  echo "LASTMOD_FAILED backup=$B"
+  echo "SEO_PARITY_FAILED backup=$B"
   umask 077
-  [[ "$B" =~ ^/root/ecolink-lastmod\.[a-zA-Z0-9]+$ ]]
+  [[ "$B" =~ ^/root/ecolink-seo-parity\.[a-zA-Z0-9]+$ ]]
   sha256sum -c "$B/archive.sha256"
   old=$(cat "$B/previous")
   release=$(cat "$B/release")
@@ -187,7 +188,7 @@ rollback() {
   pm2 restart webclonefigma >/dev/null
   curl -fsS --retry 6 --retry-connrefused --max-time 25 https://eco-link.vn/sitemap.xml > "$R/sitemap.xml"
   test "$(git rev-parse HEAD)" = "$old"
-  printf 'LASTMOD_ROLLBACK_OK %s\n' "$old"
+  printf 'SEO_PARITY_ROLLBACK_OK %s\n' "$old"
   exit 1
 }
 trap rollback EXIT
@@ -196,7 +197,7 @@ pm2 stop webclonefigma >/dev/null
 find server/data public/uploads -type f -print0 | sort -z | xargs -0 -r sha256sum > "$B/stopped"
 cmp "$B/state.sha256" "$B/stopped"
 umask 022
-git switch --no-overwrite-ignore -c "release/lastmod-${RELEASE:0:10}-${B##*.}" "$RELEASE"
+git switch --no-overwrite-ignore -c "release/seo-parity-${RELEASE:0:10}-${B##*.}" "$RELEASE"
 mv dist "$B/previous-dist"
 mv "$S/dist" dist
 export SITE_URL="$site" NODE_ENV=production
@@ -211,7 +212,7 @@ pm2 restart webclonefigma >/dev/null
 umask 077
 curl -fsS --retry 6 --retry-connrefused --max-time 25 "$LOOPBACK/sitemap.xml" > "$B/live.xml"
 curl -fsS --retry 6 --retry-connrefused --max-time 25 "$site/admin" -o "$B/admin.html"
-printf 'LASTMOD_CHECK_PUBLIC %s\n' "$(git rev-parse HEAD)"
+printf 'SEO_PARITY_CHECK_PUBLIC %s\n' "$(git rev-parse HEAD)"
 for i in 1 2; do
   curl -fsS --max-time 30 "$site/sitemap.xml" -o "$B/site$i.xml"
   cmp "$B/live.xml" "$B/site$i.xml"
@@ -222,6 +223,7 @@ grep -Fq "$asset" "$B/admin.html"
 curl -fsS --max-time 30 "$site$asset" -o "$B/live.js"
 cmp "dist$asset" "$B/live.js"
 node scripts/audit_public_seo.mjs "$site" --json "$B/public.json"
+node scripts/verify-seo-release.mjs "$B/public.json"
 node scripts/check-catalog-document-release.mjs "$site"
 node scripts/check-histology.mjs "$site"
 node -e 'const a=require(process.argv[1]),b=require(process.argv[2]);if(!Object.keys(a).every(p=>b.pages.some(x=>x.path===p)))process.exit(1)' "$B/old.json" "$B/public.json"
@@ -239,4 +241,4 @@ const list=JSON.parse(require("child_process").execFileSync("pm2",["jlist"],{enc
 if(!list.length||list.some(p=>p.pm2_env.status!=="online"||p.pm2_env.pm_cwd!==process.cwd())) process.exit(1)
 console.log("PM2 workers",list.length)'
 trap - EXIT HUP INT TERM
-echo "LASTMOD_OK $RELEASE backup=$B"
+echo "SEO_PARITY_OK $RELEASE backup=$B"

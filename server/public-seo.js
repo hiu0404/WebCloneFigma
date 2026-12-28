@@ -1,4 +1,5 @@
 import fs from 'node:fs'
+import { attachmentPreview } from '../src/lib/articleSeoSchema.js'
 import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { PrivacySections } from '../src/data/privacyContent.js'
@@ -81,8 +82,10 @@ function newsContentHtml(content) {
 // React replaces this markup when the client application starts.
 export function renderNewsInitialHtml(article) {
   const pdf = String(article.attachmentUrl || '')
+  const preview = attachmentPreview(article)
+  const previewHtml = /^\/(?!\/)/.test(preview || '') ? `<img src="${escapeSeoHtml(preview)}" loading="lazy" style="max-width:100%;height:auto" alt="${escapeSeoHtml(article.title)}">` : ''
   const attachment = (pdf.startsWith('/') && !pdf.startsWith('//')) || /^https:\/\//i.test(pdf)
-    ? `<p><a href="${escapeSeoHtml(pdf)}">Tải thông báo đính kèm (PDF)</a></p>` : ''
+    ? `<p><a href="${escapeSeoHtml(pdf)}">Tải thông báo đính kèm (PDF)${previewHtml}</a></p>` : ''
   const related = String(article.relatedProductUrl || '')
   const relatedPath = related.startsWith('/') && !related.startsWith('//') ? related
     : related.startsWith('https://eco-link.vn/') ? new URL(related).pathname : ''
@@ -108,7 +111,7 @@ export function renderNewsIndexInitialHtml(articles, requestedPage = 1, pageSize
   const totalPages = Math.max(1, Math.ceil(published.length / pageSize))
   const page = Math.min(Math.max(Number(requestedPage) || 1, 1), totalPages)
   const cards = published.slice((page - 1) * pageSize, page * pageSize)
-    .map((article) => `<article style="padding:20px 0;border-bottom:1px solid #dbe7ed"><p>${thumbnail(article.imageUrl, article.editorial?.imageAlt?.trim() || article.title)}${escapeSeoHtml(article.category || 'Tin tức')} · ${escapeSeoHtml(article.publishedAt || '')}</p><h2><a href="/tin-tuc/${encodeURIComponent(article.slug)}">${escapeSeoHtml(article.title)}</a></h2><p>${escapeSeoHtml(article.excerpt || '')}</p></article>`)
+    .map((article) => `<article style="padding:20px 0;border-bottom:1px solid #dbe7ed"><p>${thumbnail(article.imageUrl || attachmentPreview(article), article.editorial?.imageAlt?.trim() || article.title)}${escapeSeoHtml(article.category || 'Tin tức')} · ${escapeSeoHtml(article.publishedAt || '')}</p><h2><a href="/tin-tuc/${encodeURIComponent(article.slug)}">${escapeSeoHtml(article.title)}</a></h2><p>${escapeSeoHtml(article.excerpt || '')}</p></article>`)
     .join('')
   const pageHref = (value) => value === 1 ? '/tin-tuc' : `/tin-tuc?page=${value}`
   const pagination = totalPages > 1
@@ -156,7 +159,7 @@ export function renderBuyingGuide(guide) {
   return `<section><h2>${escapeSeoHtml(guide.heading)}</h2><p>${escapeSeoHtml(guide.intro)}</p>${(guide.points || []).map(v => `<p>${escapeSeoHtml(v)}</p>`).join('')}${table}${(guide.faqs || []).map(faq => `<details><summary>${escapeSeoHtml(faq.question)}</summary><p>${escapeSeoHtml(faq.answer)}</p></details>`).join('')}<ul>${guide.links.map(l => `<li>${link(l)}</li>`).join('')}</ul></section>`
 }
 
-export function renderCategoryInitialHtml(title, description, products = [], categories = [], guide = null) {
+export function renderCategoryInitialHtml(title, description, products = [], categories = [], guide = null, dossier = '') {
   const links = (Array.isArray(products) ? products : [])
     .filter((product) => product?.name && /^\/(?:san-pham|khang-the)\/[^/]/.test(product.href || ''))
     .map((product) => `<li><a href="${escapeSeoHtml(product.href)}">${escapeSeoHtml(product.name)}</a>${product.model ? ` · Model ${escapeSeoHtml(product.model)}` : product.code ? ` · ${product.chemical?'Mã REF':'Mã sản phẩm'} ${escapeSeoHtml(product.code)}` : ''}${product.note ? '<p>' + escapeSeoHtml(product.note) + '</p>' : ''}</li>`)
@@ -164,7 +167,7 @@ export function renderCategoryInitialHtml(title, description, products = [], cat
   const categoryLinks = (Array.isArray(categories) ? categories : [])
     .filter((category) => category?.name && /^\/(?:giai-phau-benh|giam-dinh-vi-the-phap-y|vat-tu-tieu-hao|hoa-chat|khang-the|giam-dinh-hinh-su|hoi-suc-tich-cuc|kinh-hien-vi)\b/.test(category.href || ''))
     .map((category) => `<li><a href="${escapeSeoHtml(category.href)}">${escapeSeoHtml(category.name)}</a></li>`).join('')
-  return `<main class="seo-initial-category" style="max-width:960px;margin:32px auto;padding:0 24px;line-height:1.7"><nav><a href="/">Trang chủ</a> › <a href="/san-pham">Sản phẩm</a></nav><h1>${escapeSeoHtml(title)}</h1><p>${escapeSeoHtml(description)}</p>${categoryLinks ? `<section aria-label="Danh mục con"><h2>Danh mục</h2><ul>${categoryLinks}</ul></section>` : ''}${links ? `<section aria-label="Sản phẩm trong danh mục"><h2>Sản phẩm</h2><ul>${links}</ul></section>` : ''}${renderBuyingGuide(guide)}</main>`
+  return `<main class="seo-initial-category" style="max-width:960px;margin:32px auto;padding:0 24px;line-height:1.7"><nav><a href="/">Trang chủ</a> › <a href="/san-pham">Sản phẩm</a></nav><h1>${escapeSeoHtml(title)}</h1><p>${escapeSeoHtml(description)}</p>${dossier}${categoryLinks ? `<section aria-label="Danh mục con"><h2>Danh mục</h2><ul>${categoryLinks}</ul></section>` : ''}${links ? `<section aria-label="Sản phẩm trong danh mục"><h2>Sản phẩm</h2><ul>${links}</ul></section>` : ''}${renderBuyingGuide(guide)}</main>`
 }
 
 // Visible HTML fallback for public routes that otherwise ship only a client-side shell.
@@ -189,6 +192,10 @@ function brandHtml(brand) {
   return `<li>${logo}${website}${country}${summary}</li>`
 }
 
+export function featuredLinks(items, limit) {
+  return [...(items || [])].sort((a,b) => Number(!!b.featured) - Number(!!a.featured)).slice(0, limit)
+}
+
 export function renderStaticInitialHtml(pathName, title, description, options = {}) {
   const heading = options.heading || (pathName === '/'
     ? 'ECOLINK - Giải pháp công nghệ tiên tiến cho khoa học, y tế và an ninh'
@@ -205,9 +212,8 @@ export function renderStaticInitialHtml(pathName, title, description, options = 
     { href: '/khang-the', name: 'Kháng thể' },
     { href: '/hoi-suc-tich-cuc', name: 'Đường tiếp cận mạch máu' },
   ])
-  const byFeature = items => [...(items || [])].sort((a,b)=>Number(!!b.featured)-Number(!!a.featured))
-  const products = linkList(byFeature(options.products).slice(0, 12))
-  const articles = linkList(byFeature(options.articles).slice(0, 6))
+  const products = linkList(featuredLinks(options.products, 12))
+  const articles = linkList(featuredLinks(options.articles, 6))
   const policies = (options.policies || []).filter(({href}) => /^\/chinh-sach\/[a-z0-9-]+$/.test(href))
     .map(({href, name, summary}) => `<li><a href="${escapeSeoHtml(href)}">${escapeSeoHtml(name)}</a><p>${escapeSeoHtml(summary || '')}</p></li>`).join('')
   const coreLinks = linkList([

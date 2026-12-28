@@ -26,6 +26,15 @@ export function withCatalogAdditions(item, { publicView = false } = {}) {
   if (!entry || identity(entry.name) !== identity(item.title || item.name) || identity(entry.brand) !== identity(item.brand)) return item
   const identifier = item.model || item.sku
   if (identity(entry.model) !== identity(identifier) && (entry.model || !matchesReviewedIdentifier(item, identifier))) return item
+  // Preserve editorial overrides. Only resolve the previously published Leica redirect.
+  if (publicView && item.id === '7yje5e70ep7d') {
+    const previous = 'https://www.leica-microsystems.com/products/light-microscopes/p/leica-fs-c/'
+    item = {
+      ...item,
+      manufacturerUrl: item.manufacturerUrl === previous ? entry.sourceUrl : item.manufacturerUrl,
+      faqs: item.faqs?.map(faq => faq.sourceUrl === previous ? { ...faq, sourceUrl: entry.sourceUrl } : faq),
+    }
+  }
   const useAnswers = !item.editorial?.suppressFaq && (!item.faqs?.length || matchesPreviousFaqs(item.faqs, entry))
   // Only substitute a previously verified broken URL on the public surface.
   const useDocument = entry.documentUrl && (!item.pdfUrl || (publicView && item.pdfUrl === entry.replacesUrl))

@@ -1,3 +1,4 @@
+import { sharingImage, breadcrumbSchema, vitroPath, vitroTrail, vitroDossier } from '../src/lib/publicSeo.js'
 import { histologyDescription, histologyFilterUrl, histologyIntro, histologyLabel, histologyNote, histologyPath, histologyTitle, visibleEquipment } from '../src/data/forensicHistology.js'
 import { validateGuide } from './guide-editor.js'
 import { revisionStore, revise, fingerprint, validTime, digest } from './public-revisions.js'
@@ -16,7 +17,7 @@ import multer from 'multer'
 import { createContactMessageStore, validateContactMessage } from './contact-messages.js'
 import { createNewsStore, NewsError } from './news.js'
 import { legacyPublicRedirect } from './public-route-redirects.js'
-import { renderCategoryInitialHtml, renderNewsIndexInitialHtml, renderNewsInitialHtml, renderProductInitialHtml, renderStaticInitialHtml, resolvePublicCategorySeo } from './public-seo.js'
+import { featuredLinks, renderCategoryInitialHtml, renderNewsIndexInitialHtml, renderNewsInitialHtml, renderProductInitialHtml, renderStaticInitialHtml, resolvePublicCategorySeo } from './public-seo.js'
 import { withVerifiedProductContent } from './verified-product-content.js'
 import { createTranslationService } from './translation.js'
 import { buildProductHeading, buildProductSeoDescription, buildProductSeoSchema, buildProductSeoTitle, productSeoImageUrls } from '../src/lib/productSeoSchema.js'
@@ -1642,11 +1643,62 @@ app.get('/api/public/category-guide', (req, res) => {
   return res.set('Cache-Control','no-cache').json(guide)
 })
 
+function directoryFor(route) {
+  const home = route === '/'
+  if (!home && route !== '/san-pham') return null
+  const products = publicProductLinksForPath('/san-pham')
+  const groups = [{ title: 'Sản phẩm', links: home ? featuredLinks(products, 12) : products }]
+  if (home) {
+    const articles = newsStore.published().filter(item => !item.editorial?.noindex)
+    groups.push({ title: 'Tin tức', links: featuredLinks(articles, 6).map(article => ({
+      name: article.title, href: '/tin-tuc/' + encodeURIComponent(article.slug),
+    })) })
+  }
+  return { route, groups: groups.map(group => ({
+    title: group.title, links: group.links.map(({name, href}) => ({ name, href })),
+  })) }
+}
+
+app.get('/api/public/directory', (req, res) => {
+  const data = directoryFor(req.query.path)
+  if (!data) return res.sendStatus(404)
+  res.set('Cache-Control', 'no-cache').json(data)
+})
+
+function categoryTrail(route, title) {
+  if (route === vitroPath) return vitroTrail()
+  const [, group, slug, sub] = route.split('/')
+  const items = [{ label: 'Trang chủ', to: '/' }]
+  if (slug) {
+    const base = '/' + group
+    const label = categoryHeadings[base] || staticSeo[base][0].split(' | ')[0]
+    items.push({ label, to: base })
+    if (sub && group === 'kinh-hien-vi') {
+      const parent = readMicroscopeCategories().find(c => c.slug === slug && !c.parentSlug)
+      if (parent) items.push({ label: parent.label, to: base + '/' + slug })
+    }
+    if (group === 'hoi-suc-tich-cuc') {
+      const groups = readCategories().find(c => c.slug === 'intensive-care')?.children || []
+      const parent = groups.find(c => c.children?.some(child => child.slug === slug))
+      if (parent) items.push({ label: parent.label, to: base + '/' + parent.slug })
+    }
+  }
+  return [...items, { label: title }]
+}
+
+// The initial script is inside #root. React replaces it with the same trail in SeoHead.
+function trailHtml(route, items) {
+  const schema = { '@context': 'https://schema.org', ...breadcrumbSchema(SITE_URL, route, items) }
+  return '<script type="application/ld+json">' + JSON.stringify(schema).replace(/</g, '\\u003c') + '</script>'
+}
+
 function categoryHtml(path, title, description, products, categories, guide = categoryGuide(path)) {
   title = categoryHeadings[path] || title
   const schema = collectionSchema(SITE_URL, path, title, products)
   const json = JSON.stringify(schema).replace(/</g, '\\u003c')
-  return renderCategoryInitialHtml(title, description, products, categories, guide) +
+  const dossier = path === vitroPath ? '<p><a href="' + vitroDossier + '">Tài liệu tổng hợp kháng thể Vitro (PDF)</a></p>' : ''
+  return renderCategoryInitialHtml(title, description, products, categories, guide, dossier) +
+    trailHtml(path, categoryTrail(path, title)) +
     '<script type="application/ld+json" id="ecolink-collection">' + json + '</script>'
 }
 
@@ -2657,6 +2709,11 @@ function renderPublicPage(req, res, next) {
       html = html.replace('<div id="root"></div>', () => `<div id="root">${categoryHtml(req.path, title.split(' | ')[0], description, publicProductLinksForPath(req.path), publicCategoryLinksForPath(req.path), guide)}</div>`)
     } else if (staticSeo[req.path]) {
       const [baseTitle, baseDescription] = staticSeo[req.path]
+      const directory = directoryFor(req.path)
+      if (directory) {
+        const data = JSON.stringify(directory).replace(/</g, '\\u003c')
+        html = html.replace('</body>', () => '<script type="application/json" id="ecolink-directory">' + data + '</script></body>')
+      }
       const searchPage = req.path === '/tim-kiem'
       if (searchPage) res.set('X-Robots-Tag', 'noindex, follow')
       const requestedNewsPage = Number(req.query.page)
@@ -2692,16 +2749,20 @@ function renderPublicPage(req, res, next) {
         const policySlug = req.path.startsWith('/chinh-sach/') ? req.path.split('/').at(-1) : ''
         html = html.replace('<div id="root"></div>', () => `<div id="root">${renderStaticInitialHtml(req.path, title, description, {
           heading: vitroPanelNames[panelSlug] || ({'/gioi-thieu':'GIỚI THIỆU ECOLINK','/lien-he':'Liên hệ'})[req.path],
-          products: req.path === '/' ? publicProductLinksForPath('/san-pham') : [],
-          articles: req.path === '/' ? newsStore.published().map((article) => ({ name: article.title, featured:article.featured, image: publicImages(article).imageUrl, href: `/tin-tuc/${encodeURIComponent(article.slug)}` })) : [],
+          products: directory?.groups[0].links || [],
+          articles: directory?.groups[1]?.links || [],
           brands: req.path === '/hang-dai-dien' ? readBrands().filter((brand) => brand.status === 'active') : [],
           policies: req.path === '/chinh-sach' ? policies.map((policy) => ({ name: policy.title, summary: policy.summary, href: `/chinh-sach/${policy.slug}` })) : [],
           policy: policySlug ? policies.find((policy) => policy.slug === policySlug) : null,
           panelLinks: req.path === '/khang-the/khang-the-vitro' ? Object.entries(vitroPanelNames).map(([slug, name]) => ({ name, href: `/khang-the/khang-the-vitro/${slug}` })) : [],
           panel: vitroPanels.find((panel) => panel.slug === panelSlug),
           antibodyNames: Array.isArray(names) ? names : [],
-        })}</div>`)
+        })}${vitroPanelNames[panelSlug] ? trailHtml(req.path, vitroTrail(vitroPanelNames[panelSlug])) : ''}</div>`)
       }
+    }
+    if (!html.includes('property="og:image"') && (staticSeo[req.path] || categorySeo || product || article)) {
+      const image = new URL(sharingImage(req.path), SITE_URL).href
+      html = html.replace('</head>', () => `<meta property="og:image" content="${escapeHtml(image)}"></head>`)
     }
     if (req.path.startsWith('/admin/') || req.path === '/admin' || req.path === '/san-pham-chi-tiet') {
       res.set('X-Robots-Tag', 'noindex, follow')

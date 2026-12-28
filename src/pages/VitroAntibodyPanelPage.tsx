@@ -1,3 +1,4 @@
+import { breadcrumbSchema, vitroTrail } from '../lib/publicSeo'
 import { useState } from 'react'
 import { Link, Navigate, useParams } from 'react-router-dom'
 import { Breadcrumb } from '../components/Breadcrumb'
@@ -8,7 +9,6 @@ import antibodyNames from '../data/vitroAntibodyNames.json'
 import { parseVitroAntibody } from '../data/vitroAntibodies'
 import styles from './VitroAntibodyPanelPage.module.css'
 
-const siteUrl = 'https://eco-link.vn'
 const parentPath = '/khang-the/khang-the-vitro'
 
 export function VitroAntibodyPanelPage() {
@@ -22,22 +22,8 @@ export function VitroAntibodyPanelPage() {
   const names = antibodyNames[panel.slug as keyof typeof antibodyNames]
   const filteredAntibodies = names.map(parseVitroAntibody).filter((antibody) => antibody.fullName.toLocaleLowerCase().includes(query.trim().toLocaleLowerCase()))
   const source = names.length ? panel.pdf : VITRO_ANTIBODY_SOURCE
-  const breadcrumb = [
-    { label: 'Trang chủ', to: '/' },
-    { label: 'Kháng thể', to: '/khang-the' },
-    { label: 'Kháng thể Vitro', to: parentPath },
-    { label: panel.title },
-  ]
-  const jsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: breadcrumb.map((item, index) => ({
-      '@type': 'ListItem',
-      position: index + 1,
-      name: item.label,
-      item: `${siteUrl}${item.to || path}`,
-    })),
-  }
+  const breadcrumb = vitroTrail(panel.title)
+  const jsonLd = { '@context': 'https://schema.org', ...breadcrumbSchema(window.location.origin, path, breadcrumb) }
 
   return (
     <div className={styles.shell}>

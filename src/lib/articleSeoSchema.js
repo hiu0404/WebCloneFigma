@@ -1,3 +1,13 @@
+// The preview belongs exclusively to this published scan. A replacement PDF
+// or an editor-provided preview takes precedence without changing CMS records.
+export function attachmentPreview(article) {
+  if (article.attachmentPreviewUrl) return article.attachmentPreviewUrl
+  if (article.attachmentUrl === '/uploads/1798181125181_Scan_0012.pdf' &&
+      article.slug === 'thong-bao-thu-hoi-ban-cong-bo-tieu-chuan-ap-dung-thiet-bi-y-te-loai-a') {
+    return '/notices/2412-2026-scan-preview.png'
+  }
+}
+
 export function buildArticleSeoSchema(article, siteUrl = 'https://eco-link.vn') {
   const origin = new URL(siteUrl).origin
   const canonical = `${origin}/tin-tuc/${encodeURIComponent(article.slug)}`
@@ -9,9 +19,10 @@ export function buildArticleSeoSchema(article, siteUrl = 'https://eco-link.vn') 
   const modifiedDate = new Date(article.updatedAt || article.createdAt || article.publishedAt)
   const modified = Number.isNaN(modifiedDate.getTime()) ? undefined : modifiedDate.toISOString()
   let image
-  if (typeof article.imageUrl === 'string' && article.imageUrl.trim()) {
+  const source = article.imageUrl || attachmentPreview(article) || fields.ogImage
+  if (typeof source === 'string' && source.trim()) {
     try {
-      const candidate = new URL(article.imageUrl, origin)
+      const candidate = new URL(source, origin)
       if (['https:', 'http:'].includes(candidate.protocol)) image = candidate.href
     } catch { /* Articles without a valid image remain valid pages. */ }
   }

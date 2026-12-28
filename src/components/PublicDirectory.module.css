@@ -1,0 +1,18 @@
+.directory {
+  width: min(1160px, 94%);
+  margin: 24px auto;
+  color: #123d59;
+  border-block: 1px solid #d4e4ec;
+}
+.directory summary { padding: 16px 0; cursor: pointer; font-weight: 600; }
+.directory h2 { font-size: 1.1rem; margin: 8px 0; }
+.directory ul {
+  margin: 0 0 16px;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 4px 24px;
+  list-style: none;
+}
+.directory a { display: block; color: #086891; padding: 10px 0; overflow-wrap: anywhere; }
+.directory a:hover, .directory a:focus-visible { text-decoration: underline; }

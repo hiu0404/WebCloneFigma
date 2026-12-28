@@ -8,7 +8,10 @@ export type SeoArticleInput = {
   createdAt?: number
   updatedAt?: number
   imageUrl?: string
+  attachmentUrl?: string
+  attachmentPreviewUrl?: string
   sourceUrl?: string
 }
 
+export function attachmentPreview(article: SeoArticleInput): string | undefined
 export function buildArticleSeoSchema(article: SeoArticleInput, siteUrl?: string): Record<string, unknown>

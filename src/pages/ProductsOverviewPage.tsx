@@ -1,3 +1,4 @@
+import { PublicDirectory } from '../components/PublicDirectory'
 import { productGroups as groups, type ProductGroupKey as GroupKey } from '../data/productGroups'
 import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
@@ -155,6 +156,7 @@ export function ProductsOverviewPage() {
             <Link className={styles.moreButton} to={group.to}>Xem thêm</Link>
           </section>
         ))}
+        <PublicDirectory route="/san-pham" />
       </main>
     </div>
   )

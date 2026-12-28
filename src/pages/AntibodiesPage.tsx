@@ -83,9 +83,10 @@ export function AntibodiesPage() {
   const antibodyDestination = (product: Product) => {
     const name = normalizeSiteSearch(product.title)
     const panel = VITRO_ANTIBODY_PANELS.find((item) =>
-      name.includes(normalizeSiteSearch(item.title)) || name.includes(normalizeSiteSearch(item.original)),
+      product.slug === item.slug || name.includes(normalizeSiteSearch(item.title)) || name.includes(normalizeSiteSearch(item.original)),
     )
-    return panel || name.includes('vitro') || normalizeSiteSearch(product.brand || '').includes('vitro')
+    if (panel) return '/khang-the/khang-the-vitro/' + panel.slug
+    return name.includes('vitro') || normalizeSiteSearch(product.brand || '').includes('vitro')
       ? '/khang-the/khang-the-vitro'
       : productUrl(product)
   }

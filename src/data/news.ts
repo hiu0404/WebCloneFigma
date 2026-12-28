@@ -29,7 +29,8 @@ export type NewsInput = Pick<NewsArticle,
 >
 
 export function newsHref(article: NewsArticle): string {
-  return article.linkUrl || `/tin-tuc/${article.slug}`
+  const path = `/tin-tuc/${article.slug}`
+  return article.linkUrl && article.linkUrl !== 'https://eco-link.vn' + path ? article.linkUrl : path
 }
 
 export function newsDate(date: string): string {

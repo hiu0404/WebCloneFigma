@@ -66,6 +66,19 @@ async function inspect(path) {
   const robots = [response.headers.get('x-robots-tag') || '', attr(tagWith(html, 'meta', 'name', 'robots'), 'content')].join(',').toLowerCase()
   const entities = schemaEntities(html, url, type)
   const schema = entities.map((item) => item['@type'])
+  const social = [...html.matchAll(/<meta\b[^>]*>/gi)].map(m => m[0]).filter(tag => attr(tag,'property') === 'og:image')
+  const ogImage = attr(social[0] || '', 'content')
+  if (social.length !== 1 || !/^https?:\/\//i.test(ogImage)) issue(url, type, 'invalid_sharing_image', 'High', 'Kiểm tra ảnh chia sẻ và địa chỉ tuyệt đối của ảnh.')
+  const articleImage = entities.find(node => node['@type'] === 'Article')?.image
+  if (type === 'article' && !articleImage) issue(url, type, 'missing_article_image', 'Review', 'Đối chiếu ảnh minh họa phù hợp với bài viết.')
+  const trails = entities.filter(node => node['@type'] === 'BreadcrumbList')
+  if (schema.includes('CollectionPage') || path.startsWith('/khang-the/khang-the-vitro/')) {
+    const items = trails[0]?.itemListElement
+    if (trails.length !== 1 || !Array.isArray(items) || items.length < 2 || items.at(-1)?.item !== url ||
+        items.some((n,i) => n.position !== i + 1 || !n.name || !localUrl(n.item, url))) {
+      issue(url, type, 'invalid_category_breadcrumb', 'High', 'Đồng bộ đường dẫn phân cấp trong HTML và React.')
+    }
+  }
   const links = [...html.matchAll(/<a\b[^>]*>/gi)].map((match) => localUrl(attr(match[0], 'href'), url)).filter(Boolean)
   const images = [...html.matchAll(/<img\b[^>]*>/gi)].map((match) => ({
     src: localUrl(attr(match[0], 'src'), url), alt: attr(match[0], 'alt'),
@@ -112,7 +125,7 @@ async function inspect(path) {
   for (const image of images) if (image.src && !image.alt.trim()) {
     issue(url, type, 'missing_image_alt', 'Low', 'Viết alt mô tả đúng ảnh có ý nghĩa nội dung.', image.src)
   }
-  pages.push({ url, path, type, canonical, schema, questions, title, description, h1: headings[0] || '', links, images: images.map((item) => item.src).filter(Boolean) })
+  pages.push({ url, path, type, canonical, schema, ogImage, articleImage, questions, title, description, h1: headings[0] || '', links, images: images.map((item) => item.src).filter(Boolean) })
 }
 
 async function batches(items, size, action) {

@@ -1,3 +1,4 @@
+import { PublicDirectory } from '../components/PublicDirectory'
 import { histologyPath } from '../data/forensicHistology'
 import { ModelRow } from '../components/ModelRow'
 import { useEffect, useState } from 'react'
@@ -338,6 +339,7 @@ export function HomePage() {
           </div>
         </section>
 
+        <PublicDirectory route="/" />
         <section className={styles.ctaStrip}>
           <div>
             <FaHeadset />

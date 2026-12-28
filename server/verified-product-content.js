@@ -224,7 +224,7 @@ export const verifiedProductContent = {
   },
   '7yje5e70ep7d': {
     brand: 'Leica Microsystems',
-    manufacturerUrl: 'https://www.leica-microsystems.com/products/light-microscopes/p/leica-fs-c/',
+    manufacturerUrl: 'https://www.leica-microsystems.com/en/products/microscopes/family/leica-fs-c',
     description: 'Leica FS C và FS M là hai cấu hình kính hiển vi so sánh phục vụ đối chiếu hai vật chứng. FS C hỗ trợ điều khiển cơ giới cho công việc cần thay đổi cấu hình quan sát thường xuyên; FS M dùng thao tác thủ công. Có thể sử dụng trong giám định dấu trên đầu đạn, vỏ đạn, dấu công cụ và tài liệu khi cấu hình quang học phù hợp. Cần xác nhận cấu hình bàn mẫu, chiếu sáng, camera và phần mềm theo yêu cầu phòng giám định. Kết luận do giám định viên đưa ra từ vật chứng và quy trình chuyên môn.',
     specs: 'Dòng sản phẩm: Leica FS C / FS M\nKiểu thiết bị: Kính hiển vi so sánh hai mẫu\nĐiều khiển: FS C cơ giới; FS M thủ công\nCấu hình quang học, camera và phụ kiện: Đối chiếu báo giá theo model',
   },
