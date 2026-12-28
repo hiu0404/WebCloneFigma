@@ -42,8 +42,15 @@ for(const {path,type} of pages){
   }else{
     for(const data of [node,detail])assert.ok(!data.sku&&!data.mpn,path)
     const text=html.match(/<main\b.*?<\/main>/s)[0].replace(/<script\b.*?<\/script>/gs,'').replace(/<[^>]*>/g,' ')
-    assert.doesNotMatch(text,forbidden,path)
-    assert.doesNotMatch(JSON.stringify(node,(k,v)=>typeof v==='string'&&v.startsWith('http')?'':v),forbidden,path)
+    const family = ({'casette-co-nap':'EM 102','cassette-khong-co-nap':'EM 109'})[detail.slug]
+    if (family) {
+      assert.equal(node.model,family)
+      assert.ok(text.includes(family),path)
+      assert.equal(node.brand.name.toLowerCase(),'citotest')
+    }
+    const redactFamily = value=>family ? value.replaceAll(family,'') : value
+    assert.doesNotMatch(redactFamily(text),forbidden,path)
+    assert.doesNotMatch(redactFamily(JSON.stringify(node,(k,v)=>typeof v==='string'&&v.startsWith('http')?'':v)),forbidden,path)
     if(path==='/san-pham/may-duc-benh-pham'){
       assert.equal(node.model,'BEC150 và BCP170')
       assert.equal(detail.model,node.model)

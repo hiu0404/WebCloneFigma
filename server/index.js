@@ -1,3 +1,4 @@
+import { sitemapProductImages } from './image-sitemap.js'
 import { publicProductDisplay } from './public-product-display.js'
 import { sharingImage, breadcrumbSchema, vitroPath, vitroTrail, vitroDossier } from '../src/lib/publicSeo.js'
 import { pathologyOnly, histologyOnly, histologyDescription, histologyFilterUrl, histologyIntro, histologyLabel, histologyNote, histologyPath, histologyTitle, visibleEquipment } from '../src/data/forensicHistology.js'
@@ -1154,9 +1155,13 @@ function publicNewsArticle(article) {
   return { ...current, related: articleRelations(current, products, articles) }
 }
 
+function detailProfile(product, products) {
+  return productProfile(publicCatalogItem(product), products)
+}
+
 function publicProductDetail(product) {
   const { products, articles } = publicCatalog()
-  const visible = productProfile(publicCatalogItem(product), products)
+  const visible = detailProfile(product, products)
   const detail = publicProductDisplay({ ...visible, related: productRelations(visible, products, articles) })
   return { ...detail, breadcrumbs: productSeoBreadcrumbs(detail) }
 }
@@ -1741,7 +1746,7 @@ const vitroPanelNames = Object.fromEntries(vitroPanels.map(({ slug, title }) => 
 
 const publicPolicySeo = Object.fromEntries(readJsonFile(sitePoliciesFile, []).map(({slug,title,summary}) => [slug, [title,summary]]))
 
-function sitemapEntries() {
+function sitemapEntries(includeImages = false) {
   const keys = new Map()
   const urls = new Map()
   const images = new Map()
@@ -1780,7 +1785,8 @@ function sitemapEntries() {
     // Group cards have dedicated panel pages, listed above in this sitemap.
     if (!antibodyPanelPath(product) && !product.editorial?.noindex) {
       add(product.canonicalPath, null, product.type + ':' + product.id)
-      const productImages = productSeoImageUrls(publicImages(product), SITE_URL)
+      if (!includeImages) continue
+      const productImages = sitemapProductImages(detailProfile(product, activeProducts), SITE_URL, root)
       if (productImages.length) images.set(product.canonicalPath, productImages)
     }
   }
@@ -1788,6 +1794,7 @@ function sitemapEntries() {
     if (article.editorial?.noindex) continue
     const articlePath = `/tin-tuc/${encodeURIComponent(article.slug)}`
     add(articlePath, article.updatedAt || article.publishedAt, 'article:' + article.id)
+    if (!includeImages) continue
     const image = buildArticleSeoSchema(publicImages(article), SITE_URL)['@graph'][0].image
     if (image) images.set(articlePath, [image])
   }
@@ -1798,7 +1805,7 @@ function sitemapEntries() {
 const revisions = revisionStore(dataDir)
 app.get('/sitemap.xml', (_req, res) => {
   res.set('Cache-Control', 'no-store')
-  const {urls,images,keys} = sitemapEntries()
+  const {urls,images,keys} = sitemapEntries(true)
   const state = revisions.read()
   const body = [...urls.keys()].map(pathName => {
     const lastmod = publicLastmod(state, keys.get(pathName), pathName)

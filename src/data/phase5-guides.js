@@ -5,6 +5,7 @@ const contact = {href:'/lien-he',label:'Gửi yêu cầu tư vấn cấu hình v
 const guide = (heading,intro,points,question,answer,links) => ({
   heading,intro,points,faqs:[{question,answer}],links:[...links,contact],
 })
+const bioSheet = (file,subject) => ({href:'https://bio-optica.it/ftp/Sito/technical_datasheet/'+file+'.pdf',label:subject+' · Bio-Optica (PDF)'})
 const casting=product('hteisb71v0nc','Trạm đúc BEC150 và bàn lạnh BCP170')
 const block=article('1bbaa83f-2886-469a-a109-ffed550ee117','Phân biệt bộ cấp paraffin và bàn lạnh')
 const pci=product('9n3eil6kr1hd','Lam kính tích điện dương PCI')
@@ -17,7 +18,7 @@ export const phase5Guides = {
      'Khi so báo giá, tách riêng phần bàn, tủ, giá đỡ dụng cụ và phụ kiện ghi hình. Một phụ kiện xuất hiện trong ảnh minh họa có thể nằm ngoài danh sách bàn giao.'],
     'Phòng đã có hệ thống hút trung tâm thì cần gửi thêm thông tin gì?',
     'Hãy gửi sơ đồ điểm đấu nối, chiều cao trần và thông tin hệ thống hút hiện hữu để đơn vị kỹ thuật kiểm tra sự phù hợp với cấu hình bàn dự kiến.',
-    [article('0586b76e-7cfb-4665-8015-1aa262f1dcbc','Cách bố trí khu vực cắt đại thể')]),
+    [bioSheet('Trimmingtech150_en','Bàn Trimming Tech 150'),bioSheet('Trimmingtech180_en','Bàn Trimming Tech 180'),article('0586b76e-7cfb-4665-8015-1aa262f1dcbc','Cách bố trí khu vực cắt đại thể')]),
   '/giai-phau-benh/tissue-processing':guide(
     'Chọn máy xử lý mô theo số cassette và lịch nhận mẫu',
     'Máy xử lý mô tự động đảm nhiệm giai đoạn chuẩn bị mô trước khi đúc block paraffin. Để chọn máy, phòng xét nghiệm nên thống kê số cassette theo từng khung giờ, nhất là đợt nhận mẫu đông nhất và thời điểm cần chuyển sang trạm đúc.',
@@ -43,7 +44,7 @@ export const phase5Guides = {
      'Khi đối chiếu cấu hình, kiểm tra cách hiển thị nhiệt độ, độ tương phản của nền bể và khả năng tiếp cận lòng bồn. Phần vật liệu tiếp xúc với nước và chất vệ sinh được phép dùng cần căn cứ vào hướng dẫn của đúng phiên bản máy.'],
     'Khi nào cần thêm bàn sấy riêng nếu bể căng mô đã có mặt sấy?',
     'Hãy so số lam thường chờ sấy trong cùng một thời điểm với diện tích sấy tích hợp. Nếu nhiều vị trí cắt cùng chuyển lam đến, có thể cân nhắc một bàn sấy dùng chung.',
-    [article('bd036d94-2037-4416-834e-8f849c646c8b','Bố trí bể căng mô trong phòng mô học')]),
+    [bioSheet('Bagno100_en','Bể căng mô WB100'),article('bd036d94-2037-4416-834e-8f849c646c8b','Bố trí bể căng mô trong phòng mô học')]),
   '/giai-phau-benh/drying-table':guide(
     'Cách tính diện tích bàn sấy tiêu bản theo số lam mỗi đợt',
     'Bàn sấy truyền nhiệt qua mặt phẳng tiếp xúc với lam kính. Bể căng mô dùng mặt nước để trải lát cắt, còn tủ sấy có khoang chứa và cách xếp mẫu riêng. Ba thiết bị đòi hỏi cách tính sức chứa khác nhau.',
@@ -91,7 +92,7 @@ export const phase5Guides = {
      'Mã 10-30 là bể đơn dung tích 300 ml, còn 10-42 là giá giữ 25 lam. Dung tích tính theo từng bể và số vị trí tính theo từng giá, khác với số đơn vị giao trong một hộp.'],
     'Một giá 25 lam có vừa mọi bể 300 ml không?',
     'Dung tích không xác định hình dạng lòng bể. Hãy gửi mã bể, kích thước lọt lòng, chiều cao giá và kiểu tay cầm để kiểm tra độ vừa với nắp và miệng bể.',
-    [product('rlxp45qtnhur','Bộ bể 10-10'),product('nadf5ia2f5eu','Bể đơn 10-30'),product('67k4r3zk9a23','Giá lam 10-42'),article('95609235-9251-4d52-abb9-e176a1e9d89a','Tổng quan bộ nhuộm đặc biệt')]),
+    [bioSheet('Set10-10_en','Bộ bể, bể rời và giá lam (trang 1)'),product('rlxp45qtnhur','Bộ bể 10-10'),product('nadf5ia2f5eu','Bể đơn 10-30'),product('67k4r3zk9a23','Giá lam 10-42'),article('95609235-9251-4d52-abb9-e176a1e9d89a','Tổng quan bộ nhuộm đặc biệt')]),
   '/giam-dinh-hinh-su/giam-dinh-truyen-thong-co-hoc-sung-dan':guide(
     'Chọn kính hiển vi so sánh Leica FS C và FS M cho phòng giám định',
     'Kính hiển vi so sánh đưa hình ảnh từ hai mẫu vào cùng trường quan sát. Với các bề mặt có dấu vết cơ học, người mua cần xem xét khả năng giữ mẫu, thay đổi hướng chiếu sáng và ghi lại hình ảnh đối chiếu.',

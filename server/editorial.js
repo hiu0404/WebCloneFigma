@@ -54,6 +54,8 @@ const readingCategories = [
   [/CVR909/i, 'laminating-machine', '/giai-phau-benh/laminating-machine', 'Máy dán lamen'],
 ]
 const articleProducts = {
+  '80914bcb-32cc-44dc-944e-0110b159e2e4': ['ptgc9syjril7'], // B-Mount and cover glasses
+  'c94a0cb3-2b1d-4142-875d-3f59b6523f75': ['lnykovxw3295'], // UV cassette printer B-Print C
   '1106e18b-3bea-4df5-9a04-1c256eb68cb9': ['esa97g9i6in7'],
   '1af0ed70-d6f4-4269-b698-bde421db5dd5': ['2h8mq1ca68s4'],
   'c67180c1-0329-4a6d-952c-345805a01722': ['sn5f1w9dscvm', 'vsgqfr2txkb5', '7x7nztsispg8'],

@@ -4,7 +4,8 @@ import { readFileSync } from 'node:fs'
 // Apply reviewed wording only to the original text. Never edit CMS records, URLs or document links.
 const copy = JSON.parse(readFileSync(new URL('./product-display-copy.json', import.meta.url), 'utf8'))
 const orderField = /^(?:mã (?:máy|hàng|hãng|sản phẩm|phụ kiện|vật tư|đặt hàng|ref)|sku|mpn|ref|udi-di)$/iu
-const supplyModels = new Set(['10-10','10-30','10-42','EM 102','EM 109'])
+// Set10-10 lists these as CODE. Citotest EM 102 and EM 109 are model families.
+const supplyModels = new Set(['10-10','10-30','10-42'])
 const groups = {
   'Mã hoặc tên bộ': ['Mặt bàn','Vệ sinh','Bồn thu','Vệ sinh bàn','Xử lý sự cố','Lọc khí','Đánh dấu mô'],
   'Mã tùy chọn': ['Xử lý chất thải','Đèn UV','Bảo quản dao','Khăn giấy','Ghi hình'],
@@ -66,6 +67,11 @@ export function publicProductDisplay(product) {
   if (item.guide) item.guide = displayGuide(item.guide)
   const result = displayText(item)
   if (result.guide) {
+    if (['EM 102','EM 109'].includes(result.model) && result.brand?.toLowerCase() === 'citotest') {
+      result.guide.specs = result.guide.specs.map(([label,value]) =>
+        [label, label === 'Dòng sản phẩm tham chiếu' ? result.brand + ' ' + result.model : value])
+      if (!result.guide.facts.some(([label])=>label==='Model')) result.guide.facts.push(['Model', result.model])
+    }
     result.specs = result.guide.specs.map(pair=>pair.join(': ')).join('\n')
     result.description = result.guide.sections.flatMap(s=>[s.title,...s.blocks.flatMap(b=>[b.heading,b.text])]).filter(Boolean).join('\n\n')
   } else if (result.specs) {

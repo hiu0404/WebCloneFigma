@@ -26,14 +26,15 @@ for (const [id,entry] of Object.entries(defaults)) {
   assert.equal(item.id,id)
   if (pdfUrl) {assert.equal(item.pdfUrl,pdfUrl,slug); pdfs++}
   if (sku || model) {
-    // These four entries carry consumable order references, not equipment models.
+    // Only the verified model families appear. Purchase references stay private.
+    const family = ({'casette-co-nap':'EM 102','cassette-khong-co-nap':'EM 109'})[slug]
     assert.equal(item.sku, undefined, slug)
-    if (model) assert.equal(item.model, undefined, slug)
+    if (model) assert.equal(item.model, family, slug)
     const html = await (await get('/san-pham/'+slug)).text()
     const schema = html.match(/data-ecolink-seo="true">(.*?)<\/script>/s)?.[1]
     const product = JSON.parse(schema)['@graph'].find(node=>node['@type']==='Product')
     assert.equal(product.sku, undefined, slug)
-    if (model) assert.equal(product.model, undefined, slug)
+    if (model) assert.equal(product.model, family, slug)
     assert.ok(item.faqs.length)
     identifiers++
   }
