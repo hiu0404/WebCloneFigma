@@ -3,10 +3,16 @@
 set -Eeuo pipefail
 umask 077
 RELEASE=${1:?missing pinned release}
-PREDECESSOR=d634341bf114d477501d7d7071bc1509be414081
+BASE=d634341bf114d477501d7d7071bc1509be414081
+FIRST_SCOPE=2af6b40813cadad294527783116117d989204d2b
 LOOPBACK=http://127.0.0.1:5175
-trap 'echo "PATHOLOGY_SCOPE_STOP line=$LINENO"' ERR
+trap 'echo "EQUIPMENT_SCOPE_STOP line=$LINENO"' ERR
 cd /root/WebCloneFigma || exit 1
+PREDECESSOR=$(git rev-parse HEAD)
+if [[ "$PREDECESSOR" != "$BASE" && "$PREDECESSOR" != "$FIRST_SCOPE" ]]; then
+  echo "EQUIPMENT_SCOPE_STOP unexpected version $PREDECESSOR"
+  exit 1
+fi
 git status --short --branch -uno
 git rev-parse HEAD
 git diff --stat -- package-lock.json
@@ -34,7 +40,7 @@ test "$(git rev-parse "$RELEASE^{commit}")" = "$RELEASE"
 git merge-base --is-ancestor "$PREDECESSOR" "$RELEASE"
 git diff --quiet "$PREDECESSOR" "$RELEASE" -- package.json package-lock.json server/data public/uploads .env .env.local
 for f in $(git diff --name-only --diff-filter=A "$PREDECESSOR" "$RELEASE"); do
-  if test -e "$f" || test -L "$f"; then echo "PATHOLOGY_SCOPE_STOP path already exists: $f"; exit 1; fi
+  if test -e "$f" || test -L "$f"; then echo "EQUIPMENT_SCOPE_STOP path already exists: $f"; exit 1; fi
 done
 git diff --cached --quiet
 git diff --quiet HEAD -- . ':(exclude)package-lock.json'
@@ -51,7 +57,7 @@ test -x node_modules/.bin/vite
 umask 077
 exec 9>/root/.ecolink-phase3.lock
 flock -n 9
-B=$(mktemp -d /root/ecolink-pathology-scope.XXXXXXXX)
+B=$(mktemp -d /root/ecolink-equipment-scope.XXXXXXXX)
 printf '%s\n' "$B"
 git rev-parse HEAD > "$B/previous"
 git branch --show-current > "$B/branch"
@@ -77,7 +83,7 @@ if test -f .env; then tar -xzf "$B/runtime.tgz" -C "$B/verify" ./.env; fi
 grep -vE '  server/data/(public|release)-revisions\.json$' "$B/state.sha256" > "$B/preserved.sha256"
 grep -v '  server/data/admin-auth\.log$' "$B/preserved.sha256" > "$B/stable.sha256"
 cmp dist/index.html "$B/verify/dist/index.html"
-echo "PATHOLOGY_SCOPE_BACKUP_OK $B"
+echo "EQUIPMENT_SCOPE_BACKUP_OK $B"
 
 S="$B/stage"
 mkdir "$S"
@@ -109,7 +115,7 @@ node "$S/scripts/phase5-baseline.mjs" "$LOOPBACK" "$B/old.json" "$site"
   cmp "$B/preview.json" "$B/trial.json"
   node scripts/check-lastmod.mjs "$B/old.json" "$B/preview.json" server/data/public-revisions.json --ledger
 )
-node "$S/scripts/verify-public-display.mjs" --preview "$B/preview.json"
+node "$S/scripts/verify-public-display.mjs" --preview "$B/preview.json" "$PREDECESSOR"
 tail -n 8 "$B/test.log"
 node -e 'const a=JSON.parse(require("fs").readFileSync(process.argv[1]));if(a.length!==21||!a.some(i=>i.pages===8&&i.file.endsWith(".gif")))process.exit(1);console.log("MEDIA_OK",a.length)' "$B/media.log"
 cp -an dist/assets/. "$S/dist/assets/"
@@ -161,9 +167,9 @@ cmp dist/index.html "$B/verify/dist/index.html"
 # belongs to this release. Never restore an old CMS database over new edits.
 rollback() {
   trap - EXIT ERR HUP INT TERM
-  echo "PATHOLOGY_SCOPE_FAILED backup=$B"
+  echo "EQUIPMENT_SCOPE_FAILED backup=$B"
   umask 077
-  [[ "$B" =~ ^/root/ecolink-pathology-scope\.[a-zA-Z0-9]+$ ]]
+  [[ "$B" =~ ^/root/ecolink-equipment-scope\.[a-zA-Z0-9]+$ ]]
   sha256sum -c "$B/archive.sha256"
   old=$(cat "$B/previous")
   release=$(cat "$B/release")
@@ -196,7 +202,7 @@ rollback() {
   pm2 restart webclonefigma >/dev/null
   curl -fsS --retry 6 --retry-connrefused --max-time 25 https://eco-link.vn/sitemap.xml > "$R/sitemap.xml"
   test "$(git rev-parse HEAD)" = "$old"
-  printf 'PATHOLOGY_SCOPE_ROLLBACK_OK %s\n' "$old"
+  printf 'EQUIPMENT_SCOPE_ROLLBACK_OK %s\n' "$old"
   exit 1
 }
 trap rollback EXIT
@@ -205,7 +211,7 @@ pm2 stop webclonefigma >/dev/null
 find server/data public/uploads -type f -print0 | sort -z | xargs -0 -r sha256sum > "$B/stopped"
 cmp "$B/state.sha256" "$B/stopped"
 umask 022
-git switch --no-overwrite-ignore -c "release/pathology-scope-${RELEASE:0:10}-${B##*.}" "$RELEASE"
+git switch --no-overwrite-ignore -c "release/equipment-scope-${RELEASE:0:10}-${B##*.}" "$RELEASE"
 mv dist "$B/previous-dist"
 mv "$S/dist" dist
 export SITE_URL="$site" NODE_ENV=production
@@ -220,7 +226,7 @@ pm2 restart webclonefigma >/dev/null
 umask 077
 curl -fsS --retry 6 --retry-connrefused --max-time 25 "$LOOPBACK/sitemap.xml" > "$B/live.xml"
 curl -fsS --retry 6 --retry-connrefused --max-time 25 "$site/admin" -o "$B/admin.html"
-printf 'PATHOLOGY_SCOPE_CHECK_PUBLIC %s\n' "$(git rev-parse HEAD)"
+printf 'EQUIPMENT_SCOPE_CHECK_PUBLIC %s\n' "$(git rev-parse HEAD)"
 for i in 1 2; do
   curl -fsS --max-time 30 "$site/sitemap.xml" -o "$B/site$i.xml"
   cmp "$B/live.xml" "$B/site$i.xml"
@@ -254,4 +260,4 @@ const list=JSON.parse(require("child_process").execFileSync("pm2",["jlist"],{enc
 if(!list.length||list.some(p=>p.pm2_env.status!=="online"||p.pm2_env.pm_cwd!==process.cwd())) process.exit(1)
 console.log("PM2 workers",list.length)'
 trap - EXIT HUP INT TERM
-echo "PATHOLOGY_SCOPE_OK $RELEASE backup=$B"
+echo "EQUIPMENT_SCOPE_OK $RELEASE backup=$B"

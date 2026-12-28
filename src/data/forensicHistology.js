@@ -26,6 +26,17 @@ export function histologyOnly(item) {
   return histologyOnlyIds.has(item.id)
 }
 
+const pathologyOnlyIds = new Set([
+  'beuvhzwx91j1', // IPI Pathomat
+  'ia7ccxoa03z3', // Huron TissueScope LE120
+  'x5naegdv6pws', // Citotest UC-600
+  'o25wyg9e0pjy', // Huron TissueScope iQ
+])
+
+export function pathologyOnly(item) {
+  return pathologyOnlyIds.has(item.id)
+}
+
 export function visibleEquipment(products, categories) {
   const parent = categories.find(item => item.slug === 'equipment' && (item.status ?? 'active') === 'active')
   const children = new Set(parent?.children?.filter(item => (item.status ?? 'active') === 'active').map(item => item.slug))

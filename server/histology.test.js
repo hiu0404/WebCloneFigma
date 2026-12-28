@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { histologyOnly, histologyNote, visibleEquipment, histologyPath, histologyFilterUrl } from '../src/data/forensicHistology.js'
+import { pathologyOnly, histologyOnly, histologyNote, visibleEquipment, histologyPath, histologyFilterUrl } from '../src/data/forensicHistology.js'
 import { renderCategoryInitialHtml } from './public-seo.js'
 
 test('Both views follow equipment visibility, including new equipment and hidden subcategories', () => {
@@ -34,4 +34,13 @@ test('pathology filters exactly seven records, including LE but preserving LE120
   const visible = visibleEquipment(rows, [{slug:'equipment',children:[{slug:'scaning'}]}])
   assert.deepEqual(visible, rows)
   assert.deepEqual(visible.filter(histologyOnly).map(p=>p.id), ids)
+})
+
+test('histology excludes four exact records without excluding their siblings or future products', () => {
+  const ids = ['beuvhzwx91j1','ia7ccxoa03z3','x5naegdv6pws','o25wyg9e0pjy']
+  const shared = ['2i1pwglz90ka','c9lrs814ek2f','new']
+  const items = [...ids, ...shared, 'qz22b9zwuw5h','kbog7oe1kd5r'].map(id => ({ id }))
+  assert.deepEqual(items.filter(pathologyOnly).map(p=>p.id), ids)
+  assert.deepEqual(items.filter(p=>!pathologyOnly(p) && !histologyOnly(p)).map(p=>p.id), shared)
+  assert.ok(!items.some(p=>pathologyOnly(p) && histologyOnly(p)))
 })

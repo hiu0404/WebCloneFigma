@@ -1,4 +1,4 @@
-import { histologyOnly, histologyDescription, histologyFilterUrl, histologyIntro, histologyNote, histologyPath, histologyTitle, visibleEquipment } from '../data/forensicHistology'
+import { pathologyOnly, histologyOnly, histologyDescription, histologyFilterUrl, histologyIntro, histologyNote, histologyPath, histologyTitle, visibleEquipment } from '../data/forensicHistology'
 import { ModelRow } from '../components/ModelRow'
 import { useEffect, useMemo, useState } from 'react'
 import { Link, useParams, useSearchParams } from 'react-router-dom'
@@ -51,7 +51,7 @@ export function EquipmentCatalogPage({ categorySlug, histology = false }: Props)
     return () => { alive = false }
   }, [])
 
-  const products = useMemo(() => histology ? equipment : equipment.filter(item => !histologyOnly(item)), [equipment, histology])
+  const products = useMemo(() => equipment.filter(item => histology ? !pathologyOnly(item) : !histologyOnly(item)), [equipment, histology])
   const childCategories = useMemo(() => visibleChildCategories(categories, 'equipment'), [categories])
   const requestedSlug = histology ? search.get('nhom') : categorySlug ?? routeCategorySlug
   const selectedSlug = requestedSlug && childCategories.some((item) => item.slug === requestedSlug) ? requestedSlug : 'all'

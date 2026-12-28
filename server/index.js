@@ -1,6 +1,6 @@
 import { publicProductDisplay } from './public-product-display.js'
 import { sharingImage, breadcrumbSchema, vitroPath, vitroTrail, vitroDossier } from '../src/lib/publicSeo.js'
-import { histologyOnly, histologyDescription, histologyFilterUrl, histologyIntro, histologyLabel, histologyNote, histologyPath, histologyTitle, visibleEquipment } from '../src/data/forensicHistology.js'
+import { pathologyOnly, histologyOnly, histologyDescription, histologyFilterUrl, histologyIntro, histologyLabel, histologyNote, histologyPath, histologyTitle, visibleEquipment } from '../src/data/forensicHistology.js'
 import { validateGuide } from './guide-editor.js'
 import { publicLastmod, revisionStore, revise, fingerprint, validTime, digest } from './public-revisions.js'
 import { withDocumentDefaults } from './catalog-document-defaults.js'
@@ -1529,7 +1529,7 @@ function publicProductLinksForPath(pathName, filter) {
   const active = allSeoProducts({ activeOnly: true })
   const products = pathName === histologyPath
     ? visibleEquipment(active.filter(item => item.type === 'product'), readCategories())
-      .filter(item => !filter || item.categorySlug === filter)
+      .filter(item => !pathologyOnly(item) && (!filter || item.categorySlug === filter))
     : active.filter(matchesGroup)
   function matchesGroup(product) {
     if (parts[0] === 'san-pham') return true

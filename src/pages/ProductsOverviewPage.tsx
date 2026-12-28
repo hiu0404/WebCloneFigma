@@ -1,4 +1,4 @@
-import { histologyOnly } from '../data/forensicHistology'
+import { pathologyOnly, histologyOnly } from '../data/forensicHistology'
 import { PublicDirectory } from '../components/PublicDirectory'
 import { productGroups as groups, type ProductGroupKey as GroupKey } from '../data/productGroups'
 import { useEffect, useMemo, useState } from 'react'
@@ -111,7 +111,7 @@ export function ProductsOverviewPage() {
 
   const previews = useMemo<Record<GroupKey, Preview[]>>(() => ({
     equipment: previewProducts({ ...catalog, products: catalog.products.filter(item => !histologyOnly(item)) }, 'equipment'),
-    histology: previewProducts(catalog, 'equipment', ['laser-cassette', 'may-in-lam-kinh', 'laminating-machine', 'scaning']),
+    histology: previewProducts({ ...catalog, products: catalog.products.filter(item => !pathologyOnly(item)) }, 'equipment', ['laser-cassette', 'may-in-lam-kinh', 'laminating-machine', 'scaning']),
     'forensic-science': previewSpecial(catalog.forensic, catalog.categories, 'forensic-science', 'forensic'),
     microscopes: previewMicroscopes(catalog),
     consumables: previewProducts(catalog, 'consumables'),

@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { histologyOnly, histologyPath, histologyTitle, histologyFilterUrl, visibleEquipment, histologyNote } from '../src/data/forensicHistology.js'
+import { pathologyOnly, histologyOnly, histologyPath, histologyTitle, histologyFilterUrl, visibleEquipment, histologyNote } from '../src/data/forensicHistology.js'
 import { escapeSeoHtml } from '../server/public-seo.js'
 
 const base = new URL(process.argv[2])
@@ -10,16 +10,25 @@ async function read(path) {
 }
 
 const categories = JSON.parse(await read('/api/categories'))
-const products = visibleEquipment(JSON.parse(await read('/api/products')), categories)
+const equipment = visibleEquipment(JSON.parse(await read('/api/products')), categories)
+const products = equipment.filter(p => !pathologyOnly(p))
 const html = await read(histologyPath)
 assert.ok(html.includes('<h1>' + histologyTitle + '</h1>'))
 const links = source => [...source.matchAll(/<a href="(\/san-pham\/[^"]+)"/g)].map(m => m[1]).sort()
 
 assert.equal(links(html).length, products.length)
 const path = item => '/san-pham/' + encodeURIComponent(item.slug)
-const pathology = products.filter(p => !histologyOnly(p))
+const pathology = equipment.filter(p => !histologyOnly(p))
 const excluded = products.filter(histologyOnly)
 assert.equal(excluded.length, 7)
+const pathologyExclusive = equipment.filter(pathologyOnly)
+assert.equal(pathologyExclusive.length, 4)
+assert.deepEqual(links(html), products.map(path).sort())
+for (const p of pathologyExclusive) {
+  assert.ok(pathology.includes(p))
+  const detail = await read(path(p))
+  assert.ok(detail.includes('"path":"/giai-phau-benh"'), p.title)
+}
 const root = await read('/giai-phau-benh')
 assert.deepEqual(links(root), pathology.map(path).sort())
 for (const p of excluded) {
@@ -33,7 +42,7 @@ for (const product of products) {
   if (histologyNote(product)) assert.ok(html.includes(escapeSeoHtml(histologyNote(product))), product.title)
 }
 for (const group of groups.filter(c => c.status === 'active')) {
-  if (products.some(p => p.categorySlug === group.slug)) {
+  if (equipment.some(p => p.categorySlug === group.slug)) {
     const category = await read('/giai-phau-benh/' + group.slug)
     for (const item of excluded) assert.ok(!category.includes(path(item) + '"'), item.slug)
     for (const item of pathology.filter(p => p.categorySlug === group.slug)) assert.ok(links(category).includes(path(item)), item.slug)

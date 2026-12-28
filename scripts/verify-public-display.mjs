@@ -4,7 +4,9 @@ const read=file=>JSON.parse(readFileSync(file,'utf8'))
 if(process.argv[2]==='--preview'){
   const changes=read(process.argv[3])
   assert.deepEqual(changes.removed,[])
-  const expected=read(new URL('./public-display-paths.json',import.meta.url))
+  const expected = process.argv[4] === '2af6b40813cadad294527783116117d989204d2b'
+    ? ['/giam-dinh-vi-the-phap-y']
+    : read(new URL('./public-display-paths.json',import.meta.url))
   assert.deepEqual(changes.changed.sort(),expected.sort())
   console.log('DISPLAY_PREVIEW_OK',expected.length)
   process.exit(0)
