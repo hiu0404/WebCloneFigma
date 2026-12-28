@@ -1,6 +1,6 @@
 import { publicProductDisplay } from './public-product-display.js'
 import { sharingImage, breadcrumbSchema, vitroPath, vitroTrail, vitroDossier } from '../src/lib/publicSeo.js'
-import { histologyDescription, histologyFilterUrl, histologyIntro, histologyLabel, histologyNote, histologyPath, histologyTitle, visibleEquipment } from '../src/data/forensicHistology.js'
+import { histologyOnly, histologyDescription, histologyFilterUrl, histologyIntro, histologyLabel, histologyNote, histologyPath, histologyTitle, visibleEquipment } from '../src/data/forensicHistology.js'
 import { validateGuide } from './guide-editor.js'
 import { publicLastmod, revisionStore, revise, fingerprint, validTime, digest } from './public-revisions.js'
 import { withDocumentDefaults } from './catalog-document-defaults.js'
@@ -1539,6 +1539,7 @@ function publicProductLinksForPath(pathName, filter) {
         (parts.length === 2 && product.categoryParentSlug === parts[1])
     }
     if (!parentSlug || product.parentCategorySlug !== parentSlug) return false
+    if (parentSlug === 'equipment' && histologyOnly(product)) return false
     return parts.length === 1 || product.categorySlug === parts.at(-1) ||
       (parts.length === 2 && product.categoryParentSlug === parts[1])
   }
@@ -1638,9 +1639,13 @@ function categoryGuide(route, saved=readJsonFile(guideFile,{})) {
   const defaults=buyingGuides[info.template]
   if(!override&&!defaults)return null
   const {products,articles}=publicCatalog()
-  const guide=resolveBuyingGuide(route,products,articles,override?'':info.description,{...defaults,...override})
+  const pathology = route.startsWith('/giai-phau-benh/')
+  const available = pathology ? products.filter(item => !histologyOnly(item)) : products
+  const guide=resolveBuyingGuide(route,available,articles,override?'':info.description,{...defaults,...override})
   const valid=renderingBatch?.urls || sitemapEntries().urls
-  guide.links=guide.links.filter(l=>!l.href.startsWith('/')||valid.has(l.href))
+  const excluded = new Set(pathology ? products.filter(histologyOnly).map(item => item.canonicalPath) : [])
+  guide.links=guide.links.filter(l=>!l.href.startsWith('/') || (valid.has(l.href) && !excluded.has(l.href)))
+  if (guide.comparison?.columns.some(link => excluded.has(link.href))) guide.comparison = undefined
   return guide
 }
 app.get('/api/public/category-guide', (req, res) => {
@@ -1709,6 +1714,13 @@ function categoryHtml(path, title, description, products, categories, guide = ca
 }
 
 function productSeoBreadcrumbs(product) {
+  if (product.parentCategorySlug === 'equipment' && histologyOnly(product)) {
+    return [
+      { name: 'Trang chủ', path: '/' },
+      { name: histologyLabel, path: histologyPath },
+      { name: buildProductHeading(product.name, product.model, product.brand, product.seoName), path: product.canonicalPath },
+    ]
+  }
   const parentPath = product.parentCategorySlug === 'microscopes'
     ? '/kinh-hien-vi' : Object.entries(publicCategoryBases).find(([slug]) => slug === product.parentCategorySlug)?.[1]
   return [
@@ -2614,7 +2626,7 @@ const staticSeo = {
   '/chinh-sach': ['Chính sách và điều khoản | Ecolink', 'Xem điều khoản sử dụng, chính sách giá, thanh toán, giao nhận, đổi trả, bảo mật và hỗ trợ khách hàng của Ecolink.'],
   ...Object.fromEntries(Object.entries(publicPolicySeo).map(([slug, [title, description]]) => [`/chinh-sach/${slug}`, [`${title} | Ecolink`, description]])),
   '/dich-vu-ho-tro': ['Dịch vụ hỗ trợ | Ecolink', pageDescriptions['/dich-vu-ho-tro']],
-  '/giai-phau-benh': ['Thiết bị giải phẫu bệnh: xử lý mô, nhuộm và quét tiêu bản | Ecolink', 'Khám phá thiết bị giải phẫu bệnh tại Ecolink: máy xử lý mô, nhuộm hóa mô miễn dịch, in mã vạch lam kính và quét tiêu bản. Xem model và yêu cầu báo giá.'],
+  '/giai-phau-benh': ['Thiết bị giải phẫu bệnh, nhuộm và quét tiêu bản | Ecolink', 'Xem thiết bị giải phẫu bệnh tại Ecolink, từ máy in mã vạch cassette và lam kính đến máy nhuộm hóa mô miễn dịch, dán lamen và quét tiêu bản.'],
   [histologyPath]: [histologyTitle + ' | Ecolink', histologyDescription],
   '/giam-dinh-hinh-su': ['Giám định, khoa học, kỹ thuật, hình sự | Ecolink', pageDescriptions['/giam-dinh-hinh-su']],
   '/kinh-hien-vi': ['Kính hiển vi quang học, kỹ thuật số và soi nổi | Ecolink', 'Xem các dòng kính hiển vi quang học, kỹ thuật số và soi nổi tại Ecolink. So sánh model, ứng dụng và cấu hình trước khi gửi yêu cầu tư vấn.'],

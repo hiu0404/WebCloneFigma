@@ -6,54 +6,52 @@ const guide = (heading,intro,points,question,answer,links) => ({
   heading,intro,points,faqs:[{question,answer}],links:[...links,contact],
 })
 const casting=product('hteisb71v0nc','Trạm đúc BEC150 và bàn lạnh BCP170')
-const bath=product('7jmcy66xtmse','Bể căng mô WB1770')
-const dryer=product('6ee8xhiah749','Bàn sấy lam PC800')
-const block=article('1bbaa83f-2886-469a-a109-ffed550ee117','Phân biệt BEC150, BCP170 và BCP230')
+const block=article('1bbaa83f-2886-469a-a109-ffed550ee117','Phân biệt bộ cấp paraffin và bàn lạnh')
 const pci=product('9n3eil6kr1hd','Lam kính tích điện dương PCI')
 export const phase5Guides = {
   '/giai-phau-benh/trimmingtech':guide(
     'Bố trí bàn phẫu tích bệnh phẩm trong phòng đại thể',
     'Bàn phẫu tích tập trung mặt thao tác, bồn rửa và hệ thống hút tại vị trí tiếp nhận và quan sát bệnh phẩm. Khi khảo sát phòng, điểm cần xác định đầu tiên là người sử dụng sẽ đứng ở đâu, nhận mẫu từ phía nào và chuyển cassette đi theo hướng nào.',
-    ['Với Trimming Tech 130, hãy phân biệt kích thước thân bàn với khoảng trống cần cho đường ống phía trên, tủ di động phía dưới và lối bảo trì. Bản vẽ nên thể hiện cả cửa ra vào và đường vận chuyển thiết bị.',
-     'Bio-Optica có cấu hình bồn bên trái và bên phải. Đặt vị trí cấp thoát nước trên cùng bản vẽ với đường hút để bên phụ trách cơ điện đối chiếu phương án xả và các bộ lọc theo tài liệu hãng.',
+    ['Khi bố trí bàn phẫu tích, hãy phân biệt kích thước thân bàn với khoảng trống cần cho đường ống phía trên, tủ di động phía dưới và lối bảo trì. Bản vẽ nên thể hiện cả cửa ra vào và đường vận chuyển thiết bị.',
+     'Vị trí bồn rửa bên trái hay bên phải phụ thuộc vào hướng thao tác. Đặt vị trí cấp thoát nước trên cùng bản vẽ với đường hút để bên phụ trách cơ điện đối chiếu phương án xả và các bộ lọc theo tài liệu hãng.',
      'Khi so báo giá, tách riêng phần bàn, tủ, giá đỡ dụng cụ và phụ kiện ghi hình. Một phụ kiện xuất hiện trong ảnh minh họa có thể nằm ngoài danh sách bàn giao.'],
     'Phòng đã có hệ thống hút trung tâm thì cần gửi thêm thông tin gì?',
     'Hãy gửi sơ đồ điểm đấu nối, chiều cao trần và thông tin hệ thống hút hiện hữu để đơn vị kỹ thuật kiểm tra sự phù hợp với cấu hình bàn dự kiến.',
-    [product('mkkxn56lp8qp','Bàn Bio-Optica Trimming Tech 130'),article('0586b76e-7cfb-4665-8015-1aa262f1dcbc','Cách bố trí khu vực cắt đại thể')]),
+    [article('0586b76e-7cfb-4665-8015-1aa262f1dcbc','Cách bố trí khu vực cắt đại thể')]),
   '/giai-phau-benh/tissue-processing':guide(
     'Chọn máy xử lý mô theo số cassette và lịch nhận mẫu',
     'Máy xử lý mô tự động đảm nhiệm giai đoạn chuẩn bị mô trước khi đúc block paraffin. Để chọn máy, phòng xét nghiệm nên thống kê số cassette theo từng khung giờ, nhất là đợt nhận mẫu đông nhất và thời điểm cần chuyển sang trạm đúc.',
-    ['B-PRO450 có sức chứa tối đa khoảng 450 cassette tiêu chuẩn mỗi chu trình. Con số này mô tả một mẻ. Khả năng đáp ứng trong ngày còn phụ thuộc lịch chạy, loại giỏ, thời gian vệ sinh và khoảng nghỉ giữa các mẻ.',
+    ['Sức chứa danh định cho biết số cassette mà máy có thể tiếp nhận trong một mẻ. Khả năng đáp ứng trong ngày còn phụ thuộc lịch chạy, loại giỏ, thời gian vệ sinh và khoảng nghỉ giữa các mẻ.',
      'Hai đơn vị nhận cùng số cassette mỗi ngày vẫn có thể cần cách bố trí máy khác nhau. Nếu mẫu tập trung cuối ca, sức chứa của mẻ lớn nhất đáng quan tâm hơn số trung bình theo giờ.',
      'Khi cần kết nối hệ thống thông tin xét nghiệm (LIS), hãy liệt kê trường dữ liệu cần trao đổi và bên phụ trách tích hợp. Việc nhận diện vật tư bằng RFID và việc truyền dữ liệu tới LIS cần được xác nhận riêng.'],
-    'Cần chuẩn bị gì để đánh giá cấu hình B-PRO450?',
+    'Cần chuẩn bị gì để đánh giá cấu hình máy xử lý mô?',
     'Một bảng số lượng cassette theo ca, thời điểm cần trả từng mẻ và danh sách vật tư đang dùng sẽ giúp đối chiếu giỏ, khoang thuốc thử, bồn paraffin và các tùy chọn kết nối.',
-    [product('esa97g9i6in7','Máy xử lý mô B-PRO450'),article('33f331bf-1d40-4081-aacf-7004c001e13b','Hình ảnh lắp đặt B-PRO450'),article('7a43957e-bf81-48a0-ac9a-15d797908d55','Kết nối LIS và truy xuất dữ liệu'),article('7e16072f-2c69-4084-8252-01db0fea9865','Paraffin và nhận diện RFID')]),
+    [article('7a43957e-bf81-48a0-ac9a-15d797908d55','Kết nối LIS và truy xuất dữ liệu'),article('7e16072f-2c69-4084-8252-01db0fea9865','Paraffin và nhận diện RFID')]),
   '/giai-phau-benh/casting':guide(
     'Cấu hình trạm đúc mô gồm những mô-đun nào?',
     'Tại trạm đúc, kỹ thuật viên cần vị trí cấp paraffin, mặt thao tác để định hướng mẫu trong khuôn và vùng làm lạnh để tiếp nhận các block vừa đúc. Mỗi phần có vai trò riêng khi tính diện tích bàn.',
-    ['Trong cấu hình BEC150-170, BEC150 là bộ cấp paraffin, mã 40-200-002. BCP170 là bàn lạnh rời, mã 40-300-202. Khi xem báo giá, hãy kiểm tra từng dòng thiết bị và phụ kiện đi kèm.',
+    ['Khi xem báo giá, hãy kiểm tra xem cấu hình đã bao gồm cả bộ cấp paraffin và bàn lạnh hay chưa. Nếu hai bộ phận được báo giá riêng, cần đối chiếu phụ kiện đi kèm từng phần.',
      'Điểm lạnh trên mặt trạm đúc phục vụ thao tác tại chỗ. Diện tích của bàn lạnh rời mới là căn cứ để ước lượng số khuôn có thể đặt cùng lúc. Nên thử bố trí theo cỡ khuôn hay dùng nhất.',
-     'Nếu tài liệu giới thiệu thêm BCP230, cần yêu cầu bản vẽ và mã cấu hình tương ứng trước khi tính diện tích hoặc so sánh chi phí.'],
-    'Đã có bàn lạnh thì có thể chỉ mua BEC150 không?',
+     'Khi thay đổi kích thước bàn lạnh, cần yêu cầu bản vẽ và mã cấu hình tương ứng trước khi tính diện tích hoặc so sánh chi phí.'],
+    'Đã có bàn lạnh thì có thể chỉ mua bộ cấp paraffin không?',
     'Có thể gửi model, kích thước và vị trí bàn lạnh hiện có để đối chiếu phương án lắp đặt. Đề nghị nhà cung cấp ghi rõ phạm vi chào hàng và phần thiết bị tận dụng lại.',
-    [casting,block,product('bl9oudmlze4w','Khuôn đúc inox tái sử dụng')]),
+    [block,product('bl9oudmlze4w','Khuôn đúc inox tái sử dụng')]),
   '/giai-phau-benh/tissue-tension':guide(
     'Chọn bể căng mô cho khu vực cắt tiêu bản',
     'Bể căng mô tạo mặt nước có kiểm soát nhiệt độ để trải phẳng lát cắt trước khi chuyển lên lam kính. Khi đặt bể cạnh máy cắt, cần dành chỗ cho cả phần bể, khay lam và khoảng thao tác của người sử dụng.',
-    ['Với WB1770, hãy đọc riêng thông số của bồn nước và mặt sấy lam. Kích thước toàn máy giúp bố trí bàn, còn diện tích mặt nước hữu dụng mới cho biết khoảng trống để quan sát lát cắt.',
+    ['Với bể có mặt sấy lam, hãy đọc riêng thông số của bồn nước và mặt sấy. Kích thước toàn máy giúp bố trí bàn, còn diện tích mặt nước hữu dụng mới cho biết khoảng trống để quan sát lát cắt.',
      'Khi đối chiếu cấu hình, kiểm tra cách hiển thị nhiệt độ, độ tương phản của nền bể và khả năng tiếp cận lòng bồn. Phần vật liệu tiếp xúc với nước và chất vệ sinh được phép dùng cần căn cứ vào hướng dẫn của đúng phiên bản máy.'],
-    'WB1770 có mặt sấy thì khi nào cần thêm bàn sấy riêng?',
+    'Khi nào cần thêm bàn sấy riêng nếu bể căng mô đã có mặt sấy?',
     'Hãy so số lam thường chờ sấy trong cùng một thời điểm với diện tích sấy tích hợp. Nếu nhiều vị trí cắt cùng chuyển lam đến, có thể cân nhắc một bàn sấy dùng chung.',
-    [bath,article('bd036d94-2037-4416-834e-8f849c646c8b','Bố trí WB1770 trong phòng mô học'),dryer]),
+    [article('bd036d94-2037-4416-834e-8f849c646c8b','Bố trí bể căng mô trong phòng mô học')]),
   '/giai-phau-benh/drying-table':guide(
-    'Bàn sấy tiêu bản PC800 phù hợp với cách bố trí lam nào?',
+    'Cách tính diện tích bàn sấy tiêu bản theo số lam mỗi đợt',
     'Bàn sấy truyền nhiệt qua mặt phẳng tiếp xúc với lam kính. Bể căng mô dùng mặt nước để trải lát cắt, còn tủ sấy có khoang chứa và cách xếp mẫu riêng. Ba thiết bị đòi hỏi cách tính sức chứa khác nhau.',
-    ['Bio-Optica công bố PC800 chứa tối đa 30 lam. Khi dự trù diện tích, phân biệt kích thước toàn máy với phần mặt gia nhiệt và tính thêm chỗ cho khay lam ở hai đầu bàn.',
+    ['Khi dự trù diện tích, phân biệt kích thước toàn máy với phần mặt gia nhiệt và tính thêm chỗ cho khay lam ở hai đầu bàn.',
      'Số lam cần sấy đồng thời thường tăng vào lúc nhiều kỹ thuật viên cùng kết thúc một đợt cắt. Hãy ghi nhận thời điểm này và kiểm tra nhu cầu điều khiển nhiệt độ độc lập giữa các vị trí.'],
-    'Có thể so trực tiếp sức chứa của PC800 với số khay trong tủ sấy không?',
+    'Có thể so trực tiếp sức chứa của bàn sấy với số khay trong tủ sấy không?',
     'Nên quy đổi về số lam thực tế trong một đợt, kèm cách xếp lam và yêu cầu của quy trình đã phê duyệt. Số khay đơn thuần chưa cho biết số lam có thể tiếp nhận.',
-    [dryer,bath]),
+    [{href:'/giai-phau-benh/tissue-tension',label:'Hướng dẫn chọn bể căng mô'}]),
   '/vat-tu-tieu-hao/lam-kinh':guide(
     'Phân biệt lam kính thường và lam tích điện dương',
     'Lam kính là nền mang mẫu khi quan sát dưới kính hiển vi. Lam thường và lam tích điện dương khác nhau ở đặc tính bề mặt tiếp xúc với mẫu. Việc chọn loại lam cần phù hợp với yêu cầu bám dính đã được phòng xét nghiệm xác nhận.',

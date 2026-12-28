@@ -10,6 +10,22 @@ export function histologyFilterUrl(slug) {
   return histologyPath + '?nhom=' + encodeURIComponent(slug)
 }
 
+// This is a catalogue placement rule, not an inactive status. Match record IDs
+// so a rename keeps the placement and similar models (e.g. LE120) are unaffected.
+const histologyOnlyIds = new Set([
+  'mkkxn56lp8qp', // Trimming Tech 130
+  'esa97g9i6in7', // B-PRO450
+  'hteisb71v0nc', // BEC150 + BCP170
+  '7jmcy66xtmse', // WB1770
+  '6ee8xhiah749', // PC800
+  'qz22b9zwuw5h', // IPI Pathoslide
+  'kbog7oe1kd5r', // TissueScope LE
+])
+
+export function histologyOnly(item) {
+  return histologyOnlyIds.has(item.id)
+}
+
 export function visibleEquipment(products, categories) {
   const parent = categories.find(item => item.slug === 'equipment' && (item.status ?? 'active') === 'active')
   const children = new Set(parent?.children?.filter(item => (item.status ?? 'active') === 'active').map(item => item.slug))

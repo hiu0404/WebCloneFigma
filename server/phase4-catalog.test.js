@@ -51,13 +51,14 @@ test('targeted CMS defaults preserve valid images, edited FAQs and existing URLs
   }
 })
 
-test('the coverslipper table uses resolved active records and safe escaped descriptions', () => {
+test('the coverslipper guide links Pathomat without advertising Pathoslide', () => {
   const path = '/giai-phau-benh/laminating-machine'
   const one = {id:'beuvhzwx91j1',canonicalPath:'/san-pham/pathomat-new-slug'}
   const two = {id:'qz22b9zwuw5h',canonicalPath:'/san-pham/pathoslide'}
   const html = renderBuyingGuide(resolveBuyingGuide(path,[one,two],[],'<script>'))
-  for (const s of ['<caption>', 'scope="col"', 'scope="row"', 'Màng IPI Pathotape', one.canonicalPath, '&lt;script&gt;']) assert.ok(html.includes(s),s)
-  assert.equal(renderBuyingGuide(resolveBuyingGuide(path,[one],[])).includes('<table>'),false)
+  for (const s of [one.canonicalPath, '&lt;script&gt;']) assert.ok(html.includes(s),s)
+  assert.doesNotMatch(html,/pathoslide/i)
+  assert.ok(!renderBuyingGuide(resolveBuyingGuide(path,[two],[])).includes(one.canonicalPath))
 })
 
 test('editorial links resolve from record IDs and respect disabled suggestions', () => {

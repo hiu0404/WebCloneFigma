@@ -1,10 +1,10 @@
 // Used only when the catalog editor has not supplied a description.
 export const categorySnippets = {
-  "/giai-phau-benh/trimmingtech": "Chọn bàn phẫu tích bệnh phẩm theo mặt bằng phòng đại thể. Đối chiếu kích thước, vị trí bồn rửa, phương án hút và phụ kiện của Trimming Tech 130.",
-  "/giai-phau-benh/tissue-processing": "Đối chiếu sức chứa mỗi mẻ của máy xử lý mô B-PRO450 với số cassette theo ca, cấu hình giỏ, nhu cầu kết nối LIS và nhận diện vật tư bằng RFID.",
-  "/giai-phau-benh/casting": "Phân biệt trạm đúc mô BEC150 với bàn lạnh BCP170 và BCP230. Xem cách đối chiếu từng mô-đun khi lập danh sách thiết bị và phụ kiện.",
-  "/giai-phau-benh/tissue-tension": "Chọn bể căng mô theo kích thước vùng thao tác, bộ điều khiển và vật liệu. Xem thông tin bể WB1770 và những điểm cần kiểm tra khi vệ sinh.",
-  "/giai-phau-benh/drying-table": "Phân biệt bàn sấy tiêu bản với bể căng mô và tủ sấy. Đối chiếu diện tích làm việc của PC800 với số lam kính cần bố trí trong mỗi đợt.",
+  "/giai-phau-benh/trimmingtech": "Chọn bàn phẫu tích bệnh phẩm theo mặt bằng phòng đại thể. Đối chiếu kích thước, vị trí bồn rửa, phương án hút và phụ kiện cần thiết.",
+  "/giai-phau-benh/tissue-processing": "Đối chiếu sức chứa mỗi mẻ của máy xử lý mô với số cassette theo ca, cấu hình giỏ, nhu cầu kết nối LIS và nhận diện vật tư bằng RFID.",
+  "/giai-phau-benh/casting": "Phân biệt bộ cấp paraffin của trạm đúc mô với bàn lạnh rời. Xem cách đối chiếu từng mô-đun khi lập danh sách thiết bị và phụ kiện.",
+  "/giai-phau-benh/tissue-tension": "Chọn bể căng mô theo kích thước vùng thao tác, bộ điều khiển và vật liệu. Tìm hiểu những điểm cần kiểm tra khi vệ sinh.",
+  "/giai-phau-benh/drying-table": "Phân biệt bàn sấy tiêu bản với bể căng mô và tủ sấy. Đối chiếu diện tích mặt sấy với số lam kính cần bố trí trong mỗi đợt.",
   "/vat-tu-tieu-hao/lam-kinh": "So sánh lam kính thường và lam tích điện dương PCI theo bề mặt, vùng ghi nhãn, kích thước, cách đóng gói và khả năng dùng với máy in lam.",
   "/vat-tu-tieu-hao/lamen-phu-tieu-ban": "Chọn lamen phủ tiêu bản theo kích thước, độ dày và quy cách đóng gói. Phân biệt lá kính phủ với vật tư dành cho máy dán phim tự động.",
   "/vat-tu-tieu-hao/nen-hat-tinh-khiet": "Xem cách đọc mã hàng, đơn vị đóng gói và đặc tính của paraffin dạng hạt dùng trong mô học trước khi đặt vật tư cho phòng xét nghiệm.",

@@ -281,8 +281,8 @@ try {
       const consent=tab.getByRole('button',{name:'Từ chối',exact:true})
       await consent.waitFor({timeout:10000})
       await consent.click()
-      await tab.getByRole('link',{name:'IPI Pathoslide',exact:true}).first().click({timeout:10000})
-      await tab.waitForURL('**/san-pham/may-dan-lamen-tung-lam-ipi-pathoslide')
+      await tab.getByRole('link',{name:'IPI Pathomat',exact:true}).first().click({timeout:10000})
+      await tab.waitForURL('**/san-pham/may-dan-lamen-tu-dong-ipi-pathomat')
       assert.equal((await tab.reload()).status(),200)
       // Model was changed, so search by approved public product name.
       await tab.goto(base+'/tim-kiem?q=bàn+phẫu+tích',{waitUntil:'domcontentloaded'})

@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { histologyNote, visibleEquipment, histologyPath, histologyFilterUrl } from '../src/data/forensicHistology.js'
+import { histologyOnly, histologyNote, visibleEquipment, histologyPath, histologyFilterUrl } from '../src/data/forensicHistology.js'
 import { renderCategoryInitialHtml } from './public-seo.js'
 
 test('Both views follow equipment visibility, including new equipment and hidden subcategories', () => {
@@ -26,4 +26,12 @@ test('Server renders escaped notes with original product links', () => {
   const html = renderCategoryInitialHtml('Vi thể', 'Pháp y', [{href:'/san-pham/a',name:'A',note:'<b>&'}])
   assert.ok(html.includes('href="/san-pham/a"'))
   assert.ok(html.includes('&lt;b&gt;&amp;'))
+})
+
+test('pathology filters exactly seven records, including LE but preserving LE120 and Pathomat', () => {
+  const ids = ['mkkxn56lp8qp','esa97g9i6in7','hteisb71v0nc','7jmcy66xtmse','6ee8xhiah749','qz22b9zwuw5h','kbog7oe1kd5r']
+  const rows = [...ids,'ia7ccxoa03z3','beuvhzwx91j1','new'].map(id=>({id, category:'equipment',categorySlug:'scaning'}))
+  const visible = visibleEquipment(rows, [{slug:'equipment',children:[{slug:'scaning'}]}])
+  assert.deepEqual(visible, rows)
+  assert.deepEqual(visible.filter(histologyOnly).map(p=>p.id), ids)
 })

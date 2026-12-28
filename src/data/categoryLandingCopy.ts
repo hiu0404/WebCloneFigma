@@ -6,11 +6,11 @@ export const categoryLandingCopy: Record<string, {
   guide?: { title: string; points: string[] }
 }> = {
   '/giai-phau-benh': {
-    seoTitle: 'Thiết bị giải phẫu bệnh: xử lý mô, nhuộm và quét tiêu bản | Ecolink',
-    description: 'Khám phá thiết bị giải phẫu bệnh tại Ecolink: máy xử lý mô, nhuộm hóa mô miễn dịch, in mã vạch lam kính và quét tiêu bản. Xem model và yêu cầu báo giá.',
-    intro: 'Tìm thiết bị theo từng bước của quy trình mô học, từ xử lý mẫu và nhận dạng lam đến nhuộm, quan sát và số hóa tiêu bản. Mỗi trang model có thông số, ứng dụng và kênh yêu cầu báo giá.',
+    seoTitle: 'Thiết bị giải phẫu bệnh, nhuộm và quét tiêu bản | Ecolink',
+    description: 'Xem thiết bị giải phẫu bệnh tại Ecolink, từ máy in mã vạch cassette và lam kính đến máy nhuộm hóa mô miễn dịch, dán lamen và quét tiêu bản.',
+    intro: 'Tìm thiết bị theo từng bước của quy trình mô học, từ in mã trên cassette và lam kính đến nhuộm, dán lamen và số hóa tiêu bản. Mỗi trang model có thông số, ứng dụng và kênh yêu cầu báo giá.',
     links: [
-      { label: 'Máy xử lý mô B-PRO450', to: '/san-pham/may-xu-ly-mo' },
+      { label: 'Máy in cassette UC-160', to: '/san-pham/may-in-ma-vach-cassette-uc-160' },
       { label: 'Máy in lam kính US-100', to: '/san-pham/may-in-ma-vach-lam-kinh-us-100' },
       { label: 'Máy nhuộm IHC VitroStainer 42', to: '/san-pham/may-nhuom-hoa-mo-mien-dich-tu-dong-vitrostainer' },
       { label: 'Máy quét tiêu bản VX504', to: '/san-pham/may-quet-tieu-ban-tu-dong-vx504' },
@@ -21,7 +21,7 @@ export const categoryLandingCopy: Record<string, {
     seoTitle: 'Máy dán lamen tự động cho giải phẫu bệnh, vi thể | Ecolink',
     description: 'Tìm máy dán lamen, máy dán lam kính tự động cho giải phẫu bệnh và giám định vi thể. Xem model, cách chọn theo số lam mỗi ca và yêu cầu tư vấn.',
     intro: '',
-    links: [{ label: 'Xem các model', to: '/giai-phau-benh/laminating-machine#product-list' }],
+    links: [{ label: 'Xem thiết bị', to: '/giai-phau-benh/laminating-machine#product-list' }],
   },
   '/kinh-hien-vi': {
     seoTitle: 'Kính hiển vi quang học, kỹ thuật số và soi nổi | Ecolink',
