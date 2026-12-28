@@ -118,3 +118,6 @@
 @media (prefers-reduced-motion: reduce) {
   .hotline { transition: none; }
 }
+
+/* Keep one phone action while the product's direct contact links are in view. */
+body:has([data-hotline-visible]) .hotline { display: none; }

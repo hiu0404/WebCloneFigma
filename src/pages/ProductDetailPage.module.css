@@ -789,3 +789,42 @@
   .richText, .specs { font-size: calc(14px / var(--figma-scale, 1)); }
   .primaryButton, .secondaryButton, .tab { font-size: calc(14px / var(--figma-scale, 1)); }
 }
+
+.productHero[data-guide] .summary h1 {
+  text-transform: none;
+  text-wrap: balance;
+}
+
+@media (max-width: 1024px) {
+  .productHero[data-guide] .summary { display: contents; }
+  .productHero[data-guide] .summary h1 { order: -2; margin: 0; }
+  .productHero[data-guide] .gallery { order: -1; }
+  .productHero[data-guide] .short { margin: 0; }
+  .productHero[data-guide] .actions { margin: 0; }
+  .productHero[data-guide] .highlights { order: 1; }
+  .productHero[data-guide] .imageFrame { height: min(68vw, 345px); }
+  .productHero[data-guide] .imageFrame img { padding: 4px; }
+}
+
+/* Intrinsic image dimensions must not expand the implicit grid track on tablets. */
+.productHero[data-guide] .imageFrame { display: block; }
+.productHero[data-guide] .imageFrame img { display: block; }
+.productHero[data-guide] .imageFrame:hover img { transform: none; }
+.productHero[data-guide] ~ .installationSection .installationCard img { object-fit: contain; }
+
+.guideContact {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 1em;
+  margin-top: 8px;
+  font-size: max(15px, calc(15px / var(--figma-scale, 1)));
+}
+.guideContact a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  color: #075f88;
+  text-underline-offset: .2em;
+  font-weight: 600;
+}

@@ -87,6 +87,7 @@ export function productSeoImageUrls(product, siteUrl) {
     ? product.installationPhotos.map((photo) => photo?.url)
     : []
   const candidates = [
+    ...(product.guide ? [product.imageUrl] : []),
     ...installationPhotos,
     product.imageUrl,
     ...(Array.isArray(product.imageUrls) ? product.imageUrls : []),
@@ -123,7 +124,12 @@ export function buildProductSeoSchema(product, siteUrl, breadcrumbs = []) {
     url: canonical,
     mainEntityOfPage: { '@id': canonical },
     ...(image ? { image: images } : {}),
-    ...(publicCode(product.sku) ? { sku: publicCode(product.sku) } : {}),
+    ...(product.guide ? {
+      manufacturer: { '@type':'Organization', name:product.guide.manufacturer },
+      category: product.guide.category,
+      additionalProperty: product.guide.specs.slice(2).map(([name,value]) => ({ '@type':'PropertyValue', name, value })),
+    } : {}),
+    ...(!product.guide && publicCode(product.sku) ? { sku: publicCode(product.sku) } : {}),
     ...(publicCode(product.model) ? { model: publicCode(product.model) } : {}),
     ...(product.brand ? { brand: { '@type': 'Brand', name: product.brand } } : {}),
   }

@@ -1,6 +1,8 @@
+import { ProductGuide } from '../lib/ProductGuide.js'
 import { documentLabel } from '../lib/catalogDisplay.js'
 import { initialDetail } from '../lib/initialDetail'
-import { useEffect, useMemo, useState } from 'react'
+import { companyContact } from '../data/companyContact'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { Link, Navigate, useParams, useSearchParams } from 'react-router-dom'
 import { FiArrowRight, FiChevronLeft, FiChevronRight, FiDatabase, FiDownload, FiDroplet, FiFileText, FiImage, FiMonitor, FiPlayCircle, FiRadio, FiStar, FiX, FiZoomIn } from 'react-icons/fi'
@@ -107,6 +109,23 @@ function youtubeEmbedUrl(url?: string) {
   } catch {
     return ''
   }
+}
+
+function GuideContact() {
+  const row = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    const node = row.current
+    if (!node) return
+    const observer = new IntersectionObserver(([entry]) => {
+      node.toggleAttribute('data-hotline-visible', entry.isIntersecting)
+    }, { rootMargin: '-160px 0px 0px' })
+    observer.observe(node)
+    return () => observer.disconnect()
+  }, [])
+  return <div ref={row} className={styles.guideContact}>
+    <a href={companyContact.phoneHref}>Gọi {companyContact.phoneDisplay}</a>
+    <Link to="/lien-he">Liên hệ tư vấn</Link>
+  </div>
 }
 
 export function ProductDetailPage() {
@@ -239,6 +258,7 @@ export function ProductDetailPage() {
         robots={product.editorial?.noindex ? 'noindex,follow' : undefined}
         image={product.editorial?.ogImage || productSeoImageUrls(product, window.location.origin)[0]}
         jsonLd={buildProductSeoSchema({
+          guide: product.guide,
           name: product.title,
           slug: product.slug || slug || '',
           canonicalPath: productUrl(product),
@@ -266,29 +286,29 @@ export function ProductDetailPage() {
           <>
             <div className={styles.layout}>
               <div className={styles.mainColumn}>
-                <section className={styles.productHero}>
+                <section className={styles.productHero} data-guide={product.guide ? "true" : undefined}>
                   <div className={styles.gallery}>
                     <div className={styles.imageFrame}>
-                      {mainImage ? <img src={mainImage} alt={(mainImage === product.imageUrl && product.editorial?.imageAlt) || product.title} fetchPriority="high" decoding="async" /> : <div className={styles.imagePlaceholder} />}
+                      {mainImage ? <img width={product.imageSizes?.[mainImage]?.[0]} height={product.imageSizes?.[mainImage]?.[1]} src={mainImage} alt={(mainImage === product.imageUrl && product.editorial?.imageAlt) || product.title} fetchPriority="high" decoding="async" /> : <div className={styles.imagePlaceholder} />}
                     </div>
-                    {images.length > 0 ? (
+                    {images.length > (product.guide ? 1 : 0) ? (
                       <div className={styles.thumbs}>
                         {images.slice(0, 4).map((src) => (
                           <button
                             className={`${styles.thumb} ${src === mainImage ? styles.thumbActive : ''}`}
-                            key={src}
+                            key={src} aria-label={"Xem ảnh " + product.title + " số " + (images.indexOf(src)+1)}
                             type="button"
                             onClick={() => setSelectedImage({ productId: product.id, url: src })}
                           >
-                            <img src={src} alt="" loading="lazy" decoding="async" />
+                            <img width={product.imageSizes?.[src]?.[0]} height={product.imageSizes?.[src]?.[1]} src={src} alt="" loading="lazy" decoding="async" />
                           </button>
                         ))}
                       </div>
                     ) : null}
-                    <div className={styles.shareRow}>
+                    {product.guide ? <GuideContact /> : <div className={styles.shareRow}>
                       <span>Share to:</span>
                       <Link to="/lien-he" aria-label="Liên hệ tư vấn">↗</Link>
-                    </div>
+                    </div>}
                   </div>
 
                   <div className={styles.summary}>
@@ -319,7 +339,7 @@ export function ProductDetailPage() {
                   </div>
                 </section>
 
-                <section className={styles.tabsPanel}>
+                {product.guide ? <ProductGuide guide={product.guide} /> : <section className={styles.tabsPanel}>
                   <div className={styles.tabs} role="tablist" aria-label="Thông tin sản phẩm">
                     <button className={`${styles.tab} ${activeTab === 'description' ? styles.tabActive : ''}`} type="button" role="tab" id="product-description-tab" aria-selected={activeTab === 'description'} aria-controls="product-description-panel" onClick={() => setTabSelection({ key: requestKey, tab: 'description' })}>Mô tả sản phẩm</button>
                     <button className={`${styles.tab} ${activeTab === 'specs' ? styles.tabActive : ''}`} type="button" role="tab" id="product-specs-tab" aria-selected={activeTab === 'specs'} aria-controls="product-specs-panel" onClick={() => setTabSelection({ key: requestKey, tab: 'specs' })}>Thông số kỹ thuật</button>
@@ -330,7 +350,7 @@ export function ProductDetailPage() {
                   <div className={styles.tabBody} role="tabpanel" id="product-specs-panel" aria-labelledby="product-specs-tab" hidden={activeTab !== 'specs'}>
                     {product.specs?.trim() ? <pre className={styles.specs}>{product.specs}</pre> : <p className={styles.noSpecs}>Sản phẩm này chưa có thông số kỹ thuật được công bố.</p>}
                   </div>
-                </section>
+                </section>}
 
                 {installationPhotos.length > 0 ? <section className={styles.installationSection} aria-labelledby="installation-photos-title">
                   <div className={styles.installationHeading}>
@@ -348,7 +368,7 @@ export function ProductDetailPage() {
                   <div className={`${styles.installationGrid} ${installationPhotos.length >= 4 ? styles.installationGridFeatured : installationPhotos.length === 3 ? styles.installationGridTriplet : installationPhotos.length === 2 ? styles.installationGridPair : styles.installationGridSingle}`}>
                     {installationPhotos.slice(0, 4).map((photo, index) => <figure className={styles.installationCard} key={`${photo.url}-${index}`}>
                       <button type="button" onClick={() => setInstallationPreview({ productId: product.id, index })} aria-label={`Xem ảnh lắp đặt ${index + 1}`}>
-                        <img src={photo.url} alt={photo.caption || `Hình ảnh lắp đặt thực tế ${index + 1}`} loading="lazy" decoding="async" />
+                        <img width={product.imageSizes?.[photo.url]?.[0]} height={product.imageSizes?.[photo.url]?.[1]} src={photo.url} alt={photo.caption || `Hình ảnh lắp đặt thực tế ${index + 1}`} loading="lazy" decoding="async" />
                         <span className={styles.zoomIcon}><FiZoomIn aria-hidden="true" /></span>
                         {photo.caption ? <span className={styles.photoCaption}>{photo.caption}</span> : null}
                       </button>
@@ -404,7 +424,7 @@ export function ProductDetailPage() {
       {activeInstallationPhoto ? createPortal(<div className={styles.lightbox} role="presentation" onClick={() => setInstallationPreview(null)}>
         <div className={styles.lightboxContent} role="dialog" aria-modal="true" aria-label="Hình ảnh lắp đặt thực tế" onClick={(event) => event.stopPropagation()}>
           <button className={styles.lightboxClose} type="button" aria-label="Đóng ảnh" autoFocus onClick={() => setInstallationPreview(null)}><FiX /></button>
-          <img src={activeInstallationPhoto.url} alt={activeInstallationPhoto.caption || `Hình ảnh lắp đặt thực tế ${(installationPreview?.index ?? 0) + 1}`} />
+          <img width={product?.imageSizes?.[activeInstallationPhoto.url]?.[0]} height={product?.imageSizes?.[activeInstallationPhoto.url]?.[1]} src={activeInstallationPhoto.url} alt={activeInstallationPhoto.caption || `Hình ảnh lắp đặt thực tế ${(installationPreview?.index ?? 0) + 1}`} />
           {activeInstallationPhoto.caption ? <p>{activeInstallationPhoto.caption}</p> : null}
           {installationPhotos.length > 1 ? <div className={styles.lightboxNav}>
             <button type="button" aria-label="Ảnh trước" onClick={() => setInstallationPreview((current) => current ? { ...current, index: (current.index - 1 + installationPhotos.length) % installationPhotos.length } : current)}><FiChevronLeft /></button>

@@ -2,6 +2,7 @@ import fs from 'node:fs'
 import { attachmentPreview } from '../src/lib/articleSeoSchema.js'
 import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
+import { ProductGuide } from '../src/lib/ProductGuide.js'
 import { PrivacySections } from '../src/data/privacyContent.js'
 import { histologyPath, histologyLabel } from '../src/data/forensicHistology.js'
 import { categorySnippets } from '../src/data/category-snippets.js'
@@ -124,7 +125,8 @@ export function renderNewsIndexInitialHtml(articles, requestedPage = 1, pageSize
 export function renderProductInitialHtml(product, siteUrl = 'https://eco-link.vn', related = {}) {
   const title = escapeSeoHtml(buildProductHeading(product.name, product.model || product.sku, product.brand, product.seoName))
   const summary = escapeSeoHtml(product.shortDescription || product.seoDescription || '')
-  const description = newsContentHtml(product.description || '')
+  const profile = product.guide && renderToStaticMarkup(createElement(ProductGuide, { guide:product.guide }))
+  const description = !profile && newsContentHtml(product.description || '')
   const model = product.model || product.sku
   const breadcrumbs = (product.breadcrumbs || [{name:'Trang chủ',path:'/'},{name:'Sản phẩm',path:'/san-pham'}])
     .filter(c=>c.path !== product.canonicalPath).map(c=>'<a href="' + escapeSeoHtml(c.path) + '">' + escapeSeoHtml(c.name) + '</a>').join(' › ')
@@ -132,6 +134,14 @@ export function renderProductInitialHtml(product, siteUrl = 'https://eco-link.vn
   const image = String(product.imageUrl || '').trim()
   const safeImage = (image.startsWith('/') && !image.startsWith('//')) || /^https:\/\//i.test(image) ? image : ''
   const preferredImage = productSeoImageUrls(product, siteUrl)[0] || ''
+  const size = product.imageSizes?.[safeImage]
+  const dimensions = size ? ` width="${size[0]}" height="${size[1]}"` : ''
+  const photos = profile && product.installationPhotos?.filter(photo => /^\/(?![/\\])/.test(photo.url)).map(photo => {
+    const [width,height] = product.imageSizes?.[photo.url] || []
+    return createElement('img', { key:photo.url, src:photo.url, width, height, loading:'lazy', alt:photo.caption || title })
+  })
+  const gallery = photos?.length ? renderToStaticMarkup(createElement('section', { className:'guide-photos' },
+    createElement('h2',null,'Hình ảnh lắp đặt thực tế'), ...photos)) : ''
   const additionalImage = preferredImage && preferredImage !== new URL(safeImage || '/', siteUrl).href ? preferredImage : ''
   const manufacturerUrl = String(product.manufacturerUrl || '').trim()
   const safeManufacturerUrl = manufacturerUrl !== product.pdfUrl && /^https:\/\//i.test(manufacturerUrl) ? manufacturerUrl : ''
@@ -146,7 +156,7 @@ export function renderProductInitialHtml(product, siteUrl = 'https://eco-link.vn
     .map((item) => `<li><a href="${escapeSeoHtml(item.href)}">${item.featured ? thumbnail(item.image, item.alt?.trim() || item.name) : ''}${escapeSeoHtml(item.name)}</a></li>`).join('')
   const relatedArticles = (related.articles || []).filter((item) => item?.name && /^\/tin-tuc\/[^/]/.test(item.href || ''))
     .map((item) => `<li><a href="${escapeSeoHtml(item.href)}">${escapeSeoHtml(item.name)}</a></li>`).join('')
-  return `<main class="seo-initial-product" style="max-width:960px;margin:32px auto;padding:0 24px;line-height:1.7"><nav>${breadcrumbs} › ${title}</nav><article><h1>${title}</h1>${model ? `<p>${product.model ? 'Model' : product.category === 'chemicals' ? 'Mã REF' : 'Mã sản phẩm'}: ${escapeSeoHtml(model)}</p>` : ''}${identity ? `<p>${identity}</p>` : ''}${safeImage ? `<img src="${escapeSeoHtml(safeImage)}" alt="${escapeSeoHtml(product.editorial?.imageAlt) || title}" style="display:block;max-width:min(100%,360px);max-height:280px;object-fit:contain" fetchpriority="high">` : ''}${summary ? `<p>${summary}</p>` : ''}${highlights.length ? `<h2>Điểm nổi bật</h2><ul>${highlights.map((item) => `<li>${escapeSeoHtml(item)}</li>`).join('')}</ul>` : ''}${description ? `<h2>Mô tả sản phẩm</h2>${description}` : ''}${specs.length ? `<h2>Thông số kỹ thuật</h2><ul>${specs.map((line) => `<li>${escapeSeoHtml(line)}</li>`).join('')}</ul>` : ''}${additionalImage ? `<h2>Hình ảnh lắp đặt thực tế</h2><img src="${escapeSeoHtml(additionalImage)}" alt="${title} tại vị trí lắp đặt" style="display:block;max-width:min(100%,360px);max-height:280px;object-fit:contain" loading="lazy">` : ''}${pdf}${safeManufacturerUrl ? `<p><a href="${escapeSeoHtml(safeManufacturerUrl)}" rel="noopener noreferrer">Xem thông tin hãng</a></p>` : ''}${faqs ? `<section><h2>Câu hỏi thường gặp</h2>${faqs}</section>` : ''}${relatedProducts ? `<section><h2>Sản phẩm liên quan</h2><ul>${relatedProducts}</ul></section>` : ''}${relatedArticles ? `<section><h2>Bài viết liên quan</h2><ul>${relatedArticles}</ul></section>` : ''}</article><p><a href="/lien-he">Liên hệ tư vấn và yêu cầu báo giá</a></p></main>`
+  return `<main class="seo-initial-product" style="max-width:960px;margin:32px auto;padding:0 24px;line-height:1.7"><nav>${breadcrumbs} › ${title}</nav><article><h1>${title}</h1>${model ? `<p>${product.model ? 'Model' : product.category === 'chemicals' ? 'Mã REF' : 'Mã sản phẩm'}: ${escapeSeoHtml(model)}</p>` : ''}${identity ? `<p>${identity}</p>` : ''}${safeImage ? `<img src="${escapeSeoHtml(safeImage)}" alt="${escapeSeoHtml(product.editorial?.imageAlt) || title}"${dimensions} style="${size ? "height:auto;" : ""}display:block;max-width:min(100%,360px);max-height:280px;object-fit:contain" fetchpriority="high">` : ''}${summary ? `<p>${summary}</p>` : ''}${profile ? '<p><a href="/lien-he">Yêu cầu báo giá</a></p>' : ''}${highlights.length ? `<h2>Điểm nổi bật</h2><ul>${highlights.map((item) => `<li>${escapeSeoHtml(item)}</li>`).join('')}</ul>` : ''}${description ? `<h2>Mô tả sản phẩm</h2>${description}` : ''}${profile || ''}${!profile && specs.length ? `<h2>Thông số kỹ thuật</h2><ul>${specs.map((line) => `<li>${escapeSeoHtml(line)}</li>`).join('')}</ul>` : ''}${gallery}${additionalImage ? `<h2>Hình ảnh lắp đặt thực tế</h2><img src="${escapeSeoHtml(additionalImage)}" alt="${title} tại vị trí lắp đặt" style="display:block;max-width:min(100%,360px);max-height:280px;object-fit:contain" loading="lazy">` : ''}${pdf}${safeManufacturerUrl ? `<p><a href="${escapeSeoHtml(safeManufacturerUrl)}" rel="noopener noreferrer">Xem thông tin hãng</a></p>` : ''}${faqs ? `<section><h2>Câu hỏi thường gặp</h2>${faqs}</section>` : ''}${relatedProducts ? `<section><h2>Sản phẩm liên quan</h2><ul>${relatedProducts}</ul></section>` : ''}${relatedArticles ? `<section><h2>Bài viết liên quan</h2><ul>${relatedArticles}</ul></section>` : ''}</article><p><a href="/lien-he">Liên hệ tư vấn và yêu cầu báo giá</a></p></main>`
 }
 
 export function renderBuyingGuide(guide) {

@@ -1,3 +1,4 @@
+import { questions } from './trimming-tech-130.js'
 import fs from 'node:fs'
 import path from 'node:path'
 import { createHash } from 'node:crypto'
@@ -34,6 +35,13 @@ export function withCatalogAdditions(item, { publicView = false } = {}) {
       manufacturerUrl: item.manufacturerUrl === previous ? entry.sourceUrl : item.manufacturerUrl,
       faqs: item.faqs?.map(faq => faq.sourceUrl === previous ? { ...faq, sourceUrl: entry.sourceUrl } : faq),
     }
+  }
+  if (publicView && item.id === 'mkkxn56lp8qp' && item.slug === 'ban-phau-tich-benh-pham' &&
+      !item.editorial?.suppressFaq && (!item.faqs?.length || matchesPreviousFaqs(item.faqs, entry) ||
+        (item.faqs.length === entry.faqs.length && item.faqs.every((faq,i) =>
+          faq.enabled !== false && faq.question === entry.faqs[i].question &&
+          faq.answer === entry.faqs[i].answer && faq.sourceUrl === entry.sourceUrl)))) {
+    item = { ...item, faqs: questions }
   }
   const useAnswers = !item.editorial?.suppressFaq && (!item.faqs?.length || matchesPreviousFaqs(item.faqs, entry))
   // Only substitute a previously verified broken URL on the public surface.

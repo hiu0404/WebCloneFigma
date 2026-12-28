@@ -4,6 +4,8 @@ import { normalizeProductHighlights } from './productHighlights'
 import type { ProductFaq } from './productFaqContent'
 
 export type Product = {
+  guide?: import('./ProductGuide.js').Guide
+  imageSizes?: Record<string, [number,number]>
   id: string
   title: string
   category?: string

@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
-# SEO and GEO parity update. Run from the VPS checkout only.
+# Trimming Tech 130 single product pilot. Run from the VPS checkout only.
 set -Eeuo pipefail
 umask 077
 RELEASE=${1:?missing pinned release}
-PREDECESSOR=ea955794d0a65ae2612db0bb893ac8dc3df1f3a0
+PREDECESSOR=ede4e2ae69721e2c5f715898cd519a73255355a2
 LOOPBACK=http://127.0.0.1:5175
-trap 'echo "SEO_PARITY_STOP line=$LINENO"' ERR
+trap 'echo "TT130_STOP line=$LINENO"' ERR
 cd /root/WebCloneFigma || exit 1
 git status --short --branch -uno
 git rev-parse HEAD
@@ -33,6 +33,9 @@ test "$(git rev-parse HEAD)" = "$PREDECESSOR"
 test "$(git rev-parse "$RELEASE^{commit}")" = "$RELEASE"
 git merge-base --is-ancestor "$PREDECESSOR" "$RELEASE"
 git diff --quiet "$PREDECESSOR" "$RELEASE" -- package.json package-lock.json server/data public/uploads .env .env.local
+for f in $(git diff --name-only --diff-filter=A "$PREDECESSOR" "$RELEASE"); do
+  if test -e "$f" || test -L "$f"; then echo "TT130_STOP path already exists: $f"; exit 1; fi
+done
 git diff --cached --quiet
 git diff --quiet HEAD -- . ':(exclude)package-lock.json'
 test -s server/data/admin-auth.json
@@ -48,7 +51,7 @@ test -x node_modules/.bin/vite
 umask 077
 exec 9>/root/.ecolink-phase3.lock
 flock -n 9
-B=$(mktemp -d /root/ecolink-seo-parity.XXXXXXXX)
+B=$(mktemp -d /root/ecolink-tt130.XXXXXXXX)
 printf '%s\n' "$B"
 git rev-parse HEAD > "$B/previous"
 git branch --show-current > "$B/branch"
@@ -74,7 +77,7 @@ if test -f .env; then tar -xzf "$B/runtime.tgz" -C "$B/verify" ./.env; fi
 grep -vE '  server/data/(public|release)-revisions\.json$' "$B/state.sha256" > "$B/preserved.sha256"
 grep -v '  server/data/admin-auth\.log$' "$B/preserved.sha256" > "$B/stable.sha256"
 cmp dist/index.html "$B/verify/dist/index.html"
-echo "SEO_PARITY_BACKUP_OK $B"
+echo "TT130_BACKUP_OK $B"
 
 S="$B/stage"
 mkdir "$S"
@@ -106,7 +109,7 @@ node "$S/scripts/phase5-baseline.mjs" "$LOOPBACK" "$B/old.json" "$site"
   cmp "$B/preview.json" "$B/trial.json"
   node scripts/check-lastmod.mjs "$B/old.json" "$B/preview.json" server/data/public-revisions.json --ledger
 )
-node -e 'const x=require(process.argv[1]);console.log("PAGES_CHANGED",x.changed.length,"REMOVED",x.removed.length);if(x.removed.length)process.exit(1)' "$B/preview.json"
+node -e 'const x=require(process.argv[1]);console.log("PAGES_CHANGED",x.changed.length,"REMOVED",x.removed.length);if(x.removed.length || x.changed.length!==1 || x.changed[0]!=="/san-pham/ban-phau-tich-benh-pham")process.exit(1)' "$B/preview.json"
 tail -n 8 "$B/test.log"
 node -e 'const a=JSON.parse(require("fs").readFileSync(process.argv[1]));if(a.length!==21||!a.some(i=>i.pages===8&&i.file.endsWith(".gif")))process.exit(1);console.log("MEDIA_OK",a.length)' "$B/media.log"
 cp -an dist/assets/. "$S/dist/assets/"
@@ -128,6 +131,7 @@ cp -an dist/assets/. "$S/dist/assets/"
   node scripts/verify-seo-release.mjs "$backup/staging-seo.json"
   node scripts/check-catalog-document-release.mjs "$stage_url"
   node scripts/check-histology.mjs "$stage_url"
+  node scripts/verify-tt130.mjs "$stage_url"
   node scripts/verify-faq-images.mjs "$backup/staging-seo.json"
   node -e 'const a=require(process.argv[1]),b=require(process.argv[2]);if(!Object.keys(a).every(p=>b.pages.some(x=>x.path===p)))process.exit(1)' "$B/old.json" "$B/staging-seo.json"
 )
@@ -153,9 +157,9 @@ cmp dist/index.html "$B/verify/dist/index.html"
 # belongs to this release. Never restore an old CMS database over new edits.
 rollback() {
   trap - EXIT ERR HUP INT TERM
-  echo "SEO_PARITY_FAILED backup=$B"
+  echo "TT130_FAILED backup=$B"
   umask 077
-  [[ "$B" =~ ^/root/ecolink-seo-parity\.[a-zA-Z0-9]+$ ]]
+  [[ "$B" =~ ^/root/ecolink-tt130\.[a-zA-Z0-9]+$ ]]
   sha256sum -c "$B/archive.sha256"
   old=$(cat "$B/previous")
   release=$(cat "$B/release")
@@ -188,7 +192,7 @@ rollback() {
   pm2 restart webclonefigma >/dev/null
   curl -fsS --retry 6 --retry-connrefused --max-time 25 https://eco-link.vn/sitemap.xml > "$R/sitemap.xml"
   test "$(git rev-parse HEAD)" = "$old"
-  printf 'SEO_PARITY_ROLLBACK_OK %s\n' "$old"
+  printf 'TT130_ROLLBACK_OK %s\n' "$old"
   exit 1
 }
 trap rollback EXIT
@@ -197,7 +201,7 @@ pm2 stop webclonefigma >/dev/null
 find server/data public/uploads -type f -print0 | sort -z | xargs -0 -r sha256sum > "$B/stopped"
 cmp "$B/state.sha256" "$B/stopped"
 umask 022
-git switch --no-overwrite-ignore -c "release/seo-parity-${RELEASE:0:10}-${B##*.}" "$RELEASE"
+git switch --no-overwrite-ignore -c "release/tt130-${RELEASE:0:10}-${B##*.}" "$RELEASE"
 mv dist "$B/previous-dist"
 mv "$S/dist" dist
 export SITE_URL="$site" NODE_ENV=production
@@ -212,7 +216,7 @@ pm2 restart webclonefigma >/dev/null
 umask 077
 curl -fsS --retry 6 --retry-connrefused --max-time 25 "$LOOPBACK/sitemap.xml" > "$B/live.xml"
 curl -fsS --retry 6 --retry-connrefused --max-time 25 "$site/admin" -o "$B/admin.html"
-printf 'SEO_PARITY_CHECK_PUBLIC %s\n' "$(git rev-parse HEAD)"
+printf 'TT130_CHECK_PUBLIC %s\n' "$(git rev-parse HEAD)"
 for i in 1 2; do
   curl -fsS --max-time 30 "$site/sitemap.xml" -o "$B/site$i.xml"
   cmp "$B/live.xml" "$B/site$i.xml"
@@ -226,6 +230,7 @@ node scripts/audit_public_seo.mjs "$site" --json "$B/public.json"
 node scripts/verify-seo-release.mjs "$B/public.json"
 node scripts/check-catalog-document-release.mjs "$site"
 node scripts/check-histology.mjs "$site"
+node scripts/verify-tt130.mjs "$site"
 node -e 'const a=require(process.argv[1]),b=require(process.argv[2]);if(!Object.keys(a).every(p=>b.pages.some(x=>x.path===p)))process.exit(1)' "$B/old.json" "$B/public.json"
 sha256sum --quiet -c "$B/stable.sha256"
 f=server/data/admin-auth.log
@@ -241,4 +246,4 @@ const list=JSON.parse(require("child_process").execFileSync("pm2",["jlist"],{enc
 if(!list.length||list.some(p=>p.pm2_env.status!=="online"||p.pm2_env.pm_cwd!==process.cwd())) process.exit(1)
 console.log("PM2 workers",list.length)'
 trap - EXIT HUP INT TERM
-echo "SEO_PARITY_OK $RELEASE backup=$B"
+echo "TT130_OK $RELEASE backup=$B"

@@ -17,6 +17,7 @@ import multer from 'multer'
 import { createContactMessageStore, validateContactMessage } from './contact-messages.js'
 import { createNewsStore, NewsError } from './news.js'
 import { legacyPublicRedirect } from './public-route-redirects.js'
+import { productProfile } from './product-profile.js'
 import { featuredLinks, renderCategoryInitialHtml, renderNewsIndexInitialHtml, renderNewsInitialHtml, renderProductInitialHtml, renderStaticInitialHtml, resolvePublicCategorySeo } from './public-seo.js'
 import { withVerifiedProductContent } from './verified-product-content.js'
 import { createTranslationService } from './translation.js'
@@ -1151,8 +1152,8 @@ function publicNewsArticle(article) {
 
 function publicProductDetail(product) {
   const { products, articles } = publicCatalog()
-  const visible = publicCatalogItem(product)
-  return { ...visible, breadcrumbs: productSeoBreadcrumbs(product), related: productRelations(product, products, articles) }
+  const visible = productProfile(publicCatalogItem(product), products)
+  return { ...visible, breadcrumbs: productSeoBreadcrumbs(visible), related: productRelations(visible, products, articles) }
 }
 
 function publicCatalogItem(record) {
@@ -2680,8 +2681,8 @@ function renderPublicPage(req, res, next) {
       const detail = publicProductDetail(product)
       const image = product.editorial?.ogImage ? new URL(product.editorial.ogImage, SITE_URL).href : productSeoImageUrls(detail, SITE_URL)[0] || ''
       const schema = buildProductSeoSchema(detail, SITE_URL, detail.breadcrumbs)
-      const head = `<meta name="description" content="${escapeHtml(product.seoDescription)}"><link rel="canonical" href="${escapeHtml(canonical)}"><meta property="og:title" content="${escapeHtml(product.seoTitle)}"><meta property="og:description" content="${escapeHtml(product.seoDescription)}"><meta property="og:url" content="${escapeHtml(canonical)}">${image ? `<meta property="og:image" content="${escapeHtml(image)}">` : ''}<script type="application/ld+json" data-ecolink-seo="true">${JSON.stringify(schema).replace(/</g, '\\u003c')}</script>`
-      html = html.replace('<title>Ecolink</title>', () => `<title>${escapeHtml(product.seoTitle)}</title>`)
+      const head = `<meta name="description" content="${escapeHtml(detail.seoDescription)}"><link rel="canonical" href="${escapeHtml(canonical)}"><meta property="og:title" content="${escapeHtml(detail.seoTitle)}"><meta property="og:description" content="${escapeHtml(detail.seoDescription)}"><meta property="og:url" content="${escapeHtml(canonical)}">${image ? `<meta property="og:image" content="${escapeHtml(image)}">` : ''}<script type="application/ld+json" data-ecolink-seo="true">${JSON.stringify(schema).replace(/</g, '\\u003c')}</script>`
+      html = html.replace('<title>Ecolink</title>', () => `<title>${escapeHtml(detail.seoTitle)}</title>`)
       html = html.replace('</head>', () => `${head}</head>`)
       html = withInitialDetail(html, 'product', detail)
       html = html.replace('<div id="root"></div>', () => `<div id="root">${renderProductInitialHtml(detail, SITE_URL, detail.related)}</div>`)

@@ -87,7 +87,10 @@ function links(current, candidates, field, manual, auto, convert) {
 export function productRelations(product, products, articles) {
   return {
     products: links(product, products, 'productIds', p => selected(p,'productIds',product),
-      p => !p.editorial?.disableSuggestions && product.categorySlug && p.categorySlug === product.categorySlug && p.parentCategorySlug === product.parentCategorySlug, productLink),
+      p => !p.editorial?.disableSuggestions && (
+        (product.categorySlug && p.categorySlug === product.categorySlug && p.parentCategorySlug === product.parentCategorySlug) ||
+        product.guide?.sections.some(section => section.blocks.some(block => block.links?.some(([href]) => href === p.canonicalPath)))
+      ), productLink),
     articles: articles.filter(a=>matches(product,a)).map(articleLink),
   }
 }
