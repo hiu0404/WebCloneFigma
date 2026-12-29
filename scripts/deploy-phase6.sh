@@ -155,6 +155,14 @@ test -x node_modules/.bin/vite
 umask 077
 exec 9>/root/.ecolink-phase3.lock
 flock -n 9
+# The runner may itself live in /root. Read the helper from the same pinned
+# release even when the working tree is an earlier version. Share lock fd 9.
+export ECOLINK_BACKUP_KEEP=${ECOLINK_BACKUP_KEEP-2}
+retention() {
+  git show "$RELEASE:scripts/backup_retention.py" | python3 -I - --locked "$@"
+}
+df -Pi /root
+retention --dry-run --preflight
 # Measure the actual backup inputs. The repository history and installed root
 # dependencies are neither archived nor duplicated by this release.
 space_guard() {
@@ -170,7 +178,7 @@ space_guard() {
 }
 free_kib() { df -Pk /root | awk 'END {print $4}'; }
 stream_kib() { wc -c | awk '{printf "%.0f\n", int(($1+1023)/1024)}'; }
-runtime_excludes=(--exclude=./.git --exclude=./node_modules)
+runtime_excludes=(--exclude=./.git --exclude=./node_modules --exclude=./scripts/media/node_modules)
 test "$(stat -c %d .)" = "$(stat -c %d /root)"
 runtime_kib=$(tar "${runtime_excludes[@]}" -czf - . -C /etc nginx | stream_kib)
 source_kib=$(git archive --format=tar.gz HEAD | stream_kib)
@@ -184,7 +192,17 @@ backup_kib=$((runtime_kib + source_kib + data_kib + 16384))
 build_kib=$((stage_kib + data_kib + 2 * dist_kib + 393216))
 recovery_kib=$((data_kib + 65536))
 available=$(free_kib)
-space_guard backup "$available" "$((backup_kib + build_kib + recovery_kib))"
+planned=$((backup_kib + build_kib + recovery_kib))
+inode_floor=$(( $(find server/data public/uploads dist -xdev -print | wc -l) * 3 + 10000 ))
+free_inodes() { df -Pi /root | awk 'END {print $4}'; }
+if (( available < planned + (planned + 9) / 10 + 1048576 || $(free_inodes) < inode_floor )); then
+  retention --apply
+fi
+space_guard backup "$(free_kib)" "$planned"
+if (( $(free_inodes) < inode_floor )); then
+  echo "PHASE6_STOP insufficient inodes, required=$inode_floor"
+  exit 1
+fi
 B=$(mktemp -d /root/ecolink-phase6.XXXXXXXX)
 printf '%s\n' "$B"
 git rev-parse HEAD > "$B/previous"
@@ -390,3 +408,6 @@ if [ "$release_mode" = url-vi ] && ! python3 scripts/normalize-url-vi-edge.py ac
 fi
 trap - EXIT HUP INT TERM
 echo "PHASE6_OK $RELEASE backup=$B"
+if ! retention --apply --deployed "$B"; then
+  echo "RETENTION_WARNING release active; inspect backup retention reports" >&2
+fi
