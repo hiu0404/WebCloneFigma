@@ -119,7 +119,7 @@ export function collectionSchema(site, path, name, products) {
   return {
     '@context':'https://schema.org', '@type':'CollectionPage', '@id':url, url, name,
     isPartOf: {'@id':site + '/#website'},
-    ...(products.length ? {mainEntity:{'@type':'ItemList', itemListElement: products.map((p,i)=>({
+    ...(products.length ? {mainEntity:{'@type':'ItemList', ...(path.startsWith('/kinh-hien-vi') ? {numberOfItems:products.length} : {}), itemListElement: products.map((p,i)=>({
       '@type':'ListItem', position:i+1, name:p.name, url:new URL(p.href,site).href,
       ...(/^(?:\/(?!\/)|https?:\/\/)/i.test(p.image || '') ? {image:new URL(p.image,site).href} : {}),
     }))}} : {}),

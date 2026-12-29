@@ -8,6 +8,7 @@ type Props = {
   image?: string
   jsonLd?: Record<string, unknown>
   robots?: string
+  twitter?: boolean
 }
 
 function setMeta(attribute: 'name' | 'property', key: string, content: string) {
@@ -20,7 +21,7 @@ function setMeta(attribute: 'name' | 'property', key: string, content: string) {
   node.content = content
 }
 
-export function SeoHead({ title, description, canonical, image, jsonLd, robots }: Props) {
+export function SeoHead({ title, description, canonical, image, jsonLd, robots, twitter }: Props) {
   useEffect(() => {
     const absoluteCanonical = canonical ? new URL(canonical, window.location.origin).href : window.location.href.split('?')[0]
     document.title = title
@@ -32,6 +33,14 @@ export function SeoHead({ title, description, canonical, image, jsonLd, robots }
     setMeta('property', 'og:description', description)
     setMeta('property', 'og:url', absoluteCanonical)
     setMeta('property', 'og:image', new URL(image || sharingImage(new URL(absoluteCanonical).pathname), window.location.origin).href)
+    if (twitter) {
+      setMeta('name','twitter:card','summary_large_image')
+      setMeta('name','twitter:title',title)
+      setMeta('name','twitter:description',description)
+      setMeta('name','twitter:image',new URL(image || sharingImage(new URL(absoluteCanonical).pathname),window.location.origin).href)
+    } else {
+      document.head.querySelectorAll('meta[name^="twitter:"]').forEach(node=>node.remove())
+    }
     let canonicalNode = document.head.querySelector('link[rel="canonical"]') as HTMLLinkElement | null
     if (!canonicalNode) {
       canonicalNode = document.createElement('link')
@@ -64,6 +73,6 @@ export function SeoHead({ title, description, canonical, image, jsonLd, robots }
       jsonLdNode?.remove()
       if (robots) document.head.querySelector('meta[name="robots"]')?.remove()
     }
-  }, [title, description, canonical, image, jsonLd, robots])
+  }, [title, description, canonical, image, jsonLd, robots, twitter])
   return null
 }

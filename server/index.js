@@ -12,7 +12,8 @@ import { withDocumentDefaults } from './catalog-document-defaults.js'
 import { resolveBuyingGuide, buyingGuides } from '../src/data/category-buying-guides.js'
 import { correctPublicCatalog } from './phase4-catalog.js'
 import { createPublicImages, withCatalogAdditions } from './catalog-additions.js'
-import { applicationGroups, comparisonScope, reviewedScope } from './leica.js'
+import { scopeList, scopeSeo, scopeModel } from '../src/lib/microscopeCatalog.js'
+import { scopeNavigation, applicationGroups, comparisonScope, reviewedScope } from './leica.js'
 import { editorialFields, articleRelations, productRelations, collectionSchema } from './editorial.js'
 import cors from 'cors'
 import crypto from 'node:crypto'
@@ -1525,12 +1526,36 @@ const publicCategoryBases = {
 }
 const publicCategorySubpagePattern = /^\/(?:giai-phau-benh|vat-tu-tieu-hao|hoa-chat|khang-the|giam-dinh-hinh-su|hoi-suc-tich-cuc|kinh-hien-vi)\//
 
+function scopeMembers(active, slug='all') {
+  return scopeList(active.filter(p=>p.type==='microscope'),
+    active.filter(p=>p.type==='forensic' && comparisonScope(p)),readMicroscopeCategories(),slug)
+}
+
+// Cache public counts only. Atomic admin saves replace the inode.
+let cachedScopeMenu
+function scopeMenuJson() {
+  const key = [microscopesFile,forensicProductsFile,microscopeCategoriesFile].map(file=>{
+    const info=fs.statSync(file,{throwIfNoEntry:false})
+    return info && [info.ino,info.size,info.mtimeMs,info.ctimeMs].join(':')
+  }).join('|')
+  if (cachedScopeMenu?.key!==key) {
+    const {quick}=scopeNavigation(applicationGroups(scopeList(readMicroscopes(),
+      readForensicProducts().filter(comparisonScope),readMicroscopeCategories())))
+    cachedScopeMenu={key,json:JSON.stringify(quick).replace(/</g,'\\u003c')}
+  }
+  return cachedScopeMenu.json
+}
+
+function scopeMetadata(path, rows) {
+  if (!/^\/kinh-hien-vi(?:\/|$)/.test(path)) return
+  return scopeSeo(path,rows || publicProductLinksForPath(path))
+}
+
 function hasPublicCategoryProducts(pathName, activeProducts) {
   const parts = cmsCategoryPath(pathName).split('/').filter(Boolean)
   const categorySlug = parts.at(-1)
   if (parts[0] === 'kinh-hien-vi') {
-    return activeProducts.some((product) => product.type === 'microscope' &&
-      (product.categorySlug === categorySlug || product.categoryParentSlug === categorySlug))
+    return scopeMembers(activeProducts,categorySlug).length>0
   }
   const parentSlug = Object.entries(publicCategoryBases).find(([, base]) => base === `/${parts[0]}`)?.[0]
   return activeProducts.some((product) => product.parentCategorySlug === parentSlug &&
@@ -1541,17 +1566,14 @@ function publicProductLinksForPath(pathName, filter) {
   const parts = cmsCategoryPath(pathName).split('/').filter(Boolean)
   const parentSlug = Object.entries(publicCategoryBases).find(([, base]) => base === `/${parts[0]}`)?.[0]
   const active = allSeoProducts({ activeOnly: true })
-  const products = pathName === histologyPath
+  const isScope = parts[0] === 'kinh-hien-vi'
+  const products = isScope ? scopeMembers(active, parts.length===1 ? 'all' : parts.at(-1))
+    : pathName === histologyPath
     ? visibleEquipment(active.filter(item => item.type === 'product'), readCategories())
       .filter(item => !pathologyOnly(item) && (!filter || item.categorySlug === filter))
     : active.filter(matchesGroup)
   function matchesGroup(product) {
     if (parts[0] === 'san-pham') return true
-    if (parts[0] === 'kinh-hien-vi') {
-      if (product.type !== 'microscope') return parts.length===1 && product.type==='forensic' && comparisonScope(product)
-      return parts.length === 1 || product.categorySlug === parts.at(-1) ||
-        (parts.length === 2 && product.categoryParentSlug === parts[1])
-    }
     if (!parentSlug || product.parentCategorySlug !== parentSlug) return false
     if (parentSlug === 'equipment' && histologyOnly(product)) return false
     return parts.length === 1 || product.categorySlug === parts.at(-1) ||
@@ -1561,13 +1583,14 @@ function publicProductLinksForPath(pathName, filter) {
   for (const product of products) {
     const href = antibodyPanelPath(product) || product.canonicalPath
     if (!links.has(href)) links.set(href, {
-      href, name: product.name, model: product.model, code: product.sku,
+      href, name: product.name, brand:product.brand, model: scopeModel(product), code: product.sku,
       note: pathName === histologyPath ? histologyNote(product) : undefined,
       chemical: product.category === 'chemicals', order: product.sortOrder,
       image: productSeoImageUrls({ imageUrl: product.imageUrl }, SITE_URL)[0],
       featured: product.type === 'product' && product.featured,
     })
   }
+  if (isScope) return [...links.values()]
   return [...links.values()].sort((a,b)=>(a.order??Infinity)-(b.order??Infinity))
 }
 
@@ -1723,13 +1746,17 @@ function trailHtml(route, items) {
 }
 
 function categoryHtml(path, title, description, products, categories, guide = categoryGuide(path)) {
-  title = categoryHeadings[cmsCategoryPath(path)] || title
+  const meta = scopeMetadata(path, products)
+  const slug = cmsCategoryPath(path).split('/').at(-1)
+  const trailTitle = categoryHeadings[cmsCategoryPath(path)] ||
+    (meta && readMicroscopeCategories().find(c=>c.slug===slug)?.label) || title
+  title = meta?.heading || trailTitle
   const schema = collectionSchema(SITE_URL, path, title, products)
   const json = JSON.stringify(schema).replace(/</g, '\\u003c')
   const dossier = path === vitroPath ? '<p><a href="' + vitroDossier + '">Tài liệu tổng hợp kháng thể Vitro (PDF)</a></p>' : ''
   return renderCategoryInitialHtml(title, description, products, categories, guide, dossier,
-    path === '/kinh-hien-vi' ? applicationGroups(allSeoProducts({ activeOnly:true })) : []) +
-    trailHtml(path, categoryTrail(path, title)) +
+    path === '/kinh-hien-vi' ? applicationGroups(scopeMembers(allSeoProducts({ activeOnly:true }))) : [], !!meta) +
+    trailHtml(path, categoryTrail(path, trailTitle)) +
     '<script type="application/ld+json" id="ecolink-collection">' + json + '</script>'
 }
 
@@ -2336,12 +2363,9 @@ app.get('/api/microscopes', (req, res) => {
   if (req.query.view === 'catalog') {
     const scopes = readMicroscopes().filter(p=>p.status==='active').map(publicCatalogItem)
     const comparison = readForensicProducts().filter(p=>p.status==='active' && comparisonScope(p)).map(publicCatalogItem)
-    const items = [...scopes,...comparison]
-    const categories = readMicroscopeCategories()
-    const active = slug => categories.some(c=>c.slug===slug && c.status==='active' && (!c.parentSlug ||
-      categories.some(parent=>parent.slug===c.parentSlug && parent.status==='active')))
+    const groups = applicationGroups(scopeList(scopes,comparison,readMicroscopeCategories()))
     return res.set('Cache-Control','private, no-store').json({
-      items: scopes, comparison, groups: applicationGroups(items.filter(p=>comparisonScope(p)||active(p.categorySlug))),
+      items: scopes, comparison, groups, ...scopeNavigation(groups),
     })
   }
   catalogResponse(req, res, readMicroscopes())
@@ -2737,6 +2761,8 @@ function renderPublicPage(req, res, next) {
       res.set('X-Robots-Tag','noindex, follow')
       html = html.replace('</head>', '<meta name="robots" content="noindex,follow"></head>')
     }
+    const scopeRows = /^\/kinh-hien-vi(?:\/|$)/.test(req.path) ? publicProductLinksForPath(req.path) : undefined
+    const scopeMeta = scopeRows && scopeMetadata(req.path,scopeRows)
     if (product) {
       const canonical = `${SITE_URL}${product.canonicalPath}`
       const detail = publicProductDetail(product)
@@ -2759,7 +2785,7 @@ function renderPublicPage(req, res, next) {
       html = html.replace('</head>', () => `${head}</head>`)
       html = html.replace('<div id="root"></div>', () => `<div id="root">${renderNewsInitialHtml(currentArticle)}</div>`)
     } else if (categorySeo && !categorySeo.redirect) {
-      const { title, description } = categorySeo
+      const { title, description } = scopeMeta || categorySeo
       const canonical = `${SITE_URL}${req.path}`
       const emptyCategory = !hasPublicCategoryProducts(req.path, allSeoProducts({ activeOnly: true }))
       if (lookup || emptyCategory) res.set('X-Robots-Tag', 'noindex, follow')
@@ -2768,9 +2794,9 @@ function renderPublicPage(req, res, next) {
       html = html.replace('</head>', () => `${head}</head>`)
       const guide = categoryGuide(req.path)
       if (guide) html = withInitialDetail(html, 'category-guide', { slug: req.path, guide })
-      html = html.replace('<div id="root"></div>', () => `<div id="root">${categoryHtml(req.path, title.split(' | ')[0], description, publicProductLinksForPath(req.path), lookup ? [{href:lookup.parent,name:lookup.parentLabel},{href:'/lien-he',name:'Liên hệ Ecolink'}] : publicCategoryLinksForPath(req.path), guide)}</div>`)
+      html = html.replace('<div id="root"></div>', () => `<div id="root">${categoryHtml(req.path, title.split(' | ')[0], description, scopeRows || publicProductLinksForPath(req.path), lookup ? [{href:lookup.parent,name:lookup.parentLabel},{href:'/lien-he',name:'Liên hệ Ecolink'}] : publicCategoryLinksForPath(req.path), guide)}</div>`)
     } else if (staticSeo[req.path]) {
-      const [baseTitle, baseDescription] = staticSeo[req.path]
+      const [baseTitle, baseDescription] = scopeMeta ? [scopeMeta.title,scopeMeta.description] : staticSeo[req.path]
       const directory = directoryFor(req.path)
       if (directory) {
         const data = JSON.stringify(directory).replace(/</g, '\\u003c')
@@ -2812,7 +2838,7 @@ function renderPublicPage(req, res, next) {
         html = html.replace('<div id="root"></div>', () => '<div id="root">' + content + '</div>')
       } else if (req.path === '/san-pham' || Object.values(publicCategoryBases).includes(req.path) || req.path === '/kinh-hien-vi' || req.path === '/khang-the/khang-the-vitro') {
         const heading = req.path === '/giai-phau-benh' ? 'Thiết bị giải phẫu bệnh' : title.split(' | ')[0]
-        html = html.replace('<div id="root"></div>', () => `<div id="root">${categoryHtml(req.path, heading, description, publicProductLinksForPath(req.path), publicCategoryLinksForPath(req.path))}</div>`)
+        html = html.replace('<div id="root"></div>', () => `<div id="root">${categoryHtml(req.path, heading, description, scopeRows || publicProductLinksForPath(req.path), publicCategoryLinksForPath(req.path))}</div>`)
       } else {
         const panelSlug = req.path.startsWith('/khang-the/khang-the-vitro/') ? req.path.split('/').at(-1) : ''
         const names = panelSlug ? readJsonFile(vitroAntibodyNamesFile, {})[panelSlug] || [] : []
@@ -2835,6 +2861,11 @@ function renderPublicPage(req, res, next) {
       const image = new URL(sharingImage(req.path), SITE_URL).href
       html = html.replace('</head>', () => `<meta property="og:image" content="${escapeHtml(image)}"></head>`)
     }
+    if (product && (product.type==='microscope' || comparisonScope(product)) || scopeMeta) {
+      const tags = [...html.matchAll(/<meta property="og:(title|description|image)" content="([^"]*)">/g)]
+        .map(([,key,value])=>'<meta name="twitter:'+key+'" content="'+value+'">').join('')
+      html = html.replace('</head>',()=>'<meta name="twitter:card" content="summary_large_image">'+tags+'</head>')
+    }
     if (req.path.startsWith('/admin/') || req.path === '/admin' || req.path === '/san-pham-chi-tiet') {
       res.set('X-Robots-Tag', 'noindex, follow')
       html = html.replace('</head>', '<meta name="robots" content="noindex,follow"></head>')
@@ -2846,6 +2877,9 @@ function renderPublicPage(req, res, next) {
       return mapped === decoded ? tag : 'href="' + escapeHtml(mapped) + '"'
     })
     if (renderingBatch) return html
+    if (!req.path.startsWith('/admin')) {
+      html = html.replace('</head>', () => '<script type="application/json" id="scope-menu">'+scopeMenuJson()+'</script></head>')
+    }
     res.set('Cache-Control','no-cache').type('text/html; charset=utf-8').send(encode(req,res,decorate(html,req.path)))
 }
 function publicVersions() {

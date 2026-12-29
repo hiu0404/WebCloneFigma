@@ -12,7 +12,9 @@ export function microscopeTerms(item) {
   return [item.name,item.model,item.brand,item.slug,item.seoName,item.seoTitle,
     ['LMD6','LMD7'].includes(item.model) ? 'vi phẫu cắt laser' : '',
     item.id==='hafusi3x0lmj' ? 'kim tương' : '',
-    item.id==='7yje5e70ep7d' ? 'FSC FSM' : ''].filter(Boolean).join(' ')
+    item.id==='jopto8gur3t4' ? 'kính hiển vi kỹ thuật số' : '',
+    item.id==='fcjckll1dnjy' ? 'THUNDER Imager Cell' : '',
+    item.id==='7yje5e70ep7d' ? 'FSC FSM súng đạn' : ''].filter(Boolean).join(' ')
 }
 
 const terminology = [

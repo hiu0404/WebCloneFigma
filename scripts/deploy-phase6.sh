@@ -39,6 +39,9 @@ verify_public_urls() {
     node scripts/verify-search-coverage.mjs "$base_url"
     if [[ "$release_mode" = leica || "$release_mode" = h1-search || "$release_mode" = standard ]]; then
       node scripts/verify-leica.mjs "$base_url" "$audit_file.leica.json" "$B/leica-before.json"
+      if [[ "${ECOLINK_MICROSCOPE_PHASE1:-0}" == 1 ]]; then
+        node scripts/microscope-check.mjs "$base_url" "$audit_file.scopes.json" "$B/scopes-before.json"
+      fi
     fi
   else
     node scripts/verify-url-vi-release.mjs "$B/old.json" "$audit_file" "$B/preview.json"
@@ -259,6 +262,9 @@ node "$S/scripts/phase5-baseline.mjs" "$LOOPBACK" "$B/old.json" "$site"
   umask 022
   if [[ "$release_mode" = h1-search || "$release_mode" = standard ]]; then
     node scripts/verify-leica.mjs "$site" "$B/leica-before.json"
+    if [[ "${ECOLINK_MICROSCOPE_PHASE1:-0}" == 1 ]]; then
+      node scripts/microscope-check.mjs "$site" "$B/scopes-before.json" before
+    fi
   fi
   if [ "$release_mode" = leica ]; then
     node scripts/verify-leica.mjs "$site" "$B/leica-before.json"

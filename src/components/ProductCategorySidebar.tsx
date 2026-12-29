@@ -1,3 +1,4 @@
+import { scopeMenu } from '../lib/scopeMenu'
 import { publicCategoryPath } from '../lib/publicCategoryPaths'
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
@@ -16,10 +17,11 @@ type Props = {
   subcategoryUrl: (slug: string) => string
   counts?: Map<string, number>
   categories?: AdminCategory[]
+  scopeShortcuts?: typeof scopeMenu
   microscopeCategories?: MicroscopeCategory[]
 }
 
-export function ProductCategorySidebar({ activeGroup, selectedSlug, subcategories, subcategoryUrl, counts, categories, microscopeCategories }: Props) {
+export function ProductCategorySidebar({ activeGroup, selectedSlug, subcategories, subcategoryUrl, counts, categories, microscopeCategories, scopeShortcuts=scopeMenu }: Props) {
   const [mobileOpen, setMobileOpen] = useState(false)
   const [openGroup, setOpenGroup] = useState<ProductGroupKey | null>(null)
   const [openCategory, setOpenCategory] = useState<string | null>(null)
@@ -182,6 +184,11 @@ export function ProductCategorySidebar({ activeGroup, selectedSlug, subcategorie
                         </li>
                       )
                     })}
+                    {group.key === 'microscopes' && scopeShortcuts.map(entry =>
+                      <li className={styles.childItem} key={entry.href}>
+                        <Link className={styles.childLink} to={entry.href}>{entry.label} ({entry.count})</Link>
+                      </li>
+                    )}
                   </ul>
                 )}
               </li>

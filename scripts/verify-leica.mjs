@@ -97,9 +97,9 @@ if(prior){
     assert.ok(upright.includes('<a href="'+p.path+'">'+term+' – Leica '+p.modelLabel+'</a>'),term)
   }
   console.log('H1_SEARCH_VERIFIED',searches.size)
-  const block=catalog.match(/<section class="microscope-apps".*?<\/div><\/section>/s)[0]
-  assert.equal((block.match(/<h3>/g)||[]).length,8)
-  assert.equal((block.match(/<a href=/g)||[]).length,17)
+  const block=catalog.match(/<section class="microscope-apps".*?<\/div><\/details><\/section>/s)[0]
+  assert.equal((block.match(/<h3>/g)||[]).length,10)
+  assert.equal((block.match(/<a href=/g)||[]).length,28)
   assert.ok(block.includes('>Chọn kính hiển vi theo ứng dụng</h2>'))
   for(const group of applications){
     const html=block.split('id="'+group.anchor+'">')[1].split('</section>')[0]
@@ -113,4 +113,4 @@ if(prior){
   }
 }
 fs.writeFileSync(file,JSON.stringify({time:new Date().toISOString(),base,paths,rows},null,2))
-console.log(prior?'LEICA_VERIFIED 15 PAGES 60 FIELDS 8 GROUPS 17 LINKS':'LEICA_BEFORE 15',paths.length)
+console.log(prior?'LEICA_VERIFIED 15 PAGES 60 FIELDS 10 GROUPS 28 LINKS':'LEICA_BEFORE 15',paths.length)

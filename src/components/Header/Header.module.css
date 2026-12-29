@@ -302,6 +302,10 @@
   transition: opacity 0.28s ease, transform 0.28s ease, visibility 0.28s ease;
 }
 
+@media (min-width: 1025px) {
+  .dropdownMenu:has(a[href*="#ung-dung-vi-phau-laser"]) { min-width: max(318px,calc(236px / var(--figma-scale,1))); }
+}
+
 .dropdown:hover .dropdownMenu,
 .dropdown:focus-within .dropdownMenu {
   opacity: 1;

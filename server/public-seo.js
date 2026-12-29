@@ -1,3 +1,5 @@
+import { scopeNavigation } from './leica.js'
+import { scopeModel } from '../src/lib/microscopeCatalog.js'
 import { cmsCategoryPath } from '../src/lib/publicCategoryPaths.js'
 import fs from 'node:fs'
 import { attachmentPreview } from '../src/lib/articleSeoSchema.js'
@@ -137,7 +139,7 @@ export function renderProductInitialHtml(product, siteUrl = 'https://eco-link.vn
   const summary = escapeSeoHtml(product.shortDescription || product.seoDescription || '')
   const profile = product.guide && renderToStaticMarkup(createElement(ProductGuide, { guide:product.guide, contact }))
   const description = !profile && newsContentHtml(product.description || '')
-  const model = product.model || product.sku
+  const model = scopeModel(product) || product.sku
   const breadcrumbs = (product.breadcrumbs || [{name:'Trang chủ',path:'/'},{name:'Sản phẩm',path:'/san-pham'}])
     .filter(c=>c.path !== product.canonicalPath).map(c=>'<a href="' + escapeSeoHtml(c.path) + '">' + escapeSeoHtml(c.name) + '</a>').join(' › ')
   const pdf = /^(?:\/(?!\/)|https:\/\/)/i.test(product.pdfUrl) ? '<p><a href="' + escapeSeoHtml(product.pdfUrl) + '">' + documentLabel(product.pdfUrl) + '</a></p>' : ''
@@ -179,7 +181,7 @@ export function renderBuyingGuide(guide) {
   return `<section><h2>${escapeSeoHtml(guide.heading)}</h2><p>${escapeSeoHtml(guide.intro)}</p>${(guide.points || []).map(v => `<p>${escapeSeoHtml(v)}</p>`).join('')}${table}${(guide.faqs || []).map(faq => `<details><summary>${escapeSeoHtml(faq.question)}</summary><p>${escapeSeoHtml(faq.answer)}</p></details>`).join('')}<ul>${guide.links.map(l => `<li>${link(l)}</li>`).join('')}</ul></section>`
 }
 
-export function renderCategoryInitialHtml(title, description, products = [], categories = [], guide = null, dossier = '', groups = []) {
+export function renderCategoryInitialHtml(title, description, products = [], categories = [], guide = null, dossier = '', groups = [], scope = false) {
   const links = (Array.isArray(products) ? products : [])
     .filter((product) => product?.name && /^\/(?:san-pham|khang-the)\/[^/]/.test(product.href || ''))
     .map((product) => `<li><a href="${escapeSeoHtml(product.href)}">${escapeSeoHtml(product.name)}</a>${product.model ? ` · Model ${escapeSeoHtml(product.model)}` : product.code ? ` · ${product.chemical?'Mã REF':'Mã sản phẩm'} ${escapeSeoHtml(product.code)}` : ''}${product.note ? '<p>' + escapeSeoHtml(product.note) + '</p>' : ''}</li>`)
@@ -187,7 +189,7 @@ export function renderCategoryInitialHtml(title, description, products = [], cat
   const categoryLinks = (Array.isArray(categories) ? categories : [])
     .filter((category) => category?.name && /^\/(?:giai-phau-benh|giam-dinh-vi-the-phap-y|vat-tu-tieu-hao|hoa-chat|khang-the|giam-dinh-hinh-su|hoi-suc-tich-cuc|kinh-hien-vi)\b/.test(category.href || ''))
     .map((category) => `<li><a href="${escapeSeoHtml(category.href)}">${escapeSeoHtml(category.name)}</a></li>`).join('')
-  return `<main class="seo-initial-category" style="max-width:960px;margin:32px auto;padding:0 24px;line-height:1.7"><nav><a href="/">Trang chủ</a> › <a href="/san-pham">Sản phẩm</a></nav><h1>${escapeSeoHtml(title)}</h1><p>${escapeSeoHtml(description)}</p>${dossier}${renderToStaticMarkup(createElement(MicroscopeApplications,{groups}))}${categoryLinks ? `<section aria-label="Danh mục con"><h2>Danh mục</h2><ul>${categoryLinks}</ul></section>` : ''}${links ? `<section aria-label="Sản phẩm trong danh mục"><h2>Sản phẩm</h2><ul>${links}</ul></section>` : ''}${renderBuyingGuide(guide)}</main>`
+  return `<main class="seo-initial-category" style="max-width:960px;margin:32px auto;padding:0 24px;line-height:1.7"><nav><a href="/">Trang chủ</a> › <a href="/san-pham">Sản phẩm</a></nav><h1>${escapeSeoHtml(title)}</h1><p>${escapeSeoHtml(description)}</p>${dossier}${renderToStaticMarkup(createElement(MicroscopeApplications,{groups,...scopeNavigation(groups)}))}${categoryLinks ? `<section aria-label="Danh mục con"><h2>Danh mục</h2><ul>${categoryLinks}</ul></section>` : ''}${links ? `<section aria-label="Sản phẩm trong danh mục"><h2>Sản phẩm</h2>${scope ? '<p>'+products.length+' kết quả</p>' : ''}<ul>${links}</ul></section>` : ''}${renderBuyingGuide(guide)}</main>`
 }
 
 // Visible HTML fallback for public routes that otherwise ship only a client-side shell.

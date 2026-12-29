@@ -65,6 +65,21 @@ try {
     for(const k of ['id','slug','model','name','seoName','seoTitle','seoDescription','imageUrl'])assert.equal(item[k],after[k],k)
     saved.push(item)
   }
+  const category = '/kinh-hien-vi/kinh-hien-vi-ky-thuat-so'
+  async function verifyList(n) {
+    const page=await (await request(category)).text()
+    const list=JSON.parse(page.match(/id="ecolink-collection">(.+?)<\/script>/)[1]).mainEntity
+    assert.equal(list.numberOfItems,n)
+    assert.equal(new Set(list.itemListElement.map(x=>x.url)).size,n)
+    assert.equal(list.itemListElement.filter(x=>x.url.endsWith('-mateo')).length,1)
+  }
+  await verifyList(2)
+  for (const status of ['active','hidden','active','hidden']) {
+    const response=await send('/api/microscopes',{id:'fixture-digital',name:'Fixture digital',slug:'fixture-digital',
+      categorySlug:'digital-microscopes',brand:'Fixture',model:'Fixture',status},cookie)
+    assert.equal(response.status,200)
+    await verifyList(status==='active'?3:2)
+  }
   await stop()
   app=start()
   await waitForApp()
@@ -74,7 +89,8 @@ try {
     assert.ok(detail.guide && detail.faqs.length)
   }
   const catalog=await (await request('/api/microscopes?view=catalog')).json()
-  assert.equal(catalog.groups.flatMap(g=>g.links).length,17)
+  assert.equal(catalog.groups.flatMap(g=>g.links).length,28)
+  await verifyList(2)
   console.log('LEICA_ADMIN_RESTART_OK',saved.length)
 } finally {
   await stop()

@@ -36,14 +36,14 @@ test('Leica groups reference each active product at most once and separate Mateo
   plan(records)
   const items=Object.values(records).flat()
   const groups=applicationGroups(items)
-  assert.deepEqual(groups.map(g=>g.links.length),[2,3,3,2,2,2,1,2])
+  assert.deepEqual(groups.map(g=>g.links.length),[2,4,3,5,2,3,1,2,2,4])
   assert.equal(new Set(groups.flatMap(g=>g.links.map(l=>l.href))).size,15)
   assert.equal(items.flatMap(variantBlocks).length,9)
   assert.match(groups[2].links[2].name,/Mateo TL và FL/)
   assert.doesNotMatch(groups[3].links[0].name,/TL/)
   assert.equal(groups[2].links[2].href,groups[3].links[0].href)
   records['forensic-products'][0].status='hidden'
-  assert.equal(applicationGroups(items).length,7)
+  assert.equal(applicationGroups(items).length,9)
 })
 test('Old names and exact model searches still find the intended Leica record',()=>{
   const records=data()

@@ -1,3 +1,4 @@
+import { scopeMenu } from '../../lib/scopeMenu'
 import { productGroups as productMenu } from '../../data/productGroups'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { NavLink, useLocation, useNavigate } from 'react-router-dom'
@@ -336,9 +337,12 @@ export function Header() {
           <NavLink to="/san-pham">Sản phẩm <FaChevronDown aria-hidden /></NavLink>
           <button className={styles.dropdownToggle} type="button" aria-label="Hiển thị danh mục sản phẩm" aria-controls="mobile-product-menu" aria-expanded={mobileSubmenu === 'products'} onClick={() => setMobileSubmenu((value) => value === 'products' ? null : 'products')}><FaChevronDown aria-hidden /></button>
           <div id="mobile-product-menu" className={`${styles.dropdownMenu} ${mobileSubmenu === 'products' ? styles.dropdownMenuOpen : ''}`}>
-            {productMenu.map((item) => (
-              <NavLink key={item.to} to={item.to}>{item.label}</NavLink>
-            ))}
+            {productMenu.flatMap(item => [
+              <NavLink key={item.to} to={item.to}>{item.label}</NavLink>,
+              ...(item.key === 'microscopes' ? scopeMenu.map(entry =>
+                <NavLink key={entry.href} to={entry.href}>↳ {entry.label} ({entry.count})</NavLink>
+              ) : []),
+            ])}
           </div>
         </div>
         <div className={styles.dropdown}>

@@ -79,13 +79,14 @@ try{
       const links=await page.locator('.microscope-apps section').evaluateAll(groups=>groups.map(g=>[g.id,g.querySelector('h3').textContent,
         [...g.querySelectorAll('a')].map(a=>[a.getAttribute('href'),a.textContent])]))
       assert.deepEqual(links,applications.map(g=>[g.anchor,g.label,g.items.map(i=>[byRef(i.ref).path,i.scope==='Chỉ Mateo FL'?'Leica Mateo FL – Kính hiển vi huỳnh quang nuôi cấy tế bào':byRef(i.ref).cardName])]))
-      assert.equal(await page.locator('.microscope-apps a').count(),17)
+      assert.equal(await page.locator('.microscope-apps a').count(),28)
+      if(!await page.locator('.microscope-apps a').first().isVisible())await page.locator('.microscope-apps summary').click()
       const first=page.locator('.microscope-apps a').first()
       await first.focus()
       await page.keyboard.press('Tab')
       assert.equal(await page.locator('.microscope-apps a:focus').getAttribute('href'),byRef('K03').path)
       await page.keyboard.press('Tab')
-      await page.locator('.microscope-apps h2').click()
+      await page.locator('.microscope-apps h2').scrollIntoViewIfNeeded()
       await page.locator('.microscope-apps').screenshot({path:dir+'/groups-'+width+'.png'})
     }
     report.screens.push({width,cards:names.length,requests})
@@ -109,7 +110,7 @@ try{
     await check(byRef('K07'),'back')
     await go('/giam-dinh-hinh-su/giam-dinh-truyen-thong-co-hoc-sung-dan')
     await page.locator('main a[href="'+byRef('K01').path+'"]').first().waitFor()
-    for(const [term,refs] of Object.entries({'sung dan':['K01'],FSC:['K01'],'FS C':['K01'],'kim tương':['K04','K05'],'vi phẫu laser':['K14','K15'],'soi ngược':['K05','K07','K08'],'dao nguoc':['K05','K07','K08'],'DM ILM':['K05'],'DM IL LED':['K08'],'kinh hien vi thang dung DM500':['K10'],'Kính hiển vi vi phẫu cắt laser Leica LMD6':['K14']})){
+    for(const [term,refs] of Object.entries({'sung dan':['K01'],FSC:['K01'],'FS M':['K01'],THUNDER:['K09'],'kinh hien vi ky thuat so':['K06','K12'],'FS C':['K01'],'kim tương':['K04','K05'],'vi phẫu laser':['K14','K15'],'soi ngược':['K05','K07','K08'],'dao nguoc':['K05','K07','K08'],'DM ILM':['K05'],'DM IL LED':['K08'],'kinh hien vi thang dung DM500':['K10'],'Kính hiển vi vi phẫu cắt laser Leica LMD6':['K14']})){
       await go('/tim-kiem?q='+encodeURIComponent(term))
       for(const ref of refs)await page.locator('main a[href="'+byRef(ref).path+'"]').first().waitFor()
       if(term.startsWith('DM IL'))assert.equal(await page.locator('main a[href="'+byRef(term==='DM ILM'?'K08':'K05').path+'"]').count(),0)

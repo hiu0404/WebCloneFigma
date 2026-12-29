@@ -1,7 +1,7 @@
 import {readFileSync} from 'node:fs'
 
 const read = file => JSON.parse(readFileSync(new URL(file,import.meta.url),'utf8'))
-const {products,applications} = read('./leica-approved.json')
+const {products,applications,shortcuts} = read('./leica-approved.json')
 const guides = read('./catalog-guides.json')
 export const leica = new Map(products.map(row=>{
   const slug = row.path.slice('/san-pham/'.length)
@@ -23,17 +23,34 @@ export function comparisonScope(item) {
 
 // Resolve against the active catalogue. Never publish the comparison data or ref keys.
 export function applicationGroups(items) {
-  const active = new Map(items.map(item=>[item.id,item]))
+  const active = new Map(items.filter(p=>p.status==='active' && !p.editorial?.noindex &&
+    reviewedScope(p) && (!p.type || (comparisonScope(p) ? p.type==='forensic' : p.type==='microscope')))
+    .map(p=>[p.id,p]))
   return applications.flatMap(({anchor,label,items})=>{
-    const links = items.flatMap(({ref,scope})=>{
+    const links = items.flatMap(({ref,scope,linkLabel,requiresEvidence})=>{
       const row = byRef.get(ref)
       const p = active.get(row.id)
-      if (!p || p.editorial?.noindex || p.status!=='active' || !reviewedScope(p)) return []
-      const name = scope==='Chỉ Mateo FL' ? 'Leica Mateo FL – Kính hiển vi huỳnh quang nuôi cấy tế bào' : p.name
-      return [{href:row.path,name}]
+      if (!p) return []
+      // These three optional configurations have been checked against Leica documentation.
+      if (requiresEvidence && !['gwbrx2mer5l7','2h8mq1ca68s4','8b2hc2r3cgc8'].includes(p.id)) return []
+      return [{href:row.path,name:linkLabel || p.name,badge:requiresEvidence ? scope : undefined}]
     })
     return links.length ? [{anchor,label,links}] : []
   })
+}
+
+export function scopeNavigation(groups) {
+  const published = new Map(groups.flatMap(g=>g.links.map(link=>[link.href,link.name])))
+  const [comparison,laser,automation] = shortcuts
+  const quick = [comparison,laser].flatMap(({anchor,label})=>{
+    const count = groups.find(g=>g.anchor===anchor)?.links.length
+    return count ? [{href:'/kinh-hien-vi#'+anchor,label,count}] : []
+  })
+  const techniques = automation.refs.flatMap(ref=>{
+    const href = byRef.get(ref).path
+    return published.has(href) ? [{href,name:published.get(href),badge:automation.scope}] : []
+  })
+  return {quick, techniques}
 }
 
 // Selection notes complement the existing specification table and editable summary.

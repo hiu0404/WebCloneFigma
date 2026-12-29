@@ -26,6 +26,9 @@
         },
         {
           "ref": "K02"
+        },
+        {
+          "ref": "K03"
         }
       ]
     },
@@ -51,11 +54,27 @@
       "items": [
         {
           "ref": "K06",
-          "scope": "Chỉ Mateo FL"
+          "scope": "Chỉ Mateo FL",
+          "linkLabel": "Leica Mateo FL – Kính hiển vi huỳnh quang nuôi cấy tế bào"
         },
         {
           "ref": "K09",
           "scope": "THUNDER Imager Cell"
+        },
+        {
+          "ref": "K08",
+          "scope": "Huỳnh quang tùy cấu hình",
+          "requiresEvidence": true
+        },
+        {
+          "ref": "K02",
+          "scope": "Huỳnh quang tùy cấu hình",
+          "requiresEvidence": true
+        },
+        {
+          "ref": "K03",
+          "scope": "Huỳnh quang tùy cấu hình",
+          "requiresEvidence": true
         }
       ]
     },
@@ -81,6 +100,10 @@
         },
         {
           "ref": "K13"
+        },
+        {
+          "ref": "K04",
+          "scope": "Kiểm tra linh kiện và vật liệu"
         }
       ]
     },
@@ -98,6 +121,37 @@
       "anchor": "ung-dung-vi-phau-laser",
       "label": "Hệ thống vi phẫu laser",
       "items": [
+        {
+          "ref": "K14"
+        },
+        {
+          "ref": "K15"
+        }
+      ]
+    },
+    {
+      "anchor": "ung-dung-giang-day-thuc-hanh",
+      "label": "Kính hiển vi giảng dạy và thực hành",
+      "items": [
+        {
+          "ref": "K10"
+        },
+        {
+          "ref": "K11"
+        }
+      ]
+    },
+    {
+      "anchor": "ung-dung-nghien-cuu-chuyen-sau",
+      "label": "Kính hiển vi nghiên cứu chuyên sâu",
+      "items": [
+        {
+          "ref": "K03"
+        },
+        {
+          "ref": "K09",
+          "scope": "Ghi ảnh tế bào"
+        },
         {
           "ref": "K14"
         },
@@ -315,6 +369,32 @@
       "seoTitle": "Hệ thống vi phẫu laser Leica LMD7 cho mô dày và cứng",
       "metaDescription": "Leica LMD7 có công suất laser cao hơn LMD6 và nhiều tùy chỉnh hơn khi cắt tách mô. Khả năng xử lý phụ thuộc vào loại mẫu và độ dày.",
       "variantHeadings": []
+    }
+  ],
+  "shortcuts": [
+    {
+      "label": "Kính hiển vi so sánh",
+      "anchor": "ung-dung-giam-dinh-hinh-su",
+      "refs": [
+        "K01"
+      ]
+    },
+    {
+      "label": "Hệ thống vi phẫu laser",
+      "anchor": "ung-dung-vi-phau-laser",
+      "refs": [
+        "K14",
+        "K15"
+      ]
+    },
+    {
+      "label": "Kính hiển vi có tính năng tự động hóa",
+      "anchor": "ky-thuat-tu-dong-hoa",
+      "refs": [
+        "K04",
+        "K09"
+      ],
+      "scope": "Tùy phiên bản và cấu hình"
     }
   ]
 }

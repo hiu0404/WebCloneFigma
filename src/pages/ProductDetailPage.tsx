@@ -1,3 +1,4 @@
+import { scopeModel } from '../lib/microscopeCatalog.js'
 import { publicCategoryPath } from '../lib/publicCategoryPaths'
 import { responsive } from '../lib/responsive'
 import { GuideHeading, ProductGuide } from '../lib/ProductGuide.js'
@@ -254,7 +255,7 @@ export function ProductDetailPage() {
 
   return (
     <div className={styles.page}>
-      {product ? <SeoHead
+      {product ? <SeoHead twitter={parentSlug==='microscopes' || product.id==='7yje5e70ep7d'}
         title={productSeoTitle(product.title, product.seoTitle, product.model || product.sku, product.brand, product.seoName)}
         description={productSeoDescription(product.title, product.shortDescription || product.description, product.seoDescription)}
         canonical={productUrl(product)}
@@ -316,6 +317,7 @@ export function ProductDetailPage() {
 
                   <div className={styles.summary}>
                     <h1>{product.guide ? <GuideHeading title={heading} /> : heading}</h1>
+                    {scopeModel(product) !== product.model && <p>Model: {scopeModel(product)}</p>}
                     {product.sku && !product.model && <p>{product.category === 'chemicals' ? 'Mã REF' : 'Mã sản phẩm'} {product.sku}</p>}
                     {product.brand || product.origin ? <div className={styles.brandOrigin}>
                       {[product.brand, product.origin].filter(Boolean).join(' | ')}

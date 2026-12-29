@@ -52,7 +52,7 @@ async function readApiError(res: Response, fallback: string) {
 export async function apiGetMicroscopeCatalog() {
   const response = await fetch(apiUrl('/api/microscopes?view=catalog'), { credentials:'include' })
   if (!response.ok) throw new Error('Không tải được danh mục kính hiển vi')
-  const data: {items:Microscope[]; comparison:Microscope[]; groups:import('../lib/MicroscopeApplications.js').ApplicationGroup[]} = await response.json()
+  const data: {items:Microscope[]; comparison:Microscope[]; quick:import('../lib/MicroscopeApplications.js').Shortcut[]; techniques:import('../lib/MicroscopeApplications.js').ApplicationGroup['links']; groups:import('../lib/MicroscopeApplications.js').ApplicationGroup[]} = await response.json()
   return {...data, items:normalizeMicroscopes(data.items)}
 }
 
