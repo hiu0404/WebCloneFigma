@@ -11,6 +11,7 @@ Chỉ tính sự kiện REMOVED. DELETE_START ghi ý định trước khi xóa. 
 ## C. Bản giữ lại
 
 - Lần theo nhánh release hiện tại tới nhánh trước và xác minh commit Git, runner, mã nguồn, checksum, các tệp đã giải nén và previous-dist. Thời gian ghi file release chỉ để tham khảo. Dừng chuỗi khi thiếu bằng chứng. Các bản cũ không còn khớp định dạng được kiểm kê và giữ lại.
+- Cờ journal_ok kiểm tra sổ thay đổi SEO mà runner sẽ dùng ở từng bước. Bước đầu đọc sổ đang chạy. Bước tiếp theo dùng bản sổ sẽ được khôi phục từ bước trước. Không thử khôi phục trên máy đang phục vụ khách hàng. Chạy thử ghi các báo cáo riêng có tiền tố dry-run- để giữ số liệu lần dọn trước.
 - Mặc định ECOLINK_BACKUP_KEEP=2. Số nhỏ hơn 2 bị từ chối. Nếu không có đủ bản rollback liên tiếp được xác minh thì không dọn. Không chạy rollback trên production để thử.
 - Hai bản giữ lại có archive riêng. Có thể dọn stage nếu các tệp khớp nguồn Git, dữ liệu hoặc đầu ra đã nhận diện và runner không dùng nó để rollback. Không xóa verify của các bản được bảo vệ. Với bản cũ có dữ liệu riêng, giữ kho lưu và chỉ dọn các phần tạm đã chứng minh trùng khớp. Đối với bản hết hạn đủ điều kiện, hai sổ phiên bản SEO lịch sử được giữ riêng, so sánh byte trước khi xóa. Không xóa bản chứa dữ liệu CMS hoặc ảnh chưa xác minh.
 - ROLLBACK_STEP in lệnh theo đúng release, chế độ và thư mục. Chỉ dùng khi thực sự cần khôi phục. Kiểm tra HEAD khớp ONLY_IF_HEAD và tình trạng CMS trước mỗi bước. Bước 2 chỉ áp dụng sau khi bước 1 thành công. Cơ chế gốc cần các commit, nhánh Git và thư viện cài trên máy. Hai archive độc lập không phải là bản khôi phục toàn VPS sau mất ổ.
@@ -24,6 +25,10 @@ Báo cáo riêng tại /root/.ecolink-retention-reports, thư mục 0700. invent
 Kiểm tra PM2, Nginx, Express, HTTP, HTTPS, sitemap, robots, trang chủ, danh mục, chi tiết, API, ảnh chính/phụ, PDF, trang quản trị công khai và đường dẫn tìm kiếm. Kiểm tra mẫu canonical, Open Graph và JSON-LD. Phép kiểm tra HTTP của trang tìm kiếm không đo thứ hạng sau khi React chạy. Kết quả HEALTH_BEFORE và HEALTH_AFTER phải khớp. Không đăng nhập quản trị, gửi biểu mẫu hoặc khởi động lại dịch vụ.
 
 ## F. Vận hành
+
+RETENTION_STATUS hiển thị số mốc rollback đã xác minh và kiểm tra hook trong scripts/deploy-phase6.sh tại thư mục website. post_deploy_hook cho biết có lệnh gọi trong runner tại chỗ. post_deploy_marker cho biết có dấu xác nhận trên backup đầu chuỗi. Khi chạy công cụ độc lập, số mốc có thể bằng 2 trong khi cả hai cờ vẫn là false. Script lấy từ commit phát hành tương lai có thể khác runner tại chỗ.
+
+Tar của dự án dùng `-C /etc nginx`, nên tên thành viên bắt đầu bằng nginx/. Bộ đọc chuẩn hóa sang etc/nginx/ trong bộ nhớ, chỉ chấp nhận đích liên kết thuộc vùng cấu hình Nginx hoặc thư mục mô-đun được duyệt. Các thành viên trùng, liên kết cứng, đường dẫn thoát khỏi vùng cho phép và tệp đặc biệt đều bị từ chối. Dung lượng tổng tính inode chung một lần và vẫn được đối chiếu với thay đổi dung lượng trống thực tế.
 
 Khi đang đứng tại /root/WebCloneFigma trên bản có công cụ, kiểm tra bằng `bash scripts/cleanup-deploy-backups.sh --dry-run --keep 2`. Áp dụng bằng `bash scripts/cleanup-deploy-backups.sh --apply --keep 2`. Với phiên bản cũ dùng đường dẫn TOOLS in ra khi chạy bộ công cụ độc lập và thay scripts/ bằng đường dẫn thư mục đó. --apply luôn lập kế hoạch trước khi xóa. Không gọi trực tiếp tùy chọn nội bộ --locked hay --deployed.
 

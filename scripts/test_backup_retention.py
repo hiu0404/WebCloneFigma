@@ -157,6 +157,73 @@ class Isolated(unittest.TestCase):
         write(self.b/'runtime.tgz',b'corrupt')
         self.assertFalse(self.inspect()['integrity'])
 
+    def nginx_archive(self, extra=()):
+        # Match "tar ... . -C /etc nginx" including six module and one site link.
+        with tarfile.open(self.b/'runtime.tgz','w:gz') as t:
+            for name in ('.','nginx','nginx/sites-enabled','nginx/modules-enabled'):
+                member=tarfile.TarInfo(name)
+                member.type=tarfile.DIRTYPE
+                t.addfile(member)
+            regular={'./'+n:v for n,v in {**self.data,**self.locked,**self.dist}.items()}
+            regular['nginx/nginx.conf']=b'config'
+            regular['nginx/sites-available/ecolink']=b'site'
+            for name,data in regular.items():
+                member=tarfile.TarInfo(name)
+                member.size=len(data)
+                t.addfile(member,io.BytesIO(data))
+            links=[('nginx/sites-enabled/ecolink','../sites-available/ecolink',tarfile.SYMTYPE)]
+            links.extend(('nginx/modules-enabled/%d.conf'%i,
+                          '/usr/share/nginx/modules-available/%d.conf'%i,tarfile.SYMTYPE)
+                         for i in range(6))
+            for name,dest,kind in [*links,*extra]:
+                member=tarfile.TarInfo(name)
+                member.type=kind
+                member.linkname=dest
+                t.addfile(member)
+        hashes(self.b/'archive.sha256',{str(self.b/k):(self.b/k).read_bytes() for k in ['source.tgz','runtime.tgz']})
+
+    def test_deploy_nginx_seven_links(self):
+        self.nginx_archive()
+        row=self.inspect()
+        self.assertTrue(row['integrity'],row['reason'])
+        self.assertEqual(sum(v.startswith('link:') for v in row['archive'].values()),7)
+        self.assertIn('etc/nginx/nginx.conf',row['archive'])
+        self.assertFalse((self.b/'nginx').exists())
+
+    def test_nginx_unsafe_members(self):
+        for name,dest,kind in [
+                ('nginx/sites-enabled/other','../../../root/.env',tarfile.SYMTYPE),
+                ('nginx/modules-enabled/other','/etc/nginx-other/app',tarfile.SYMTYPE),
+                ('./public/uploads/symlink','/etc/nginx/file',tarfile.SYMTYPE),
+                ('nginx/linked','nginx/nginx.conf',tarfile.LNKTYPE),
+                ('nginx/sites-enabled/ecolink','/etc/nginx/file',tarfile.SYMTYPE),
+                ('etc/nginx/sites-enabled/ecolink','/etc/nginx/file',tarfile.SYMTYPE),
+                ('nginx/sites-enabled/ecolink/extra','/etc/nginx/file',tarfile.SYMTYPE),
+                ('./nginx/app','/etc/nginx/file',tarfile.SYMTYPE)]:
+            with self.subTest(name=name):
+                self.nginx_archive([(name,dest,kind)])
+                self.assertFalse(self.inspect()['integrity'])
+
+    def test_deploy_nginx_corrupt_after_hash(self):
+        self.nginx_archive()
+        write(self.b/'previous-dist/assets/app.js',b'changed')
+        self.assertEqual(self.inspect()['reason'],'previous-dist')
+
+    def test_shared_usage_counted_once(self):
+        with patch.object(br,'run',return_value=b'1024\tfirst\n512\tsecond\n1536\ttotal\n') as cmd:
+            self.assertEqual(br.total_allocated([dict(path=self.b),dict(path=self.app)]),1536)
+            cmd.assert_called_once_with('du','-sxc','-B1','--',str(self.b),str(self.app))
+
+    def test_one_shot_does_not_enable_hook(self):
+        for script,expected in [(b'echo PHASE6_OK',False),
+                                (b'if ! retention --apply --deployed "$B"; then',True)]:
+            write(self.app/'scripts/deploy-phase6.sh',script)
+            with patch.object(br,'rev',return_value=self.rel),patch.object(br,'git',return_value=script):
+                status=br.deploy_status([dict(files={},rollback=True)]*2)
+                self.assertEqual(status['verified'],2)
+                self.assertEqual(status['post_deploy_hook'],expected)
+                self.assertFalse(status['post_deploy_marker'])
+
     def test_bad_dist(self):
         write(self.b/'previous-dist/assets/app.js',b'changed')
         self.assertFalse(self.inspect()['integrity'])
@@ -164,6 +231,22 @@ class Isolated(unittest.TestCase):
     def test_rollback_dependencies(self):
         (self.b/'verify/server/data/release-revisions.json').unlink()
         self.assertFalse(self.inspect()['integrity'])
+
+    def test_rollback_journal_chain(self):
+        path='server/data/release-revisions.json'
+        older=self.b/'older'
+        saved=self.b/'verify'
+        states=[{'home':dict(hash=c*64,url='/',modified='2026-01-01')} for c in 'abcd']
+        for i,root in enumerate([older,saved,self.app]):
+            write(root/path,json.dumps(dict(before=states[i],after=states[i+1])))
+            write(root/'server/data/public-revisions.json',json.dumps(states[i+1]))
+        self.assertTrue(br.journal_compatible(self.app,saved))
+        self.assertTrue(br.journal_compatible(saved,older))
+        self.assertFalse(br.journal_compatible(self.app,older))
+        write(older/'server/data/public-revisions.json',json.dumps(states[0]))
+        self.assertFalse(br.journal_compatible(saved,older))
+        write(self.app/path,(saved/path).read_bytes())
+        self.assertTrue(br.journal_compatible(self.app,saved))
 
     def test_incomplete_or_failed(self):
         write(self.b/'revert.abcdefgh/data.json')

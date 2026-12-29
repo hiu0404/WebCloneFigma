@@ -5,6 +5,7 @@ import datetime
 import hashlib
 import json
 import os
+import posixpath
 from pathlib import Path
 import re
 import shutil
@@ -166,25 +167,48 @@ def fail(exc):
 
 def check_logical_path(name):
     require(name and not name.startswith('/') and '..' not in Path(name).parts
-            and '\n' not in name, 'archive-path')
+            and '\n' not in name and posixpath.normpath(name)==name, 'archive-path')
+
+
+def nginx_link(name, link):
+    # Work on POSIX archive names, not files on the machine doing the audit.
+    # Do not resolve, follow or extract a symlink. Only the deploy runner's
+    # Nginx tree may contain it, never a CMS file, upload or build asset.
+    require(name.startswith('etc/nginx/') and link and '\n' not in link, 'nginx-link')
+    dest = posixpath.normpath(posixpath.join('/',posixpath.dirname(name),link))
+    require(dest.startswith(('/etc/nginx/', '/usr/share/nginx/modules-available/'))
+            and name != 'etc/nginx/nginx.conf' and dest != '/'+name, 'nginx-link')
+    return 'link:' + link
 
 
 def runtime_archive(b, state):
     # Read regular members as streams. Never extract paths or dereference tar links.
     verified = {}
+    names = set()
+    parents = set()
     with tarfile.open(b/'runtime.tgz', 'r|gz') as ar:
         for entry in ar:
             name = entry.name.removeprefix('./')
             check_logical_path(name)
+            # tar ... . -C /etc nginx writes "nginx/...", while the app
+            # is prefixed with "./". Never let an app path impersonate it.
+            if name.startswith(('nginx/', 'etc/nginx/')) or name in ('nginx','etc/nginx'):
+                require(not entry.name.startswith('./'), 'app-nginx-collision')
+                if name == 'nginx' or name.startswith('nginx/'):
+                    name = 'etc/'+name
+            require(name not in names, 'tar-duplicate')
+            names.add(name)
+            for parent in Path(name).parents:
+                key = parent.as_posix()
+                require(key not in verified, 'tar-parent-not-dir')
+                parents.add(key)
             if entry.isdir():
                 continue
-            if entry.issym() and name.startswith('etc/nginx/'):
-                target = (Path('/') / name).parent / entry.linkname
-                require(target.resolve().is_relative_to('/etc/nginx') or
-                        target.resolve().is_relative_to('/usr/share/nginx/modules-available'), 'nginx-link')
-                verified[name] = 'link:' + entry.linkname
+            require(name not in parents, 'tar-parent-not-dir')
+            if entry.issym():
+                verified[name] = nginx_link(name,entry.linkname)
                 continue
-            require(entry.isfile() and name not in verified, 'tar-link/duplicate')
+            require(entry.isfile(), 'tar-hardlink-or-special')
             verified[name] = sha(ar.extractfile(entry))
     require('etc/nginx/nginx.conf' in verified and 'dist/index.html' in verified,
             'missing-nginx/dist')
@@ -379,6 +403,14 @@ def rollback_mode(runner, old):
 
 def size(path):
     return int(run('du','-sx','-B1','--',str(path)).split()[0])
+
+
+def total_allocated(rows):
+    # One du invocation counts shared inodes only once across all roots.
+    roots = [str(r['path']) for r in rows if r['path'].is_dir() and not r['path'].is_symlink()]
+    if not roots:
+        return 0
+    return int(run('du','-sxc','-B1','--',*roots).splitlines()[-1].split()[0])
 
 
 def success_logs():
@@ -678,6 +710,29 @@ def mark_success(b):
         json.dump(dict(release=release,previous=old,archive=digest(b/'archive.sha256'),utc=int(time.time())),stream)
 
 
+def deploy_status(chain):
+    # Detect the deploy hook in the checkout, separately from the one-shot
+    # tool extracted to /root and any untracked cron job.
+    runner = (APP/'scripts/deploy-phase6.sh').read_bytes()
+    committed = git('show','HEAD:scripts/deploy-phase6.sh')
+    marker = bool(chain and 'retention-success.json' in chain[0]['files'])
+    return dict(site=rev('HEAD'), runner_matches_head=runner==committed,
+                post_deploy_hook=b'retention --apply --deployed "$B"' in runner,
+                post_deploy_marker=marker,verified=sum(bool(r['rollback']) for r in chain))
+
+
+def journal_compatible(current, saved):
+    # Simulate the runner's guard before stopping a service. Step two gets
+    # the exact journal restored by step one, not the live release journal.
+    name = 'server/data/release-revisions.json'
+    if not revision_data(current/name) or not revision_data(saved/name):
+        return False
+    if digest(current/name) == digest(saved/name):
+        return True
+    return json.loads((current/name).read_bytes())['before'] == json.loads(
+        (saved/'server/data/public-revisions.json').read_bytes())
+
+
 def audit(args):
     REPORTS.mkdir(mode=0o700,exist_ok=True)
     require(REPORTS.resolve()==REPORTS and REPORTS.stat().st_uid==0
@@ -689,8 +744,15 @@ def audit(args):
     used, deleted = references()
     rows = [inspect(b,used) for b in sorted(ROOT.glob('ecolink-*')) if b.is_dir() and not b.is_symlink()]
     chain = lineage(rows,git('branch','--show-current').decode().strip(),rev('HEAD'),success_logs())
+    journal_root = APP
+    clean = not git('diff','--cached','--name-only') and not git(
+        'diff','--name-only','HEAD','--','.',':(exclude)package-lock.json')
     for r in chain:
         r['compatible'] = all((APP/n).is_file() and digest(APP/n)==h for n,h in r['locked'].items())
+        saved = r['path']/'verify'
+        r['journal_ok'] = journal_compatible(journal_root,saved)
+        r['compatible'] &= clean and r['journal_ok'] and not (APP/'server/data/public-revisions.json.lock').exists()
+        journal_root = saved
         r['compatible'] &= (APP/'node_modules/.bin/vite').is_file() and not git(
             'diff','--name-only',r['old'],'HEAD','--','package.json','package-lock.json')
         r['patch'] = digest(r['path']/'working.patch')
@@ -701,25 +763,30 @@ def audit(args):
             path = Path(meta['path']).resolve()
             r['compatible'] &= path.is_relative_to('/etc/nginx') and digest(path) in (meta['previous'],meta['current'])
     plan(chain,args.keep)
+    mode = deploy_status(chain)
+    write_report('RETENTION_STATUS',**mode)
     summary = [{k:v for k,v in r.items() if k not in ('files','runner','archive','stamp','locked','patch')}
                for r in rows]
     for item in summary:
         write_report('DRY_RUN',**item)
-    save('plan',summary)
+    save('plan' if args.apply else 'dry-run-plan',summary)
     if args.preflight:
         return
-    write_report('BACKUP_BEFORE', bytes=sum(r['bytes'] for r in rows),open_deleted=deleted)
+    initial_size = total_allocated(rows)
+    write_report('BACKUP_BEFORE', bytes=initial_size,open_deleted=deleted)
     listing = inventory()
-    save('inventory',listing)
+    save('inventory' if args.apply else 'dry-run-inventory',listing)
     write_report('INVENTORY',partial=listing['partial'], jobs=len(listing['cron_or_services']),
                  archive_count=len(listing['archives']),sizes={name:n for name,n in listing['sizes'].items()
                  if name.startswith(('/var/', '/root/.','/root/WebCloneFigma')) or name in ('/tmp','/root')})
     baseline = snapshot()
-    save('before', baseline)
+    save('before' if args.apply else 'dry-run-before', baseline)
     healthy = health()
     write_report('HEALTH_BEFORE', **healthy)
     write_report('DATA_BEFORE',records=baseline['records'],count=len(baseline['files']))
     if not args.apply:
+        write_report('RETENTION_DRY_RUN_ONLY',verified=mode['verified'],keep=args.keep,
+                     eligible=sum(len(targets(r)) for r in chain))
         return
     protected = {r['path'] for r in chain[:args.keep]}
     warnings = 0
@@ -740,8 +807,8 @@ def audit(args):
     finally:
         after = capacity()
         write_report('SPACE_AFTER',**after)
-        left = sum(size(r['path']) for r in rows if r['path'].is_dir())
-        write_report('BACKUP_AFTER', bytes=left, reclaimed=sum(r['bytes'] for r in rows)-left,
+        left = total_allocated(rows)
+        write_report('BACKUP_AFTER', bytes=left, reclaimed=initial_size-left,
                      free_delta=after['free']-before['free'])
         current = snapshot()
         save('after',current)
@@ -750,7 +817,7 @@ def audit(args):
         write_report('DATA_AFTER',records=current['records'],count=len(current['files']),changed=different)
         checked = health()
         write_report('HEALTH_AFTER',**checked)
-        save('summary',dict(before=before,after=after,backup_before=sum(r['bytes'] for r in rows),
+        save('summary',dict(before=before,after=after,retention=mode,backup_before=initial_size,
                             backup_after=left,health_before=healthy,health_after=checked,
                             changed=different,stable=current==baseline,skipped=warnings))
         require(checked==healthy and current==baseline,'changes-during-cleanup-review-private-reports')
