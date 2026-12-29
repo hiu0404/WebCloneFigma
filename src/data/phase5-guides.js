@@ -117,7 +117,11 @@ export const phase5Guides = {
      'Hệ vi phẫu laser LMD phục vụ mục đích chuyên biệt. Để so sánh kính đọc lam thông thường, hãy chọn các máy có cùng ứng dụng và cùng phương pháp quan sát.'],
     'Có cần mua camera ngay khi chọn thân kính không?',
     'Nếu dự kiến nâng cấp sau, nên xác nhận trước loại đầu quan sát, cổng chụp ảnh, bộ nối và phần mềm hỗ trợ. Như vậy có thể dự toán riêng phần ghi ảnh.',
-    [product('5t4hm1henq5d','DM500'),product('0ok72w94hi9r','DM750'),product('8b2hc2r3cgc8','DM4 B và DM6 B'),article('1af0ed70-d6f4-4269-b698-bde421db5dd5','Visoria B trong mô bệnh học')]),
+    [product('2h8mq1ca68s4','Kính hiển vi dùng để đọc tiêu bản mô bệnh học – Leica Visoria B'),
+     product('5t4hm1henq5d','Kính hiển vi sinh học dùng trong giảng dạy – Leica DM500'),
+     product('0ok72w94hi9r','Kính hiển vi thực hành y sinh Leica DM750'),
+     product('8b2hc2r3cgc8','Kính hiển vi nghiên cứu mô bệnh học Leica DM4 B và DM6 B'),
+     article('1af0ed70-d6f4-4269-b698-bde421db5dd5','Visoria B trong mô bệnh học')]),
   '/kinh-hien-vi/light-microscopes/kinh-hien-vi-dao-nguoc':guide(
     'Chọn kính hiển vi đảo ngược theo mẫu và phương pháp chiếu sáng',
     'Vật kính của kính đảo ngược nằm dưới bàn đặt mẫu. Khi quan sát qua đáy đĩa hoặc bình nuôi cấy, độ dày đáy, khoảng làm việc của vật kính và khả năng giữ vật chứa đều ảnh hưởng đến cấu hình cần chọn.',

@@ -16,6 +16,11 @@ export function microscopeTerms(item) {
 }
 
 const terminology = [
+  [/\b(?:doc|soi|quan sat) (?:lam|tieu ban) mo benh hoc\b/g, 'doc tieu ban mo benh hoc'],
+  [/\b(?:teaching|educational) microscope\b/g, 'kinh hien vi giang day'],
+  [/\bday hoc\b/g, 'giang day'],
+  [/\b(?:dung de |dung trong |cho |phuc vu )(?=doc tieu ban mo benh hoc\b|giang day\b)/g, ''],
+  [/\b(?:pathology microscope|histopathology microscope)\b/g, 'kinh hien vi giai phau benh'],
   [/\b(?:soi nguoc|dao nguoc|inverted)\b/g,'dao nguoc'],
   [/\b(?:ban phau tich(?: benh pham)?|ban cat dai the|grossing (?:station|table)|trimming station)\b/g, 'ban phau tich'],
   [/\b(?:may xu ly mo(?: benh pham)?|may chuyen mo|tissue processor|tissue processing machine)\b/g, 'may xu ly mo'],
@@ -46,15 +51,28 @@ function containsSearchTerms(query, haystack) {
   return query.split(/\s+/).every(term => haystack.includes(term) || compact.includes(term))
 }
 
-export function siteSearchRank(query, title, identifiers = []) {
+// Match application words in H1 even when the brand and model split the phrase.
+// Keep the order and whole words so a long description cannot outrank the heading.
+function headingMatch(query, heading) {
+  const words = normalizeSearchTerms(query).split(' ')
+  if (words.length < 2) return false
+  let next = 0
+  for (const word of normalizeSearchTerms(heading).split(' ')) {
+    if (word === words[next] && ++next === words.length) return true
+  }
+  return false
+}
+
+export function siteSearchRank(query, title, identifiers = [], heading = '') {
   const raw = normalizeSiteSearch(query)
   if (!raw) return 0
   const compact = raw.replace(/ /g, '')
   const text = normalizeSiteSearch(title)
   if (identifiers.some(id => normalizeSiteSearch(id).replace(/ /g, '') === compact)) return 5
-  if (text === raw) return 4
+  if (text === raw || (heading && normalizeSiteSearch(heading) === raw)) return 4
   if (text.includes(raw) || text.replace(/ /g, '').includes(compact)) return 3
   if (normalizeSearchTerms(title).includes(normalizeSearchTerms(query))) return 2
+  if (heading && headingMatch(query, heading)) return 1
   return 0
 }
 

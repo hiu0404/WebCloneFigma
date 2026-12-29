@@ -116,6 +116,32 @@ try{
       report.search.push(term)
     }
     const input=page.locator('input[name=query]').first()
+    for (const [ref,phrase] of [
+      ['K02','Kính hiển vi dùng để đọc tiêu bản mô bệnh học'],
+      ['K10','Kính hiển vi sinh học dùng trong giảng dạy'],
+    ]) {
+      const target=byRef(ref)
+      for(const term of [phrase,phrase.normalize('NFD').replace(/\p{M}/gu,'').replaceAll('đ','d').toLowerCase()]){
+        await input.fill(term)
+        const first=page.locator('#header-search-results button strong').first()
+        await first.waitFor()
+        assert.equal(await first.textContent(),target.cardName,term)
+        for (const width of [1440,360,390]) {
+          await page.setViewportSize({width,height:900})
+          await go('/tim-kiem?q='+encodeURIComponent(term))
+          const result=page.locator('main section[aria-label="Kết quả Thiết bị"] a').first()
+          await result.waitFor()
+          assert.equal(await result.getAttribute('href'),target.path,term)
+          await fit(term)
+        }
+        await page.setViewportSize({width:1440,height:960})
+        report.search.push(term)
+      }
+      await go('/kinh-hien-vi/kinh-hien-vi-quang-hoc/kinh-hien-vi-thang-dung')
+      await page.getByRole('link',{name:phrase+' – Leica '+target.modelLabel,exact:true}).click()
+      await check(target,'guide')
+      await page.locator('main #lua-chon').getByText(phrase,{exact:false}).first().waitFor()
+    }
     await input.fill('FSC')
     await page.locator('#header-search-results strong').filter({hasText:byRef('K01').cardName}).first().waitFor()
     report.suggestion=true

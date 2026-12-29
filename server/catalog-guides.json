@@ -1214,7 +1214,7 @@
     "label": "Leica Visoria B",
     "family": "scope",
     "heading": "Chọn trường nhìn và bộ chiếu sáng cho Leica Visoria B",
-    "example": "Khi so sánh hai báo giá cùng ghi Visoria B, nên đọc kỹ phần thị kính và ống quan sát. Cùng độ phóng đại danh định, diện tích nhìn thấy có thể khác theo chỉ số trường nhìn và quang học đi kèm.",
+    "example": "Khi chọn kính hiển vi dùng để đọc tiêu bản mô bệnh học, bác sĩ có thể thử quan sát cùng một vùng mô trên hai cấu hình Leica Visoria B. Ngay cả khi dùng vật kính có cùng độ phóng đại, diện tích mô nhìn thấy vẫn có thể khác nhau tùy theo thị kính và ống quan sát. Vì vậy, khi so sánh báo giá, khoa nên đối chiếu cả chỉ số trường nhìn của thị kính.",
     "criteria": [
       [
         "Mâm vật kính",
@@ -1241,7 +1241,7 @@
     "label": "Leica DM500",
     "family": "scope",
     "heading": "Lập cấu hình Leica DM500 cho phòng thực hành",
-    "example": "Trong một lớp có nhiều bàn kính, yêu cầu tại bàn giảng viên thường khác với từng bàn học viên. Tách hai nhóm ngay từ đầu giúp trường dự toán đúng số lượng camera và bộ trình chiếu.",
+    "example": "Khi chọn kính hiển vi sinh học dùng trong giảng dạy, nhà trường nên phân biệt nhu cầu của giảng viên và sinh viên. Chẳng hạn, trong giờ thực hành với Leica DM500, sinh viên tự lấy nét và quan sát tiêu bản tại từng bàn. Nếu giảng viên cần trình chiếu hình ảnh mẫu cho cả lớp, nhà trường có thể dự toán riêng camera và bộ kết nối phù hợp cho bàn giảng viên.",
     "criteria": [
       [
         "Bàn học viên",

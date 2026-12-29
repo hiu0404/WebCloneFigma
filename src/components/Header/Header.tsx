@@ -26,6 +26,7 @@ import { selectSearchRecommendations } from '../../lib/searchRecommendations'
 
 
 type SearchItem = {
+  heading?: string
   id: string
   title: string
   searchText: string
@@ -95,7 +96,8 @@ export function Header() {
             .map((item) => ({
               id: `product:${item.id}`,
               title: item.title,
-              searchText: [item.title, item.brand, item.sku, item.model, item.categoryLabel, item.shortDescription].filter(Boolean).join(' '),
+              heading: item.seoName,
+              searchText: [item.title, item.seoName, item.brand, item.sku, item.model, item.categoryLabel, item.shortDescription].filter(Boolean).join(' '),
               subtitle: [item.model || item.sku, item.brand].filter(Boolean).join(' · '),
               identifiers: [item.sku || '', item.model || ''],
               imageUrl: productMainImageUrl(item),
@@ -107,6 +109,7 @@ export function Header() {
             .map((item) => ({
               id: `microscope:${item.id}`,
               title: item.name,
+              heading: item.seoName,
               searchText: microscopeTerms(item),
               subtitle: [item.model, item.brand].filter(Boolean).join(' · '),
               identifiers: [item.model],
@@ -119,6 +122,7 @@ export function Header() {
             .map((item) => ({
               id: `forensic:${item.id}`,
               title: item.name,
+              heading: item.seoName,
               searchText: [microscopeTerms(item), item.shortDescription].filter(Boolean).join(' '),
               subtitle: item.model,
               identifiers: [item.model],
@@ -131,7 +135,8 @@ export function Header() {
             .map((item) => ({
               id: `picc:${item.id}`,
               title: item.name,
-              searchText: [item.name, item.model, item.shortDescription].filter(Boolean).join(' '),
+              heading: item.seoName,
+              searchText: [item.name, item.seoName, item.model, item.shortDescription].filter(Boolean).join(' '),
               subtitle: item.model,
               identifiers: [item.model],
               imageUrl: item.imageUrl,
@@ -169,7 +174,7 @@ export function Header() {
     return allProducts
       .filter((p) => p.antibodyName ? matchesVitroAntibodySearch(trimmed, p.antibodyName) : matchesSiteSearch(trimmed, p.searchText))
       .sort((a, b) => {
-        const rank = (item: SearchItem) => siteSearchRank(trimmed, item.title, item.identifiers)
+        const rank = (item: SearchItem) => siteSearchRank(trimmed, item.title, item.identifiers, item.heading)
         return rank(b) - rank(a) || b.updatedAt - a.updatedAt
       })
       .slice(0, 6)

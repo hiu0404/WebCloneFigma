@@ -7,6 +7,10 @@ const {products,applications,catalogPath}=read('../server/leica-approved.json')
 const identities=read('../server/catalog-guides.json')
 const baseline=read('./leica-baseline.json')
 const prior=before && JSON.parse(fs.readFileSync(before))
+const searches = new Map([
+  ['K02','Kính hiển vi dùng để đọc tiêu bản mô bệnh học'],
+  ['K10','Kính hiển vi sinh học dùng trong giảng dạy'],
+])
 const norm=s=>s.replaceAll('&amp;','&').replaceAll('&#39;',"'").replaceAll('&quot;','"').replace(/\s+/g,' ').trim()
 const one=(html,re)=>{
   const m=[...html.matchAll(re)]
@@ -65,6 +69,11 @@ for(const p of products){
     image:one(body,/<meta property="og:image" content="([^"]+)"/g),pdf:detail.pdfUrl,photos:detail.installationPhotos,
     faq:detail.faqs,manufacturer:detail.manufacturerUrl,images:detail.imageUrls}
   if(prior){
+    if (searches.has(p.ref)) {
+      const section = one(body, /<section id="lua-chon">(.*?)<\/section>/gs)
+      assert.ok(section.toLowerCase().includes(searches.get(p.ref).toLowerCase()),path)
+      assert.equal(found[0].seoName,p.h1,'Search API heading '+path)
+    }
     assert.deepEqual([cardName,h1,title,description],[p.cardName,p.h1,p.seoTitle+' | Ecolink',p.metaDescription],path)
     assert.equal(one(body,/<meta property="og:title" content="([^"]*)"/g),title)
     assert.equal(one(body,/<meta property="og:description" content="([^"]*)"/g),description)
@@ -82,6 +91,12 @@ for(const p of products){
   rows.push(row)
 }
 if(prior){
+  const upright = await get('/kinh-hien-vi/kinh-hien-vi-quang-hoc/kinh-hien-vi-thang-dung')
+  for (const [ref,term] of searches) {
+    const p = products.find(item=>item.ref===ref)
+    assert.ok(upright.includes('<a href="'+p.path+'">'+term+' – Leica '+p.modelLabel+'</a>'),term)
+  }
+  console.log('H1_SEARCH_VERIFIED',searches.size)
   const block=catalog.match(/<section class="microscope-apps".*?<\/div><\/section>/s)[0]
   assert.equal((block.match(/<h3>/g)||[]).length,8)
   assert.equal((block.match(/<a href=/g)||[]).length,17)

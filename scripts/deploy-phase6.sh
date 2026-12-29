@@ -16,6 +16,9 @@ case "$release_mode" in
   leica)
     BASE=948e0a701e9940d102910bd8be696f9c7d91d257
     ;;
+  h1-search)
+    BASE=a22cb9dc605a7768d3b846d89ac5d8136408afdc
+    ;;
   *)
     echo "PHASE6_STOP unknown release mode"
     exit 1
@@ -30,7 +33,7 @@ verify_public_urls() {
   if [ "$release_mode" != url-vi ]; then
     node scripts/verify-url-vi-release.mjs "$B/old.json" "$audit_file"
     node scripts/verify-search-coverage.mjs "$base_url"
-    if [ "$release_mode" = leica ]; then
+    if [[ "$release_mode" = leica || "$release_mode" = h1-search ]]; then
       node scripts/verify-leica.mjs "$base_url" "$audit_file.leica.json" "$B/leica-before.json"
     fi
   else
@@ -231,6 +234,9 @@ node "$S/scripts/phase5-baseline.mjs" "$LOOPBACK" "$B/old.json" "$site"
 (
   cd "$S"
   umask 022
+  if [ "$release_mode" = h1-search ]; then
+    node scripts/verify-leica.mjs "$site" "$B/leica-before.json"
+  fi
   if [ "$release_mode" = leica ]; then
     node scripts/verify-leica.mjs "$site" "$B/leica-before.json"
     mkdir -m 700 "$B/leica-trial" "$B/leica"

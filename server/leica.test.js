@@ -3,7 +3,8 @@ import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import {leica,applicationGroups,variantBlocks} from './leica.js'
 import {plan} from '../scripts/leica-update.mjs'
-import {microscopeTerms,matchesSiteSearch} from '../src/lib/siteSearch.js'
+import {microscopeTerms,matchesSiteSearch,siteSearchRank} from '../src/lib/siteSearch.js'
+import {resolveBuyingGuide} from '../src/data/category-buying-guides.js'
 const baseline=JSON.parse(fs.readFileSync(new URL('../scripts/leica-baseline.json',import.meta.url)))
 function data(){
   const records={microscopes:[],'forensic-products':[]}
@@ -56,4 +57,31 @@ test('Old names and exact model searches still find the intended Leica record',(
   assert.deepEqual(models('kim tuong'),['DM ILM','DMi8 M/C/A'])
   assert.deepEqual(models('vi phau laser'),['LMD6','LMD7'])
   assert.deepEqual(models('soi ngược'),models('dao nguoc'))
+})
+
+test('Application searches prefer the approved H1 even without the Leica model',()=>{
+  const records=data()
+  plan(records)
+  const items=Object.values(records).flat()
+  for(const item of items){
+    assert.equal(siteSearchRank(item.seoName,item.name,[item.model],item.seoName),4)
+  }
+  const guide=resolveBuyingGuide('/kinh-hien-vi/light-microscopes/kinh-hien-vi-thang-dung',
+    items.map(item=>({...item,canonicalPath:leica.get(item.id).path})),[])
+  for(const [model,queries] of [
+    ['Visoria B',['Kính hiển vi dùng để đọc tiêu bản mô bệnh học','kinh hien vi doc tieu ban mo benh hoc','soi lam mo benh hoc','pathology microscope']],
+    ['DM500',['Kính hiển vi sinh học dùng trong giảng dạy','kinh hien vi sinh hoc cho giang day','kinh hien vi day hoc','teaching microscope']],
+  ]){
+    const target=items.find(item=>item.model===model)
+    assert.ok(guide.links.some(link=>link.href===leica.get(target.id).path && link.label.startsWith(queries[0])))
+    for(const query of queries){
+      const ranks=items.filter(item=>matchesSiteSearch(query,microscopeTerms(item))).map(item=>({
+        model:item.model,rank:siteSearchRank(query,item.name,[item.model],item.seoName)
+      })).sort((a,b)=>b.rank-a.rank)
+      assert.equal(ranks[0]?.model,model,query)
+      assert.ok(ranks[0].rank>0,query)
+    }
+  }
+  assert.equal(siteSearchRank('DM500','Kính hiển vi',['DM500'],'Kính hiển vi DM500'),5)
+  assert.equal(siteSearchRank('đọc tiêu bản','Máy ảnh',[],'Chụp ảnh đại thể'),0)
 })

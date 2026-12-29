@@ -23,6 +23,7 @@ import styles from './SearchPage.module.css'
 
 type SearchGroup = 'equipment' | 'consumables' | 'chemicals' | 'news'
 type SearchResult = {
+  heading?: string
   id: string
   group: SearchGroup
   title: string
@@ -57,25 +58,29 @@ function toResults(products: Product[], microscopes: Microscope[], forensic: For
       id: `product:${item.id}`, group: productGroup(item), title: item.title,
       description: item.shortDescription || item.description || '', imageUrl: productMainImageUrl(item), href: productUrl(item),
       identifiers: [item.sku || '', item.model || ''], brand: item.brand || '',
-      searchFields: [item.title, item.sku || '', item.model || '', item.brand || '', item.origin || '', item.categoryLabel || '', item.shortDescription || '', item.description || ''],
+      heading: item.seoName,
+      searchFields: [item.title, item.seoName || '', item.sku || '', item.model || '', item.brand || '', item.origin || '', item.categoryLabel || '', item.shortDescription || '', item.description || ''],
     })),
     ...microscopes.filter((item) => item.status === 'active').map((item) => ({
       id: `microscope:${item.id}`, group: 'equipment' as const, title: item.name,
       description: item.shortDescription || '', imageUrl: item.imageUrl, href: productUrl(item, 'microscope'),
       identifiers: [item.model], brand: item.brand || '',
+      heading: item.seoName,
       searchFields: [microscopeTerms(item), item.shortDescription || ''],
     })),
     ...forensic.filter((item) => item.status === 'active').map((item) => ({
       id: `forensic:${item.id}`, group: 'equipment' as const, title: item.name,
       description: item.shortDescription || '', imageUrl: item.imageUrl, href: productUrl(item, 'forensic'),
       identifiers: [item.model],
+      heading: item.seoName,
       searchFields: [microscopeTerms(item), item.shortDescription || ''],
     })),
     ...picc.filter((item) => item.status === 'active').map((item) => ({
       id: `picc:${item.id}`, group: 'equipment' as const, title: item.name,
       description: item.shortDescription || '', imageUrl: item.imageUrl, href: productUrl(item, 'picc'),
       identifiers: [item.model],
-      searchFields: [item.name, item.model, item.shortDescription || ''],
+      heading: item.seoName,
+      searchFields: [item.name, item.seoName || '', item.model, item.shortDescription || ''],
     })),
     ...news.filter((item) => item.status === 'published').map((item) => ({
       id: `news:${item.id}`, group: 'news' as const, title: item.title,
@@ -104,7 +109,7 @@ function searchRank(query: string, item: SearchResult): number {
     if (normalized.includes(phrase) || condensed.includes(compact)) return weight + 60
     return phrase.split(' ').every((term) => normalized.includes(term)) ? weight + 20 : 0
   }
-  return siteSearchRank(query, item.title, item.identifiers) * 1000 + Math.max(score(item.title, 400), ...((item.identifiers || []).map((value) => score(value, 350))), score(item.brand || '', 150), score(item.description, 20))
+  return siteSearchRank(query, item.title, item.identifiers, item.heading) * 1000 + Math.max(score(item.title, 400), ...((item.identifiers || []).map((value) => score(value, 350))), score(item.brand || '', 150), score(item.description, 20))
 }
 
 function isSpecificModelQuery(query: string): boolean {
