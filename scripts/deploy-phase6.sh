@@ -3,9 +3,13 @@
 set -Eeuo pipefail
 umask 077
 RELEASE=${1:?missing pinned release}
-release_mode=${ECOLINK_RELEASE_MODE:-url-vi}
+release_mode=${ECOLINK_RELEASE_MODE:-standard}
 lastmod_options=()
 case "$release_mode" in
+  standard)
+    BASE=${ECOLINK_EXPECTED_BASE:?missing pinned predecessor}
+    [[ "$BASE" =~ ^[a-f0-9]{40}$ ]]
+    ;;
   url-vi)
     BASE=7d4f9118aacb1431cfa6320bf8dcf56ae493d6c2
     lastmod_options+=(--url-vi)
@@ -33,7 +37,7 @@ verify_public_urls() {
   if [ "$release_mode" != url-vi ]; then
     node scripts/verify-url-vi-release.mjs "$B/old.json" "$audit_file"
     node scripts/verify-search-coverage.mjs "$base_url"
-    if [[ "$release_mode" = leica || "$release_mode" = h1-search ]]; then
+    if [[ "$release_mode" = leica || "$release_mode" = h1-search || "$release_mode" = standard ]]; then
       node scripts/verify-leica.mjs "$base_url" "$audit_file.leica.json" "$B/leica-before.json"
     fi
   else
@@ -106,6 +110,7 @@ if [[ "$RELEASE" == --rollback ]]; then
   rollback
 fi
 PREDECESSOR=$(git rev-parse HEAD)
+test "$RELEASE" != "$PREDECESSOR"
 if [[ "$PREDECESSOR" != "$BASE" ]]; then
   echo "PHASE6_STOP unexpected version $PREDECESSOR"
   exit 1
@@ -195,9 +200,8 @@ available=$(free_kib)
 planned=$((backup_kib + build_kib + recovery_kib))
 inode_floor=$(( $(find server/data public/uploads dist -xdev -print | wc -l) * 3 + 10000 ))
 free_inodes() { df -Pi /root | awk 'END {print $4}'; }
-if (( available < planned + (planned + 9) / 10 + 1048576 || $(free_inodes) < inode_floor )); then
-  retention --apply
-fi
+# Never prune on the failure path. If space is low, run the separate verified
+# maintenance command, then retry with a fresh inventory.
 space_guard backup "$(free_kib)" "$planned"
 if (( $(free_inodes) < inode_floor )); then
   echo "PHASE6_STOP insufficient inodes, required=$inode_floor"
@@ -209,6 +213,7 @@ git rev-parse HEAD > "$B/previous"
 git branch --show-current > "$B/branch"
 test -s "$B/branch"
 printf '%s\n' "$RELEASE" > "$B/release"
+printf '%s\n' "$release_mode" > "$B/deploy-mode"
 git status --porcelain > "$B/status"
 git diff --binary HEAD > "$B/working.patch"
 git archive --format=tar.gz HEAD > "$B/source.tgz"
@@ -252,7 +257,7 @@ node "$S/scripts/phase5-baseline.mjs" "$LOOPBACK" "$B/old.json" "$site"
 (
   cd "$S"
   umask 022
-  if [ "$release_mode" = h1-search ]; then
+  if [[ "$release_mode" = h1-search || "$release_mode" = standard ]]; then
     node scripts/verify-leica.mjs "$site" "$B/leica-before.json"
   fi
   if [ "$release_mode" = leica ]; then

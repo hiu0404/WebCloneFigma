@@ -320,6 +320,168 @@ class Isolated(unittest.TestCase):
         with self.assertRaises(subprocess.CalledProcessError):
             br.provenance(self.b)
 
+    def test_stage_links_only_inside_selected_directory(self):
+        item=self.b/'stage/public/uploads/pic.jpg'
+        write(item,b'image')
+        os.link(item,item.parent/'copy.jpg')
+        links={}
+        br.strict_tree(self.b,links)
+        row=dict(links=list(links.values()))
+        self.assertTrue(br.closed_links(row,'stage/public'))
+        self.assertFalse(br.closed_links(row,'.'))
+        os.link(item,self.app/'live.jpg')
+        links={}
+        br.strict_tree(self.b,links)
+        row['links']=list(links.values())
+        self.assertFalse(br.closed_links(row,'stage/public'))
+        self.assertTrue(br.closed_links(row,'verify/dist'))
+        self.assertEqual(row['links'][0]['count'],3)
+        self.assertEqual(row['links'][0]['inode'],item.stat().st_ino)
+
+    def test_prune_mirrors_not_unknown_or_shared_files(self):
+        stage=self.b/'stage/public/uploads/pic.jpg'
+        write(stage,b'image')
+        write(self.b/'stage/public/catalog.pdf',b'unknown')
+        row=self.inspect()
+        row['kind']='phase51'
+        with patch.object(br,'git_files',return_value={}):
+            parts=br.mirror_parts(row)
+            self.assertEqual(parts,['stage/public/uploads','verify/public/uploads','verify/dist'])
+            row.update(action='prune',parts=parts)
+            with self.assertRaises(br.Unsafe):
+                br.remove(row,{self.b},'verify/dist',print)
+            os.link(stage,self.app/'photo')
+            with self.assertRaises(br.Unsafe):
+                br.remove(row,set(),'stage/public/uploads',print)
+            row=self.inspect()
+            row['kind']='phase51'
+            self.assertNotIn('stage/public/uploads',br.mirror_parts(row))
+            self.assertTrue((self.app/'photo').exists())
+
+    def test_duplicate_cleanup_repeated_preserves_archive(self):
+        row=self.inspect()
+        row.update(kind='phase51',action='prune')
+        with patch.object(br,'git_files',return_value={}):
+            row['parts']=br.mirror_parts(row)
+            with patch.object(shutil.rmtree,'avoids_symlink_attacks',True):
+                for part in br.targets(row):
+                    br.remove(row,set(),part,lambda *args,**kw:None)
+            self.assertEqual(br.mirror_parts(dict(row,files=br.strict_tree(self.b)[1])),[])
+            self.assertTrue((self.b/'runtime.tgz').is_file())
+            self.assertTrue((self.b/'previous-dist/index.html').is_file())
+            self.assertTrue((self.b/'verify/server/data/products.json').is_file())
+
+    def test_history_needs_both_and_proven_ancestry(self):
+        row=self.inspect()
+        row.update(status='historical',kind='phase51')
+        protected=[dict(fixture(i),rank=i+1,rollback=True) for i in range(2)]
+        br.history_plan([row],protected[:1],2,{})
+        self.assertEqual(row['action'],'keep')
+        with patch.object(br,'git',side_effect=subprocess.CalledProcessError(1,['git'])):
+            br.history_plan([row],protected,2,{})
+            self.assertEqual(row['action'],'keep')
+        with patch.object(br,'git',return_value=b''),patch.object(br,'git_files',return_value={}):
+            br.history_plan([row],protected,2,{})
+            self.assertEqual(row['action'],'prune')
+            row['active']=True
+            br.history_plan([row],protected,2,{})
+            self.assertEqual(row['action'],'keep')
+
+    def test_old_format_origin(self):
+        for kind in br.EARLY:
+            with self.subTest(kind=kind):
+                b=self.root/('ecolink-'+kind+'.ABCD1234')
+                shutil.copytree(self.b,b)
+                (b/'runtime.tgz').rename(b/'runtime.tar.gz')
+                (b/'source.tgz').rename(b/'source.tar.gz')
+                (b/'state.sha256').rename(b/'runtime.sha256')
+                script=('old='+self.old+'\nmktemp -d /root/ecolink-'+kind+
+                        '.XXXXXXXX\nrelease/'+kind+'- runtime.tar.gz\n').encode()
+                def rev(ref):
+                    return self.rel if 'release/' in ref else self.old
+                with patch.object(br,'git',return_value=script),patch.object(br,'rev',side_effect=rev),\
+                        patch.object(br,'run',return_value=b''):
+                    row=br.inspect(b,set())
+                    self.assertEqual(row['status'],'historical',row['reason'])
+                    self.assertFalse(row['rollback'])
+                    write(b/'previous-dist/index.html',b'wrong')
+                    self.assertEqual(br.inspect(b,set())['reason'],'legacy-dist-mismatch')
+
+    def test_pdf_never_expires_without_release_binding(self):
+        b=self.root/'ecolink-pdf.abcd1234'
+        shutil.copytree(self.b,b)
+        (b/'runtime.tgz').rename(b/'runtime.tar.gz')
+        hashes(b/'checksums',self.locked)
+        for name in ('build/index.html','admin.html','public.js'):
+            write(b/name)
+        write(b/'previous.html',self.dist['dist/index.html'])
+        with patch.object(br,'run',return_value=b''):
+            row=br.inspect(b,set())
+            self.assertEqual(row['reason'],'pdf-no-release-binding')
+            self.assertEqual(br.targets(row),[])
+
+    def test_source_bytes_against_git(self):
+        data={'package.json':b'{}','server/index.js':b'test'}
+        tree={k:hashlib.sha1(b'blob '+str(len(v)).encode()+b'\0'+v).hexdigest() for k,v in data.items()}
+        with patch.object(br,'git_files',side_effect=lambda old:tree.copy()):
+            br.source_proof(self.b/'source.tgz',self.old)
+            tree['package.json']='0'*40
+            with self.assertRaises(br.Unsafe):
+                br.source_proof(self.b/'source.tgz',self.old)
+
+    def test_scratch_restore_writes_only_fixture(self):
+        row=self.inspect()
+        self.assertTrue(br.restore_sample(row))
+        self.assertFalse(list(br.REPORTS.iterdir()))
+        row['archive']['dist/index.html']='0'*64
+        with self.assertRaises(br.Unsafe):
+            br.restore_sample(row)
+        self.assertFalse(list(br.REPORTS.iterdir()))
+        self.assertFalse((self.app/'dist').exists())
+
+    def test_nonmatching_media_retained(self):
+        name='public/uploads/a.pdf'
+        row=dict(archive={name:'one','dist/uploads/a.pdf':'one','server/data/products.json':'two'})
+        self.assertEqual(br.compare_runtime(row,{name:{'one'}},{name:'one'}),{'both':2,'archive_only':1})
+
+    def test_space_matches_deploy_guard(self):
+        with patch.object(br,'rev',return_value=self.rel),patch.object(br,'capacity',return_value={'free':2048}),\
+                patch.object(br,'stream_kib',side_effect=[100,200,300,400,500]):
+            need=br.space_needed(self.rel)
+            plan=100+200+300+3*400+2*500+16384+393216+65536
+            self.assertEqual(need['short_KiB'],plan+(plan+9)//10+1048576-2)
+
+    def test_release_guard(self):
+        runner=Path(__file__).with_name('deploy-phase6.sh').read_text()
+        self.assertEqual(runner.count('retention --apply'),1)
+        self.assertEqual(br.rollback_mode(runner,self.old),'standard')
+        self.assertIn('ECOLINK_EXPECTED_BASE',runner)
+        launcher=Path(__file__).with_name('ecolink-release.sh').read_text()
+        self.assertIn('git show "$release:scripts/deploy-phase6.sh"',launcher)
+        self.assertLess(launcher.index('RETENTION_RUNNER_OK'),launcher.index('bash -c "$runner"'))
+        self.assertIn('RETENTION_AUTOMATIC_OK',launcher)
+
+    @unittest.skipUnless(sys.platform=='linux','requires POSIX symlink ownership')
+    def test_live_nginx_links(self):
+        base=self.root/'system'
+        link=base/'etc/nginx/sites-enabled/site'
+        link.parent.mkdir(parents=True)
+        write(base/'etc/nginx/nginx.conf',b'config')
+        dest=base/'etc/nginx/sites-available/site'
+        write(dest,b'site')
+        link.symlink_to('../sites-available/site')
+        archive={'etc/nginx/nginx.conf':br.digest(base/'etc/nginx/nginx.conf'),
+                 'etc/nginx/sites-available/site':br.digest(dest),
+                 'etc/nginx/sites-enabled/site':'link:../sites-available/site'}
+        self.assertEqual(len(br.validate_nginx(archive,base)),1)
+        write(dest,b'different')
+        with self.assertRaises(br.Unsafe):
+            br.validate_nginx(archive,base)
+        dest.unlink()
+        dest.symlink_to(self.app/'other')
+        with self.assertRaises((br.Unsafe,FileNotFoundError)):
+            br.validate_nginx(archive,base)
+
     def test_hardlink(self):
         other=self.root/'other'
         other.mkdir()

@@ -22,7 +22,7 @@ APP = ROOT / 'WebCloneFigma'
 LOCK = ROOT / '.ecolink-phase3.lock'
 REPORTS = ROOT / '.ecolink-retention-reports'
 SITE = 'https://eco-link.vn'
-PATTERN = re.compile(r'ecolink-(phase6|phase51|phase5|catalog|lastmod|seo-parity|tt130|bpro450|catalog-guides|mobile-news|product-display|pathology-scope|equipment-scope|pathology-five|bio4)\.([a-zA-Z0-9]{8})')
+PATTERN = re.compile(r'ecolink-(pdf|phase3|phase4|faq-images|catalog-docs|phase6|phase51|phase5|catalog|lastmod|seo-parity|tt130|bpro450|catalog-guides|mobile-news|product-display|pathology-scope|equipment-scope|pathology-five|bio4)\.([a-zA-Z0-9]{8})')
 SHA = re.compile('[a-f0-9]{40}')
 DATA = ('public/uploads/', 'server/data/')
 MIB = 1024 ** 2
@@ -78,7 +78,7 @@ def manifest(path):
     return result
 
 
-def strict_tree(folder):
+def strict_tree(folder, stage_links=None):
     # Do not traverse symlinks, bind mounts, special files or multi-link files.
     # The one project-created node_modules link is only unlinked, never followed.
     require(folder.parent == ROOT and PATTERN.fullmatch(folder.name)
@@ -95,7 +95,7 @@ def strict_tree(folder):
         require(p.name != '.git', 'nested-git')
         require(st.st_dev == dev and str(p) not in mounts and
                 (os.name != 'posix' or st.st_uid == os.geteuid()), 'mount/owner')
-        fingerprint.update(repr((name, st.st_ino, st.st_size, st.st_ctime_ns, st.st_mode)).encode())
+        fingerprint.update(repr((name, st.st_dev, st.st_ino, st.st_nlink, st.st_size, st.st_ctime_ns, st.st_mode)).encode())
         if stat.S_ISLNK(st.st_mode):
             safe_links = {'stage/node_modules': str(APP / 'node_modules'),
                           'stage/scripts/media/node_modules/.bin/semver': '../semver/bin/semver.js'}
@@ -110,7 +110,13 @@ def strict_tree(folder):
                         (p != folder or not st.st_mode & 0o077), 'writable-dir')
             pending.extend(sorted(p.iterdir()))
         else:
-            require(stat.S_ISREG(st.st_mode) and st.st_nlink == 1, 'hardlink/special')
+            require(stat.S_ISREG(st.st_mode), 'special-file')
+            if st.st_nlink != 1:
+                require(stage_links is not None and name.startswith('stage/'), 'hardlink-outside-stage')
+                key = (st.st_dev, st.st_ino)
+                entry = stage_links.setdefault(key, dict(dev=st.st_dev, inode=st.st_ino,
+                    count=st.st_nlink, allocated=getattr(st,'st_blocks',0)*512, paths=[]))
+                entry['paths'].append(name)
             files[name] = st.st_size
     return fingerprint.hexdigest(), files
 
@@ -181,12 +187,12 @@ def nginx_link(name, link):
     return 'link:' + link
 
 
-def runtime_archive(b, state):
+def read_runtime(filename, nginx=True):
     # Read regular members as streams. Never extract paths or dereference tar links.
     verified = {}
     names = set()
     parents = set()
-    with tarfile.open(b/'runtime.tgz', 'r|gz') as ar:
+    with tarfile.open(filename, 'r|gz') as ar:
         for entry in ar:
             name = entry.name.removeprefix('./')
             check_logical_path(name)
@@ -210,8 +216,13 @@ def runtime_archive(b, state):
                 continue
             require(entry.isfile(), 'tar-hardlink-or-special')
             verified[name] = sha(ar.extractfile(entry))
-    require('etc/nginx/nginx.conf' in verified and 'dist/index.html' in verified,
+    require((not nginx or 'etc/nginx/nginx.conf' in verified) and 'dist/index.html' in verified,
             'missing-nginx/dist')
+    return verified
+
+
+def runtime_archive(b, state):
+    verified = read_runtime(b/'runtime.tgz')
     require(all(verified.get(n) == h for n, h in state.items()), 'runtime-mismatch')
     require({n for n in verified if n.startswith(DATA)} == {n for n in state if n.startswith(DATA)},
             'unlisted-runtime')
@@ -234,12 +245,15 @@ def provenance(b):
     require(SHA.fullmatch(release) and SHA.fullmatch(old) and old != release, 'bad-commit')
     require(re.fullmatch(r'[A-Za-z0-9_./-]+', branch) and not branch.startswith('-'), 'branch')
     label = {'phase51':'seo-phase51', 'phase5':'seo-phase5'}.get(kind, kind)
-    ref = 'release/' + label + '-' + release[:10] + '-' + suffix
+    ref = 'release/' + label + '-' + release[:10] + ('' if kind=='phase5' else '-'+suffix)
     require(rev('refs/heads/'+ref) == release and rev('refs/heads/'+branch) == old, 'branch-changed')
     git('merge-base', '--is-ancestor', old, release)
     script = 'scripts/deploy-phase6.sh' if kind == 'phase6' else 'scripts/deploy-phase51.sh'
+    if kind=='phase5':
+        script = 'docs/seo-geo-phase5-deploy.md'
     runner = git('show', release + ':' + script).decode()
-    require('mktemp -d /root/ecolink-' + kind + '.XXXXXXXX' in runner and 'rollback()' in runner,
+    require('mktemp -d /root/ecolink-' + kind + '.XXXXXXXX' in runner and
+            ('rollback()' in runner or (kind=='phase5' and 'release/seo-phase5-' in runner)),
             'runner')
     return ref, branch, release, old, runner
 
@@ -293,7 +307,7 @@ stable.sha256 old.json recheck.json preview.json trial.json applied.json check.j
 test.log typecheck.log build.log lint.log media.log staging.log staging-seo.json public.json
 variants.json stage.xml site1.xml site2.xml live.xml live.js admin.html home.html new.json
 leica-before.json staging-seo.json.leica.json public.json.leica.json leica-preserved
-leica-repeat.json retention-success.json""".split())
+leica-repeat.json retention-success.json deploy-mode""".split())
 
 
 def git_files(release):
@@ -322,10 +336,10 @@ def blob_matches(path, oid):
     return h.hexdigest() == oid
 
 
-def stage_safe(row):
+def stage_safe(row, copies=None):
     b = row['path']
     target = b/'stage'
-    if not target.is_dir() or (target/'dist').exists() or not (target/'package.json').is_file():
+    if row.get('links') or not target.is_dir() or (target/'dist').exists() or not (target/'package.json').is_file():
         return False
     tracked = git_files(row['release'])
     for name in row['files']:
@@ -337,7 +351,8 @@ def stage_safe(row):
                 return False
         elif n.startswith('scripts/media/node_modules/'):
             # Only dependency cache created by the pinned npm ci command.
-            if 'npm ci --prefix scripts/media' not in row['runner'] or not (target/'scripts/media/node_modules/.package-lock.json').is_file():
+            # The package lock alone does not attest every installed file.
+            if not copies or digest(b/name) not in copies.get(name,()):
                 return False
         elif n in ('server/data/public-revisions.json', 'server/data/release-revisions.json'):
             if not revision_data(b/name):
@@ -369,7 +384,11 @@ def duplicate_only(row, retained):
     if (b/'working.patch').stat().st_size and digest(b/'working.patch') not in retained.get('@patch',set()):
         return False
     for name, value in archive.items():
-        if name.startswith('dist/') and not name.startswith('dist/uploads/'):
+        if name.startswith('dist/') and not name.startswith('dist/uploads/') and (
+                name in ('dist/index.html','dist/.variants.json','dist/.vite/manifest.json')
+                or (name.startswith('dist/assets/') and name.endswith(('.js','.css')))):
+            continue
+        if name.startswith('dist/') and value==archive.get('public/'+name[5:]):
             continue
         if name in ('server/data/public-revisions.json','server/data/release-revisions.json'):
             if revision_data(b/'verify'/name):
@@ -396,6 +415,8 @@ def rollback_mode(runner, old):
     match = re.search(r'^\s*([a-z0-9-]+)\)\s*\n\s*BASE='+old+r'\s*$', runner, re.M)
     if match:
         return match.group(1)
+    if 'ECOLINK_EXPECTED_BASE' in runner and 'standard)' in runner:
+        return 'standard'
     if re.search('^BASE='+old+'$', runner, re.M):
         return 'url-vi'
     return None
@@ -425,23 +446,107 @@ def success_logs():
     return ok
 
 
+EARLY = {'phase3':'phase3','phase4':'phase4','catalog-docs':'catalog-documents',
+         'faq-images':'faq-images'}
+
+
+def legacy_files(row, kind):
+    """Validate the actual tar.gz / tgz formats. No fallback to a filename-only delete."""
+    b, files = row['path'],row['files']
+    large = kind not in EARLY and kind != 'pdf'
+    ext = '.tgz' if large else '.tar.gz'
+    tar = b/('runtime'+ext)
+    src = b/('source'+ext)
+    if kind == 'pdf':
+        # The original frontend-only procedure has no release file or archive checksum.
+        # Detect the layout and validate the payload, never expire this archive.
+        require({'checksums','previous.html','runtime.tar.gz','build/index.html','public.js',
+                 'admin.html'} <= files.keys(), 'pdf-incomplete')
+        run('gzip','-t',str(tar))
+        archive = read_runtime(tar,nginx=False)
+        expected = manifest(b/'checksums')
+        require({'.env.local','package-lock.json'} <= expected.keys() and
+                all(archive.get(n)==h for n,h in expected.items()) and
+                digest(b/'previous.html')==archive['dist/index.html'],'pdf-checksums')
+        row.update(archive=archive,reason='pdf-no-release-binding',status='archive-only')
+        return
+    if kind in EARLY:
+        release = text(b/'release')
+        require(SHA.fullmatch(release),'early-release')
+        runner = git('show',release+':scripts/deploy-'+EARLY[kind]+'.sh').decode()
+        match = re.search(r'^old=([0-9a-f]{40})$',runner,re.M)
+        ref = 'release/'+kind+'-'+release[:10]
+        require(match and 'mktemp -d /root/ecolink-'+kind+'.XXXXXXXX' in runner
+                and 'release/'+kind+'-' in runner and 'runtime.tar.gz' in runner, 'early-runner')
+        old = match.group(1)
+        branch = 'main' if kind=='phase3' else text(b/'branch')
+        require(re.fullmatch('[a-zA-Z0-9_./-]+',branch) and
+                rev('refs/heads/'+branch)==old and rev('refs/heads/'+ref)==release,'early-branch')
+        git('merge-base','--is-ancestor',old,release)
+    else:
+        ref,branch,release,old,runner = provenance(b)
+    row.update(ref=ref,branch=branch,release=release,old=old,runner=runner)
+    git('merge-base','--is-ancestor',release,'HEAD')
+    require('previous-dist/index.html' in files and 'pm2.json' in files and
+            not any(f.startswith(('failed-dist/','revert.')) for f in files),'no-activation-or-reverted')
+    if large:
+        require(manifest(b/'archive.sha256') == {str(f):digest(f) for f in (src,tar)},'archive-checksum')
+    for f in (src,tar):
+        run('gzip','-t',str(f))
+    with tarfile.open(src,'r:gz') as source:
+        require(source.pax_headers.get('comment')==old and
+                source.getmember('server/index.js').isfile(),'legacy-git-archive')
+    state = manifest(b/('state.sha256' if large else 'runtime.sha256'))
+    locked = manifest(b/'locked.sha256')
+    require(all(n.startswith(DATA) for n in state) and
+            {'server/data/products.json','server/data/news.json'} <= state.keys() and
+            {'.env.local','package-lock.json'} <= locked.keys(),'legacy-manifest')
+    archive = read_runtime(tar)
+    require(all(archive.get(n)==h for n,h in {**state,**locked}.items()) and
+            {n for n in archive if n.startswith(DATA)}==set(state),'legacy-runtime')
+    require(all(digest(b/'previous-dist'/n[5:])==h for n,h in archive.items()
+                if n.startswith('dist/')),'legacy-dist-mismatch')
+    row.update(archive=archive,locked=locked,reason='historical-archive',status='historical',
+               integrity=True,stage_safe=False)
+    # Only releases with the complete activation and post-release proof may expire.
+    if large and kind!='phase5' and (b/'verify/public/uploads').is_dir():
+        try:
+            restore_checks(b,release,old,runner,files)
+            row.update(complete=True,patch=digest(b/'working.patch'))
+        except (Unsafe,OSError,ValueError,KeyError) as exc:
+            row['retain_archive']=str(exc) if isinstance(exc,Unsafe) else type(exc).__name__
+
+
 def inspect(b, used):
     row = dict(path=b, bytes=size(b), status='unknown', reason='unmanaged', action='keep',
                active=str(b) in used, integrity=False, rollback=False)
     try:
         if not PATTERN.fullmatch(b.name):
             return row
-        stamp, files = strict_tree(b)
+        kind=PATTERN.fullmatch(b.name).group(1)
+        links={}
+        stamp, files = strict_tree(b,links)
+        row.update(kind=kind,files=files,stamp=stamp,links=list(links.values()),hardlink_groups=len(links))
+        if (b/'release').is_file():
+            row['created_utc']=datetime.datetime.fromtimestamp((b/'release').stat().st_mtime,datetime.timezone.utc).isoformat()
+        if kind!='phase6':
+            legacy_files(row,kind)
+            return row
         ref, branch, release, old, runner = provenance(b)
         row.update(ref=ref, branch=branch, release=release, old=old, runner=runner, stamp=stamp,
                    files=files, status='unconfirmed', mode=rollback_mode(runner, old))
-        date = (b/'release').stat().st_mtime
-        row['created_utc'] = datetime.datetime.fromtimestamp(date, datetime.timezone.utc).isoformat()
+        if (b/'deploy-mode').exists():
+            require(text(b/'deploy-mode')==row['mode'],'runner-mode-mismatch')
         archived, locked = restore_checks(b, release, old, runner, files)
         row.update(archive=archived, locked=locked, integrity=True, reason='not-confirmed')
         row['stage_safe'] = stage_safe(row)
     except Unsafe as e:
         row['reason'] = str(e)
+    except subprocess.CalledProcessError as e:
+        op = e.cmd[2] if e.cmd[0]=='git' else e.cmd[0]
+        row.update(integrity=False,reason='failed-'+op+'-'+str(e.returncode))
+    except FileNotFoundError as e:
+        row.update(integrity=False,reason='missing-'+Path(e.filename or 'file').name)
     except Exception as e:
         row.update(integrity=False, reason='invalid-or-incomplete-'+type(e).__name__)
     return row
@@ -457,6 +562,8 @@ def lineage(rows, branch, head, logs):
         if len(match) != 1:
             break
         r = match[0]
+        if r.get('kind','phase6')!='phase6':
+            break
         if not r['integrity'] or r['active']:
             r['reason'] = 'busy' if r['active'] else r['reason']
             break
@@ -486,7 +593,7 @@ def plan(chain, keep):
     for r in chain:
         b = r['path']
         if r['rank'] > keep:
-            if duplicate_only(r,retained):
+            if not r.get('links') and duplicate_only(r,retained):
                 r.update(action='expire', reason='older-verified-duplicate')
                 continue
             r['reason'] = 'unique-or-unverified'
@@ -502,7 +609,131 @@ def plan(chain, keep):
                     r['action'] = 'stage+verify-dist' if r['action']=='stage' else 'verify-dist'
 
 
+def closed_links(row, target):
+    # Each affected inode must lose exactly all names, within one selected subtree.
+    # Links elsewhere, including the application and other backups, are never unlinked.
+    for group in row.get('links',[]):
+        names=[n for n in group['paths'] if target=='.' or n.startswith(target+'/')]
+        if names and (target=='.' or len(names)!=group['count']):
+            return False
+    return True
+
+
+def link_inventory(rows):
+    # Do not follow links or cross devices. Failure to locate any name still blocks that group.
+    groups={}
+    for row in rows:
+        for item in row.get('links',[]):
+            key=(item['dev'],item['inode'])
+            groups[key]=dict(dev=key[0],inode=key[1],count=item['count'],allocated=item['allocated'],names=[])
+    if groups:
+        scan=subprocess.run(['find','/','-xdev','-type','f','-links','+1','-printf',r'%D %i %p\0'],
+                            capture_output=True,timeout=120)
+        for entry in scan.stdout.split(b'\0'):
+            if not entry:
+                continue
+            dev,inode,path=entry.split(b' ',2)
+            item=groups.get((int(dev),int(inode)))
+            if item:
+                item['names'].append(os.fsdecode(path))
+        for item in groups.values():
+            item['complete']=len(item['names'])==item['count']
+            item['scan_exit']=scan.returncode
+    return list(groups.values())
+
+
+def compare_runtime(row, retained, live):
+    diff={}
+    for name,h in row['archive'].items():
+        if not name.startswith(DATA) and not name.lower().endswith(('.pdf','.webp','.jpg','.jpeg','.png','.avif')):
+            continue
+        if name.startswith('dist/uploads/'):
+            name='public/'+name[5:]
+        key='both' if live.get(name)==h else 'retained' if h in retained.get(name,()) else 'archive_only'
+        if key=='both' and h not in retained.get(name,()):
+            key='live_only'
+        diff[key]=diff.get(key,0)+1
+    return diff
+
+
+def mirror_parts(row):
+    """Only exact Git or runtime.tgz copies. Preserve user additions and the archive itself."""
+    b,files,archive=row['path'],row['files'],row['archive']
+    tracked=git_files(row['release'])
+    parts=[]
+    def identical(prefix):
+        selected=[n for n in files if n.startswith(prefix+'/')]
+        if not selected or not closed_links(row,prefix):
+            return False
+        for n in selected:
+            key=n.partition('/')[2]
+            if n.startswith('stage/') and key in tracked and blob_matches(b/n,tracked[key]):
+                continue
+            if not (n.startswith('verify/') or key.startswith('public/uploads/')):
+                return False
+            if archive.get(key)!=digest(b/n):
+                return False
+        return True
+    if identical('stage/public'):
+        parts.append('stage/public')
+    elif identical('stage/public/uploads'):
+        parts.append('stage/public/uploads')
+    for prefix in ('stage/reports','stage/src'):
+        if identical(prefix):
+            parts.append(prefix)
+    # Early deployments have no verify/. The old phase 5 runner consumes the
+    # journal and product JSON on rollback, never verify/public/uploads or assets.
+    if row['kind']!='phase6':
+        if identical('verify/public/uploads'):
+            parts.append('verify/public/uploads')
+        if identical('verify/dist'):
+            parts.append('verify/dist')
+    return parts
+
+
+def history_plan(rows,chain,keep,live):
+    ready=len(chain)>=keep and all(r['rollback'] for r in chain[:keep])
+    retained={}
+    for r in chain[:keep]:
+        for n,h in r['archive'].items():
+            retained.setdefault(n,set()).add(h)
+        retained.setdefault('@patch',set()).add(r['patch'])
+        if r['action']=='keep':
+            for name in r['files']:
+                if name.startswith('stage/scripts/media/node_modules/'):
+                    retained.setdefault(name,set()).add(digest(r['path']/name))
+    for row in rows:
+        if 'archive' in row:
+            row['comparison']=compare_runtime(row,retained,live)
+        if row.get('rank',keep+1)<=keep or row['status'] not in ('historical','success'):
+            continue
+        if not ready or row['active'] or not row['integrity']:
+            row.update(action='keep',reason='busy' if row['active'] else 'two-rollbacks-required')
+            continue
+        try:
+            # A historical runner and successful branch transition must predate
+            # the oldest retained deployment, including when an intermediate is gone.
+            git('merge-base','--is-ancestor',row['release'],chain[keep-1]['old'])
+            if (row.get('complete') or row['kind']=='phase6') and not row.get('links'):
+                row['stage_safe']=stage_safe(row,retained)
+                if duplicate_only(row,retained):
+                    source_proof(row['path']/'source.tgz',row['old'])
+                    row.update(action='expire',reason='verified-redundant-release')
+                    continue
+            parts=mirror_parts(row)
+            if row['stage_safe'] and '/stage' not in row['runner'].partition('rollback()')[2].partition('\n}')[0]:
+                parts=['stage']+[p for p in parts if not p.startswith('stage/')]
+            reason='archive-has-unmatched-files' if row['comparison'].get('archive_only') else 'retain-original-archive'
+            row.update(parts=parts, action='prune' if parts else 'keep',reason=reason)
+            if row.get('links'):
+                row['external_groups']=sum(len(g['paths'])!=g['count'] for g in row['links'])
+        except (OSError,ValueError,Unsafe,subprocess.SubprocessError,tarfile.TarError) as exc:
+            row.update(action='keep',reason='history-review-'+type(exc).__name__)
+
+
 def targets(row):
+    if row['action']=='prune':
+        return row['parts']
     dirs = row.get('duplicate_dirs', [])
     return {'expire':['.'], 'stage':['stage'], 'verify-dist':dirs,
             'stage+verify-dist':['stage',*dirs], 'keep':[]}[row['action']]
@@ -511,11 +742,17 @@ def targets(row):
 def remove(row, protected, target, record):
     b = row['path']
     require(target in targets(row) and (target == 'stage' or b not in protected), 'protected')
+    require(target in ('.','stage','stage/public','stage/public/uploads','stage/reports',
+                       'stage/src','verify/public/uploads','verify/dist','build') or
+            target in {'verify/dist/'+s for s in ('assets','assetsFull','images','webp','uploads')},
+            'unexpected-target')
     path = b/target
     require(path.resolve(strict=True) == path and path.is_dir() and path.parent in
-            (ROOT, b, b/'verify/dist') and path != ROOT and path != APP, 'path-changed')
+            (ROOT,b,b/'stage',b/'stage/public',b/'verify',b/'verify/public',b/'verify/dist')
+            and path != ROOT and path != APP, 'path-changed')
     require(str(b) not in references()[0], 'in-use')
-    require(strict_tree(b)[0] == row['stamp'], 'tree-changed')
+    require(strict_tree(b,{})[0] == row['stamp'], 'tree-changed')
+    require(closed_links(row,target),'hardlink-crosses-target')
     require(shutil.rmtree.avoids_symlink_attacks, 'unsafe-platform')
     amount = size(path)
     if target == '.':
@@ -535,7 +772,7 @@ def remove(row, protected, target, record):
     shutil.rmtree(path)
     record('REMOVED', path=str(path), release=row['release'], bytes=amount)
     if target != '.':
-        row['stamp'] = strict_tree(b)[0]
+        row['stamp'] = strict_tree(b,{})[0]
 
 def capacity():
     total, used, free = shutil.disk_usage(ROOT)
@@ -733,6 +970,139 @@ def journal_compatible(current, saved):
         (saved/'server/data/public-revisions.json').read_bytes())
 
 
+def validate_nginx(archive, base=Path('/')):
+    """Compare each archived link to its real target without traversing any tar member."""
+    prefix='etc/nginx/'
+    links=[]
+    for name,value in archive.items():
+        if not value.startswith('link:'):
+            continue
+        link=value[5:]
+        nginx_link(name,link)
+        dest=posixpath.normpath(posixpath.join('/',posixpath.dirname(name),link))
+        item=dict(name='/'+name,target=dest)
+        links.append(item)
+        path=base/name
+        resolved=base/dest[1:]
+        require(path.parent.resolve(strict=True)==path.parent and path.is_symlink() and
+                os.readlink(path)==link,'nginx-live-link-changed')
+        require(resolved.resolve(strict=True)==resolved and resolved.is_file() and
+                not resolved.stat().st_mode & 0o022 and
+                (os.name!='posix' or resolved.stat().st_uid==os.geteuid()),'nginx-target-unsafe')
+        if dest.startswith('/etc/nginx/'):
+            require(archive.get(dest[1:])==digest(resolved),'nginx-target-mismatch')
+        else:
+            require(name.startswith('etc/nginx/modules-enabled/') and
+                    re.fullmatch('/usr/share/nginx/modules-available/[^/]+[.]conf',dest),'nginx-module')
+    tree=base/prefix
+    actual={p.relative_to(base).as_posix() for p in tree.rglob('*') if p.is_symlink()}
+    require(actual=={x['name'][1:] for x in links},'nginx-links-differ')
+    require(digest(tree/'nginx.conf')==archive[prefix+'nginx.conf'],'nginx-config-diff')
+    return links
+
+
+def source_proof(filename, old):
+    tracked=git_files(old)
+    with tarfile.open(filename,'r|gz') as src:
+        for item in src:
+            check_logical_path(item.name)
+            if item.isdir():
+                continue
+            require(item.isfile() and item.name in tracked,'source-member')
+            h=hashlib.sha1(b'blob '+str(item.size).encode()+b'\0')
+            stream=src.extractfile(item)
+            for chunk in iter(lambda:stream.read(MIB),b''):
+                h.update(chunk)
+            require(h.hexdigest()==tracked.pop(item.name),'source-not-git')
+    require(not tracked,'incomplete-source')
+
+
+def restore_sample(row):
+    # Recreate actual bytes in a private scratch directory, with a strict
+    # allowlist and size bound. No tar extraction, code execution or service switch.
+    names={'dist/index.html','server/data/public-revisions.json','server/data/release-revisions.json',
+           'server/data/products.json','server/data/microscopes.json','server/data/forensic-products.json'}
+    b=row['path']
+    remaining=32*MIB
+    with tempfile.TemporaryDirectory(dir=REPORTS,prefix='proof-') as folder:
+        with tarfile.open(b/'runtime.tgz','r|gz') as stream:
+            for entry in stream:
+                name=entry.name.removeprefix('./')
+                if name not in names:
+                    continue
+                require(entry.isfile() and 0<entry.size<=remaining,'restore-size')
+                remaining-=entry.size
+                out=Path(folder)/name
+                out.parent.mkdir(mode=0o700,parents=True,exist_ok=True)
+                with out.open('xb') as file:
+                    shutil.copyfileobj(stream.extractfile(entry),file)
+                require(digest(out)==row['archive'][name],'restore-content')
+                if name.endswith('.json'):
+                    require(isinstance(json.loads(out.read_bytes()),(dict,list)),'restore-json')
+                names.remove(name)
+                if not names:
+                    break
+        require(not names,'restore-missing')
+    return True
+
+
+def recovery_proof(r):
+    b=r['path']
+    source_proof(b/'source.tgz',r['old'])
+    r['isolated_sample']=restore_sample(r)
+    # Shell parse only. Never execute a rollback, change branches or touch PM2.
+    subprocess.run(['bash','-n'],input=r['runner'].encode(),capture_output=True,timeout=15,check=True)
+    require(all(shutil.which(x) for x in ('pm2','git','tar','sha256sum','node','curl','flock')),
+            'missing-command')
+    run('node','-e','for (const k of Object.keys(require("./package.json").dependencies)) require.resolve(k)',cwd=APP)
+    require(not git('worktree','list','--porcelain').splitlines().count(
+        ('branch refs/heads/'+r['branch']).encode()),'branch-in-other-worktree')
+    require(all(k in r['archive'] for k in ('server/index.js','package.json','dist/index.html')),
+            'incomplete-app')
+    index=(b/'previous-dist/index.html').read_text()
+    assets=re.findall(r'(?:src|href)="(/assets/[^"?#]+)"',index)
+    require(assets and all('dist'+x in r['archive'] for x in assets),'index-assets')
+    require({n[14:] for n in r['files'] if n.startswith('previous-dist/')}==
+            {n[5:] for n in r['archive'] if n.startswith('dist/')},'previous-dist-extra-files')
+    workers=json.loads((b/'pm2.json').read_bytes())
+    require(any(w.get('name')=='webclonefigma' and w['pm2_env']['pm_cwd']==str(APP)
+                for w in workers),'pm2-backup')
+    if r['mode']=='leica':
+        plan=json.loads((b/'leica/plan.json').read_bytes())
+        payload={k:plan[k] for k in ('digest','changes','conflicts','after')}
+        encoded=json.dumps(payload,ensure_ascii=False,separators=(',',':')).encode()
+        require(not plan['conflicts'] and hashlib.sha256(encoded).hexdigest()==plan['token'],
+                'leica-restore-plan')
+        git('cat-file','-e',r['release']+':scripts/leica-update.mjs')
+    # Each step uses its own journal and compiled release.
+    for name in ('server/index.js','server/public-revisions.js','package.json'):
+        git('cat-file','-e',r['old']+':'+name)
+    return True
+
+
+def stream_kib(*cmd):
+    # Use the runner's real inputs, without writing another archive to disk.
+    with subprocess.Popen(cmd,stdout=subprocess.PIPE,cwd=APP,stdin=subprocess.DEVNULL) as proc:
+        n=sum(len(chunk) for chunk in iter(lambda:proc.stdout.read(MIB),b''))
+        require(proc.wait()==0 and n,'capacity-stream')
+    return (n+1023)//1024
+
+
+def space_needed(candidate):
+    require(SHA.fullmatch(candidate) and rev(candidate)==candidate,'candidate-commit')
+    runtime=stream_kib('tar','--exclude=./.git','--exclude=./node_modules',
+                       '--exclude=./scripts/media/node_modules','-czf','-','.','-C','/etc','nginx')
+    source=stream_kib('git','archive','--format=tar.gz','HEAD')
+    stage=stream_kib('git','archive',candidate)
+    data=stream_kib('tar','-cf','-','server/data','public/uploads')
+    dist=stream_kib('tar','-cf','-','dist')
+    planned=runtime+source+3*data+stage+2*dist+16384+393216+65536
+    required=planned+(planned+9)//10+1048576
+    free=capacity()['free']//1024
+    return dict(candidate=candidate,required_KiB=required,free_KiB=free,
+                short_KiB=max(0,required-free),target_5GiB=free>=5*1048576)
+
+
 def audit(args):
     REPORTS.mkdir(mode=0o700,exist_ok=True)
     require(REPORTS.resolve()==REPORTS and REPORTS.stat().st_uid==0
@@ -741,14 +1111,27 @@ def audit(args):
         mark_success(Path(args.deployed))
     before = capacity()
     write_report('SPACE_BEFORE',**before)
+    write_report('NGINX_LIVE',links=[dict(name=str(p),target=os.readlink(p))
+                 for p in Path('/etc/nginx').rglob('*') if p.is_symlink()])
     used, deleted = references()
     rows = [inspect(b,used) for b in sorted(ROOT.glob('ecolink-*')) if b.is_dir() and not b.is_symlink()]
     chain = lineage(rows,git('branch','--show-current').decode().strip(),rev('HEAD'),success_logs())
     journal_root = APP
     clean = not git('diff','--cached','--name-only') and not git(
         'diff','--name-only','HEAD','--','.',':(exclude)package-lock.json')
-    for r in chain:
+    for r in chain[:args.keep]:
         r['compatible'] = all((APP/n).is_file() and digest(APP/n)==h for n,h in r['locked'].items())
+        r['clean_checkout']=clean
+        r['config_ok']=r['compatible']
+        try:
+            r['nginx_targets']=validate_nginx(r['archive'])
+            r['source_and_deps']=recovery_proof(r)
+        except (Unsafe,OSError,ValueError,KeyError,subprocess.SubprocessError,tarfile.TarError) as exc:
+            r['dependency_error']=str(exc) if isinstance(exc,Unsafe) else type(exc).__name__
+            r['compatible']=False
+        write_report('NGINX_TARGETS',path=r['path'],links=r.get('nginx_targets',[
+            dict(name=n,target=v[5:]) for n,v in r['archive'].items() if v.startswith('link:')]),
+                     error=r.get('dependency_error'))
         saved = r['path']/'verify'
         r['journal_ok'] = journal_compatible(journal_root,saved)
         r['compatible'] &= clean and r['journal_ok'] and not (APP/'server/data/public-revisions.json.lock').exists()
@@ -763,9 +1146,20 @@ def audit(args):
             path = Path(meta['path']).resolve()
             r['compatible'] &= path.is_relative_to('/etc/nginx') and digest(path) in (meta['previous'],meta['current'])
     plan(chain,args.keep)
+    link_details=link_inventory(rows)
+    save('hardlinks',link_details)
+    baseline=snapshot()
+    live={str(Path(k).relative_to(APP)):v for k,v in baseline['files'].items()
+          if Path(k).is_relative_to(APP)}
+    history_plan(rows,chain,args.keep,live)
+    for row in rows:
+        row['planned_bytes']=sum(size(row['path']/p) for p in targets(row))
+    write_report('HARDLINK_AUDIT',groups=len(link_details),
+                 incomplete=sum(not i['complete'] for i in link_details),
+                 planned_bytes=sum(r['planned_bytes'] for r in rows))
     mode = deploy_status(chain)
     write_report('RETENTION_STATUS',**mode)
-    summary = [{k:v for k,v in r.items() if k not in ('files','runner','archive','stamp','locked','patch')}
+    summary = [{k:v for k,v in r.items() if k not in ('files','runner','archive','stamp','locked','patch','links','nginx_targets')}
                for r in rows]
     for item in summary:
         write_report('DRY_RUN',**item)
@@ -779,25 +1173,26 @@ def audit(args):
     write_report('INVENTORY',partial=listing['partial'], jobs=len(listing['cron_or_services']),
                  archive_count=len(listing['archives']),sizes={name:n for name,n in listing['sizes'].items()
                  if name.startswith(('/var/', '/root/.','/root/WebCloneFigma')) or name in ('/tmp','/root')})
-    baseline = snapshot()
     save('before' if args.apply else 'dry-run-before', baseline)
     healthy = health()
     write_report('HEALTH_BEFORE', **healthy)
     write_report('DATA_BEFORE',records=baseline['records'],count=len(baseline['files']))
     if not args.apply:
         write_report('RETENTION_DRY_RUN_ONLY',verified=mode['verified'],keep=args.keep,
-                     eligible=sum(len(targets(r)) for r in chain))
+                     eligible=sum(len(targets(r)) for r in rows))
         return
     protected = {r['path'] for r in chain[:args.keep]}
     warnings = 0
     try:
-        if not any(targets(r) for r in chain):
+        if not any(targets(r) for r in rows):
             write_report('NO_ELIGIBLE_TARGETS',verified=sum(bool(r['rollback']) for r in chain))
-        for row in reversed(chain):
+        else:
+            require(mode['verified']==args.keep and snapshot()==baseline,'recheck-before-cleanup')
+        for row in reversed(rows):
             for target in targets(row):
                 require(rev('HEAD')==baseline['head'] and not (APP/'server/data/public-revisions.json.lock').exists(),
                         'production-changing')
-                require(all(strict_tree(k['path'])[0]==k['stamp'] for k in chain[:args.keep]),'protected-changed')
+                require(all(strict_tree(k['path'],{})[0]==k['stamp'] for k in chain[:args.keep]),'protected-changed')
                 try:
                     remove(row,protected,target,write_report)
                 except Unsafe as e:
@@ -821,10 +1216,18 @@ def audit(args):
                             backup_after=left,health_before=healthy,health_after=checked,
                             changed=different,stable=current==baseline,skipped=warnings))
         require(checked==healthy and current==baseline,'changes-during-cleanup-review-private-reports')
+    require(all(strict_tree(r['path'],{})[0]==r['stamp'] for r in chain[:args.keep]),'protected-changed')
+    if args.measure:
+        estimate=space_needed(args.measure)
+        save('deploy-space',estimate)
+        write_report('DEPLOY_SPACE',**estimate)
+    if args.deployed:
+        write_report('POST_DEPLOY_RETENTION',release=mode['site'],backup=args.deployed,
+                     verified=mode['verified'],skipped=warnings,reclaimed=initial_size-left)
     for row in chain[:args.keep]:
         if row['rollback']:
             print('ROLLBACK_STEP',row['rank'], 'ONLY_IF_HEAD',row['release'],
-                  'ECOLINK_RELEASE_MODE='+row['mode'],'bash <(git show '+row['release']+
+                  'ECOLINK_EXPECTED_BASE='+row['old'],'ECOLINK_RELEASE_MODE='+row['mode'],'bash <(git show '+row['release']+
                   ':scripts/deploy-phase6.sh) --rollback',row['path'])
     if sum(bool(r['rollback']) for r in chain) < args.keep or warnings:
         print('RETENTION_WARNING review protected or incomplete backups',flush=True)
@@ -841,6 +1244,7 @@ def options(argv):
     parser.add_argument('--locked',action='store_true')
     parser.add_argument('--preflight',action='store_true')
     parser.add_argument('--deployed')
+    parser.add_argument('--measure')
     args = parser.parse_args(argv)
     require(args.keep >= 2 and (not args.preflight or args.dry_run)
             and (args.deployed is None or (args.locked and args.apply and args.deployed)), 'options')
