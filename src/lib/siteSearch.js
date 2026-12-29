@@ -1,0 +1,58 @@
+export function normalizeSiteSearch(value) {
+  return value.normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/đ/gi, 'd')
+    .toLocaleLowerCase('vi')
+    .replace(/[^a-z0-9]+/g, ' ')
+    .trim()
+}
+
+const terminology = [
+  [/\b(?:ban phau tich(?: benh pham)?|ban cat dai the|grossing (?:station|table)|trimming station)\b/g, 'ban phau tich'],
+  [/\b(?:may xu ly mo(?: benh pham)?|may chuyen mo|tissue processor|tissue processing machine)\b/g, 'may xu ly mo'],
+  [/\b(?:may duc (?:mo|benh pham)(?: benh pham)?|tram duc mo|tissue embedding (?:station|center|centre)|embedding station)\b/g, 'may duc mo'],
+  [/\b(?:may cat (?:lat mo|vi the)|may cat mo|microtome)\b/g, 'may cat lat mo'],
+  [/\b(?:be (?:cang|trai) mo|tissue (?:flotation|floating) bath|histology water bath)\b/g, 'be cang mo'],
+  [/\b(?:ban say (?:lam kinh|lam|tieu ban)|slide (?:dryer|warmer))\b/g, 'ban say tieu ban'],
+  [/\b(?:may (?:dan|phu) (?:lamen|lam kinh)|coverslipper|cover slipper)\b/g, 'may dan lamen'],
+  [/\b(?:may in (?:ma vach |laser )?cassette|cassette printer)\b/g, 'may in cassette'],
+  [/\b(?:may in (?:ma vach |laser )?(?:lam kinh|tieu ban)|slide printer)\b/g, 'may in lam kinh'],
+  [/\b(?:may quet (?:lam kinh|tieu ban)|(?:whole )?slide scanner)\b/g, 'may quet tieu ban'],
+  [/\b(?:hoa mo mien dich|immunohistochemistry|ihc)\b/g, 'hoa mo mien dich'],
+  [/\b(?:may nhuom (?:tieu ban|lam kinh)|slide stainer)\b/g, 'may nhuom tieu ban'],
+  [/\b(?:kinh hien vi ky thuat so|digital microscope)\b/g, 'kinh hien vi ky thuat so'],
+  [/\b(?:kinh hien vi quang hoc|light microscope|optical microscope)\b/g, 'kinh hien vi quang hoc'],
+  [/\b(?:kinh hien vi so sanh|comparison microscope)\b/g, 'kinh hien vi so sanh'],
+  [/\b(?:lam kinh tich dien(?: duong)?|positively charged (?:microscope )?slides?)\b/g, 'lam kinh tich dien'],
+  [/\b(?:lamen phu (?:tieu ban|lam kinh)|cover ?slips?)\b/g, 'lamen'],
+  [/\b(?:sap parafin|paraffin wax|sap paraffin)\b/g, 'sap parafin'],
+]
+
+export function normalizeSearchTerms(value) {
+  return terminology.reduce((text, [phrase, replacement]) => text.replace(phrase, replacement), normalizeSiteSearch(value))
+}
+
+function containsSearchTerms(query, haystack) {
+  const compact = haystack.replace(/ /g, '')
+  return query.split(/\s+/).every(term => haystack.includes(term) || compact.includes(term))
+}
+
+export function siteSearchRank(query, title, identifiers = []) {
+  const raw = normalizeSiteSearch(query)
+  if (!raw) return 0
+  const compact = raw.replace(/ /g, '')
+  const text = normalizeSiteSearch(title)
+  if (identifiers.some(id => normalizeSiteSearch(id).replace(/ /g, '') === compact)) return 5
+  if (text === raw) return 4
+  if (text.includes(raw) || text.replace(/ /g, '').includes(compact)) return 3
+  if (normalizeSearchTerms(title).includes(normalizeSearchTerms(query))) return 2
+  return 0
+}
+
+export function matchesSiteSearch(query, ...fields) {
+  const normalizedQuery = normalizeSiteSearch(query)
+  if (!normalizedQuery) return true
+  const input = fields.filter(Boolean).join(' ')
+  return containsSearchTerms(normalizedQuery, normalizeSiteSearch(input))
+    || containsSearchTerms(normalizeSearchTerms(query), normalizeSearchTerms(input))
+}

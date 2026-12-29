@@ -1,3 +1,4 @@
+import { cmsEquipmentSlug, publicCategoryPath } from '../lib/publicCategoryPaths'
 import { initialPage, responsive } from '../lib/responsive'
 import { pathologyOnly, histologyOnly, histologyDescription, histologyFilterUrl, histologyIntro, histologyNote, histologyPath, histologyTitle, visibleEquipment } from '../data/forensicHistology'
 import { ModelRow } from '../components/ModelRow'
@@ -25,7 +26,7 @@ import { ProductCategorySidebar } from '../components/ProductCategorySidebar'
 import styles from './ConsumablesPage.module.css'
 
 function equipmentCategoryUrl(slug: string) {
-  return `/giai-phau-benh/${encodeURIComponent(slug)}`
+  return publicCategoryPath(`/giai-phau-benh/${encodeURIComponent(slug)}`)
 }
 
 type Props = { categorySlug?: string; histology?: boolean }
@@ -54,7 +55,7 @@ export function EquipmentCatalogPage({ categorySlug, histology = false }: Props)
 
   const products = useMemo(() => equipment.filter(item => histology ? !pathologyOnly(item) : !histologyOnly(item)), [equipment, histology])
   const childCategories = useMemo(() => visibleChildCategories(categories, 'equipment'), [categories])
-  const requestedSlug = histology ? search.get('nhom') : categorySlug ?? routeCategorySlug
+  const requestedSlug = cmsEquipmentSlug((histology ? search.get('nhom') : categorySlug ?? routeCategorySlug) || '')
   const initialTitle = !histology && loading && requestedSlug && initialPage?.path === equipmentCategoryUrl(requestedSlug) ? initialPage.title : ''
   const selectedSlug = requestedSlug && (initialTitle || childCategories.some((item) => item.slug === requestedSlug)) ? requestedSlug : 'all'
   const counts = useMemo(() => {

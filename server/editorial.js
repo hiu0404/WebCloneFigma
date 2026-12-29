@@ -1,3 +1,4 @@
+import { publicLink } from '../src/lib/publicLinks.js'
 import { histologyOnly } from '../src/data/forensicHistology.js'
 // Links reference stable IDs so renaming a slug cannot break a selection.
 const clean = (value, limit = 180) => typeof value === 'string' ? value.trim().slice(0, limit) : ''
@@ -102,9 +103,9 @@ export function productRelations(product, products, articles) {
 
 export function articleRelations(article, products, articles) {
   const categories = article.editorial?.disableSuggestions ? [] : readingCategories
-    .filter(([pattern,slug,href]) => pattern.test(article.title) && article.relatedProductUrl !== href &&
+    .filter(([pattern,slug,href]) => pattern.test(article.title) && article.relatedProductUrl !== publicLink(href) &&
       products.some(p=>p.categorySlug === slug))
-    .map(([,id,href,name])=>({id,href,name:'Xem danh mục ' + name}))
+    .map(([,id,href,name])=>({id,href:publicLink(href),name:'Xem danh mục ' + name}))
   return {
     categories,
     products: products.filter(p=>matches(p,article) && p.canonicalPath !== article.relatedProductUrl).map(productLink),

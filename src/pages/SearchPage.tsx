@@ -4,7 +4,7 @@ import { FiArrowRight, FiClock, FiSearch, FiX } from 'react-icons/fi'
 import { SeoHead } from '../components/SeoHead'
 import { productMainImageUrl } from '../lib/productImages'
 import { productUrl } from '../lib/seo'
-import { matchesSiteSearch, normalizeSiteSearch } from '../lib/siteSearch'
+import { matchesSiteSearch, normalizeSiteSearch, siteSearchRank } from '../lib/siteSearch'
 import { matchesVitroAntibodySearch, vitroAntibodySearchItems } from '../lib/vitroAntibodySearch'
 import { addSearchHistory, clearSearchHistory, removeSearchHistory, useSearchHistory } from '../lib/searchHistory'
 import { selectSearchRecommendations } from '../lib/searchRecommendations'
@@ -104,7 +104,7 @@ function searchRank(query: string, item: SearchResult): number {
     if (normalized.includes(phrase) || condensed.includes(compact)) return weight + 60
     return phrase.split(' ').every((term) => normalized.includes(term)) ? weight + 20 : 0
   }
-  return Math.max(score(item.title, 400), ...((item.identifiers || []).map((value) => score(value, 350))), score(item.brand || '', 150), score(item.description, 20))
+  return siteSearchRank(query, item.title, item.identifiers) * 1000 + Math.max(score(item.title, 400), ...((item.identifiers || []).map((value) => score(value, 350))), score(item.brand || '', 150), score(item.description, 20))
 }
 
 function isSpecificModelQuery(query: string): boolean {

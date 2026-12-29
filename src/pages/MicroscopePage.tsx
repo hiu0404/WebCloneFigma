@@ -1,3 +1,4 @@
+import { cmsCategoryPath } from '../lib/publicCategoryPaths'
 import { CategoryBuyingGuide } from '../components/CategoryBuyingGuide'
 import { useEffect, useMemo, useState } from 'react'
 import { useParams } from 'react-router-dom'
@@ -20,7 +21,8 @@ import { Breadcrumb } from '../components/Breadcrumb'
 import styles from './ConsumablesPage.module.css'
 
 const MicroscopePage = () => {
-  const { categorySlug, subcategorySlug } = useParams()
+  const params = useParams()
+  const [, , categorySlug, subcategorySlug] = cmsCategoryPath('/kinh-hien-vi/' + (params.categorySlug || '') + (params.subcategorySlug ? '/' + params.subcategorySlug : '')).split('/')
   const [categories, setCategories] = useState<MicroscopeCategory[]>([])
   const [microscopes, setMicroscopes] = useState<Microscope[]>([])
   const [loading, setLoading] = useState(true)

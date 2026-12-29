@@ -1,8 +1,10 @@
 import { detailedPathology } from './bio-optica-four.js'
 import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
+import { publicProductSlug } from '../src/lib/publicLinks.js'
 
 const editions = JSON.parse(readFileSync(new URL('./catalog-guides.json', import.meta.url), 'utf8'))
+const publicEditions = Object.fromEntries(Object.entries(editions).map(([slug, edition])=>[publicProductSlug(slug),edition]))
 
 // Advice about purchasing and documentation, never a replacement for an IFU.
 const notes = {
@@ -38,7 +40,7 @@ function descriptionBlocks(text) {
 function alternatives(item, edition, catalog) {
   if (item.editorial?.disableSuggestions) return []
   return edition.related.flatMap(slug => {
-    const other = catalog.find(p => p.canonicalPath === '/san-pham/'+slug && p.status === 'active' && !p.editorial?.noindex)
+    const other = catalog.find(p => p.canonicalPath === '/san-pham/'+publicProductSlug(slug) && p.status === 'active' && !p.editorial?.noindex)
     return other ? [[other.canonicalPath, other.seoName || (!other.editorial?.seoTitle && editions[slug]?.headline) || other.seoTitle?.split(' | ')[0] || other.name]] : []
   })
 }
@@ -79,8 +81,8 @@ function pathologyProfile(item, catalog) {
 }
 
 export function catalogProfile(item, catalog) {
-  if (!Object.hasOwn(editions, item.slug)) return pathologyProfile(item, catalog)
-  const e = editions[item.slug]
+  if (!Object.hasOwn(publicEditions, item.slug)) return pathologyProfile(item, catalog)
+  const e = publicEditions[item.slug]
   if (['id','name','brand','model','sku'].some(k => (item[k] || '') !== e[k])) return
   const source = [item.description,item.specs,item.pdfUrl,item.manufacturerUrl].join('\n').replaceAll('\r\n','\n')
   if (createHash('sha256').update(source).digest('hex') !== e.review) return

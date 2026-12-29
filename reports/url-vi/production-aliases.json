@@ -1,0 +1,342 @@
+[
+  {
+    "x": "http://eco-link.vn/",
+    "steps": [
+      [
+        "http://eco-link.vn/",
+        301,
+        "https://eco-link.vn/"
+      ],
+      [
+        "https://eco-link.vn/",
+        200,
+        null
+      ]
+    ]
+  },
+  {
+    "x": "http://www.eco-link.vn/",
+    "steps": [
+      [
+        "http://www.eco-link.vn/",
+        301,
+        "https://www.eco-link.vn/"
+      ],
+      [
+        "https://www.eco-link.vn/",
+        301,
+        "https://eco-link.vn/"
+      ],
+      [
+        "https://eco-link.vn/",
+        200,
+        null
+      ]
+    ]
+  },
+  {
+    "x": "https://www.eco-link.vn/",
+    "steps": [
+      [
+        "https://www.eco-link.vn/",
+        301,
+        "https://eco-link.vn/"
+      ],
+      [
+        "https://eco-link.vn/",
+        200,
+        null
+      ]
+    ]
+  },
+  {
+    "x": "/ChemicalsPage",
+    "steps": [
+      [
+        "https://eco-link.vn/ChemicalsPage",
+        301,
+        "/hoa-chat"
+      ],
+      [
+        "https://eco-link.vn/hoa-chat",
+        200,
+        null
+      ]
+    ]
+  },
+  {
+    "x": "/GiamDinhADN",
+    "steps": [
+      [
+        "https://eco-link.vn/GiamDinhADN",
+        301,
+        "/giam-dinh-hinh-su/giam-dinh-adn"
+      ],
+      [
+        "https://eco-link.vn/giam-dinh-hinh-su/giam-dinh-adn",
+        404,
+        null
+      ]
+    ]
+  },
+  {
+    "x": "/GiamDinhSinhHoc",
+    "steps": [
+      [
+        "https://eco-link.vn/GiamDinhSinhHoc",
+        301,
+        "/giam-dinh-hinh-su/giam-dinh-sinh-hoc"
+      ],
+      [
+        "https://eco-link.vn/giam-dinh-hinh-su/giam-dinh-sinh-hoc",
+        404,
+        null
+      ]
+    ]
+  },
+  {
+    "x": "/giam-dinh-hinh-su/giam-dinh-adn",
+    "steps": [
+      [
+        "https://eco-link.vn/giam-dinh-hinh-su/giam-dinh-adn",
+        404,
+        null
+      ]
+    ]
+  },
+  {
+    "x": "/giam-dinh-hinh-su/giam-dinh-sinh-hoc",
+    "steps": [
+      [
+        "https://eco-link.vn/giam-dinh-hinh-su/giam-dinh-sinh-hoc",
+        404,
+        null
+      ]
+    ]
+  },
+  {
+    "x": "/PICC/picc-3f-1n",
+    "steps": [
+      [
+        "https://eco-link.vn/PICC/picc-3f-1n",
+        301,
+        "/hoi-suc-tich-cuc/picc-3f-1n"
+      ],
+      [
+        "https://eco-link.vn/hoi-suc-tich-cuc/picc-3f-1n",
+        404,
+        null
+      ]
+    ]
+  },
+  {
+    "x": "/hoi-suc-tich-cuc/picc-3f-1n",
+    "steps": [
+      [
+        "https://eco-link.vn/hoi-suc-tich-cuc/picc-3f-1n",
+        404,
+        null
+      ]
+    ]
+  },
+  {
+    "x": "/hoi-suc-tich-cuc/picc-5fr-2n",
+    "steps": [
+      [
+        "https://eco-link.vn/hoi-suc-tich-cuc/picc-5fr-2n",
+        404,
+        null
+      ]
+    ]
+  },
+  {
+    "x": "/Trimmingtech",
+    "steps": [
+      [
+        "https://eco-link.vn/Trimmingtech",
+        301,
+        "/giai-phau-benh/trimmingtech"
+      ],
+      [
+        "https://eco-link.vn/giai-phau-benh/trimmingtech",
+        200,
+        null
+      ]
+    ]
+  },
+  {
+    "x": "/san-pham/benh-ly-phoi-va-mang-phoi",
+    "steps": [
+      [
+        "https://eco-link.vn/san-pham/benh-ly-phoi-va-mang-phoi",
+        301,
+        "/khang-the/khang-the-vitro/benh-ly-phoi-mang-phoi"
+      ],
+      [
+        "https://eco-link.vn/khang-the/khang-the-vitro/benh-ly-phoi-mang-phoi",
+        200,
+        null
+      ]
+    ]
+  },
+  {
+    "x": "/san-pham/may-xu-ly-mo-product-esa97g9i6in7",
+    "steps": [
+      [
+        "https://eco-link.vn/san-pham/may-xu-ly-mo-product-esa97g9i6in7",
+        301,
+        "/san-pham/may-xu-ly-mo"
+      ],
+      [
+        "https://eco-link.vn/san-pham/may-xu-ly-mo",
+        200,
+        null
+      ]
+    ]
+  },
+  {
+    "x": "/san-pham/may-dan-lamen-tu-dong-product-qz22b9zwuw5h",
+    "steps": [
+      [
+        "https://eco-link.vn/san-pham/may-dan-lamen-tu-dong-product-qz22b9zwuw5h",
+        301,
+        "/san-pham/may-dan-lamen-tung-lam-ipi-pathoslide"
+      ],
+      [
+        "https://eco-link.vn/san-pham/may-dan-lamen-tung-lam-ipi-pathoslide",
+        200,
+        null
+      ]
+    ]
+  },
+  {
+    "x": "/LaserCassette",
+    "steps": [
+      [
+        "https://eco-link.vn/LaserCassette",
+        301,
+        "/giai-phau-benh/laser-cassette"
+      ],
+      [
+        "https://eco-link.vn/giai-phau-benh/laser-cassette",
+        200,
+        null
+      ]
+    ]
+  },
+  {
+    "x": "/san-pham/benh-truyen-nhiem",
+    "steps": [
+      [
+        "https://eco-link.vn/san-pham/benh-truyen-nhiem",
+        301,
+        "/khang-the/khang-the-vitro/benh-truyen-nhiem"
+      ],
+      [
+        "https://eco-link.vn/khang-the/khang-the-vitro/benh-truyen-nhiem",
+        200,
+        null
+      ]
+    ]
+  },
+  {
+    "x": "/san-pham/be-cang-mo-product-7jmcy66xtmse",
+    "steps": [
+      [
+        "https://eco-link.vn/san-pham/be-cang-mo-product-7jmcy66xtmse",
+        301,
+        "/san-pham/be-cang-mo"
+      ],
+      [
+        "https://eco-link.vn/san-pham/be-cang-mo",
+        200,
+        null
+      ]
+    ]
+  },
+  {
+    "x": "/EquipmentPage",
+    "steps": [
+      [
+        "https://eco-link.vn/EquipmentPage",
+        301,
+        "/giai-phau-benh"
+      ],
+      [
+        "https://eco-link.vn/giai-phau-benh",
+        200,
+        null
+      ]
+    ]
+  },
+  {
+    "x": "/MicroscopePage",
+    "steps": [
+      [
+        "https://eco-link.vn/MicroscopePage",
+        301,
+        "/kinh-hien-vi"
+      ],
+      [
+        "https://eco-link.vn/kinh-hien-vi",
+        200,
+        null
+      ]
+    ]
+  },
+  {
+    "x": "/SupportService",
+    "steps": [
+      [
+        "https://eco-link.vn/SupportService",
+        301,
+        "/dich-vu-ho-tro"
+      ],
+      [
+        "https://eco-link.vn/dich-vu-ho-tro",
+        200,
+        null
+      ]
+    ]
+  },
+  {
+    "x": "/ContactPage",
+    "steps": [
+      [
+        "https://eco-link.vn/ContactPage",
+        301,
+        "/lien-he"
+      ],
+      [
+        "https://eco-link.vn/lien-he",
+        200,
+        null
+      ]
+    ]
+  },
+  {
+    "x": "/DryingTable",
+    "steps": [
+      [
+        "https://eco-link.vn/DryingTable",
+        301,
+        "/giai-phau-benh/drying-table"
+      ],
+      [
+        "https://eco-link.vn/giai-phau-benh/drying-table",
+        200,
+        null
+      ]
+    ]
+  },
+  {
+    "x": "/GiamDinhKhoaHocKyThuatHinhSu/giam-dinh-tai-lieu-chu-viet-tien-tem",
+    "steps": [
+      [
+        "https://eco-link.vn/GiamDinhKhoaHocKyThuatHinhSu/giam-dinh-tai-lieu-chu-viet-tien-tem",
+        404,
+        null
+      ]
+    ]
+  }
+]

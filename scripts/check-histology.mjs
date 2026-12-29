@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import { pathologyOnly, histologyOnly, histologyPath, histologyTitle, histologyFilterUrl, visibleEquipment, histologyNote } from '../src/data/forensicHistology.js'
 import { escapeSeoHtml } from '../server/public-seo.js'
+import { publicCategoryPath } from '../src/lib/publicCategoryPaths.js'
 
 const base = new URL(process.argv[2])
 async function read(path) {
@@ -44,7 +45,7 @@ for (const product of products) {
 }
 for (const group of groups.filter(c => c.status === 'active')) {
   if (equipment.some(p => p.categorySlug === group.slug)) {
-    const category = await read('/giai-phau-benh/' + group.slug)
+    const category = await read(publicCategoryPath('/giai-phau-benh/' + group.slug))
     for (const item of excluded) assert.ok(!category.includes(path(item) + '"'), item.slug)
     for (const item of pathology.filter(p => p.categorySlug === group.slug)) assert.ok(links(category).includes(path(item)), item.slug)
     if (!pathology.some(p => p.categorySlug === group.slug)) assert.ok(category.includes('category-guide'), group.slug)

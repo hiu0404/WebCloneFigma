@@ -1,3 +1,4 @@
+import { cmsCategoryPath } from '../lib/publicCategoryPaths'
 import { breadcrumbSchema } from '../lib/publicSeo'
 import { useLocation } from 'react-router-dom'
 import pageDescriptions from '../data/pageDescriptions.json'
@@ -17,9 +18,10 @@ export function CategorySeo({ title, description, canonical, image, breadcrumbs,
   // Keep the server metadata while the child category request is in flight.
   const { pathname } = useLocation()
   if (pathname.startsWith(canonical + '/') && pathname !== canonical + '/') return null
-  const landing = categoryLandingCopy[canonical]
+  const contentPath = cmsCategoryPath(canonical)
+  const landing = categoryLandingCopy[contentPath]
   const fullTitle = landing?.seoTitle || `${title} | ${SITE_NAME}`
-  const text = landing?.description || pageDescriptions[canonical as keyof typeof pageDescriptions] || categorySeoDescription(title, description?.trim() || categorySnippets[canonical])
+  const text = landing?.description || pageDescriptions[contentPath as keyof typeof pageDescriptions] || categorySeoDescription(title, description?.trim() || categorySnippets[contentPath])
   const site = typeof window === 'undefined' ? 'https://eco-link.vn' : window.location.origin
   return <SeoHead title={fullTitle} description={text} canonical={canonical} image={image} robots={noindex ? 'noindex,follow' : undefined} jsonLd={{
     '@context': 'https://schema.org', '@graph': [{

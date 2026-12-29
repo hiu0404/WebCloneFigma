@@ -1,3 +1,4 @@
+import { publicProductSlug } from '../src/lib/publicLinks.js'
 import { displayFaqs } from '../server/public-product-display.js'
 // Verify real HTTP responses against the release and the local CMS, without posting data.
 import fs from 'node:fs'
@@ -23,7 +24,7 @@ for (const id of ids) {
   const record = cms.find(item => item.id === id)
   if (!record || record.status !== 'active' || record.editorial?.noindex) continue
   const expected = withCatalogAdditions(record, { publicView: true })
-  const slug = encodeURIComponent(record.slug)
+  const slug = encodeURIComponent(publicProductSlug(record.slug))
   const page = pages.find(p => p.path === '/san-pham/' + slug)
   assert.ok(page, 'Missing product ' + record.slug)
   const product = await (await read(base + '/api/public/products/' + slug)).json()

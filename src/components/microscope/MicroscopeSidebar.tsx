@@ -1,3 +1,4 @@
+import { publicCategoryPath } from '../../lib/publicCategoryPaths'
 import type { MicroscopeCategory } from '../../data/microscopes'
 import { Link } from 'react-router-dom'
 import styles from '../../pages/ConsumablesPage.module.css'
@@ -27,7 +28,7 @@ export function MicroscopeSidebar({ categories, selectedSlug, counts, total }: P
           <li key={category.slug}>
             <Link
               className={`${styles.categoryLink} ${selectedSlug === category.slug ? styles.active : ''}`}
-              to={`/kinh-hien-vi/${category.slug}`}
+              to={publicCategoryPath(`/kinh-hien-vi/${category.slug}`)}
             >
               <span>›</span>
               {category.label} ({counts.get(category.slug) ?? 0})

@@ -1,3 +1,6 @@
+import { catalogLookups } from './data/catalogLookup'
+import { publicLink } from './lib/publicLinks'
+import type { ReactNode } from 'react'
 import { histologyPath } from './data/forensicHistology'
 import { SeoHead } from './components/SeoHead'
 import { lazy, Suspense } from 'react'
@@ -12,6 +15,7 @@ import { LanguageProvider } from './i18n/LanguageProvider'
 import { DocumentTranslator } from './i18n/DocumentTranslator'
 
 const HomePage = lazy(() => import('./pages/HomePage').then(module => ({default:module.HomePage})))
+const CatalogLookupPage = lazy(() => import('./pages/CatalogLookupPage'))
 const ContactPage = lazy(() => import('./pages/ContactPage').then((module) => ({ default: module.ContactPage })))
 const AboutPage = lazy(() => import('./pages/AboutPage').then((module) => ({ default: module.AboutPage })))
 const ProductDetailPage = lazy(() => import('./pages/ProductDetailPage').then((module) => ({ default: module.ProductDetailPage })))
@@ -23,7 +27,6 @@ const AntibodiesPage = lazy(() => import('./pages/AntibodiesPage').then((module)
 const VitroAntibodiesStandalonePage = lazy(() => import('./pages/VitroAntibodiesStandalonePage').then((module) => ({ default: module.VitroAntibodiesStandalonePage })))
 const VitroAntibodyPanelPage = lazy(() => import('./pages/VitroAntibodyPanelPage').then((module) => ({ default: module.VitroAntibodyPanelPage })))
 const MicroscopePage = lazy(() => import('./pages/MicroscopePage'))
-const LaserSlide = lazy(() => import('./pages/LaserSlide'))
 const SupportService = lazy(() => import('./pages/SupportService'))
 const BrandPage = lazy(() => import('./pages/BrandPage'))
 const NewsPage = lazy(() => import('./pages/NewsPage'))
@@ -59,25 +62,11 @@ const AdminBrandsPage = lazy(() => import('./pages/admin/AdminBrandsPage').then(
 const AdminNewsPage = lazy(() => import('./pages/admin/AdminNewsPage').then((module) => ({ default: module.AdminNewsPage })))
 const AdminContactMessagesPage = lazy(() => import('./pages/admin/AdminContactMessagesPage').then((module) => ({ default: module.AdminContactMessagesPage })))
 
-const legacyCategoryPaths = [
-  ['/EquipmentPage', '/giai-phau-benh'],
-  ['/GiamDinhKhoaHocKyThuatHinhSu', '/giam-dinh-hinh-su'],
-  ['/MicroscopePage', '/kinh-hien-vi'],
-  ['/ChemicalsPage', '/hoa-chat'],
-  ['/AntibodiesPage', '/khang-the'],
-  ['/PICC', '/hoi-suc-tich-cuc'],
-  ['/SupportService', '/dich-vu-ho-tro'],
-  ['/ContactPage', '/lien-he'],
-] as const
-
-function LegacyCategoryRedirect({ from, to }: { from: string; to: string }) {
-  const { pathname } = useLocation()
-  return <Navigate to={`${to}${pathname.slice(from.length)}`} replace />
-}
-
-function LegacyBrandRedirect() {
-  const { search, hash } = useLocation()
-  return <Navigate to={`/hang-dai-dien${search}${hash}`} replace />
+function CanonicalLocation({children}: {children: ReactNode}) {
+  const {pathname,search,hash} = useLocation()
+  const current = pathname + search + hash
+  const canonical = publicLink(current)
+  return canonical === current ? children : <Navigate to={canonical} replace />
 }
 
 export default function App() {
@@ -89,7 +78,7 @@ export default function App() {
       <ScrollToTop />
       <GoogleAnalytics />
       <FloatingHotline />
-      <Suspense fallback={<div role="status">Đang tải trang...</div>}><Routes>
+      <CanonicalLocation><Suspense fallback={<div role="status">Đang tải trang...</div>}><Routes>
         <Route element={<FigmaScaledLayout />}>
           <Route path="/khang-the/khang-the-vitro" element={<VitroAntibodiesStandalonePage />} />
           <Route path="/khang-the/khang-the-vitro/:panelSlug" element={<VitroAntibodyPanelPage />} />
@@ -97,7 +86,7 @@ export default function App() {
           <Route path="/gioi-thieu" element={<AboutPage />} />
           <Route path="/dich-vu-ho-tro" element={<SupportService />} />
           <Route path="/hang-dai-dien" element={<BrandPage />} />
-          <Route path="/BrandPage" element={<LegacyBrandRedirect />} />
+
           <Route path="/tin-tuc" element={<NewsPage />} />
           <Route path="/tim-kiem" element={<SearchPage />} />
           <Route path="/tin-tuc/:slug" element={<NewsDetailPage />} />
@@ -119,31 +108,13 @@ export default function App() {
           <Route path="/kinh-hien-vi" element={<MicroscopePage />} />
           <Route path="/kinh-hien-vi/:categorySlug" element={<MicroscopePage />} />
           <Route path="/kinh-hien-vi/:categorySlug/:subcategorySlug" element={<MicroscopePage />} />
-          <Route path="/LaserSlide" element={<LaserSlide />} />
+
           <Route path="/hoi-suc-tich-cuc" element={<PICC />} />
           <Route path="/hoi-suc-tich-cuc/:categorySlug" element={<PICC />} />
           <Route path={histologyPath} element={<EquipmentCatalogPage histology />} />
           <Route path="/giam-dinh-hinh-su" element={<ForensicPage />} />
           <Route path="/giam-dinh-hinh-su/:categorySlug" element={<ForensicPage />} />
-          {legacyCategoryPaths.flatMap(([from, to]) => [
-            <Route key={from} path={from} element={<Navigate to={to} replace />} />,
-            <Route key={`${from}/*`} path={`${from}/*`} element={<LegacyCategoryRedirect from={from} to={to} />} />,
-          ])}
-          <Route path="/Trimmingtech" element={<Navigate to="/giai-phau-benh/trimmingtech" replace />} />
-          <Route path="/TissueProcessing" element={<Navigate to="/giai-phau-benh/tissue-processing" replace />} />
-          <Route path="/Scaning" element={<Navigate to="/giai-phau-benh/scaning" replace />} />
-          <Route path="/LaserCassette" element={<Navigate to="/giai-phau-benh/laser-cassette" replace />} />
-          <Route path="/Immunohistochemistry" element={<Navigate to="/giai-phau-benh/immunohistochemistry" replace />} />
-          <Route path="/DyeingMachine" element={<Navigate to="/giai-phau-benh/dyeing-machine" replace />} />
-          <Route path="/CuttingMachine" element={<Navigate to="/giai-phau-benh/cutting-machine" replace />} />
-          <Route path="/Casting" element={<Navigate to="/giai-phau-benh/casting" replace />} />
-          <Route path="/DryingTable" element={<Navigate to="/giai-phau-benh/drying-table" replace />} />
-          <Route path="/TissueTension" element={<Navigate to="/giai-phau-benh/tissue-tension" replace />} />
-          <Route path="/LaminatingMachine" element={<Navigate to="/giai-phau-benh/laminating-machine" replace />} />
-          <Route path="/GiamDinhTruyenThongCoHocSungDan" element={<Navigate to="/giam-dinh-hinh-su/giam-dinh-truyen-thong-co-hoc-sung-dan" replace />} />
-          <Route path="/GiamDinhTaiLieuChuVietTienTem" element={<Navigate to="/giam-dinh-hinh-su/giam-dinh-tai-lieu-chu-viet-tien-tem" replace />} />
-          <Route path="/GiamDinhSinhHoc" element={<Navigate to="/giam-dinh-hinh-su/giam-dinh-sinh-hoc" replace />} />
-          <Route path="/GiamDinhADN" element={<Navigate to="/giam-dinh-hinh-su/giam-dinh-adn" replace />} />
+          {Object.keys(catalogLookups).map(path => <Route key={path} path={path} element={<CatalogLookupPage />} />)}
         </Route>
         <Route element={<FigmaScaledLayout />}>
           <Route path="*" element={<main style={{maxWidth:960,margin:'48px auto',padding:'0 24px'}}>
@@ -179,7 +150,7 @@ export default function App() {
           </Route>
         </Route>
 
-      </Routes></Suspense>
+      </Routes></Suspense></CanonicalLocation>
       </LanguageProvider>
     </BrowserRouter>
   )

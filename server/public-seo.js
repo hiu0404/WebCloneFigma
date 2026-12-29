@@ -1,3 +1,4 @@
+import { cmsCategoryPath } from '../src/lib/publicCategoryPaths.js'
 import fs from 'node:fs'
 import { attachmentPreview } from '../src/lib/articleSeoSchema.js'
 import { createElement } from 'react'
@@ -31,6 +32,7 @@ function categoryDescription(category, path) {
 }
 
 export function resolvePublicCategorySeo(pathname, categories, microscopeCategories) {
+  pathname = cmsCategoryPath(pathname)
   const parts = pathname.split('/').filter(Boolean)
   if (parts.length < 2 || parts.length > 3) return null
   const base = `/${parts[0]}`

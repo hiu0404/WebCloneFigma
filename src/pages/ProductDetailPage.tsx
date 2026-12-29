@@ -1,3 +1,4 @@
+import { publicCategoryPath } from '../lib/publicCategoryPaths'
 import { responsive } from '../lib/responsive'
 import { GuideHeading, ProductGuide } from '../lib/ProductGuide.js'
 import { documentLabel } from '../lib/catalogDisplay.js'
@@ -37,10 +38,10 @@ function categoryPageUrl(parentSlug: string) {
 
 function subcategoryPageUrl(parentSlug: string, childSlug: string, categoryParentSlug?: string) {
   if (!childSlug) return categoryPageUrl(parentSlug)
-  if (parentSlug === 'equipment') return `/giai-phau-benh/${encodeURIComponent(childSlug)}`
+  if (parentSlug === 'equipment') return publicCategoryPath(`/giai-phau-benh/${encodeURIComponent(childSlug)}`)
   if (parentSlug === 'forensic-science') return `/giam-dinh-hinh-su/${childSlug}`
-  if (parentSlug === 'microscopes' && categoryParentSlug) return `/kinh-hien-vi/${encodeURIComponent(categoryParentSlug)}/${encodeURIComponent(childSlug)}`
-  return `${categoryPageUrl(parentSlug)}/${childSlug}`
+  if (parentSlug === 'microscopes' && categoryParentSlug) return publicCategoryPath(`/kinh-hien-vi/${encodeURIComponent(categoryParentSlug)}/${encodeURIComponent(childSlug)}`)
+  return publicCategoryPath(`${categoryPageUrl(parentSlug)}/${childSlug}`)
 }
 
 const homepageProducts: Product[] = [
@@ -233,7 +234,7 @@ export function ProductDetailPage() {
       { label: 'Trang chủ', to: '/' },
       { label: parentLabel, to: parentUrl },
       ...(parentSlug === 'microscopes' && product.categoryParentSlug && product.categoryParentLabel
-        ? [{ label: product.categoryParentLabel, to: `/kinh-hien-vi/${encodeURIComponent(product.categoryParentSlug)}` }]
+        ? [{ label: product.categoryParentLabel, to: publicCategoryPath(`/kinh-hien-vi/${encodeURIComponent(product.categoryParentSlug)}`) }]
         : []),
       ...(nestedParent ? [{ label: nestedParent.label, to: `/hoi-suc-tich-cuc/${encodeURIComponent(nestedParent.slug)}` }] : []),
       ...(resolvedChildLabel && resolvedChildLabel.trim().localeCompare(product.title.trim(), 'vi', { sensitivity: 'base' }) !== 0

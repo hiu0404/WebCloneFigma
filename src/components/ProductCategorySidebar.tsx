@@ -1,3 +1,4 @@
+import { publicCategoryPath } from '../lib/publicCategoryPaths'
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { isCategoryVisible, visibleChildCategories, type AdminCategory } from '../data/categories'
@@ -59,7 +60,7 @@ export function ProductCategorySidebar({ activeGroup, selectedSlug, subcategorie
     if (group.key === 'histology') return histologyFilterUrl(slug)
     if (group.key === activeGroup) return subcategoryUrl(slug)
     if (group.key === 'microscopes') return microscopeCategoryUrl(allMicroscopeCategories.find((item) => item.slug === slug) ?? { slug })
-    return `${group.to}/${encodeURIComponent(slug)}`
+    return publicCategoryPath(`${group.to}/${encodeURIComponent(slug)}`)
   }
 
   return (

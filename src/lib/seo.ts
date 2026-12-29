@@ -1,3 +1,4 @@
+import { publicLink } from './publicLinks'
 import { buildProductSeoDescription, buildProductSeoTitle } from './productSeoSchema.js'
 
 export const SITE_NAME = 'Ecolink'
@@ -26,5 +27,5 @@ export type ProductKind = 'product' | 'microscope' | 'forensic' | 'picc'
 export function productUrl(product: { id: string; slug?: string; title?: string; name?: string; type?: ProductKind }, kind: ProductKind = 'product'): string {
   const resolvedKind = product.type || kind
   const fallback = `${makeSeoSlug(product.title || product.name || '') || 'san-pham'}-${resolvedKind}-${makeSeoSlug(product.id) || 'item'}`
-  return `/san-pham/${encodeURIComponent(product.slug?.trim() || fallback)}`
+  return publicLink(`/san-pham/${encodeURIComponent(product.slug?.trim() || fallback)}`)
 }

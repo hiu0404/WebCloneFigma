@@ -26,6 +26,7 @@ export function fingerprint(html) {
   const detail = raw ? JSON.parse(raw) : {}
   const gallery = (detail.installationPhotos || []).map(({url,caption})=>[url,caption])
   const main = (html.match(/<main\b.*?<\/main>/s)?.[0] || '').replace(/<script\b.*?<\/script>/gs,'')
+    .replace(/<img(?: (?:width|height|srcset|sizes|loading|fetchpriority)="[^"]*")+ data-ecolink-image-hints=""/g,'<img')
     .replace(/ (?:style|class|loading|fetchpriority)="[^"]*"/g,'').replace(/>\s+</g,'><')
   return digest([pick(/<title>.*?<\/title>|<meta (?:name="(?:description|robots)"|property="og:[^"]+")[^>]*>|<link rel="canonical"[^>]*>/gs),
     main,graph,detail.imageUrls,gallery,

@@ -118,7 +118,8 @@ export function presentation(dist,uploads) {
           : route === 'NewsDetailPage' ? '(max-width: 900px) 94vw, 860px' : '(max-width: 600px) 92vw, 360px'
         if (set && !tag.includes('srcset=') && /^[\w./, -]+$/.test(set)) attrs += ' srcset="'+set+'" sizes="'+sizes+'"'
       }
-      return '<img'+attrs+tag.slice(4)
+      // Mark only the inserted attributes so the revision audit can compare the original HTML.
+      return attrs ? '<img'+attrs+' data-ecolink-image-hints=""'+tag.slice(4) : tag
     })
     return html.replace('</head>', () => hints+'<script type="application/json" id="responsive-images">'+JSON.stringify(map).replace(/</g,'\\u003c')+'</script></head>')
   }

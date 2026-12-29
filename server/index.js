@@ -1,3 +1,6 @@
+import { catalogLookups } from '../src/data/catalogLookup.js'
+import { cmsCategoryPath, cmsEquipmentSlug, publicCategoryPath } from '../src/lib/publicCategoryPaths.js'
+import { publicLink, publicProductSlug } from '../src/lib/publicLinks.js'
 import { delivery, encode, presentation } from './delivery.js'
 import { sitemapProductImages } from './image-sitemap.js'
 import { publicProductDisplay } from './public-product-display.js'
@@ -1060,7 +1063,8 @@ function seoProduct(type, record, categories = [], microscopeCategories = []) {
   const name = String(item.title || item.name || '').trim()
   // Legacy records without a saved slug get a deterministic, collision-resistant URL.
   // This does not write to runtime product data.
-  const slug = String(item.slug || fallbackSeoSlug(type, item)).trim()
+  const storedSlug = String(item.slug || fallbackSeoSlug(type, item)).trim()
+  const slug = publicProductSlug(storedSlug)
   const parentSlug = item.parentCategorySlug || item.category || (type === 'microscope' ? 'microscopes' : type === 'picc' ? 'intensive-care' : type === 'forensic' ? 'forensic-science' : 'equipment')
   const childSlug = item.categorySlug || ''
   const parent = categories.find((category) => category.slug === parentSlug)
@@ -1075,6 +1079,7 @@ function seoProduct(type, record, categories = [], microscopeCategories = []) {
     name,
     parentCategorySlug: parentSlug,
     slug,
+    ...(storedSlug !== slug ? {legacySlugs: [...new Set([...(item.legacySlugs || []), storedSlug])]} : {}),
     seoName: String(item.seoName || '').trim() || undefined,
     seoTitle: buildProductSeoTitle(name, item.seoTitle, item.model || item.sku, item.brand, item.seoName),
     seoDescription: seoDescription(item),
@@ -1130,7 +1135,7 @@ function canonicalRelatedProductUrl(article, products) {
     if (![SITE_URL, 'https://eco-link.vn'].includes(url.origin)) return url.protocol === 'https:' ? raw : ''
     const path = url.pathname.replace(/\/+$/, '')
     const match = path.match(/^\/san-pham\/([^/]+)$/)
-    if (!match && path !== '/san-pham-chi-tiet') return path
+    if (!match && path !== '/san-pham-chi-tiet') return publicLink(path)
     const product = match ? findSeoProductBySlug(decodeURIComponent(match[1]), products)
       : products.find(p=>p.id === url.searchParams.get('id'))
     return product?.status === 'active' ? antibodyPanelPath(product) || product.canonicalPath : ''
@@ -1519,7 +1524,7 @@ const publicCategoryBases = {
 const publicCategorySubpagePattern = /^\/(?:giai-phau-benh|vat-tu-tieu-hao|hoa-chat|khang-the|giam-dinh-hinh-su|hoi-suc-tich-cuc|kinh-hien-vi)\//
 
 function hasPublicCategoryProducts(pathName, activeProducts) {
-  const parts = pathName.split('/').filter(Boolean)
+  const parts = cmsCategoryPath(pathName).split('/').filter(Boolean)
   const categorySlug = parts.at(-1)
   if (parts[0] === 'kinh-hien-vi') {
     return activeProducts.some((product) => product.type === 'microscope' &&
@@ -1531,7 +1536,7 @@ function hasPublicCategoryProducts(pathName, activeProducts) {
 }
 
 function publicProductLinksForPath(pathName, filter) {
-  const parts = pathName.split('/').filter(Boolean)
+  const parts = cmsCategoryPath(pathName).split('/').filter(Boolean)
   const parentSlug = Object.entries(publicCategoryBases).find(([, base]) => base === `/${parts[0]}`)?.[0]
   const active = allSeoProducts({ activeOnly: true })
   const products = pathName === histologyPath
@@ -1581,7 +1586,7 @@ function publicCategoryLinksForPath(pathName) {
       { href: '/kinh-hien-vi', name: 'Kính hiển vi' },
     ]
   }
-  const parts = pathName.split('/').filter(Boolean)
+  const parts = cmsCategoryPath(pathName).split('/').filter(Boolean)
   if (parts[0] === 'kinh-hien-vi') {
     const categories = readMicroscopeCategories().filter((item) => item.status === 'active')
     return categories.filter((item) => parts.length === 1 ? !item.parentSlug : item.parentSlug === parts.at(-1))
@@ -1629,7 +1634,7 @@ const categoryHeadings = {
 const guideFile = path.join(dataDir,'category-guides.json')
 function guideInfo(route) {
   if (!publicCategorySubpagePattern.test(route)) return null
-  const parts=route.split('/')
+  const parts=cmsCategoryPath(route).split('/')
   const parent=Object.keys(publicCategoryBases).find(k=>publicCategoryBases[k]==='/'+parts[1])
   const children=readCategories().find(c=>c.slug===parent && c.status==='active')?.children || []
   const list=parts[1]==='kinh-hien-vi'?readMicroscopeCategories():children.flatMap(c=>[c,...(c.children||[])])
@@ -1651,8 +1656,9 @@ function categoryGuide(route, saved=readJsonFile(guideFile,{})) {
   const guide=resolveBuyingGuide(route,available,articles,override?'':info.description,{...defaults,...override})
   const valid=renderingBatch?.urls || sitemapEntries().urls
   const excluded = new Set(pathology ? products.filter(histologyOnly).map(item => item.canonicalPath) : [])
-  guide.links=guide.links.filter(l=>!l.href.startsWith('/') || (valid.has(l.href) && !excluded.has(l.href)))
+  guide.links=guide.links.map(link=>({...link, href: publicLink(link.href)})).filter(l=>!l.href.startsWith('/') || (valid.has(l.href) && !excluded.has(l.href)))
   if (guide.comparison?.columns.some(link => excluded.has(link.href))) guide.comparison = undefined
+  if (guide.comparison) guide.comparison = {...guide.comparison, columns: guide.comparison.columns.map(link=>({...link,href:publicLink(link.href)}))}
   return guide
 }
 app.get('/api/public/category-guide', (req, res) => {
@@ -1685,7 +1691,11 @@ app.get('/api/public/directory', (req, res) => {
 
 function categoryTrail(route, title) {
   if (route === vitroPath) return vitroTrail()
-  const [, group, slug, sub] = route.split('/')
+  if (Object.hasOwn(catalogLookups, route)) {
+    const lookup = catalogLookups[route]
+    return [{ label: 'Trang chủ', to: '/' }, { label: lookup.parentLabel, to: lookup.parent }, { label: title }]
+  }
+  const [, group, slug, sub] = cmsCategoryPath(route).split('/')
   const items = [{ label: 'Trang chủ', to: '/' }]
   if (slug) {
     const base = '/' + group
@@ -1693,7 +1703,7 @@ function categoryTrail(route, title) {
     items.push({ label, to: base })
     if (sub && group === 'kinh-hien-vi') {
       const parent = readMicroscopeCategories().find(c => c.slug === slug && !c.parentSlug)
-      if (parent) items.push({ label: parent.label, to: base + '/' + slug })
+      if (parent) items.push({ label: parent.label, to: publicCategoryPath(base + '/' + slug) })
     }
     if (group === 'hoi-suc-tich-cuc') {
       const groups = readCategories().find(c => c.slug === 'intensive-care')?.children || []
@@ -1711,7 +1721,7 @@ function trailHtml(route, items) {
 }
 
 function categoryHtml(path, title, description, products, categories, guide = categoryGuide(path)) {
-  title = categoryHeadings[path] || title
+  title = categoryHeadings[cmsCategoryPath(path)] || title
   const schema = collectionSchema(SITE_URL, path, title, products)
   const json = JSON.stringify(schema).replace(/</g, '\\u003c')
   const dossier = path === vitroPath ? '<p><a href="' + vitroDossier + '">Tài liệu tổng hợp kháng thể Vitro (PDF)</a></p>' : ''
@@ -1734,11 +1744,11 @@ function productSeoBreadcrumbs(product) {
     { name: 'Trang chủ', path: '/' },
     ...(parentPath ? [{ name: product.parentCategoryLabel || 'Sản phẩm', path: parentPath }] : [{ name: 'Sản phẩm', path: '/san-pham' }]),
     ...(parentPath && product.categoryParentLabel && product.categoryParentSlug
-      ? [{name:product.categoryParentLabel, path:parentPath + '/' + encodeURIComponent(product.categoryParentSlug)}] : []),
+      ? [{name:product.categoryParentLabel, path:publicCategoryPath(parentPath + '/' + encodeURIComponent(product.categoryParentSlug))}] : []),
     ...(parentPath && product.categorySlug && product.categoryLabel && product.categoryLabel !== product.parentCategoryLabel
-      ? [{name:product.categoryLabel, path:parentPath + '/' +
+      ? [{name:product.categoryLabel, path:publicCategoryPath(parentPath + '/' +
         (product.type === 'microscope' && product.categoryParentSlug ? encodeURIComponent(product.categoryParentSlug) + '/' : '') +
-        encodeURIComponent(product.categorySlug)}] : []),
+        encodeURIComponent(product.categorySlug))}] : []),
     { name: buildProductHeading(product.name, product.model || product.sku, product.brand, product.seoName), path: product.canonicalPath },
   ]
 }
@@ -1753,8 +1763,9 @@ function sitemapEntries(includeImages = false) {
   const urls = new Map()
   const images = new Map()
   const add = (pathName, lastmod, id = pathName) => {
-    keys.set(pathName,id)
-    urls.set(pathName, validTime(lastmod))
+    const canonical = publicCategoryPath(pathName)
+    keys.set(canonical,id)
+    urls.set(canonical, validTime(lastmod))
   }
   ;['/', '/gioi-thieu', '/tin-tuc', '/san-pham', '/giai-phau-benh', histologyPath, '/vat-tu-tieu-hao', '/hoa-chat', '/khang-the', '/kinh-hien-vi', '/hoi-suc-tich-cuc', '/giam-dinh-hinh-su', '/lien-he', '/chinh-sach', '/chinh-sach-bao-mat', '/hang-dai-dien', '/dich-vu-ho-tro'].forEach((pathName) => add(pathName))
   for (const slug of Object.keys(publicPolicySeo)) add(`/chinh-sach/${slug}`)
@@ -1822,25 +1833,25 @@ app.use((req, res, next) => {
   if (/^\/cassette-nhua-co-nap-lo-nho\/?$/.test(req.path)) {
     return res.set('X-Robots-Tag', 'noindex').sendStatus(404)
   }
-  if (req.path.length > 1 && req.path.endsWith('/') && !req.path.startsWith('/api/') && !req.path.startsWith('/uploads/')) {
-    const query = req.originalUrl.includes('?') ? req.originalUrl.slice(req.originalUrl.indexOf('?')) : ''
-    const clean = req.path.replace(/\/+$/, '').replace(/^\/+/, '/')
-    const old = legacyPublicRedirect(clean)
+  const query = req.originalUrl.includes('?') ? req.originalUrl.slice(req.originalUrl.indexOf('?')) : ''
+  if (/^\/(?!\/)/.test(req.path) && !/^\/(?:api|uploads|admin)(?:\/|$)/.test(req.path)) {
+    const clean = req.path.replace(/\/+$/, '') || '/'
+    let target = legacyPublicRedirect(req.path + query)
     const slug = clean.match(/^\/san-pham\/([^/]+)$/)?.[1]
-    const product = slug && findSeoProductBySlug(slug)
-    const target = old || (product?.status === 'active' && (antibodyPanelPath(product) || product.canonicalPath))
-    return res.redirect(301, (target || clean || '/') + query)
-  }
-  const target = legacyPublicRedirect(req.path)
-  if (target) return res.redirect(301, target)
-  if (publicCategorySubpagePattern.test(req.path)) {
-    const category = resolvePublicCategorySeo(req.path, readCategories(), readMicroscopeCategories())
-    if (category?.redirect) {
-      // Only known retired URLs redirect. Unknown category slugs must be real 404s.
-      if (['/giai-phau-benh/may-in-lam-kinh', '/kinh-hien-vi/light-microscopes/kinh-hien-vi-dao-nguoc'].includes(req.path))
-        return res.redirect(301, category.redirect)
-      return res.set('X-Robots-Tag','noindex').sendStatus(404)
+    if (slug && clean !== req.path) {
+      const product = findSeoProductBySlug(slug)
+      if (product?.status === 'active') target = (antibodyPanelPath(product) || product.canonicalPath) + query
     }
+    const targetPath = target ? target.split('?')[0] : clean
+    if (publicCategorySubpagePattern.test(targetPath) && !Object.hasOwn(catalogLookups, targetPath)) {
+      const category = resolvePublicCategorySeo(targetPath, readCategories(), readMicroscopeCategories())
+      if (category?.redirect) {
+        if (['/giai-phau-benh/may-in-lam-kinh', '/kinh-hien-vi/kinh-hien-vi-quang-hoc/kinh-hien-vi-dao-nguoc'].includes(targetPath))
+          return res.redirect(301, publicCategoryPath(category.redirect) + query)
+        return res.set('X-Robots-Tag','noindex').sendStatus(404)
+      }
+    }
+    if (target) return res.redirect(301, target)
   }
   return next()
 })
@@ -2688,8 +2699,10 @@ function renderPublicPage(req, res, next) {
     const newsMatch = req.path.match(/^\/tin-tuc\/([^/]+)$/)
     const article = newsMatch ? newsStore.findPublished(newsMatch[1]) : null
     if (article && newsMatch[1] !== article.slug) return res.redirect(301, '/tin-tuc/' + encodeURIComponent(article.slug))
-    const categorySeo = publicCategorySubpagePattern.test(req.path)
-      ? resolvePublicCategorySeo(req.path, readCategories(), readMicroscopeCategories()) : null
+    const lookup = Object.hasOwn(catalogLookups, req.path) ? catalogLookups[req.path] : null
+    const categorySeo = lookup ? {title: lookup.title + ' | Ecolink', description:lookup.description}
+      : publicCategorySubpagePattern.test(req.path)
+        ? resolvePublicCategorySeo(req.path, readCategories(), readMicroscopeCategories()) : null
     if (!product && match) return missingPage(res)
     if (!article && newsMatch) return missingPage(res)
     if (!product && !article && !categorySeo && !staticSeo[req.path]
@@ -2728,13 +2741,13 @@ function renderPublicPage(req, res, next) {
       const { title, description } = categorySeo
       const canonical = `${SITE_URL}${req.path}`
       const emptyCategory = !hasPublicCategoryProducts(req.path, allSeoProducts({ activeOnly: true }))
-      if (emptyCategory) res.set('X-Robots-Tag', 'noindex, follow')
-      const head = `<meta name="description" content="${escapeHtml(description)}">${emptyCategory ? '<meta name="robots" content="noindex,follow">' : ''}<link rel="canonical" href="${escapeHtml(canonical)}"><meta property="og:title" content="${escapeHtml(title)}"><meta property="og:description" content="${escapeHtml(description)}"><meta property="og:url" content="${escapeHtml(canonical)}">`
+      if (lookup || emptyCategory) res.set('X-Robots-Tag', 'noindex, follow')
+      const head = `<meta name="description" content="${escapeHtml(description)}">${lookup || emptyCategory ? '<meta name="robots" content="noindex,follow">' : ''}<link rel="canonical" href="${escapeHtml(canonical)}"><meta property="og:title" content="${escapeHtml(title)}"><meta property="og:description" content="${escapeHtml(description)}"><meta property="og:url" content="${escapeHtml(canonical)}">`
       html = html.replace('<title>Ecolink</title>', () => `<title>${escapeHtml(title)}</title>`)
       html = html.replace('</head>', () => `${head}</head>`)
       const guide = categoryGuide(req.path)
       if (guide) html = withInitialDetail(html, 'category-guide', { slug: req.path, guide })
-      html = html.replace('<div id="root"></div>', () => `<div id="root">${categoryHtml(req.path, title.split(' | ')[0], description, publicProductLinksForPath(req.path), publicCategoryLinksForPath(req.path), guide)}</div>`)
+      html = html.replace('<div id="root"></div>', () => `<div id="root">${categoryHtml(req.path, title.split(' | ')[0], description, publicProductLinksForPath(req.path), lookup ? [{href:lookup.parent,name:lookup.parentLabel},{href:'/lien-he',name:'Liên hệ Ecolink'}] : publicCategoryLinksForPath(req.path), guide)}</div>`)
     } else if (staticSeo[req.path]) {
       const [baseTitle, baseDescription] = staticSeo[req.path]
       const directory = directoryFor(req.path)
@@ -2763,7 +2776,7 @@ function renderPublicPage(req, res, next) {
         html = html.replace('<div id="root"></div>', () => `<div id="root">${renderNewsIndexInitialHtml(newsStore.published().map(item=>publicImages(item)), newsPage)}</div>`)
       } else if (req.path === histologyPath) {
         const groups = publicCategoryLinksForPath(histologyPath)
-        const filter = groups.find(group => group.slug === req.query.nhom)
+        const filter = groups.find(group => group.slug === cmsEquipmentSlug(req.query.nhom))
         const products = publicProductLinksForPath(histologyPath, filter?.slug)
         const content = categoryHtml(histologyPath, histologyTitle, histologyIntro, products, groups)
         html = html.replace('<div id="root"></div>', () => '<div id="root">' + content + '</div>')
@@ -2797,6 +2810,11 @@ function renderPublicPage(req, res, next) {
       html = html.replace('</head>', '<meta name="robots" content="noindex,follow"></head>')
     }
     html = html.replace('</head>', () => `<script type="application/ld+json" data-ecolink-organization="true">${JSON.stringify(buildOrganizationSeoSchema(SITE_URL)).replace(/</g, '\\u003c')}</script><script type="application/ld+json" data-ecolink-website="true">${JSON.stringify(buildWebsiteSeoSchema(SITE_URL)).replace(/</g, '\\u003c')}</script></head>`)
+    html = html.replace(/\bhref="([^"]+)"/g, (tag, value) => {
+      const decoded = value.replaceAll('&amp;', '&')
+      const mapped = publicLink(decoded)
+      return mapped === decoded ? tag : 'href="' + escapeHtml(mapped) + '"'
+    })
     if (renderingBatch) return html
     res.set('Cache-Control','no-cache').type('text/html; charset=utf-8').send(encode(req,res,decorate(html,req.path)))
 }

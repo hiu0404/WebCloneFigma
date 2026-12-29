@@ -1,0 +1,144 @@
+[
+  {
+    "width": 390,
+    "path": "/giai-phau-benh/ban-phau-tich-benh-pham",
+    "heading": "BÀN PHẪU TÍCH BỆNH PHẨM",
+    "canonical": "http://127.0.0.1:19665/giai-phau-benh/ban-phau-tich-benh-pham",
+    "overflow": 0
+  },
+  {
+    "width": 390,
+    "path": "/giai-phau-benh/may-dan-lamen-tu-dong",
+    "heading": "MÁY DÁN LAMEN TỰ ĐỘNG",
+    "canonical": "http://127.0.0.1:19665/giai-phau-benh/may-dan-lamen-tu-dong",
+    "overflow": 0
+  },
+  {
+    "width": 390,
+    "path": "/kinh-hien-vi/kinh-hien-vi-quang-hoc/kinh-hien-vi-soi-noi",
+    "heading": "KÍNH HIỂN VI SOI NỔI",
+    "canonical": "http://127.0.0.1:19665/kinh-hien-vi/kinh-hien-vi-quang-hoc/kinh-hien-vi-soi-noi",
+    "overflow": 0
+  },
+  {
+    "width": 390,
+    "path": "/giam-dinh-vi-the-phap-y?nhom=may-xu-ly-mo-benh-pham",
+    "heading": "THIẾT BỊ GIÁM ĐỊNH VI THỂ VÀ PHÁP Y",
+    "canonical": "http://127.0.0.1:19665/giam-dinh-vi-the-phap-y",
+    "overflow": 0
+  },
+  {
+    "width": 390,
+    "path": "/hoi-suc-tich-cuc/picc-3f-1n",
+    "heading": "Tra cứu catheter PICC 3F-1N",
+    "canonical": "http://127.0.0.1:19665/hoi-suc-tich-cuc/picc-3f-1n",
+    "overflow": 0
+  },
+  {
+    "width": 390,
+    "path": "/san-pham/dung-dich-eosin-y-trong-con-0-5",
+    "heading": "EOSIN Y ALCOHOLIC SOLUTION 0,5% – BIO-OPTICA",
+    "canonical": "http://127.0.0.1:19665/san-pham/dung-dich-eosin-y-trong-con-0-5",
+    "overflow": 0
+  },
+  {
+    "width": 390,
+    "query": "máy chuyển mô",
+    "result": "/san-pham/may-xu-ly-mo"
+  },
+  {
+    "width": 390,
+    "query": "tissue processor BPRO450",
+    "result": "/san-pham/may-xu-ly-mo"
+  },
+  {
+    "width": 390,
+    "query": "coverslipper IPI",
+    "result": "/san-pham/may-dan-lamen-tu-dong-ipi-pathomat"
+  },
+  {
+    "width": 390,
+    "query": "UC160",
+    "result": "/san-pham/may-in-ma-vach-cassette-uc-160"
+  },
+  {
+    "width": 390,
+    "query": "digital microscope DVM6",
+    "result": "/san-pham/kinh-hien-vi-ky-thuat-so-dvm6-a"
+  },
+  {
+    "width": 390,
+    "header": "tissue processor BPRO450"
+  },
+  {
+    "width": 1366,
+    "path": "/giai-phau-benh/ban-phau-tich-benh-pham",
+    "heading": "BÀN PHẪU TÍCH BỆNH PHẨM",
+    "canonical": "http://127.0.0.1:19665/giai-phau-benh/ban-phau-tich-benh-pham",
+    "overflow": 0
+  },
+  {
+    "width": 1366,
+    "path": "/giai-phau-benh/may-dan-lamen-tu-dong",
+    "heading": "MÁY DÁN LAMEN TỰ ĐỘNG",
+    "canonical": "http://127.0.0.1:19665/giai-phau-benh/may-dan-lamen-tu-dong",
+    "overflow": 0
+  },
+  {
+    "width": 1366,
+    "path": "/kinh-hien-vi/kinh-hien-vi-quang-hoc/kinh-hien-vi-soi-noi",
+    "heading": "KÍNH HIỂN VI SOI NỔI",
+    "canonical": "http://127.0.0.1:19665/kinh-hien-vi/kinh-hien-vi-quang-hoc/kinh-hien-vi-soi-noi",
+    "overflow": 0
+  },
+  {
+    "width": 1366,
+    "path": "/giam-dinh-vi-the-phap-y?nhom=may-xu-ly-mo-benh-pham",
+    "heading": "THIẾT BỊ GIÁM ĐỊNH VI THỂ VÀ PHÁP Y",
+    "canonical": "http://127.0.0.1:19665/giam-dinh-vi-the-phap-y",
+    "overflow": 0
+  },
+  {
+    "width": 1366,
+    "path": "/hoi-suc-tich-cuc/picc-3f-1n",
+    "heading": "Tra cứu catheter PICC 3F-1N",
+    "canonical": "http://127.0.0.1:19665/hoi-suc-tich-cuc/picc-3f-1n",
+    "overflow": 0
+  },
+  {
+    "width": 1366,
+    "path": "/san-pham/dung-dich-eosin-y-trong-con-0-5",
+    "heading": "EOSIN Y ALCOHOLIC SOLUTION 0,5% – BIO-OPTICA",
+    "canonical": "http://127.0.0.1:19665/san-pham/dung-dich-eosin-y-trong-con-0-5",
+    "overflow": 0
+  },
+  {
+    "width": 1366,
+    "query": "máy chuyển mô",
+    "result": "/san-pham/may-xu-ly-mo"
+  },
+  {
+    "width": 1366,
+    "query": "tissue processor BPRO450",
+    "result": "/san-pham/may-xu-ly-mo"
+  },
+  {
+    "width": 1366,
+    "query": "coverslipper IPI",
+    "result": "/san-pham/may-dan-lamen-tu-dong-ipi-pathomat"
+  },
+  {
+    "width": 1366,
+    "query": "UC160",
+    "result": "/san-pham/may-in-ma-vach-cassette-uc-160"
+  },
+  {
+    "width": 1366,
+    "query": "digital microscope DVM6",
+    "result": "/san-pham/kinh-hien-vi-ky-thuat-so-dvm6-a"
+  },
+  {
+    "width": 1366,
+    "header": "tissue processor BPRO450"
+  }
+]

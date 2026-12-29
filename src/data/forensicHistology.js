@@ -1,3 +1,4 @@
+import { publicEquipmentSlug } from '../lib/publicCategoryPaths.js'
 // A second view of the equipment catalogue. Products retain their original CMS
 // records and canonical URLs. Editorial defaults never overwrite CMS data.
 export const histologyPath = '/giam-dinh-vi-the-phap-y'
@@ -7,7 +8,7 @@ export const histologyDescription = 'Tìm thiết bị giám định vi thể v�
 export const histologyIntro = 'Trong giám định pháp y, một hồ sơ có thể gồm nhiều mẫu mô lấy từ các vị trí khác nhau. Mã trên cassette và lam kính giúp đối chiếu từng tiêu bản với khối mô gốc. Dưới đây là các thiết bị hỗ trợ định danh mẫu, chuẩn bị tiêu bản và số hóa hình ảnh vi thể phục vụ nghiên cứu, đào tạo.'
 
 export function histologyFilterUrl(slug) {
-  return histologyPath + '?nhom=' + encodeURIComponent(slug)
+  return histologyPath + '?nhom=' + encodeURIComponent(publicEquipmentSlug(slug))
 }
 
 // This is a catalogue placement rule, not an inactive status. Match record IDs

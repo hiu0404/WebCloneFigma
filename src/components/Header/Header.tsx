@@ -19,7 +19,7 @@ import type { Brand } from '../../data/brands'
 import { productMainImageUrl } from '../../lib/productImages'
 import styles from './Header.module.css'
 import { useLanguage } from '../../i18n/language'
-import { matchesSiteSearch, normalizeSiteSearch } from '../../lib/siteSearch'
+import { matchesSiteSearch, siteSearchRank } from '../../lib/siteSearch'
 import { matchesVitroAntibodySearch, vitroAntibodySearchItems } from '../../lib/vitroAntibodySearch'
 import { addSearchHistory, clearSearchHistory, removeSearchHistory, useSearchHistory } from '../../lib/searchHistory'
 import { selectSearchRecommendations } from '../../lib/searchRecommendations'
@@ -166,11 +166,10 @@ export function Header() {
   const trimmed = query.trim()
   const matched = useMemo(() => {
     if (!trimmed) return []
-    const normalizedQuery = normalizeSiteSearch(trimmed).replace(/ /g, '')
     return allProducts
       .filter((p) => p.antibodyName ? matchesVitroAntibodySearch(trimmed, p.antibodyName) : matchesSiteSearch(trimmed, p.searchText))
       .sort((a, b) => {
-        const rank = (item: SearchItem) => normalizeSiteSearch(item.title).replace(/ /g, '').includes(normalizedQuery) ? 1 : 0
+        const rank = (item: SearchItem) => siteSearchRank(trimmed, item.title, item.identifiers)
         return rank(b) - rank(a) || b.updatedAt - a.updatedAt
       })
       .slice(0, 6)

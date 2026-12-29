@@ -1,3 +1,4 @@
+import { publicCategoryPath } from '../lib/publicCategoryPaths'
 import type { Editorial } from '../lib/editorial'
 import type { InstallationPhoto } from '../lib/installationPhotos'
 import { normalizeProductHighlights } from '../lib/productHighlights'
@@ -88,8 +89,8 @@ export const LIGHT_MICROSCOPE_SLUG = 'light-microscopes'
 
 export function microscopeCategoryUrl(category: Pick<MicroscopeCategory, 'slug' | 'parentSlug'>) {
   return category.parentSlug
-    ? `/kinh-hien-vi/${encodeURIComponent(category.parentSlug)}/${encodeURIComponent(category.slug)}`
-    : `/kinh-hien-vi/${encodeURIComponent(category.slug)}`
+    ? publicCategoryPath(`/kinh-hien-vi/${encodeURIComponent(category.parentSlug)}/${encodeURIComponent(category.slug)}`)
+    : publicCategoryPath(`/kinh-hien-vi/${encodeURIComponent(category.slug)}`)
 }
 
 export function normalizeMicroscopeCategoryStatus(status?: string): MicroscopeCategoryStatus {

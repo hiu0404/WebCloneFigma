@@ -4,14 +4,27 @@ import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import { validTime } from '../server/public-revisions.js'
 
-const [before, preview, result] = process.argv.slice(2, 5).map(file => JSON.parse(fs.readFileSync(file, 'utf8')))
-const trial = process.argv[5] === '--ledger'
+let [before, preview, result] = process.argv.slice(2, 5).map(file => JSON.parse(fs.readFileSync(file, 'utf8')))
+const trial = process.argv.includes('--ledger')
 const after = trial
   ? Object.fromEntries(Object.values(result).map(({ url, hash, modified }) => [url, { hash, date: modified }]))
   : result
 
 assert.ok(Object.keys(before).length > 0)
 assert.deepEqual(preview.removed, [])
+if (process.argv.includes('--url-vi')) {
+  const approved = JSON.parse(fs.readFileSync(new URL('../reports/url-vi/verification.json', import.meta.url), 'utf8'))
+  const moves = new Map(approved.redirects.map(({before,after})=>[before,after]))
+  assert.equal(moves.size,15)
+  for (const [source,target] of moves) {
+    assert.ok(Object.hasOwn(before,source), 'Approved source URL missing ' + source)
+    assert.ok(!Object.hasOwn(before,target), 'Approved target already exists ' + target)
+    assert.ok(preview.changed.includes(target), 'Missing revision for migrated URL ' + target)
+  }
+  const projected = Object.entries(before).map(([url,record])=>[moves.get(url) || url,record])
+  before = Object.fromEntries(projected)
+  assert.equal(Object.keys(before).length,projected.length,'Duplicate projected sitemap URL')
+}
 assert.deepEqual(Object.keys(after).sort(), [...Object.keys(before), ...(process.argv.includes('--pathology') ? additions : [])].sort(), 'Unexpected sitemap URL change')
 const changed = new Set(preview.changed)
 let filled = 0

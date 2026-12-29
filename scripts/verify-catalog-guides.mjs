@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
+import { publicLink, publicProductSlug } from '../src/lib/publicLinks.js'
 const entries = JSON.parse(readFileSync(new URL('../server/catalog-guides.json',import.meta.url),'utf8'))
 const paths = Object.keys(entries).map(slug => '/san-pham/'+slug).sort()
 assert.equal(paths.length,50)
@@ -21,10 +22,11 @@ const xml = await get('/sitemap.xml')
 const urls = new Set([...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>new URL(m[1]).pathname))
 let faqCount=0
 for(const [slug,entry] of Object.entries(entries)){
-  const path='/san-pham/'+slug
+  const publicSlug=publicProductSlug(slug)
+  const path='/san-pham/'+publicSlug
   assert.ok(urls.has(path),slug)
   const html=await get(path)
-  const detail=JSON.parse(await get('/api/public/products/'+slug))
+  const detail=JSON.parse(await get('/api/public/products/'+publicSlug))
   assert.equal(detail.id,entry.id,slug)
   const guide=detail.guide
   assert.ok(guide?.mobileContact,slug)
@@ -37,7 +39,7 @@ for(const [slug,entry] of Object.entries(entries)){
   assert.ok(guide.sections.length>=6 && guide.specs.length>=4,slug)
   for(const section of guide.sections) {
     assert.ok(html.includes('id="'+section.id+'"'),slug)
-    for(const block of section.blocks)for(const [url] of block.links||[])assert.ok(urls.has(url),url)
+    for(const block of section.blocks)for(const [url] of block.links||[])assert.ok(urls.has(publicLink(url)),url)
   }
   const graph=[...html.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>(.*?)<\/script>/gs)].flatMap(m=>{
     const schema=JSON.parse(m[1])

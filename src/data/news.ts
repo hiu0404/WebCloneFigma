@@ -1,3 +1,4 @@
+import { publicLink } from '../lib/publicLinks'
 import type { Editorial, Relations } from '../lib/editorial'
 export type NewsStatus = 'draft' | 'published'
 
@@ -30,7 +31,8 @@ export type NewsInput = Pick<NewsArticle,
 
 export function newsHref(article: NewsArticle): string {
   const path = `/tin-tuc/${article.slug}`
-  return article.linkUrl && article.linkUrl !== 'https://eco-link.vn' + path ? article.linkUrl : path
+  const url = article.linkUrl && publicLink(article.linkUrl)
+  return url && url !== 'https://eco-link.vn' + path ? url : path
 }
 
 export function newsDate(date: string): string {
