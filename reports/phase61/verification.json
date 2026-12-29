@@ -1,0 +1,189 @@
+{
+  "base": "1614d65445d82ba82449c1507b5890bed899be03",
+  "evidence": {
+    "tests3": [
+      "ℹ tests 112",
+      "ℹ suites 0",
+      "ℹ pass 112",
+      "ℹ fail 0",
+      "ℹ cancelled 0",
+      "ℹ skipped 0",
+      "ℹ todo 0",
+      "ℹ duration_ms 1860.0137"
+    ],
+    "release": [
+      "Sitemap URLs: 168",
+      "Pages checked: 168",
+      "Findings: 0 (Critical 0, High 0, Medium 0, Low 0, Review 0)",
+      "JSON report: tmp/p61/release.json"
+    ],
+    "release-verify-seo-release": [
+      "SEO_SURFACES_OK 168 BREADCRUMBS 145 OG 168 ARTICLE_IMAGES 46 VITRO 8"
+    ],
+    "release-verify-mobile-news": [
+      "NEWS_ARTICLES 46 LOCAL_WEBP 25 PRODUCTS 57 FAQ_SOURCES 237"
+    ],
+    "release-verify-public-display": [
+      "PUBLIC_DISPLAY_OK 57 ARTICLE_LASTMOD_OK 46"
+    ],
+    "release-verify-faq-images": [
+      "FAQ products checked: 44 Visible answers: 184 Default sets applied: 11 Added or repaired PDF links: 12 Not public or absent: 0",
+      "MEDIA_VERIFIED 21 IN_AUDIT 13 BYTES 5461460"
+    ],
+    "last-browser": [
+      "after 351 0"
+    ],
+    "final-checks": [
+      "CHECKS_OK 32 57 12"
+    ],
+    "observe": [
+      "ADMIN_LOGIN_OK SEARCH_OK 22"
+    ],
+    "headers2": [
+      "before 15",
+      "after 18",
+      "live 15"
+    ],
+    "checks2": [
+      "audit 0",
+      "verify-seo-release 0",
+      "verify-mobile-news 0",
+      "verify-public-display 0",
+      "verify-faq-images 0",
+      "check-catalog-document-release 0",
+      "check-histology 0",
+      "verify-tt130 0",
+      "verify-bio4 0",
+      "verify-bpro450 0",
+      "verify-catalog-guides 0",
+      "PHASE6_IMAGES_OK 57",
+      "ledger 0",
+      "restore true 6",
+      "news pagination true 11",
+      "restart CLI true 0",
+      "idempotent activate true 0"
+    ]
+  },
+  "build": "✓ built in 6.16s",
+  "tsc": "",
+  "lint": "",
+  "compiledChanges": [
+    "NewsPage.js",
+    "NewsPage.css"
+  ],
+  "preview": {
+    "changed": [],
+    "removed": []
+  },
+  "relations": 32,
+  "summary": [
+    {
+      "device": "mobile",
+      "env": "before",
+      "score": 62,
+      "scorePassed": 0,
+      "lcp": 8443.5,
+      "lcpPassed": 0,
+      "cls": 0.0389,
+      "clsPassed": 8,
+      "tbt": 287,
+      "tbtPassed": 3,
+      "ttfb": 51.3,
+      "jsTime": 538.4,
+      "main": 2117.9,
+      "requests": 37,
+      "bytes": 1457034,
+      "img": 546700,
+      "css": 79649,
+      "js": 468124,
+      "font": 59332,
+      "TTFB": 465,
+      "loadDelay": 1030,
+      "duration": 258,
+      "renderDelay": 4943,
+      "blockingCSS": 1,
+      "api": 5
+    },
+    {
+      "device": "mobile",
+      "env": "after",
+      "score": 84,
+      "scorePassed": 1,
+      "lcp": 4011.5,
+      "lcpPassed": 0,
+      "cls": 0.0389,
+      "clsPassed": 11,
+      "tbt": 95,
+      "tbtPassed": 10,
+      "ttfb": 37.6,
+      "jsTime": 344.1,
+      "main": 1444.8,
+      "requests": 33,
+      "bytes": 433562,
+      "img": 146363,
+      "css": 13090,
+      "js": 146545,
+      "font": 59332,
+      "TTFB": 471,
+      "loadDelay": 0,
+      "duration": 676,
+      "renderDelay": 2590,
+      "blockingCSS": 4,
+      "api": 1
+    },
+    {
+      "device": "desktop",
+      "env": "before",
+      "score": 90,
+      "scorePassed": 0,
+      "lcp": 1995.8,
+      "lcpPassed": 10,
+      "cls": 0.0237,
+      "clsPassed": 9,
+      "tbt": 21.5,
+      "tbtPassed": 11,
+      "ttfb": 78.5,
+      "jsTime": 218.9,
+      "main": 783.8,
+      "requests": 41,
+      "bytes": 2383998,
+      "img": 1473664,
+      "css": 79649,
+      "js": 468124,
+      "font": 59332,
+      "TTFB": 141,
+      "loadDelay": 225,
+      "duration": 158,
+      "renderDelay": 1249,
+      "blockingCSS": 1,
+      "api": 5
+    },
+    {
+      "device": "desktop",
+      "env": "after",
+      "score": 99,
+      "scorePassed": 11,
+      "lcp": 964.5,
+      "lcpPassed": 11,
+      "cls": 0.0237,
+      "clsPassed": 11,
+      "tbt": 0,
+      "tbtPassed": 11,
+      "ttfb": 30.6,
+      "jsTime": 92.6,
+      "main": 351.9,
+      "requests": 38,
+      "bytes": 708695,
+      "img": 366011,
+      "css": 13090,
+      "js": 146545,
+      "font": 59332,
+      "TTFB": 134,
+      "loadDelay": 0,
+      "duration": 131,
+      "renderDelay": 677,
+      "blockingCSS": 4,
+      "api": 1
+    }
+  ]
+}

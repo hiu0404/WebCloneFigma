@@ -1,0 +1,2330 @@
+[
+ {
+  "env": "before",
+  "path": "/",
+  "tasks": [
+   [
+    391.80000001192093,
+    181
+   ]
+  ],
+  "paints": [],
+  "shell": 572.6999999880791,
+  "reactMain": 572.6999999880791,
+  "ttfb": 188.0999999642372,
+  "dom": 391.0999999642372,
+  "firstPaint": 1048,
+  "css": [
+   [
+    "/assets/index-SRlih2Jw.css",
+    204.5999999642372,
+    300.5,
+    61623
+   ]
+  ],
+  "entry": [
+   [
+    "/assets/index-C4Q9F1RI.js",
+    202.69999998807907,
+    315.5,
+    341122
+   ]
+  ],
+  "fonts": [
+   [
+    "/fonts/inter-v20-vietnamese.woff2",
+    201.89999997615814,
+    277.19999998807907,
+    10552
+   ],
+   [
+    "/fonts/inter-v20-latin.woff2",
+    202.5999999642372,
+    283,
+    48556
+   ]
+  ],
+  "api": [
+   [
+    "/api/products",
+    443.39999997615814,
+    611.5999999642372,
+    168630
+   ],
+   [
+    "/api/microscopes",
+    444.30000001192093,
+    624.0999999642372,
+    69171
+   ],
+   [
+    "/api/forensic-products",
+    444.80000001192093,
+    625.0999999642372,
+    6038
+   ],
+   [
+    "/api/picc-products",
+    445.5,
+    628.5999999642372,
+    16102
+   ],
+   [
+    "/api/brands",
+    446.39999997615814,
+    656.6999999880791,
+    3161
+   ],
+   [
+    "/api/brands",
+    449.0999999642372,
+    658.3000000119209,
+    3161
+   ],
+   [
+    "/api/products",
+    449.39999997615814,
+    667.3000000119209,
+    168630
+   ],
+   [
+    "/api/news",
+    450,
+    709,
+    152207
+   ]
+  ],
+  "dna": [
+   [
+    "/assetsFull/dna-1920.webp",
+    460,
+    727,
+    43488
+   ]
+  ],
+  "primary": null
+ },
+ {
+  "env": "before",
+  "path": "/giai-phau-benh",
+  "tasks": [
+   [
+    591.1999999880791,
+    166
+   ]
+  ],
+  "paints": [
+   [
+    308,
+    "DIV",
+    ""
+   ],
+   [
+    908,
+    "IMG",
+    "http://127.0.0.1:19662/assetsFull/dna-800.webp"
+   ]
+  ],
+  "shell": 757,
+  "reactMain": 757.1000000238419,
+  "ttfb": 85.80000001192093,
+  "dom": 245.30000001192093,
+  "firstPaint": 224,
+  "css": [
+   [
+    "/assets/index-SRlih2Jw.css",
+    100.90000003576279,
+    149.69999998807907,
+    61623
+   ],
+   [
+    "/assets/Breadcrumb-BGjweIjG.css",
+    278.10000002384186,
+    328.5,
+    695
+   ],
+   [
+    "/assets/ProductCategorySidebar-C2mPkekg.css",
+    279.60000002384186,
+    340.10000002384186,
+    5572
+   ],
+   [
+    "/assets/ConsumablesPage-B0aMzVDG.css",
+    280.9000000357628,
+    342.10000002384186,
+    11191
+   ]
+  ],
+  "entry": [
+   [
+    "/assets/index-C4Q9F1RI.js",
+    99.60000002384186,
+    144.69999998807907,
+    341122
+   ]
+  ],
+  "fonts": [
+   [
+    "/fonts/inter-v20-vietnamese.woff2",
+    99,
+    147.4000000357628,
+    10552
+   ],
+   [
+    "/fonts/inter-v20-latin.woff2",
+    99.40000003576279,
+    141.19999998807907,
+    48556
+   ]
+  ],
+  "api": [
+   [
+    "/api/products",
+    598.5,
+    791,
+    168630
+   ],
+   [
+    "/api/microscopes",
+    599.3000000119209,
+    798.6000000238419,
+    69171
+   ],
+   [
+    "/api/forensic-products",
+    599.8000000119209,
+    804.4000000357628,
+    6038
+   ],
+   [
+    "/api/picc-products",
+    600.1999999880791,
+    810,
+    16102
+   ],
+   [
+    "/api/brands",
+    601.1000000238419,
+    815.4000000357628,
+    3161
+   ],
+   [
+    "/api/microscope-categories",
+    604.4000000357628,
+    822.3000000119209,
+    1064
+   ],
+   [
+    "/api/products",
+    605,
+    833.8000000119209,
+    168630
+   ],
+   [
+    "/api/categories",
+    605.6000000238419,
+    837.5,
+    5805
+   ]
+  ],
+  "dna": [
+   [
+    "/assetsFull/dna-800.webp",
+    388.4000000357628,
+    396.5,
+    12610
+   ],
+   [
+    "/assetsFull/dna-1920.webp",
+    610.1000000238419,
+    840.1000000238419,
+    43488
+   ]
+  ],
+  "primary": null
+ },
+ {
+  "env": "before",
+  "path": "/kinh-hien-vi",
+  "tasks": [
+   [
+    348.19999998807907,
+    79
+   ],
+   [
+    734.8000000119209,
+    179
+   ]
+  ],
+  "paints": [
+   [
+    468,
+    "DIV",
+    ""
+   ],
+   [
+    968,
+    "IMG",
+    "http://127.0.0.1:19662/assetsFull/dna-800.webp"
+   ]
+  ],
+  "shell": 913.3999999761581,
+  "reactMain": 913.3999999761581,
+  "ttfb": 112.30000001192093,
+  "dom": 346.89999997615814,
+  "firstPaint": 320,
+  "css": [
+   [
+    "/assets/index-SRlih2Jw.css",
+    132.80000001192093,
+    234.89999997615814,
+    61623
+   ],
+   [
+    "/assets/Breadcrumb-BGjweIjG.css",
+    413.0999999642372,
+    488.39999997615814,
+    695
+   ],
+   [
+    "/assets/ProductCategorySidebar-C2mPkekg.css",
+    416.30000001192093,
+    496.30000001192093,
+    5572
+   ],
+   [
+    "/assets/ConsumablesPage-B0aMzVDG.css",
+    421.89999997615814,
+    498.69999998807907,
+    11191
+   ]
+  ],
+  "entry": [
+   [
+    "/assets/index-C4Q9F1RI.js",
+    131.0999999642372,
+    218.19999998807907,
+    341122
+   ]
+  ],
+  "fonts": [
+   [
+    "/fonts/inter-v20-vietnamese.woff2",
+    130,
+    178.80000001192093,
+    10552
+   ],
+   [
+    "/fonts/inter-v20-latin.woff2",
+    130.80000001192093,
+    211.19999998807907,
+    48556
+   ]
+  ],
+  "api": [
+   [
+    "/api/products",
+    747.5,
+    954.0999999642372,
+    168630
+   ],
+   [
+    "/api/microscopes",
+    749.1999999880791,
+    964.5,
+    69171
+   ],
+   [
+    "/api/forensic-products",
+    750.6999999880791,
+    972.0999999642372,
+    6038
+   ],
+   [
+    "/api/picc-products",
+    751.8999999761581,
+    978,
+    16102
+   ],
+   [
+    "/api/brands",
+    753.3999999761581,
+    982,
+    3161
+   ],
+   [
+    "/api/categories",
+    756.6999999880791,
+    989.8000000119209,
+    5805
+   ],
+   [
+    "/api/microscope-categories",
+    759.5999999642372,
+    995.1999999880791,
+    1064
+   ],
+   [
+    "/api/microscopes",
+    760.1999999880791,
+    1006,
+    69171
+   ]
+  ],
+  "dna": [
+   [
+    "/assetsFull/dna-800.webp",
+    557.5999999642372,
+    565.1999999880791,
+    12610
+   ],
+   [
+    "/assetsFull/dna-1920.webp",
+    767.5,
+    1009.8999999761581,
+    43488
+   ]
+  ],
+  "primary": null
+ },
+ {
+  "env": "before",
+  "path": "/san-pham/ban-phau-tich-benh-pham",
+  "tasks": [
+   [
+    332.5,
+    51
+   ],
+   [
+    685.8000000119209,
+    100
+   ]
+  ],
+  "paints": [
+   [
+    412,
+    "DIV",
+    ""
+   ],
+   [
+    828,
+    "IMG",
+    "http://127.0.0.1:19662/images/ban-phau-tich-benh-pham-trimming-tech-130-bio-optica.webp"
+   ]
+  ],
+  "shell": 785.8000000119209,
+  "reactMain": 785.8000000119209,
+  "ttfb": 91.39999997615814,
+  "dom": 331.10000002384186,
+  "firstPaint": 312,
+  "css": [
+   [
+    "/assets/index-SRlih2Jw.css",
+    111.19999998807907,
+    174.89999997615814,
+    61623
+   ],
+   [
+    "/assets/Breadcrumb-BGjweIjG.css",
+    370.60000002384186,
+    435.80000001192093,
+    695
+   ],
+   [
+    "/assets/QuoteRequestModal-BbaDSVvu.css",
+    373.39999997615814,
+    444.60000002384186,
+    2339
+   ],
+   [
+    "/assets/ProductDetailPage-BWScDOpv.css",
+    375.89999997615814,
+    448.80000001192093,
+    20837
+   ]
+  ],
+  "entry": [
+   [
+    "/assets/index-C4Q9F1RI.js",
+    109.69999998807907,
+    164.10000002384186,
+    341122
+   ]
+  ],
+  "fonts": [
+   [
+    "/fonts/inter-v20-vietnamese.woff2",
+    108.80000001192093,
+    144.19999998807907,
+    10552
+   ],
+   [
+    "/fonts/inter-v20-latin.woff2",
+    109.5,
+    158.30000001192093,
+    48556
+   ]
+  ],
+  "api": [
+   [
+    "/api/products",
+    692.6999999880791,
+    800.8000000119209,
+    168630
+   ],
+   [
+    "/api/microscopes",
+    693.3999999761581,
+    808,
+    69171
+   ],
+   [
+    "/api/forensic-products",
+    693.6999999880791,
+    811,
+    6038
+   ],
+   [
+    "/api/picc-products",
+    693.8999999761581,
+    815.1999999880791,
+    16102
+   ],
+   [
+    "/api/brands",
+    694.6999999880791,
+    817.1000000238419,
+    3161
+   ]
+  ],
+  "dna": [],
+  "primary": [
+   "/images/ban-phau-tich-benh-pham-trimming-tech-130-bio-optica.webp",
+   "http://127.0.0.1:19662/images/ban-phau-tich-benh-pham-trimming-tech-130-bio-optica.webp",
+   1670,
+   "auto"
+  ]
+ },
+ {
+  "env": "before",
+  "path": "/san-pham/may-xu-ly-mo",
+  "tasks": [
+   [
+    810.3999999761581,
+    98
+   ]
+  ],
+  "paints": [
+   [
+    528,
+    "DIV",
+    ""
+   ],
+   [
+    980,
+    "IMG",
+    "http://127.0.0.1:19662/images/may-xu-ly-mo-bio-optica-b-pro450.webp"
+   ]
+  ],
+  "shell": 908.3000000119209,
+  "reactMain": 908.3999999761581,
+  "ttfb": 183.39999997615814,
+  "dom": 462.89999997615814,
+  "firstPaint": 444,
+  "css": [
+   [
+    "/assets/index-SRlih2Jw.css",
+    201.5999999642372,
+    290,
+    61623
+   ],
+   [
+    "/assets/Breadcrumb-BGjweIjG.css",
+    500.89999997615814,
+    547.8999999761581,
+    695
+   ],
+   [
+    "/assets/QuoteRequestModal-BbaDSVvu.css",
+    503.30000001192093,
+    551.5999999642372,
+    2339
+   ],
+   [
+    "/assets/ProductDetailPage-BWScDOpv.css",
+    505.19999998807907,
+    559.3999999761581,
+    20837
+   ]
+  ],
+  "entry": [
+   [
+    "/assets/index-C4Q9F1RI.js",
+    200.19999998807907,
+    281.80000001192093,
+    341122
+   ]
+  ],
+  "fonts": [
+   [
+    "/fonts/inter-v20-vietnamese.woff2",
+    199.5,
+    248,
+    10552
+   ],
+   [
+    "/fonts/inter-v20-latin.woff2",
+    200.0999999642372,
+    265.89999997615814,
+    48556
+   ]
+  ],
+  "api": [
+   [
+    "/api/products",
+    817.5999999642372,
+    932.1999999880791,
+    168630
+   ],
+   [
+    "/api/microscopes",
+    818.3000000119209,
+    942.5999999642372,
+    69171
+   ],
+   [
+    "/api/forensic-products",
+    818.8999999761581,
+    946.8000000119209,
+    6038
+   ],
+   [
+    "/api/picc-products",
+    819.3999999761581,
+    953.1999999880791,
+    16102
+   ],
+   [
+    "/api/brands",
+    820,
+    957.5,
+    3161
+   ]
+  ],
+  "dna": [],
+  "primary": [
+   "/images/may-xu-ly-mo-bio-optica-b-pro450.webp",
+   "http://127.0.0.1:19662/images/may-xu-ly-mo-bio-optica-b-pro450.webp",
+   1550,
+   "auto"
+  ]
+ },
+ {
+  "env": "before",
+  "path": "/tin-tuc/tram-nhuom-dan-lam-tu-dong-aus240-cvr909-plus",
+  "tasks": [
+   [
+    519.3000000119209,
+    96
+   ]
+  ],
+  "paints": [
+   [
+    260,
+    "DIV",
+    ""
+   ],
+   [
+    824,
+    "IMG",
+    "http://127.0.0.1:19662/news-media/bio-optica-ea820736f3d1a22ce8.webp"
+   ]
+  ],
+  "shell": 615.3000000119209,
+  "reactMain": 615.3000000119209,
+  "ttfb": 49.80000001192093,
+  "dom": 174.69999998807907,
+  "firstPaint": 260,
+  "css": [
+   [
+    "/assets/index-SRlih2Jw.css",
+    59.60000002384186,
+    114.10000002384186,
+    61623
+   ],
+   [
+    "/assets/NewsDetailPage-HRcuxY0_.css",
+    214.10000002384186,
+    229.9000000357628,
+    4949
+   ]
+  ],
+  "entry": [
+   [
+    "/assets/index-C4Q9F1RI.js",
+    58.69999998807907,
+    103.90000003576279,
+    341122
+   ]
+  ],
+  "fonts": [
+   [
+    "/fonts/inter-v20-vietnamese.woff2",
+    58,
+    101.30000001192093,
+    10552
+   ],
+   [
+    "/fonts/inter-v20-latin.woff2",
+    58.5,
+    102.60000002384186,
+    48556
+   ]
+  ],
+  "api": [
+   [
+    "/api/products",
+    524.1999999880791,
+    647.8000000119209,
+    168630
+   ],
+   [
+    "/api/microscopes",
+    525.1000000238419,
+    662.1000000238419,
+    69171
+   ],
+   [
+    "/api/forensic-products",
+    526.1999999880791,
+    665.8000000119209,
+    6038
+   ],
+   [
+    "/api/picc-products",
+    526.6999999880791,
+    669.3000000119209,
+    16102
+   ],
+   [
+    "/api/brands",
+    527.4000000357628,
+    671.6000000238419,
+    3161
+   ]
+  ],
+  "dna": [],
+  "primary": [
+   "/news-media/bio-optica-ea820736f3d1a22ce8.webp",
+   "http://127.0.0.1:19662/news-media/bio-optica-ea820736f3d1a22ce8.webp",
+   500,
+   "auto"
+  ]
+ },
+ {
+  "env": "before",
+  "path": "/san-pham/may-nhuom-hoa-mo-mien-dich-tu-dong-vitrostainer",
+  "tasks": [
+   [
+    273.80000001192093,
+    54
+   ],
+   [
+    628.5,
+    88
+   ]
+  ],
+  "paints": [
+   [
+    348,
+    "DIV",
+    ""
+   ],
+   [
+    780,
+    "IMG",
+    "http://127.0.0.1:19662/webp/f5272bbd7906e26f9ee7dd647b5a61d0256824f849a95638ae8a6b1fd4726e26.gif"
+   ]
+  ],
+  "shell": 717,
+  "reactMain": 717,
+  "ttfb": 67,
+  "dom": 271.5,
+  "firstPaint": 248,
+  "css": [
+   [
+    "/assets/index-SRlih2Jw.css",
+    78.80000001192093,
+    122.09999996423721,
+    61623
+   ],
+   [
+    "/assets/Breadcrumb-BGjweIjG.css",
+    317.0999999642372,
+    362.80000001192093,
+    695
+   ],
+   [
+    "/assets/QuoteRequestModal-BbaDSVvu.css",
+    319.80000001192093,
+    362.5999999642372,
+    2339
+   ],
+   [
+    "/assets/ProductDetailPage-BWScDOpv.css",
+    322.69999998807907,
+    370.0999999642372,
+    20837
+   ]
+  ],
+  "entry": [
+   [
+    "/assets/index-C4Q9F1RI.js",
+    77.09999996423721,
+    117.80000001192093,
+    341122
+   ]
+  ],
+  "fonts": [
+   [
+    "/fonts/inter-v20-vietnamese.woff2",
+    76.59999996423721,
+    110.30000001192093,
+    10552
+   ],
+   [
+    "/fonts/inter-v20-latin.woff2",
+    77,
+    115.89999997615814,
+    48556
+   ]
+  ],
+  "api": [
+   [
+    "/api/products",
+    636,
+    739.6999999880791,
+    168630
+   ],
+   [
+    "/api/microscopes",
+    636.3999999761581,
+    748.1999999880791,
+    69171
+   ],
+   [
+    "/api/forensic-products",
+    636.8999999761581,
+    753.3999999761581,
+    6038
+   ],
+   [
+    "/api/picc-products",
+    637.1999999880791,
+    757.5999999642372,
+    16102
+   ],
+   [
+    "/api/brands",
+    637.6999999880791,
+    760.5999999642372,
+    3161
+   ]
+  ],
+  "dna": [],
+  "primary": [
+   "/webp/f5272bbd7906e26f9ee7dd647b5a61d0256824f849a95638ae8a6b1fd4726e26.gif",
+   "http://127.0.0.1:19662/webp/f5272bbd7906e26f9ee7dd647b5a61d0256824f849a95638ae8a6b1fd4726e26.gif",
+   950,
+   "auto"
+  ]
+ },
+ {
+  "env": "before",
+  "path": "/san-pham/may-in-ma-vach-cassette-uc-160",
+  "tasks": [
+   [
+    618,
+    83
+   ]
+  ],
+  "paints": [
+   [
+    340,
+    "DIV",
+    ""
+   ],
+   [
+    840,
+    "IMG",
+    "http://127.0.0.1:19662/uploads/products/1798209796643_Eco-may-in-ma-vach-cassette-uc-160.svg"
+   ]
+  ],
+  "shell": 701.6000000238419,
+  "reactMain": 701.6000000238419,
+  "ttfb": 69.10000002384186,
+  "dom": 276.80000001192093,
+  "firstPaint": 256,
+  "css": [
+   [
+    "/assets/index-SRlih2Jw.css",
+    82.10000002384186,
+    135.60000002384186,
+    61623
+   ],
+   [
+    "/assets/Breadcrumb-BGjweIjG.css",
+    303.80000001192093,
+    327.5,
+    695
+   ],
+   [
+    "/assets/QuoteRequestModal-BbaDSVvu.css",
+    307.4000000357628,
+    328.9000000357628,
+    2339
+   ],
+   [
+    "/assets/ProductDetailPage-BWScDOpv.css",
+    308,
+    331.5,
+    20837
+   ]
+  ],
+  "entry": [
+   [
+    "/assets/index-C4Q9F1RI.js",
+    80.10000002384186,
+    116.80000001192093,
+    341122
+   ]
+  ],
+  "fonts": [
+   [
+    "/fonts/inter-v20-vietnamese.woff2",
+    79.30000001192093,
+    100.80000001192093,
+    10552
+   ],
+   [
+    "/fonts/inter-v20-latin.woff2",
+    80.10000002384186,
+    112.19999998807907,
+    48556
+   ]
+  ],
+  "api": [
+   [
+    "/api/products",
+    625.3000000119209,
+    721.6999999880791,
+    168630
+   ],
+   [
+    "/api/microscopes",
+    626,
+    730.4000000357628,
+    69171
+   ],
+   [
+    "/api/forensic-products",
+    626.8000000119209,
+    733.6000000238419,
+    6038
+   ],
+   [
+    "/api/picc-products",
+    627.3000000119209,
+    735.9000000357628,
+    16102
+   ],
+   [
+    "/api/brands",
+    627.8000000119209,
+    739.1000000238419,
+    3161
+   ]
+  ],
+  "dna": [],
+  "primary": [
+   "/uploads/products/1798209796643_Eco-may-in-ma-vach-cassette-uc-160.svg",
+   "http://127.0.0.1:19662/uploads/products/1798209796643_Eco-may-in-ma-vach-cassette-uc-160.svg",
+   300,
+   "auto"
+  ]
+ },
+ {
+  "env": "before",
+  "path": "/tin-tuc",
+  "tasks": [
+   [
+    547.3999999761581,
+    67
+   ]
+  ],
+  "paints": [
+   [
+    260,
+    "DIV",
+    ""
+   ],
+   [
+    660,
+    "P",
+    ""
+   ],
+   [
+    776,
+    "IMG",
+    "http://127.0.0.1:19662/uploads/products/1798204324774_citotest-us-100-09.webp"
+   ]
+  ],
+  "shell": 614.5999999642372,
+  "reactMain": 614.5999999642372,
+  "ttfb": 21.399999976158142,
+  "dom": 209.5,
+  "firstPaint": 192,
+  "css": [
+   [
+    "/assets/index-SRlih2Jw.css",
+    33.80000001192093,
+    94.5,
+    61623
+   ],
+   [
+    "/assets/NewsPage-vVpySgBQ.css",
+    241.30000001192093,
+    276.0999999642372,
+    6923
+   ]
+  ],
+  "entry": [
+   [
+    "/assets/index-C4Q9F1RI.js",
+    32.59999996423721,
+    87.09999996423721,
+    341122
+   ]
+  ],
+  "fonts": [
+   [
+    "/fonts/inter-v20-vietnamese.woff2",
+    32.09999996423721,
+    61,
+    10552
+   ],
+   [
+    "/fonts/inter-v20-latin.woff2",
+    32.5,
+    80.80000001192093,
+    48556
+   ]
+  ],
+  "api": [
+   [
+    "/api/products",
+    551.1999999880791,
+    633.5999999642372,
+    168630
+   ],
+   [
+    "/api/microscopes",
+    551.5999999642372,
+    641,
+    69171
+   ],
+   [
+    "/api/forensic-products",
+    552.0999999642372,
+    644.5,
+    6038
+   ],
+   [
+    "/api/picc-products",
+    552.5999999642372,
+    653.1999999880791,
+    16102
+   ],
+   [
+    "/api/brands",
+    553.1999999880791,
+    657.3999999761581,
+    3161
+   ],
+   [
+    "/api/news",
+    554.5999999642372,
+    685.3999999761581,
+    152207
+   ]
+  ],
+  "dna": [],
+  "primary": null
+ },
+ {
+  "env": "before",
+  "path": "/tin-tuc/lap-dat-may-in-cassette-citotest-uc-160",
+  "tasks": [
+   [
+    545.6000000238419,
+    92
+   ]
+  ],
+  "paints": [
+   [
+    264,
+    "DIV",
+    ""
+   ],
+   [
+    764,
+    "P",
+    ""
+   ]
+  ],
+  "shell": 637.5,
+  "reactMain": 637.5,
+  "ttfb": 57.40000003576279,
+  "dom": 208.80000001192093,
+  "firstPaint": 196,
+  "css": [
+   [
+    "/assets/index-SRlih2Jw.css",
+    72.20000004768372,
+    120.90000003576279,
+    61623
+   ],
+   [
+    "/assets/NewsDetailPage-HRcuxY0_.css",
+    242.9000000357628,
+    286.60000002384186,
+    4949
+   ]
+  ],
+  "entry": [
+   [
+    "/assets/index-C4Q9F1RI.js",
+    70.70000004768372,
+    108.5,
+    341122
+   ]
+  ],
+  "fonts": [
+   [
+    "/fonts/inter-v20-vietnamese.woff2",
+    69.90000003576279,
+    92.40000003576279,
+    10552
+   ],
+   [
+    "/fonts/inter-v20-latin.woff2",
+    70.60000002384186,
+    104.90000003576279,
+    48556
+   ]
+  ],
+  "api": [
+   [
+    "/api/products",
+    550.6000000238419,
+    672,
+    168630
+   ],
+   [
+    "/api/microscopes",
+    550.9000000357628,
+    686.1000000238419,
+    69171
+   ],
+   [
+    "/api/forensic-products",
+    551.1000000238419,
+    690.7000000476837,
+    6038
+   ],
+   [
+    "/api/picc-products",
+    551.4000000357628,
+    696.3000000119209,
+    16102
+   ],
+   [
+    "/api/brands",
+    551.9000000357628,
+    701.3000000119209,
+    3161
+   ]
+  ],
+  "dna": [],
+  "primary": [
+   "/uploads/products/1798204324774_citotest-us-100-09.webp",
+   "http://127.0.0.1:19662/uploads/products/1798204324774_citotest-us-100-09.webp",
+   1638,
+   "auto"
+  ]
+ },
+ {
+  "env": "before",
+  "path": "/giai-phau-benh/laminating-machine",
+  "tasks": [
+   [
+    618.8999999761581,
+    121
+   ]
+  ],
+  "paints": [
+   [
+    352,
+    "DIV",
+    ""
+   ],
+   [
+    804,
+    "IMG",
+    "http://127.0.0.1:19662/assetsFull/dna-800.webp"
+   ]
+  ],
+  "shell": 740.0999999642372,
+  "reactMain": 740.0999999642372,
+  "ttfb": 133.19999998807907,
+  "dom": 278.5,
+  "firstPaint": 288,
+  "css": [
+   [
+    "/assets/index-SRlih2Jw.css",
+    147.0999999642372,
+    210.29999995231628,
+    61623
+   ],
+   [
+    "/assets/Breadcrumb-BGjweIjG.css",
+    311.5,
+    343.69999998807907,
+    695
+   ],
+   [
+    "/assets/ProductCategorySidebar-C2mPkekg.css",
+    312.5999999642372,
+    351.2999999523163,
+    5572
+   ],
+   [
+    "/assets/ConsumablesPage-B0aMzVDG.css",
+    313.39999997615814,
+    354.39999997615814,
+    11191
+   ]
+  ],
+  "entry": [
+   [
+    "/assets/index-C4Q9F1RI.js",
+    145.79999995231628,
+    197.19999998807907,
+    341122
+   ]
+  ],
+  "fonts": [
+   [
+    "/fonts/inter-v20-vietnamese.woff2",
+    145,
+    177.29999995231628,
+    10552
+   ],
+   [
+    "/fonts/inter-v20-latin.woff2",
+    145.5999999642372,
+    195.39999997615814,
+    48556
+   ]
+  ],
+  "api": [
+   [
+    "/api/products",
+    625.0999999642372,
+    762.2999999523163,
+    168630
+   ],
+   [
+    "/api/microscopes",
+    625.6999999880791,
+    773.5,
+    69171
+   ],
+   [
+    "/api/forensic-products",
+    626.5999999642372,
+    776.1999999880791,
+    6038
+   ],
+   [
+    "/api/picc-products",
+    627.5999999642372,
+    780.7999999523163,
+    16102
+   ],
+   [
+    "/api/brands",
+    628.5999999642372,
+    785.3999999761581,
+    3161
+   ],
+   [
+    "/api/microscope-categories",
+    630.1999999880791,
+    791.5999999642372,
+    1064
+   ],
+   [
+    "/api/products",
+    631.0999999642372,
+    805.5999999642372,
+    168630
+   ],
+   [
+    "/api/categories",
+    632,
+    808.8999999761581,
+    5805
+   ],
+   [
+    "/api/public/category-guide",
+    844.7999999523163,
+    962.5,
+    2415
+   ]
+  ],
+  "dna": [
+   [
+    "/assetsFull/dna-800.webp",
+    400.5,
+    409,
+    12610
+   ],
+   [
+    "/assetsFull/dna-1920.webp",
+    636.1999999880791,
+    811.0999999642372,
+    43488
+   ]
+  ],
+  "primary": null
+ },
+ {
+  "env": "after",
+  "path": "/",
+  "tasks": [],
+  "paints": [
+   [
+    272,
+    "DIV",
+    ""
+   ],
+   [
+    772,
+    "SECTION",
+    "http://127.0.0.1:19663/assetsFull/dna-1920.webp"
+   ]
+  ],
+  "shell": 555,
+  "reactMain": 555,
+  "ttfb": 35.10000002384186,
+  "dom": 220.5,
+  "firstPaint": 204,
+  "css": [
+   [
+    "/assets/index-a3BpY68t.css",
+    49.10000002384186,
+    96.40000003576279,
+    7182
+   ],
+   [
+    "/assets/HomePage-CEIhwS9z.css",
+    49.200000047683716,
+    98,
+    6090
+   ],
+   [
+    "/assets/PublicDirectory-Bl4zbQBq.css",
+    49.40000003576279,
+    97.90000003576279,
+    636
+   ]
+  ],
+  "entry": [
+   [
+    "/assets/index-yOEukAd7.js",
+    47.700000047683716,
+    81,
+    106959
+   ]
+  ],
+  "fonts": [
+   [
+    "/fonts/inter-v20-vietnamese.woff2",
+    47.200000047683716,
+    134.80000001192093,
+    10552
+   ],
+   [
+    "/fonts/inter-v20-latin.woff2",
+    47.60000002384186,
+    134.9000000357628,
+    48556
+   ]
+  ],
+  "api": [
+   [
+    "/api/brands",
+    660.3000000119209,
+    678.5,
+    1364
+   ],
+   [
+    "/api/products",
+    662.7000000476837,
+    696.3000000119209,
+    36796
+   ],
+   [
+    "/api/news",
+    663.2000000476837,
+    735.3000000119209,
+    39198
+   ]
+  ],
+  "dna": [
+   [
+    "/assetsFull/dna-1920.webp",
+    49.60000002384186,
+    289.10000002384186,
+    43488
+   ]
+  ],
+  "primary": null
+ },
+ {
+  "env": "after",
+  "path": "/giai-phau-benh",
+  "tasks": [
+   [
+    698.3999999761581,
+    125
+   ]
+  ],
+  "paints": [
+   [
+    404,
+    "DIV",
+    ""
+   ],
+   [
+    872,
+    "IMG",
+    "http://127.0.0.1:19663/assetsFull/dna-1920.webp"
+   ]
+  ],
+  "shell": 698.2999999523163,
+  "reactMain": 698.2999999523163,
+  "ttfb": 73,
+  "dom": 341.5,
+  "firstPaint": 304,
+  "css": [
+   [
+    "/assets/index-a3BpY68t.css",
+    84,
+    151.79999995231628,
+    7182
+   ],
+   [
+    "/assets/Breadcrumb-BGjweIjG.css",
+    84.19999998807907,
+    152.5999999642372,
+    549
+   ],
+   [
+    "/assets/ProductCategorySidebar-C2mPkekg.css",
+    84.39999997615814,
+    156.5,
+    1871
+   ],
+   [
+    "/assets/ConsumablesPage-B0aMzVDG.css",
+    84.79999995231628,
+    156.79999995231628,
+    2969
+   ]
+  ],
+  "entry": [
+   [
+    "/assets/index-yOEukAd7.js",
+    82.79999995231628,
+    135.89999997615814,
+    106959
+   ]
+  ],
+  "fonts": [
+   [
+    "/fonts/inter-v20-vietnamese.woff2",
+    82.39999997615814,
+    197.89999997615814,
+    10552
+   ],
+   [
+    "/fonts/inter-v20-latin.woff2",
+    82.69999998807907,
+    199.29999995231628,
+    48556
+   ]
+  ],
+  "api": [
+   [
+    "/api/brands",
+    699.8999999761581,
+    876.5,
+    1364
+   ],
+   [
+    "/api/microscope-categories",
+    701.2999999523163,
+    879.7999999523163,
+    1064
+   ],
+   [
+    "/api/products",
+    701.7999999523163,
+    891.7999999523163,
+    36796
+   ],
+   [
+    "/api/categories",
+    702.1999999880791,
+    894,
+    1705
+   ]
+  ],
+  "dna": [
+   [
+    "/assetsFull/dna-1920.webp",
+    84.79999995231628,
+    401,
+    43488
+   ]
+  ],
+  "primary": null
+ },
+ {
+  "env": "after",
+  "path": "/kinh-hien-vi",
+  "tasks": [
+   [
+    658.8000000119209,
+    113
+   ]
+  ],
+  "paints": [
+   [
+    392,
+    "DIV",
+    ""
+   ],
+   [
+    824,
+    "IMG",
+    "http://127.0.0.1:19663/assetsFull/dna-1920.webp"
+   ]
+  ],
+  "shell": 658.6000000238419,
+  "reactMain": 658.6000000238419,
+  "ttfb": 67.69999998807907,
+  "dom": 320.9000000357628,
+  "firstPaint": 292,
+  "css": [
+   [
+    "/assets/index-a3BpY68t.css",
+    80.90000003576279,
+    229.69999998807907,
+    7182
+   ],
+   [
+    "/assets/Breadcrumb-BGjweIjG.css",
+    81.10000002384186,
+    229.60000002384186,
+    549
+   ],
+   [
+    "/assets/ProductCategorySidebar-C2mPkekg.css",
+    81.30000001192093,
+    231.69999998807907,
+    1871
+   ],
+   [
+    "/assets/ConsumablesPage-B0aMzVDG.css",
+    81.80000001192093,
+    233.4000000357628,
+    2969
+   ]
+  ],
+  "entry": [
+   [
+    "/assets/index-yOEukAd7.js",
+    79.40000003576279,
+    130.69999998807907,
+    106959
+   ]
+  ],
+  "fonts": [
+   [
+    "/fonts/inter-v20-vietnamese.woff2",
+    78.80000001192093,
+    230.30000001192093,
+    10552
+   ],
+   [
+    "/fonts/inter-v20-latin.woff2",
+    79.30000001192093,
+    230.30000001192093,
+    48556
+   ]
+  ],
+  "api": [
+   [
+    "/api/brands",
+    660.8000000119209,
+    788.1999999880791,
+    1364
+   ],
+   [
+    "/api/categories",
+    662.1999999880791,
+    793.6999999880791,
+    1705
+   ],
+   [
+    "/api/microscope-categories",
+    662.8000000119209,
+    798.4000000357628,
+    1064
+   ],
+   [
+    "/api/microscopes",
+    663.3000000119209,
+    807.4000000357628,
+    14752
+   ]
+  ],
+  "dna": [
+   [
+    "/assetsFull/dna-1920.webp",
+    82,
+    450.19999998807907,
+    43488
+   ]
+  ],
+  "primary": null
+ },
+ {
+  "env": "after",
+  "path": "/san-pham/ban-phau-tich-benh-pham",
+  "tasks": [
+   [
+    649.8999999761581,
+    155
+   ]
+  ],
+  "paints": [
+   [
+    364,
+    "DIV",
+    ""
+   ],
+   [
+    864,
+    "IMG",
+    "http://127.0.0.1:19663/responsive/44030fe98a2457cd9cd4d937ba2f7da39c4f630a2b8fb15488dac98f6997377d.webp"
+   ]
+  ],
+  "shell": 649.3999999761581,
+  "reactMain": 649.5,
+  "ttfb": 65.39999997615814,
+  "dom": 297.69999998807907,
+  "firstPaint": 264,
+  "css": [
+   [
+    "/assets/index-a3BpY68t.css",
+    75.89999997615814,
+    123.09999996423721,
+    7182
+   ],
+   [
+    "/assets/ProductDetailPage-BWScDOpv.css",
+    76.09999996423721,
+    123.39999997615814,
+    4664
+   ],
+   [
+    "/assets/Breadcrumb-BGjweIjG.css",
+    76.29999995231628,
+    126.59999996423721,
+    549
+   ],
+   [
+    "/assets/QuoteRequestModal-BbaDSVvu.css",
+    76.39999997615814,
+    127.69999998807907,
+    1136
+   ]
+  ],
+  "entry": [
+   [
+    "/assets/index-yOEukAd7.js",
+    74.79999995231628,
+    113.19999998807907,
+    106959
+   ]
+  ],
+  "fonts": [
+   [
+    "/fonts/inter-v20-vietnamese.woff2",
+    74.29999995231628,
+    112.09999996423721,
+    10552
+   ],
+   [
+    "/fonts/inter-v20-latin.woff2",
+    74.59999996423721,
+    112.19999998807907,
+    48556
+   ]
+  ],
+  "api": [
+   [
+    "/api/brands",
+    652.0999999642372,
+    817,
+    1364
+   ]
+  ],
+  "dna": [],
+  "primary": [
+   "/images/ban-phau-tich-benh-pham-trimming-tech-130-bio-optica.webp",
+   "http://127.0.0.1:19663/responsive/44030fe98a2457cd9cd4d937ba2f7da39c4f630a2b8fb15488dac98f6997377d.webp",
+   387,
+   "auto"
+  ]
+ },
+ {
+  "env": "after",
+  "path": "/san-pham/may-xu-ly-mo",
+  "tasks": [
+   [
+    513.2999999523163,
+    67
+   ],
+   [
+    588,
+    155
+   ]
+  ],
+  "paints": [
+   [
+    860,
+    "DIV",
+    ""
+   ],
+   [
+    1212,
+    "IMG",
+    "http://127.0.0.1:19663/responsive/0f2f4c01d1867c12b843225f44b745cb497d07c215db9d1a2079cf312f6de0b1.webp"
+   ]
+  ],
+  "shell": 1031.699999988079,
+  "reactMain": 1031.7999999523163,
+  "ttfb": 120.79999995231628,
+  "dom": 579.1999999880791,
+  "firstPaint": 512,
+  "css": [
+   [
+    "/assets/index-a3BpY68t.css",
+    139,
+    231.69999998807907,
+    7182
+   ],
+   [
+    "/assets/ProductDetailPage-BWScDOpv.css",
+    139.19999998807907,
+    235.39999997615814,
+    4664
+   ],
+   [
+    "/assets/Breadcrumb-BGjweIjG.css",
+    139.39999997615814,
+    240.5,
+    549
+   ],
+   [
+    "/assets/QuoteRequestModal-BbaDSVvu.css",
+    139.5,
+    245.29999995231628,
+    1136
+   ]
+  ],
+  "entry": [
+   [
+    "/assets/index-yOEukAd7.js",
+    137.39999997615814,
+    215.89999997615814,
+    106959
+   ]
+  ],
+  "fonts": [
+   [
+    "/fonts/inter-v20-vietnamese.woff2",
+    136.39999997615814,
+    177.79999995231628,
+    10552
+   ],
+   [
+    "/fonts/inter-v20-latin.woff2",
+    137.29999995231628,
+    222.39999997615814,
+    48556
+   ]
+  ],
+  "api": [
+   [
+    "/api/brands",
+    1180.0999999642372,
+    1202.5,
+    1364
+   ]
+  ],
+  "dna": [],
+  "primary": [
+   "/images/may-xu-ly-mo-bio-optica-b-pro450.webp",
+   "http://127.0.0.1:19663/responsive/0f2f4c01d1867c12b843225f44b745cb497d07c215db9d1a2079cf312f6de0b1.webp",
+   387,
+   "auto"
+  ]
+ },
+ {
+  "env": "after",
+  "path": "/tin-tuc/tram-nhuom-dan-lam-tu-dong-aus240-cvr909-plus",
+  "tasks": [
+   [
+    495.69999998807907,
+    77
+   ]
+  ],
+  "paints": [
+   [
+    208,
+    "DIV",
+    ""
+   ],
+   [
+    624,
+    "IMG",
+    "http://127.0.0.1:19663/news-media/bio-optica-ea820736f3d1a22ce8.webp"
+   ]
+  ],
+  "shell": 495.39999997615814,
+  "reactMain": 495.5,
+  "ttfb": 47.10000002384186,
+  "dom": 170,
+  "firstPaint": 172,
+  "css": [
+   [
+    "/assets/index-a3BpY68t.css",
+    60.80000001192093,
+    103.60000002384186,
+    7182
+   ],
+   [
+    "/assets/NewsDetailPage-HRcuxY0_.css",
+    61,
+    109,
+    1828
+   ]
+  ],
+  "entry": [
+   [
+    "/assets/index-yOEukAd7.js",
+    59.39999997615814,
+    99.39999997615814,
+    106959
+   ]
+  ],
+  "fonts": [
+   [
+    "/fonts/inter-v20-vietnamese.woff2",
+    58.60000002384186,
+    85.80000001192093,
+    10552
+   ],
+   [
+    "/fonts/inter-v20-latin.woff2",
+    59.30000001192093,
+    104.80000001192093,
+    48556
+   ]
+  ],
+  "api": [
+   [
+    "/api/brands",
+    498.30000001192093,
+    584.3000000119209,
+    1364
+   ]
+  ],
+  "dna": [],
+  "primary": [
+   "/news-media/bio-optica-ea820736f3d1a22ce8.webp",
+   "http://127.0.0.1:19663/news-media/bio-optica-ea820736f3d1a22ce8.webp",
+   387,
+   "auto"
+  ]
+ },
+ {
+  "env": "after",
+  "path": "/san-pham/may-nhuom-hoa-mo-mien-dich-tu-dong-vitrostainer",
+  "tasks": [
+   [
+    734.2999999523163,
+    81
+   ]
+  ],
+  "paints": [
+   [
+    464,
+    "DIV",
+    ""
+   ],
+   [
+    864,
+    "IMG",
+    "http://127.0.0.1:19663/responsive/88549425628eff1ff85eb2d161e4e180637c4bf25097c244180a3edb572cb5e7.gif"
+   ]
+  ],
+  "shell": 734.1999999880791,
+  "reactMain": 734.1999999880791,
+  "ttfb": 75.89999997615814,
+  "dom": 395.39999997615814,
+  "firstPaint": 380,
+  "css": [
+   [
+    "/assets/index-a3BpY68t.css",
+    98.39999997615814,
+    206.29999995231628,
+    7182
+   ],
+   [
+    "/assets/ProductDetailPage-BWScDOpv.css",
+    98.59999996423721,
+    218.0999999642372,
+    4664
+   ],
+   [
+    "/assets/Breadcrumb-BGjweIjG.css",
+    98.69999998807907,
+    224.5,
+    549
+   ],
+   [
+    "/assets/QuoteRequestModal-BbaDSVvu.css",
+    98.89999997615814,
+    229,
+    1136
+   ]
+  ],
+  "entry": [
+   [
+    "/assets/index-yOEukAd7.js",
+    95.39999997615814,
+    193.19999998807907,
+    106959
+   ]
+  ],
+  "fonts": [
+   [
+    "/fonts/inter-v20-vietnamese.woff2",
+    94.09999996423721,
+    160.29999995231628,
+    10552
+   ],
+   [
+    "/fonts/inter-v20-latin.woff2",
+    95.19999998807907,
+    203.19999998807907,
+    48556
+   ]
+  ],
+  "api": [
+   [
+    "/api/brands",
+    736.3999999761581,
+    854.6999999880791,
+    1364
+   ]
+  ],
+  "dna": [],
+  "primary": [
+   "/webp/f5272bbd7906e26f9ee7dd647b5a61d0256824f849a95638ae8a6b1fd4726e26.gif",
+   "http://127.0.0.1:19663/responsive/88549425628eff1ff85eb2d161e4e180637c4bf25097c244180a3edb572cb5e7.gif",
+   387,
+   "auto"
+  ]
+ },
+ {
+  "env": "after",
+  "path": "/san-pham/may-in-ma-vach-cassette-uc-160",
+  "tasks": [
+   [
+    549.5,
+    111
+   ]
+  ],
+  "paints": [
+   [
+    272,
+    "DIV",
+    ""
+   ],
+   [
+    704,
+    "IMG",
+    "http://127.0.0.1:19663/responsive/a1ff562869f1475450c263b5acb77f0449227ba86b0b3f4d0ea25283bb50c36d.webp"
+   ]
+  ],
+  "shell": 549.3999999761581,
+  "reactMain": 549.3999999761581,
+  "ttfb": 58.5,
+  "dom": 221.89999997615814,
+  "firstPaint": 220,
+  "css": [
+   [
+    "/assets/index-a3BpY68t.css",
+    71,
+    108.19999998807907,
+    7182
+   ],
+   [
+    "/assets/ProductDetailPage-BWScDOpv.css",
+    71.19999998807907,
+    109.5,
+    4664
+   ],
+   [
+    "/assets/Breadcrumb-BGjweIjG.css",
+    71.29999995231628,
+    110.39999997615814,
+    549
+   ],
+   [
+    "/assets/QuoteRequestModal-BbaDSVvu.css",
+    71.39999997615814,
+    111.09999996423721,
+    1136
+   ]
+  ],
+  "entry": [
+   [
+    "/assets/index-yOEukAd7.js",
+    70,
+    102.19999998807907,
+    106959
+   ]
+  ],
+  "fonts": [
+   [
+    "/fonts/inter-v20-vietnamese.woff2",
+    68.89999997615814,
+    88.29999995231628,
+    10552
+   ],
+   [
+    "/fonts/inter-v20-latin.woff2",
+    69.69999998807907,
+    104,
+    48556
+   ]
+  ],
+  "api": [
+   [
+    "/api/brands",
+    551.1999999880791,
+    667.3999999761581,
+    1364
+   ]
+  ],
+  "dna": [],
+  "primary": [
+   "/uploads/products/1798209796643_Eco-may-in-ma-vach-cassette-uc-160.svg",
+   "http://127.0.0.1:19663/responsive/a1ff562869f1475450c263b5acb77f0449227ba86b0b3f4d0ea25283bb50c36d.webp",
+   387,
+   "auto"
+  ]
+ },
+ {
+  "env": "after",
+  "path": "/tin-tuc",
+  "tasks": [
+   [
+    202.80000001192093,
+    52
+   ],
+   [
+    310.30000001192093,
+    56
+   ],
+   [
+    599.5,
+    95
+   ]
+  ],
+  "paints": [
+   [
+    300,
+    "DIV",
+    ""
+   ],
+   [
+    768,
+    "P",
+    ""
+   ],
+   [
+    868,
+    "IMG",
+    "http://127.0.0.1:19663/responsive/fe35c9cc0406a76f5ad23ab0d35c1cd704f29522beb2dd1a86890b7c4697655e.webp"
+   ]
+  ],
+  "shell": 599.1000000238419,
+  "reactMain": 599.2000000476837,
+  "ttfb": 24.200000047683716,
+  "dom": 254.4000000357628,
+  "firstPaint": 236,
+  "css": [
+   [
+    "/assets/index-a3BpY68t.css",
+    39.90000003576279,
+    104.30000001192093,
+    7182
+   ],
+   [
+    "/assets/NewsPage-vVpySgBQ.css",
+    40.10000002384186,
+    109.80000001192093,
+    2224
+   ]
+  ],
+  "entry": [
+   [
+    "/assets/index-yOEukAd7.js",
+    37.60000002384186,
+    83.5,
+    106959
+   ]
+  ],
+  "fonts": [
+   [
+    "/fonts/inter-v20-vietnamese.woff2",
+    36.90000003576279,
+    88.5,
+    10552
+   ],
+   [
+    "/fonts/inter-v20-latin.woff2",
+    37.5,
+    88.40000003576279,
+    48556
+   ]
+  ],
+  "api": [
+   [
+    "/api/brands",
+    604.8000000119209,
+    707.1000000238419,
+    1364
+   ],
+   [
+    "/api/news",
+    606.9000000357628,
+    766.4000000357628,
+    39198
+   ]
+  ],
+  "dna": [],
+  "primary": [
+   "/uploads/products/1798204324774_citotest-us-100-09.webp",
+   "http://127.0.0.1:19663/responsive/fe35c9cc0406a76f5ad23ab0d35c1cd704f29522beb2dd1a86890b7c4697655e.webp",
+   379,
+   "eager"
+  ]
+ },
+ {
+  "env": "after",
+  "path": "/tin-tuc/lap-dat-may-in-cassette-citotest-uc-160",
+  "tasks": [
+   [
+    547.7000000476837,
+    119
+   ]
+  ],
+  "paints": [
+   [
+    272,
+    "DIV",
+    ""
+   ],
+   [
+    724,
+    "P",
+    ""
+   ]
+  ],
+  "shell": 547.4000000357628,
+  "reactMain": 547.5,
+  "ttfb": 39.200000047683716,
+  "dom": 207,
+  "firstPaint": 204,
+  "css": [
+   [
+    "/assets/index-a3BpY68t.css",
+    50.60000002384186,
+    110.10000002384186,
+    7182
+   ],
+   [
+    "/assets/NewsDetailPage-HRcuxY0_.css",
+    50.80000001192093,
+    112,
+    1828
+   ]
+  ],
+  "entry": [
+   [
+    "/assets/index-yOEukAd7.js",
+    49.700000047683716,
+    89.90000003576279,
+    106959
+   ]
+  ],
+  "fonts": [
+   [
+    "/fonts/inter-v20-vietnamese.woff2",
+    49,
+    73.70000004768372,
+    10552
+   ],
+   [
+    "/fonts/inter-v20-latin.woff2",
+    49.5,
+    91.10000002384186,
+    48556
+   ]
+  ],
+  "api": [
+   [
+    "/api/brands",
+    549.9000000357628,
+    679.1000000238419,
+    1364
+   ]
+  ],
+  "dna": [],
+  "primary": [
+   "/uploads/products/1798204324774_citotest-us-100-09.webp",
+   "http://127.0.0.1:19663/responsive/fe35c9cc0406a76f5ad23ab0d35c1cd704f29522beb2dd1a86890b7c4697655e.webp",
+   387,
+   "auto"
+  ]
+ },
+ {
+  "env": "after",
+  "path": "/giai-phau-benh/laminating-machine",
+  "tasks": [
+   [
+    742.5,
+    546
+   ]
+  ],
+  "paints": [
+   [
+    452,
+    "DIV",
+    ""
+   ]
+  ],
+  "shell": 742.1999999880791,
+  "reactMain": 742.1999999880791,
+  "ttfb": 131.5,
+  "dom": 392.30000001192093,
+  "firstPaint": 368,
+  "css": [
+   [
+    "/assets/index-a3BpY68t.css",
+    148.30000001192093,
+    227.60000002384186,
+    7182
+   ],
+   [
+    "/assets/Breadcrumb-BGjweIjG.css",
+    149,
+    231.80000001192093,
+    549
+   ],
+   [
+    "/assets/ProductCategorySidebar-C2mPkekg.css",
+    149.30000001192093,
+    236.80000001192093,
+    1871
+   ],
+   [
+    "/assets/ConsumablesPage-B0aMzVDG.css",
+    150.30000001192093,
+    237.4000000357628,
+    2969
+   ]
+  ],
+  "entry": [
+   [
+    "/assets/index-yOEukAd7.js",
+    146.10000002384186,
+    221.5,
+    106959
+   ]
+  ],
+  "fonts": [
+   [
+    "/fonts/inter-v20-vietnamese.woff2",
+    145.5,
+    226.4000000357628,
+    10552
+   ],
+   [
+    "/fonts/inter-v20-latin.woff2",
+    145.9000000357628,
+    230.19999998807907,
+    48556
+   ]
+  ],
+  "api": [
+   [
+    "/api/brands",
+    746.5,
+    1308.199999988079,
+    1364
+   ]
+  ],
+  "dna": [
+   [
+    "/assetsFull/dna-1920.webp",
+    150.60000002384186,
+    322.19999998807907,
+    43488
+   ]
+  ],
+  "primary": null
+ }
+]

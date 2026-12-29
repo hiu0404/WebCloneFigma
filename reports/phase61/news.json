@@ -1,0 +1,686 @@
+[
+ {
+  "path": "/tin-tuc",
+  "device": "mobile",
+  "run": 1,
+  "time": "2026-12-29T05:11:57.941Z",
+  "version": "12.8.2",
+  "score": 81,
+  "lcp": 4568.789000000001,
+  "cls": 0.03888213851761847,
+  "tbt": 59.5,
+  "ttfb": 9.402000000000001,
+  "main": 1402.6879999999999,
+  "jsTime": 382.15200000000044,
+  "requests": 33,
+  "bytes": 1383869,
+  "js": 133424,
+  "css": 9666,
+  "img": 1065562,
+  "font": 59332,
+  "api": [
+   [
+    "/api/brands",
+    1420
+   ],
+   [
+    "/api/news",
+    39256
+   ]
+  ],
+  "el": [
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "node",
+      "valueType": "node",
+      "label": "Element"
+     }
+    ],
+    "items": [
+     {
+      "node": {
+       "type": "node",
+       "lhId": "page-0-IMG",
+       "path": "1,HTML,1,BODY,0,DIV,1,DIV,0,DIV,1,DIV,0,MAIN,3,SECTION,0,A,0,DIV,0,IMG",
+       "selector": "section._newsGrid_kj1v4_109 > a._newsCard_kj1v4_116 > div._imageFrame_kj1v4_126 > img._newsImage_kj1v4_133",
+       "boundingRect": {
+        "top": 415,
+        "bottom": 644,
+        "left": 16,
+        "right": 396,
+        "width": 380,
+        "height": 229
+       },
+       "snippet": "<img sizes=\"(max-width: 600px) 92vw, 360px\" decoding=\"async\" class=\"_newsImage_kj1v4_133\" alt=\"Máy in cassette UC-160 bên phải đang mở bàn phím ảo, cạnh máy in lam kính …\" width=\"1638\" height=\"960\" loading=\"eager\" fetchpriority=\"high\" srcset=\"/responsive/3ee27e5d35ff3070d77c7337509ded2199a683baa73915067a98924ed746ab…\" src=\"http://127.0.0.1:19663/responsive/fe35c9cc0406a76f5ad23ab0d35c1cd704f29522…\">",
+       "nodeLabel": "Máy in cassette UC-160 bên phải đang mở bàn phím ảo, cạnh máy in lam kính US-10…"
+      }
+     }
+    ]
+   },
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "phase",
+      "valueType": "text",
+      "label": "Phase"
+     },
+     {
+      "key": "percent",
+      "valueType": "text",
+      "label": "% of LCP"
+     },
+     {
+      "key": "timing",
+      "valueType": "ms",
+      "label": "Timing"
+     }
+    ],
+    "items": [
+     {
+      "phase": "TTFB",
+      "timing": 465.19725,
+      "percent": "10%"
+     },
+     {
+      "phase": "Load Delay",
+      "timing": 0,
+      "percent": "0%"
+     },
+     {
+      "phase": "Load Time",
+      "timing": 1238.836368337022,
+      "percent": "27%"
+     },
+     {
+      "phase": "Render Delay",
+      "timing": 2864.755381662979,
+      "percent": "63%"
+     }
+    ]
+   }
+  ],
+  "blocking": [
+   [
+    "http://127.0.0.1:19663/assets/NewsPage-DAX0vhp7.css",
+    315
+   ],
+   [
+    "http://127.0.0.1:19663/assets/index-a3BpY68t.css",
+    165
+   ]
+  ]
+ },
+ {
+  "path": "/tin-tuc",
+  "device": "desktop",
+  "run": 1,
+  "time": "2026-12-29T05:12:05.828Z",
+  "version": "12.8.2",
+  "score": 99,
+  "lcp": 965.8008,
+  "cls": 0.0237037037037037,
+  "tbt": 0,
+  "ttfb": 9.792000000000002,
+  "main": 306.1700000000004,
+  "jsTime": 81.06800000000017,
+  "requests": 33,
+  "bytes": 1198190,
+  "js": 133424,
+  "css": 9666,
+  "img": 879883,
+  "font": 59332,
+  "api": [
+   [
+    "/api/brands",
+    1420
+   ],
+   [
+    "/api/news",
+    39256
+   ]
+  ],
+  "el": [
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "node",
+      "valueType": "node",
+      "label": "Element"
+     }
+    ],
+    "items": [
+     {
+      "node": {
+       "type": "node",
+       "lhId": "page-0-IMG",
+       "path": "1,HTML,1,BODY,0,DIV,1,DIV,0,DIV,1,DIV,0,MAIN,3,SECTION,2,A,0,DIV,0,IMG",
+       "selector": "section._newsGrid_kj1v4_109 > a._newsCard_kj1v4_116 > div._imageFrame_kj1v4_126 > img._newsImage_kj1v4_133",
+       "boundingRect": {
+        "top": 307,
+        "bottom": 544,
+        "left": 900,
+        "right": 1294,
+        "width": 394,
+        "height": 237
+       },
+       "snippet": "<img sizes=\"(max-width: 600px) 92vw, 360px\" decoding=\"async\" class=\"_newsImage_kj1v4_133\" alt=\"Máy quét tiêu bản HURON TissueScope LE bên cạnh màn hình hiển thị ảnh mô v…\" width=\"1448\" height=\"1086\" loading=\"lazy\" srcset=\"/responsive/e9455fbb39d9432040e476acce3dcf053833685e303200a3798c045450d6ef…\" src=\"http://127.0.0.1:19663/responsive/e9455fbb39d9432040e476acce3dcf053833685e…\">",
+       "nodeLabel": "Máy quét tiêu bản HURON TissueScope LE bên cạnh màn hình hiển thị ảnh mô và máy…"
+      }
+     }
+    ]
+   },
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "phase",
+      "valueType": "text",
+      "label": "Phase"
+     },
+     {
+      "key": "percent",
+      "valueType": "text",
+      "label": "% of LCP"
+     },
+     {
+      "key": "timing",
+      "valueType": "ms",
+      "label": "Timing"
+     }
+    ],
+    "items": [
+     {
+      "phase": "TTFB",
+      "timing": 140.2002,
+      "percent": "15%"
+     },
+     {
+      "phase": "Load Delay",
+      "timing": 60.24994533609052,
+      "percent": "6%"
+     },
+     {
+      "phase": "Load Time",
+      "timing": 56.75625824477939,
+      "percent": "6%"
+     },
+     {
+      "phase": "Render Delay",
+      "timing": 708.5943964191301,
+      "percent": "73%"
+     }
+    ]
+   }
+  ],
+  "blocking": [
+   [
+    "http://127.0.0.1:19663/assets/NewsPage-DAX0vhp7.css",
+    100
+   ],
+   [
+    "http://127.0.0.1:19663/assets/index-a3BpY68t.css",
+    60
+   ]
+  ]
+ },
+ {
+  "path": "/tin-tuc",
+  "device": "mobile",
+  "run": 2,
+  "time": "2026-12-29T05:12:13.530Z",
+  "version": "12.8.2",
+  "score": 83,
+  "lcp": 4428.9983,
+  "cls": 0.03888213851761847,
+  "tbt": 35,
+  "ttfb": 7.934,
+  "main": 1360.475999999999,
+  "jsTime": 329.604000000001,
+  "requests": 33,
+  "bytes": 1383869,
+  "js": 133424,
+  "css": 9666,
+  "img": 1065562,
+  "font": 59332,
+  "api": [
+   [
+    "/api/brands",
+    1420
+   ],
+   [
+    "/api/news",
+    39256
+   ]
+  ],
+  "el": [
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "node",
+      "valueType": "node",
+      "label": "Element"
+     }
+    ],
+    "items": [
+     {
+      "node": {
+       "type": "node",
+       "lhId": "page-0-IMG",
+       "path": "1,HTML,1,BODY,0,DIV,1,DIV,0,DIV,1,DIV,0,MAIN,3,SECTION,0,A,0,DIV,0,IMG",
+       "selector": "section._newsGrid_kj1v4_109 > a._newsCard_kj1v4_116 > div._imageFrame_kj1v4_126 > img._newsImage_kj1v4_133",
+       "boundingRect": {
+        "top": 415,
+        "bottom": 644,
+        "left": 16,
+        "right": 396,
+        "width": 380,
+        "height": 229
+       },
+       "snippet": "<img sizes=\"(max-width: 600px) 92vw, 360px\" decoding=\"async\" class=\"_newsImage_kj1v4_133\" alt=\"Máy in cassette UC-160 bên phải đang mở bàn phím ảo, cạnh máy in lam kính …\" width=\"1638\" height=\"960\" loading=\"eager\" fetchpriority=\"high\" srcset=\"/responsive/3ee27e5d35ff3070d77c7337509ded2199a683baa73915067a98924ed746ab…\" src=\"http://127.0.0.1:19663/responsive/fe35c9cc0406a76f5ad23ab0d35c1cd704f29522…\">",
+       "nodeLabel": "Máy in cassette UC-160 bên phải đang mở bàn phím ảo, cạnh máy in lam kính US-10…"
+      }
+     }
+    ]
+   },
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "phase",
+      "valueType": "text",
+      "label": "Phase"
+     },
+     {
+      "key": "percent",
+      "valueType": "text",
+      "label": "% of LCP"
+     },
+     {
+      "key": "timing",
+      "valueType": "ms",
+      "label": "Timing"
+     }
+    ],
+    "items": [
+     {
+      "phase": "TTFB",
+      "timing": 470.66610000000003,
+      "percent": "11%"
+     },
+     {
+      "phase": "Load Delay",
+      "timing": 0,
+      "percent": "0%"
+     },
+     {
+      "phase": "Load Time",
+      "timing": 667.4271823422208,
+      "percent": "15%"
+     },
+     {
+      "phase": "Render Delay",
+      "timing": 3290.9050176577794,
+      "percent": "74%"
+     }
+    ]
+   }
+  ],
+  "blocking": [
+   [
+    "http://127.0.0.1:19663/assets/NewsPage-DAX0vhp7.css",
+    321
+   ],
+   [
+    "http://127.0.0.1:19663/assets/index-a3BpY68t.css",
+    321
+   ]
+  ]
+ },
+ {
+  "path": "/tin-tuc",
+  "device": "desktop",
+  "run": 2,
+  "time": "2026-12-29T05:12:20.872Z",
+  "version": "12.8.2",
+  "score": 99,
+  "lcp": 913.6982,
+  "cls": 0.0237037037037037,
+  "tbt": 0,
+  "ttfb": 13.035,
+  "main": 358.8630000000005,
+  "jsTime": 99.07800000000029,
+  "requests": 33,
+  "bytes": 1198190,
+  "js": 133424,
+  "css": 9666,
+  "img": 879883,
+  "font": 59332,
+  "api": [
+   [
+    "/api/brands",
+    1420
+   ],
+   [
+    "/api/news",
+    39256
+   ]
+  ],
+  "el": [
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "node",
+      "valueType": "node",
+      "label": "Element"
+     }
+    ],
+    "items": [
+     {
+      "node": {
+       "type": "node",
+       "lhId": "page-0-IMG",
+       "path": "1,HTML,1,BODY,0,DIV,1,DIV,0,DIV,1,DIV,0,MAIN,3,SECTION,2,A,0,DIV,0,IMG",
+       "selector": "section._newsGrid_kj1v4_109 > a._newsCard_kj1v4_116 > div._imageFrame_kj1v4_126 > img._newsImage_kj1v4_133",
+       "boundingRect": {
+        "top": 307,
+        "bottom": 544,
+        "left": 900,
+        "right": 1294,
+        "width": 394,
+        "height": 237
+       },
+       "snippet": "<img sizes=\"(max-width: 600px) 92vw, 360px\" decoding=\"async\" class=\"_newsImage_kj1v4_133\" alt=\"Máy quét tiêu bản HURON TissueScope LE bên cạnh màn hình hiển thị ảnh mô v…\" width=\"1448\" height=\"1086\" loading=\"lazy\" srcset=\"/responsive/e9455fbb39d9432040e476acce3dcf053833685e303200a3798c045450d6ef…\" src=\"http://127.0.0.1:19663/responsive/e9455fbb39d9432040e476acce3dcf053833685e…\">",
+       "nodeLabel": "Máy quét tiêu bản HURON TissueScope LE bên cạnh màn hình hiển thị ảnh mô và máy…"
+      }
+     }
+    ]
+   },
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "phase",
+      "valueType": "text",
+      "label": "Phase"
+     },
+     {
+      "key": "percent",
+      "valueType": "text",
+      "label": "% of LCP"
+     },
+     {
+      "key": "timing",
+      "valueType": "ms",
+      "label": "Timing"
+     }
+    ],
+    "items": [
+     {
+      "phase": "TTFB",
+      "timing": 132.42455,
+      "percent": "14%"
+     },
+     {
+      "phase": "Load Delay",
+      "timing": 59.15075962500276,
+      "percent": "6%"
+     },
+     {
+      "phase": "Load Time",
+      "timing": 32.01692416930274,
+      "percent": "4%"
+     },
+     {
+      "phase": "Render Delay",
+      "timing": 690.1059662056946,
+      "percent": "76%"
+     }
+    ]
+   }
+  ],
+  "blocking": [
+   [
+    "http://127.0.0.1:19663/assets/NewsPage-DAX0vhp7.css",
+    92
+   ],
+   [
+    "http://127.0.0.1:19663/assets/index-a3BpY68t.css",
+    52
+   ]
+  ]
+ },
+ {
+  "path": "/tin-tuc",
+  "device": "mobile",
+  "run": 3,
+  "time": "2026-12-29T05:12:28.483Z",
+  "version": "12.8.2",
+  "score": 83,
+  "lcp": 4381.28025,
+  "cls": 0.03888213851761847,
+  "tbt": 40,
+  "ttfb": 8.225999999999999,
+  "main": 1184.456000000002,
+  "jsTime": 293.72000000000094,
+  "requests": 33,
+  "bytes": 1383869,
+  "js": 133424,
+  "css": 9666,
+  "img": 1065562,
+  "font": 59332,
+  "api": [
+   [
+    "/api/brands",
+    1420
+   ],
+   [
+    "/api/news",
+    39256
+   ]
+  ],
+  "el": [
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "node",
+      "valueType": "node",
+      "label": "Element"
+     }
+    ],
+    "items": [
+     {
+      "node": {
+       "type": "node",
+       "lhId": "page-0-IMG",
+       "path": "1,HTML,1,BODY,0,DIV,1,DIV,0,DIV,1,DIV,0,MAIN,3,SECTION,0,A,0,DIV,0,IMG",
+       "selector": "section._newsGrid_kj1v4_109 > a._newsCard_kj1v4_116 > div._imageFrame_kj1v4_126 > img._newsImage_kj1v4_133",
+       "boundingRect": {
+        "top": 415,
+        "bottom": 644,
+        "left": 16,
+        "right": 396,
+        "width": 380,
+        "height": 229
+       },
+       "snippet": "<img sizes=\"(max-width: 600px) 92vw, 360px\" decoding=\"async\" class=\"_newsImage_kj1v4_133\" alt=\"Máy in cassette UC-160 bên phải đang mở bàn phím ảo, cạnh máy in lam kính …\" width=\"1638\" height=\"960\" loading=\"eager\" fetchpriority=\"high\" srcset=\"/responsive/3ee27e5d35ff3070d77c7337509ded2199a683baa73915067a98924ed746ab…\" src=\"http://127.0.0.1:19663/responsive/fe35c9cc0406a76f5ad23ab0d35c1cd704f29522…\">",
+       "nodeLabel": "Máy in cassette UC-160 bên phải đang mở bàn phím ảo, cạnh máy in lam kính US-10…"
+      }
+     }
+    ]
+   },
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "phase",
+      "valueType": "text",
+      "label": "Phase"
+     },
+     {
+      "key": "percent",
+      "valueType": "text",
+      "label": "% of LCP"
+     },
+     {
+      "key": "timing",
+      "valueType": "ms",
+      "label": "Timing"
+     }
+    ],
+    "items": [
+     {
+      "phase": "TTFB",
+      "timing": 458.42675,
+      "percent": "10%"
+     },
+     {
+      "phase": "Load Delay",
+      "timing": 87.44700782604963,
+      "percent": "2%"
+     },
+     {
+      "phase": "Load Time",
+      "timing": 530.5860161560814,
+      "percent": "12%"
+     },
+     {
+      "phase": "Render Delay",
+      "timing": 3304.8204760178687,
+      "percent": "75%"
+     }
+    ]
+   }
+  ],
+  "blocking": [
+   [
+    "http://127.0.0.1:19663/assets/index-a3BpY68t.css",
+    308
+   ],
+   [
+    "http://127.0.0.1:19663/assets/NewsPage-DAX0vhp7.css",
+    308
+   ]
+  ]
+ },
+ {
+  "path": "/tin-tuc",
+  "device": "desktop",
+  "run": 3,
+  "time": "2026-12-29T05:12:35.913Z",
+  "version": "12.8.2",
+  "score": 99,
+  "lcp": 874.5257999999999,
+  "cls": 0.0237037037037037,
+  "tbt": 0,
+  "ttfb": 9.907,
+  "main": 316.1520000000008,
+  "jsTime": 82.65900000000018,
+  "requests": 33,
+  "bytes": 1198190,
+  "js": 133424,
+  "css": 9666,
+  "img": 879883,
+  "font": 59332,
+  "api": [
+   [
+    "/api/brands",
+    1420
+   ],
+   [
+    "/api/news",
+    39256
+   ]
+  ],
+  "el": [
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "node",
+      "valueType": "node",
+      "label": "Element"
+     }
+    ],
+    "items": [
+     {
+      "node": {
+       "type": "node",
+       "lhId": "page-0-IMG",
+       "path": "1,HTML,1,BODY,0,DIV,1,DIV,0,DIV,1,DIV,0,MAIN,3,SECTION,2,A,0,DIV,0,IMG",
+       "selector": "section._newsGrid_kj1v4_109 > a._newsCard_kj1v4_116 > div._imageFrame_kj1v4_126 > img._newsImage_kj1v4_133",
+       "boundingRect": {
+        "top": 307,
+        "bottom": 544,
+        "left": 900,
+        "right": 1294,
+        "width": 394,
+        "height": 237
+       },
+       "snippet": "<img sizes=\"(max-width: 600px) 92vw, 360px\" decoding=\"async\" class=\"_newsImage_kj1v4_133\" alt=\"Máy quét tiêu bản HURON TissueScope LE bên cạnh màn hình hiển thị ảnh mô v…\" width=\"1448\" height=\"1086\" loading=\"lazy\" srcset=\"/responsive/e9455fbb39d9432040e476acce3dcf053833685e303200a3798c045450d6ef…\" src=\"http://127.0.0.1:19663/responsive/e9455fbb39d9432040e476acce3dcf053833685e…\">",
+       "nodeLabel": "Máy quét tiêu bản HURON TissueScope LE bên cạnh màn hình hiển thị ảnh mô và máy…"
+      }
+     }
+    ]
+   },
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "phase",
+      "valueType": "text",
+      "label": "Phase"
+     },
+     {
+      "key": "percent",
+      "valueType": "text",
+      "label": "% of LCP"
+     },
+     {
+      "key": "timing",
+      "valueType": "ms",
+      "label": "Timing"
+     }
+    ],
+    "items": [
+     {
+      "phase": "TTFB",
+      "timing": 132.63145,
+      "percent": "15%"
+     },
+     {
+      "phase": "Load Delay",
+      "timing": 34.61527316645288,
+      "percent": "4%"
+     },
+     {
+      "phase": "Load Time",
+      "timing": 20.720409091595002,
+      "percent": "2%"
+     },
+     {
+      "phase": "Render Delay",
+      "timing": 686.558667741952,
+      "percent": "79%"
+     }
+    ]
+   }
+  ],
+  "blocking": [
+   [
+    "http://127.0.0.1:19663/assets/index-a3BpY68t.css",
+    53
+   ],
+   [
+    "http://127.0.0.1:19663/assets/NewsPage-DAX0vhp7.css",
+    93
+   ]
+  ]
+ }
+]

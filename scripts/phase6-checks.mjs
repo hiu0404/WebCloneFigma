@@ -1,9 +1,10 @@
+const phase61=process.argv.includes('--phase61')
 import fs from 'node:fs'
 import assert from 'node:assert/strict'
-const dir='reports/phase6/'
+const dir=(phase61?'reports/phase61/seo/':'reports/phase6/')
 const read=name=>JSON.parse(fs.readFileSync(dir+name+'.json'))
 const {pages,unlisted}=read('after'),pre=read('before').pages
-assert.equal(pages['/'].url,'http://127.0.0.1:19662/')
+assert.equal(pages['/'].url,(phase61?'http://127.0.0.1:19663/':'http://127.0.0.1:19662/'))
 const result={browser:{},links:0,filters:[],documents:0}
 for(const env of ['before','after']){
  const rows=read(env+'-browser')
@@ -16,7 +17,7 @@ for(const [url,row] of Object.entries(pages)){
  assert.equal(row.status,200)
  assert.equal(row.canonical,row.url)
  if(!row.primary)continue
- assert.deepEqual(row.images.slice(1),pre[url].images.filter(x=>x!==pre[url].primary&&!/1798209712562_|1798209713728_/.test(x)).map(x=>x.replace(':19660/',':19662/')))
+ assert.deepEqual(row.images.slice(1),phase61 ? pre[url].images.slice(1).map(x=>x.replace(':19662/',':19663/')) : pre[url].images.filter(x=>x!==pre[url].primary&&!/1798209712562_|1798209713728_/.test(x)).map(x=>x.replace(':19660/',':19662/')))
  result.documents+=Object.keys(row.pdf).length
  for(const ref of row.related){
   assert.ok(pages[ref].related.includes(url))

@@ -1,0 +1,130 @@
+[
+ {
+  "url": "http://127.0.0.1:19662/san-pham/kiem-tra-seo-url-khong-ton-tai-20261225",
+  "at": "2026-12-29T04:42:58.043028+00:00",
+  "chain": [
+   [
+    404,
+    "http://127.0.0.1:19662/san-pham/kiem-tra-seo-url-khong-ton-tai-20261225"
+   ]
+  ],
+  "status": 404,
+  "final": "http://127.0.0.1:19662/san-pham/kiem-tra-seo-url-khong-ton-tai-20261225",
+  "robotsHeader": "noindex",
+  "mime": "text/html; charset=utf-8",
+  "range": "",
+  "size": 2033,
+  "sec": 0.05,
+  "expected": "404",
+  "target": "noindex",
+  "noindex": true
+ },
+ {
+  "url": "http://127.0.0.1:19662/kiem-tra-seo-khong-ton-tai-20261225",
+  "at": "2026-12-29T04:42:58.097038+00:00",
+  "chain": [
+   [
+    404,
+    "http://127.0.0.1:19662/kiem-tra-seo-khong-ton-tai-20261225"
+   ]
+  ],
+  "status": 404,
+  "final": "http://127.0.0.1:19662/kiem-tra-seo-khong-ton-tai-20261225",
+  "robotsHeader": "noindex",
+  "mime": "text/html; charset=utf-8",
+  "range": "",
+  "size": 2033,
+  "sec": 0.0,
+  "expected": "404",
+  "target": "noindex",
+  "noindex": true
+ },
+ {
+  "url": "http://127.0.0.1:19662/giai-phau-benh/",
+  "at": "2026-12-29T04:42:58.102042+00:00",
+  "chain": [
+   [
+    301,
+    "http://127.0.0.1:19662/giai-phau-benh/"
+   ],
+   [
+    200,
+    "http://127.0.0.1:19662/giai-phau-benh"
+   ]
+  ],
+  "status": 200,
+  "final": "http://127.0.0.1:19662/giai-phau-benh",
+  "robotsHeader": "",
+  "mime": "text/html; charset=utf-8",
+  "range": "",
+  "size": 11090,
+  "sec": 0.09,
+  "expected": "301",
+  "target": "/giai-phau-benh",
+  "noindex": false
+ },
+ {
+  "url": "http://127.0.0.1:19662/san-pham/may-xu-ly-mo/",
+  "at": "2026-12-29T04:42:58.185060+00:00",
+  "chain": [
+   [
+    301,
+    "http://127.0.0.1:19662/san-pham/may-xu-ly-mo/"
+   ],
+   [
+    200,
+    "http://127.0.0.1:19662/san-pham/may-xu-ly-mo"
+   ]
+  ],
+  "status": 200,
+  "final": "http://127.0.0.1:19662/san-pham/may-xu-ly-mo",
+  "robotsHeader": "",
+  "mime": "text/html; charset=utf-8",
+  "range": "",
+  "size": 57947,
+  "sec": 0.11,
+  "expected": "301",
+  "target": "/san-pham/may-xu-ly-mo",
+  "noindex": false
+ },
+ {
+  "url": "http://127.0.0.1:19662/cassette-nhua-co-nap-lo-nho/",
+  "at": "2026-12-29T04:42:58.302090+00:00",
+  "chain": [
+   [
+    404,
+    "http://127.0.0.1:19662/cassette-nhua-co-nap-lo-nho/"
+   ]
+  ],
+  "status": 404,
+  "final": "http://127.0.0.1:19662/cassette-nhua-co-nap-lo-nho/",
+  "robotsHeader": "noindex",
+  "mime": "text/plain; charset=utf-8",
+  "range": "",
+  "size": 9,
+  "sec": 0.0,
+  "expected": "404",
+  "target": "noindex",
+  "noindex": true
+ },
+ {
+  "url": "http://127.0.0.1:19662/cassette-nhua-co-nap-lo-nho",
+  "at": "2026-12-29T04:42:58.307088+00:00",
+  "chain": [
+   [
+    404,
+    "http://127.0.0.1:19662/cassette-nhua-co-nap-lo-nho"
+   ]
+  ],
+  "status": 404,
+  "final": "http://127.0.0.1:19662/cassette-nhua-co-nap-lo-nho",
+  "robotsHeader": "noindex",
+  "mime": "text/plain; charset=utf-8",
+  "range": "",
+  "size": 9,
+  "sec": 0.02,
+  "expected": "404",
+  "target": "noindex",
+  "noindex": true
+ }
+]

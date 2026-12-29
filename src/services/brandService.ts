@@ -25,7 +25,12 @@ async function responseError(res: Response, fallback: string) {
   }
 }
 
-export async function apiGetBrands(): Promise<Brand[]> {
+let pending: Promise<Brand[]> | undefined
+export function apiGetBrands() {
+  return pending ??= loadBrands().finally(() => { pending = undefined })
+}
+
+async function loadBrands(): Promise<Brand[]> {
   try {
     const res = await fetch(apiUrl('/api/brands'), { credentials: 'include' })
     if (!res.ok) throw new Error('Không tải được danh sách hãng')

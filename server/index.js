@@ -1,3 +1,4 @@
+import { delivery, encode, presentation } from './delivery.js'
 import { sitemapProductImages } from './image-sitemap.js'
 import { publicProductDisplay } from './public-product-display.js'
 import { sharingImage, breadcrumbSchema, vitroPath, vitroTrail, vitroDossier } from '../src/lib/publicSeo.js'
@@ -125,6 +126,7 @@ function corsOrigin(origin, cb) {
 const app = express()
 app.set('trust proxy', 1)
 app.use(cors({ origin: corsOrigin, credentials: true }))
+if (process.env.NODE_ENV === 'production') app.use(delivery(distDir))
 app.use(express.json({ limit: '2mb' }))
 app.use('/api', (_req, res, next) => {
   res.set('X-Robots-Tag', 'noindex')
@@ -2652,11 +2654,13 @@ const staticSeo = {
   '/tin-tuc': ['Tin tức và cập nhật | Ecolink', 'Tin tức về sản phẩm, thiết bị và giải pháp được Ecolink giới thiệu trong lĩnh vực khoa học và y tế.'],
   '/tim-kiem': ['Tìm kiếm | Ecolink', 'Tìm thiết bị, vật tư tiêu hao, hóa chất, kháng thể và bài viết giải pháp tại Ecolink.'],
 }
+const decorate = isProd ? presentation(distDir, uploadsDir) : html => html
 if (isProd && fs.existsSync(path.join(distDir, 'index.html'))) {
   app.use((req,res,next) => req.path === '/index.html' ? res.redirect(301, '/') : next())
   app.use(express.static(distDir, {
     index: false,
     setHeaders(res, filePath) {
+      if (path.dirname(filePath) === path.join(distDir,'responsive') && /^[a-f0-9]{64}\.(?:webp|jpg|png|avif|gif)$/.test(path.basename(filePath))) res.setHeader('Cache-Control','public, max-age=31536000, immutable')
       if (/^[a-f0-9]{64}\.(?:webp|png|gif)$/.test(path.basename(filePath)) && path.dirname(filePath) === path.join(distDir, 'webp')) {
         res.setHeader('Cache-Control', 'public, max-age=31536000, immutable')
       }
@@ -2794,7 +2798,7 @@ function renderPublicPage(req, res, next) {
     }
     html = html.replace('</head>', () => `<script type="application/ld+json" data-ecolink-organization="true">${JSON.stringify(buildOrganizationSeoSchema(SITE_URL)).replace(/</g, '\\u003c')}</script><script type="application/ld+json" data-ecolink-website="true">${JSON.stringify(buildWebsiteSeoSchema(SITE_URL)).replace(/</g, '\\u003c')}</script></head>`)
     if (renderingBatch) return html
-    res.set('Cache-Control','no-cache').type('html').send(html)
+    res.set('Cache-Control','no-cache').type('text/html; charset=utf-8').send(encode(req,res,decorate(html,req.path)))
 }
 function publicVersions() {
   renderingBatch = {}

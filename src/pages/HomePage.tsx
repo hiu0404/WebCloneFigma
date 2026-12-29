@@ -183,6 +183,7 @@ export function HomePage() {
                     index === activeHero ? styles.heroMachineSlideActive : ''
                   }`}
                   src={slide.image}
+                  loading={index === activeHero ? "eager" : "lazy"}
                   alt=""
                   ariaHidden
                   key={slide.label}

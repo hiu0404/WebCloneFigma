@@ -1,3 +1,4 @@
+import { responsive } from '../lib/responsive'
 import { initialDetail } from '../lib/initialDetail'
 import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
@@ -38,7 +39,7 @@ function NewsArticleView({ slug }: { slug: string }) {
       content.push(<div className={styles.photoGrid} key={`photos-${index}`}>
         {photos.map((item, photoIndex) => <figure key={`${item[2]}-${photoIndex}`}>
           <a href={item[2]} target="_blank" rel="noopener noreferrer" aria-label={`Xem ảnh lớn: ${item[1] || 'Hình ảnh thực tế'}`}>
-            <img src={item[2]} alt={item[1] || article?.title || ''} loading="lazy" />
+            <img {...responsive(item[2], "(max-width: 900px) 94vw, 860px")} src={item[2]} alt={item[1] || article?.title || ''} loading="lazy" />
           </a>
           {item[1] && <figcaption>{item[1]}</figcaption>}
         </figure>)}
@@ -74,7 +75,7 @@ function NewsArticleView({ slug }: { slug: string }) {
           {article.attachmentUrl && fields?.author && <p>Biên soạn bởi {fields.author} {fields.authorRole}</p>}
           {fields?.reviewer && <p>Kiểm duyệt kỹ thuật · {fields.reviewer}{fields.reviewerRole ? ' · ' + fields.reviewerRole : ''}</p>}
           {!article.attachmentUrl && <p className={styles.lead}>{article.excerpt}</p>}
-          {article.imageUrl && <img className={styles.hero} src={article.imageUrl} alt={fields?.imageAlt || article.title} fetchPriority="high" />}
+          {article.imageUrl && <img className={styles.hero} {...responsive(article.imageUrl, "(max-width: 900px) 94vw, 860px")} src={article.imageUrl} alt={fields?.imageAlt || article.title} fetchPriority="high" />}
           <div className={styles.body}>{content}</div>
           {article.attachmentUrl && <div className={styles.noticeAttachment}>
             <p className={styles.noticeSource}>Nguồn tin: Công ty Cổ phần Đầu tư và Phát triển Ecolink</p>

@@ -1,0 +1,8390 @@
+[
+ {
+  "path": "/",
+  "device": "mobile",
+  "run": 1,
+  "time": "2026-12-29T04:32:45.689Z",
+  "version": "12.8.2",
+  "score": 68,
+  "lcp": 9294.409099999999,
+  "cls": 0.03888213851761847,
+  "tbt": 281,
+  "ttfb": 65.78500000000001,
+  "main": 1949.4480000000017,
+  "jsTime": 435.3840000000006,
+  "requests": 38,
+  "bytes": 2379121,
+  "js": 422052,
+  "css": 61766,
+  "img": 1178966,
+  "font": 59332,
+  "api": [
+   [
+    "/api/products",
+    168683
+   ],
+   [
+    "/api/microscopes",
+    69223
+   ],
+   [
+    "/api/forensic-products",
+    6088
+   ],
+   [
+    "/api/picc-products",
+    16153
+   ],
+   [
+    "/api/brands",
+    3176
+   ],
+   [
+    "/api/brands",
+    256
+   ],
+   [
+    "/api/products",
+    168683
+   ],
+   [
+    "/api/news",
+    152226
+   ]
+  ],
+  "el": [
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "node",
+      "valueType": "node",
+      "label": "Element"
+     }
+    ],
+    "items": [
+     {
+      "node": {
+       "type": "node",
+       "lhId": "page-2-SECTION",
+       "path": "1,HTML,1,BODY,0,DIV,1,DIV,0,DIV,1,DIV,0,MAIN,0,SECTION",
+       "selector": "div._stage_m8j4q_17 > div._page_1v5m4_1 > main > section._hero_1v5m4_21",
+       "boundingRect": {
+        "top": 156,
+        "bottom": 1001,
+        "left": 0,
+        "right": 412,
+        "width": 412,
+        "height": 845
+       },
+       "snippet": "<section class=\"_hero_1v5m4_21\" aria-label=\"Giải pháp công nghệ Ecolink\">",
+       "nodeLabel": "ECOLINK - ĐIỂM TỰA CỦA SỰ CHÍNH XÁC VÀ TIN CẬY\nECOLINK - GIẢI PHÁP CÔNG NGHỆ TI…"
+      }
+     }
+    ]
+   },
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "phase",
+      "valueType": "text",
+      "label": "Phase"
+     },
+     {
+      "key": "percent",
+      "valueType": "text",
+      "label": "% of LCP"
+     },
+     {
+      "key": "timing",
+      "valueType": "ms",
+      "label": "Timing"
+     }
+    ],
+    "items": [
+     {
+      "phase": "TTFB",
+      "timing": 470.9798,
+      "percent": "5%"
+     },
+     {
+      "phase": "Load Delay",
+      "timing": 5754.250667012859,
+      "percent": "62%"
+     },
+     {
+      "phase": "Load Time",
+      "timing": 856.7089066702401,
+      "percent": "9%"
+     },
+     {
+      "phase": "Render Delay",
+      "timing": 2212.4697263169,
+      "percent": "24%"
+     }
+    ]
+   }
+  ],
+  "blocking": [
+   [
+    "http://127.0.0.1:19662/assets/index-SRlih2Jw.css",
+    1371
+   ]
+  ]
+ },
+ {
+  "path": "/giai-phau-benh",
+  "device": "mobile",
+  "run": 1,
+  "time": "2026-12-29T04:32:55.847Z",
+  "version": "12.8.2",
+  "score": 64,
+  "lcp": 8443.473499999998,
+  "cls": 0.03888213851761847,
+  "tbt": 186,
+  "ttfb": 51.341,
+  "main": 2360.019999999998,
+  "jsTime": 558.0840000000007,
+  "requests": 51,
+  "bytes": 3270349,
+  "js": 481616,
+  "css": 79649,
+  "img": 2136579,
+  "font": 59332,
+  "api": [
+   [
+    "/api/products",
+    168683
+   ],
+   [
+    "/api/microscopes",
+    69223
+   ],
+   [
+    "/api/forensic-products",
+    6088
+   ],
+   [
+    "/api/picc-products",
+    16153
+   ],
+   [
+    "/api/brands",
+    3176
+   ],
+   [
+    "/api/microscope-categories",
+    1078
+   ],
+   [
+    "/api/products",
+    168683
+   ],
+   [
+    "/api/categories",
+    5821
+   ]
+  ],
+  "el": [
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "node",
+      "valueType": "node",
+      "label": "Element"
+     }
+    ],
+    "items": [
+     {
+      "node": {
+       "type": "node",
+       "lhId": "page-0-IMG",
+       "path": "1,HTML,1,BODY,0,DIV,1,DIV,0,DIV,1,DIV,0,DIV,0,IMG",
+       "selector": "div._stage_m8j4q_17 > div._page_k3s47_1 > div._heroWrapper_k3s47_21 > img._hero_k3s47_21",
+       "boundingRect": {
+        "top": 156,
+        "bottom": 376,
+        "left": 0,
+        "right": 412,
+        "width": 412,
+        "height": 220
+       },
+       "snippet": "<img sizes=\"(max-width: 600px) 100vw, 1920px\" decoding=\"async\" class=\"_hero_k3s47_21\" alt=\"\" aria-hidden=\"true\" width=\"1920\" height=\"461\" loading=\"eager\" srcset=\"/assetsFull/dna-800.webp 800w, /assetsFull/dna-1920.webp 1920w\" src=\"http://127.0.0.1:19662/assetsFull/dna-800.webp\">",
+       "nodeLabel": "div._stage_m8j4q_17 > div._page_k3s47_1 > div._heroWrapper_k3s47_21 > img._hero_k3s47_21"
+      }
+     }
+    ]
+   },
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "phase",
+      "valueType": "text",
+      "label": "Phase"
+     },
+     {
+      "key": "percent",
+      "valueType": "text",
+      "label": "% of LCP"
+     },
+     {
+      "key": "timing",
+      "valueType": "ms",
+      "label": "Timing"
+     }
+    ],
+    "items": [
+     {
+      "phase": "TTFB",
+      "timing": 470.177,
+      "percent": "6%"
+     },
+     {
+      "phase": "Load Delay",
+      "timing": 3255.8682394673942,
+      "percent": "39%"
+     },
+     {
+      "phase": "Load Time",
+      "timing": 48.92545513050936,
+      "percent": "1%"
+     },
+     {
+      "phase": "Render Delay",
+      "timing": 4668.502805402095,
+      "percent": "55%"
+     }
+    ]
+   }
+  ],
+  "blocking": [
+   [
+    "http://127.0.0.1:19662/assets/index-SRlih2Jw.css",
+    1520
+   ]
+  ]
+ },
+ {
+  "path": "/kinh-hien-vi",
+  "device": "mobile",
+  "run": 1,
+  "time": "2026-12-29T04:33:05.962Z",
+  "version": "12.8.2",
+  "score": 62,
+  "lcp": 7963.110575,
+  "cls": 0.03888213851761847,
+  "tbt": 480,
+  "ttfb": 99.775,
+  "main": 3037.095999999995,
+  "jsTime": 850.6880000000007,
+  "requests": 51,
+  "bytes": 1287737,
+  "js": 481800,
+  "css": 79649,
+  "img": 254089,
+  "font": 59332,
+  "api": [
+   [
+    "/api/products",
+    168683
+   ],
+   [
+    "/api/microscopes",
+    69223
+   ],
+   [
+    "/api/forensic-products",
+    6088
+   ],
+   [
+    "/api/picc-products",
+    16153
+   ],
+   [
+    "/api/brands",
+    3176
+   ],
+   [
+    "/api/categories",
+    5821
+   ],
+   [
+    "/api/microscope-categories",
+    1078
+   ],
+   [
+    "/api/microscopes",
+    69223
+   ]
+  ],
+  "el": [
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "node",
+      "valueType": "node",
+      "label": "Element"
+     }
+    ],
+    "items": [
+     {
+      "node": {
+       "type": "node",
+       "lhId": "page-0-IMG",
+       "path": "1,HTML,1,BODY,0,DIV,1,DIV,0,DIV,1,DIV,0,DIV,0,IMG",
+       "selector": "div._stage_m8j4q_17 > div._page_k3s47_1 > div._heroWrapper_k3s47_21 > img._hero_k3s47_21",
+       "boundingRect": {
+        "top": 156,
+        "bottom": 376,
+        "left": 0,
+        "right": 412,
+        "width": 412,
+        "height": 220
+       },
+       "snippet": "<img sizes=\"(max-width: 600px) 100vw, 1920px\" decoding=\"async\" class=\"_hero_k3s47_21\" alt=\"\" aria-hidden=\"true\" width=\"1920\" height=\"461\" loading=\"eager\" srcset=\"/assetsFull/dna-800.webp 800w, /assetsFull/dna-1920.webp 1920w\" src=\"http://127.0.0.1:19662/assetsFull/dna-800.webp\">",
+       "nodeLabel": "div._stage_m8j4q_17 > div._page_k3s47_1 > div._heroWrapper_k3s47_21 > img._hero_k3s47_21"
+      }
+     }
+    ]
+   },
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "phase",
+      "valueType": "text",
+      "label": "Phase"
+     },
+     {
+      "key": "percent",
+      "valueType": "text",
+      "label": "% of LCP"
+     },
+     {
+      "key": "timing",
+      "valueType": "ms",
+      "label": "Timing"
+     }
+    ],
+    "items": [
+     {
+      "phase": "TTFB",
+      "timing": 480.80235,
+      "percent": "6%"
+     },
+     {
+      "phase": "Load Delay",
+      "timing": 5418.108421491739,
+      "percent": "68%"
+     },
+     {
+      "phase": "Load Time",
+      "timing": 67.46407124706911,
+      "percent": "1%"
+     },
+     {
+      "phase": "Render Delay",
+      "timing": 1996.7357322611915,
+      "percent": "25%"
+     }
+    ]
+   }
+  ],
+  "blocking": [
+   [
+    "http://127.0.0.1:19662/assets/index-SRlih2Jw.css",
+    931
+   ]
+  ]
+ },
+ {
+  "path": "/san-pham/ban-phau-tich-benh-pham",
+  "device": "mobile",
+  "run": 1,
+  "time": "2026-12-29T04:33:16.951Z",
+  "version": "12.8.2",
+  "score": 56,
+  "lcp": 7834.430979230579,
+  "cls": 0.03888213851761847,
+  "tbt": 426,
+  "ttfb": 74.396,
+  "main": 2629.039999999996,
+  "jsTime": 617.0519999999995,
+  "requests": 37,
+  "bytes": 1135286,
+  "js": 468124,
+  "css": 86061,
+  "img": 134505,
+  "font": 59332,
+  "api": [
+   [
+    "/api/products",
+    168683
+   ],
+   [
+    "/api/microscopes",
+    69223
+   ],
+   [
+    "/api/forensic-products",
+    6088
+   ],
+   [
+    "/api/picc-products",
+    16153
+   ],
+   [
+    "/api/brands",
+    3176
+   ]
+  ],
+  "el": [
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "node",
+      "valueType": "node",
+      "label": "Element"
+     }
+    ],
+    "items": [
+     {
+      "node": {
+       "type": "node",
+       "lhId": "page-2-IMG",
+       "path": "1,HTML,1,BODY,0,DIV,1,DIV,0,DIV,1,DIV,0,MAIN,1,DIV,0,DIV,0,SECTION,0,DIV,0,DIV,0,IMG",
+       "selector": "section._productHero_kvpkr_53 > div._gallery_kvpkr_71 > div._imageFrame_kvpkr_79 > img",
+       "boundingRect": {
+        "top": 373,
+        "bottom": 651,
+        "left": 17,
+        "right": 395,
+        "width": 378,
+        "height": 278
+       },
+       "snippet": "<img width=\"1670\" height=\"1402\" alt=\"Bàn phẫu tích Trimming Tech 130 của Bio-Optica với khoang thao tác và tủ c…\" fetchpriority=\"high\" decoding=\"async\" src=\"/images/ban-phau-tich-benh-pham-trimming-tech-130-bio-optica.webp\">",
+       "nodeLabel": "Bàn phẫu tích Trimming Tech 130 của Bio-Optica với khoang thao tác và tủ chứa c…"
+      }
+     }
+    ]
+   },
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "phase",
+      "valueType": "text",
+      "label": "Phase"
+     },
+     {
+      "key": "percent",
+      "valueType": "text",
+      "label": "% of LCP"
+     },
+     {
+      "key": "timing",
+      "valueType": "ms",
+      "label": "Timing"
+     }
+    ],
+    "items": [
+     {
+      "phase": "TTFB",
+      "timing": 469.3577448076449,
+      "percent": "6%"
+     },
+     {
+      "phase": "Load Delay",
+      "timing": 883.3715658875753,
+      "percent": "11%"
+     },
+     {
+      "phase": "Load Time",
+      "timing": 968.8011357259529,
+      "percent": "12%"
+     },
+     {
+      "phase": "Render Delay",
+      "timing": 5512.900532809406,
+      "percent": "70%"
+     }
+    ]
+   }
+  ],
+  "blocking": [
+   [
+    "http://127.0.0.1:19662/assets/index-SRlih2Jw.css",
+    1219
+   ]
+  ]
+ },
+ {
+  "path": "/san-pham/may-xu-ly-mo",
+  "device": "mobile",
+  "run": 1,
+  "time": "2026-12-29T04:33:26.317Z",
+  "version": "12.8.2",
+  "score": 60,
+  "lcp": 7785.402657069642,
+  "cls": 0.03888213851761847,
+  "tbt": 297.9999999999991,
+  "ttfb": 67.37400000000001,
+  "main": 1940.404000000002,
+  "jsTime": 517.2480000000004,
+  "requests": 37,
+  "bytes": 1115876,
+  "js": 468124,
+  "css": 86061,
+  "img": 117911,
+  "font": 59332,
+  "api": [
+   [
+    "/api/products",
+    168683
+   ],
+   [
+    "/api/microscopes",
+    69223
+   ],
+   [
+    "/api/forensic-products",
+    6088
+   ],
+   [
+    "/api/picc-products",
+    16153
+   ],
+   [
+    "/api/brands",
+    3176
+   ]
+  ],
+  "el": [
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "node",
+      "valueType": "node",
+      "label": "Element"
+     }
+    ],
+    "items": [
+     {
+      "node": {
+       "type": "node",
+       "lhId": "page-2-IMG",
+       "path": "1,HTML,1,BODY,0,DIV,1,DIV,0,DIV,1,DIV,0,MAIN,1,DIV,0,DIV,0,SECTION,0,DIV,0,DIV,0,IMG",
+       "selector": "section._productHero_kvpkr_53 > div._gallery_kvpkr_71 > div._imageFrame_kvpkr_79 > img",
+       "boundingRect": {
+        "top": 325,
+        "bottom": 603,
+        "left": 17,
+        "right": 395,
+        "width": 378,
+        "height": 278
+       },
+       "snippet": "<img width=\"1550\" height=\"1301\" alt=\"Máy xử lý mô Bio-Optica B-PRO450 với màn hình cảm ứng và khoang đặt can th…\" fetchpriority=\"high\" decoding=\"async\" src=\"/images/may-xu-ly-mo-bio-optica-b-pro450.webp\">",
+       "nodeLabel": "Máy xử lý mô Bio-Optica B-PRO450 với màn hình cảm ứng và khoang đặt can thuốc t…"
+      }
+     }
+    ]
+   },
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "phase",
+      "valueType": "text",
+      "label": "Phase"
+     },
+     {
+      "key": "percent",
+      "valueType": "text",
+      "label": "% of LCP"
+     },
+     {
+      "key": "timing",
+      "valueType": "ms",
+      "label": "Timing"
+     }
+    ],
+    "items": [
+     {
+      "phase": "TTFB",
+      "timing": 463.8506642674106,
+      "percent": "6%"
+     },
+     {
+      "phase": "Load Delay",
+      "timing": 657.3309937671418,
+      "percent": "8%"
+     },
+     {
+      "phase": "Load Time",
+      "timing": 699.81811175028,
+      "percent": "9%"
+     },
+     {
+      "phase": "Render Delay",
+      "timing": 5964.40288728481,
+      "percent": "77%"
+     }
+    ]
+   }
+  ],
+  "blocking": [
+   [
+    "http://127.0.0.1:19662/assets/index-SRlih2Jw.css",
+    1214
+   ]
+  ]
+ },
+ {
+  "path": "/tin-tuc/tram-nhuom-dan-lam-tu-dong-aus240-cvr909-plus",
+  "device": "mobile",
+  "run": 1,
+  "time": "2026-12-29T04:33:35.915Z",
+  "version": "12.8.2",
+  "score": 64,
+  "lcp": 6590.53475,
+  "cls": 0.03888213851761847,
+  "tbt": 250,
+  "ttfb": 33.516000000000005,
+  "main": 1715.3759999999993,
+  "jsTime": 467.924,
+  "requests": 31,
+  "bytes": 921845,
+  "js": 432212,
+  "css": 66857,
+  "img": 26313,
+  "font": 59332,
+  "api": [
+   [
+    "/api/products",
+    168683
+   ],
+   [
+    "/api/microscopes",
+    69223
+   ],
+   [
+    "/api/forensic-products",
+    6088
+   ],
+   [
+    "/api/picc-products",
+    16153
+   ],
+   [
+    "/api/brands",
+    3176
+   ]
+  ],
+  "el": [
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "node",
+      "valueType": "node",
+      "label": "Element"
+     }
+    ],
+    "items": [
+     {
+      "node": {
+       "type": "node",
+       "lhId": "page-0-IMG",
+       "path": "1,HTML,1,BODY,0,DIV,1,DIV,0,DIV,1,DIV,0,MAIN,1,ARTICLE,3,IMG",
+       "selector": "div._page_1qmrw_1 > main._content_1qmrw_3 > article._article_1qmrw_15 > img._hero_1qmrw_59",
+       "boundingRect": {
+        "top": 585,
+        "bottom": 794,
+        "left": 20,
+        "right": 392,
+        "width": 372,
+        "height": 209
+       },
+       "snippet": "<img class=\"_hero_1qmrw_59\" alt=\"AUS240 Plus và CVR909 Plus: trạm nhuộm, dán lam tự động\" fetchpriority=\"high\" src=\"/news-media/bio-optica-ea820736f3d1a22ce8.webp\">",
+       "nodeLabel": "AUS240 Plus và CVR909 Plus: trạm nhuộm, dán lam tự động"
+      }
+     }
+    ]
+   },
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "phase",
+      "valueType": "text",
+      "label": "Phase"
+     },
+     {
+      "key": "percent",
+      "valueType": "text",
+      "label": "% of LCP"
+     },
+     {
+      "key": "timing",
+      "valueType": "ms",
+      "label": "Timing"
+     }
+    ],
+    "items": [
+     {
+      "phase": "TTFB",
+      "timing": 464.17825,
+      "percent": "7%"
+     },
+     {
+      "phase": "Load Delay",
+      "timing": 822.0606256446638,
+      "percent": "12%"
+     },
+     {
+      "phase": "Load Time",
+      "timing": 200.71867629827057,
+      "percent": "3%"
+     },
+     {
+      "phase": "Render Delay",
+      "timing": 5103.577198057065,
+      "percent": "77%"
+     }
+    ]
+   }
+  ],
+  "blocking": [
+   [
+    "http://127.0.0.1:19662/assets/index-SRlih2Jw.css",
+    1514
+   ]
+  ]
+ },
+ {
+  "path": "/san-pham/may-nhuom-hoa-mo-mien-dich-tu-dong-vitrostainer",
+  "device": "mobile",
+  "run": 1,
+  "time": "2026-12-29T04:33:44.295Z",
+  "version": "12.8.2",
+  "score": 53,
+  "lcp": 11277.7808,
+  "cls": 0.17546654235962567,
+  "tbt": 270,
+  "ttfb": 60.81,
+  "main": 1855.7520000000004,
+  "jsTime": 478.5720000000002,
+  "requests": 37,
+  "bytes": 1839547,
+  "js": 468124,
+  "css": 86061,
+  "img": 869057,
+  "font": 59332,
+  "api": [
+   [
+    "/api/products",
+    168683
+   ],
+   [
+    "/api/microscopes",
+    69223
+   ],
+   [
+    "/api/forensic-products",
+    6088
+   ],
+   [
+    "/api/picc-products",
+    16153
+   ],
+   [
+    "/api/brands",
+    3176
+   ]
+  ],
+  "el": [
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "node",
+      "valueType": "node",
+      "label": "Element"
+     }
+    ],
+    "items": [
+     {
+      "node": {
+       "type": "node",
+       "lhId": "page-0-IMG",
+       "path": "1,HTML,1,BODY,0,DIV,1,DIV,0,DIV,1,DIV,0,MAIN,1,DIV,0,DIV,0,SECTION,0,DIV,0,DIV,0,IMG",
+       "selector": "section._productHero_kvpkr_53 > div._gallery_kvpkr_71 > div._imageFrame_kvpkr_79 > img",
+       "boundingRect": {
+        "top": 348,
+        "bottom": 626,
+        "left": 17,
+        "right": 395,
+        "width": 378,
+        "height": 278
+       },
+       "snippet": "<img alt=\"Máy nhuộm hóa mô miễn dịch tự động VitroStainer\" fetchpriority=\"high\" decoding=\"async\" src=\"/webp/f5272bbd7906e26f9ee7dd647b5a61d0256824f849a95638ae8a6b1fd4726e26.gif\">",
+       "nodeLabel": "Máy nhuộm hóa mô miễn dịch tự động VitroStainer"
+      }
+     }
+    ]
+   },
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "phase",
+      "valueType": "text",
+      "label": "Phase"
+     },
+     {
+      "key": "percent",
+      "valueType": "text",
+      "label": "% of LCP"
+     },
+     {
+      "key": "timing",
+      "valueType": "ms",
+      "label": "Timing"
+     }
+    ],
+    "items": [
+     {
+      "phase": "TTFB",
+      "timing": 463.8904,
+      "percent": "4%"
+     },
+     {
+      "phase": "Load Delay",
+      "timing": 1241.604707554094,
+      "percent": "11%"
+     },
+     {
+      "phase": "Load Time",
+      "timing": 1187.0889449187634,
+      "percent": "11%"
+     },
+     {
+      "phase": "Render Delay",
+      "timing": 8385.196747527143,
+      "percent": "74%"
+     }
+    ]
+   }
+  ],
+  "blocking": [
+   [
+    "http://127.0.0.1:19662/assets/index-SRlih2Jw.css",
+    1214
+   ]
+  ]
+ },
+ {
+  "path": "/san-pham/may-in-ma-vach-cassette-uc-160",
+  "device": "mobile",
+  "run": 1,
+  "time": "2026-12-29T04:33:53.361Z",
+  "version": "12.8.2",
+  "score": 56,
+  "lcp": 7155.79975439163,
+  "cls": 0.13164298538891062,
+  "tbt": 301.9999999999991,
+  "ttfb": 58.26,
+  "main": 2068.168,
+  "jsTime": 519.816,
+  "requests": 37,
+  "bytes": 1013763,
+  "js": 468124,
+  "css": 86061,
+  "img": 38721,
+  "font": 59332,
+  "api": [
+   [
+    "/api/products",
+    168683
+   ],
+   [
+    "/api/microscopes",
+    69223
+   ],
+   [
+    "/api/forensic-products",
+    6088
+   ],
+   [
+    "/api/picc-products",
+    16153
+   ],
+   [
+    "/api/brands",
+    3176
+   ]
+  ],
+  "el": [
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "node",
+      "valueType": "node",
+      "label": "Element"
+     }
+    ],
+    "items": [
+     {
+      "node": {
+       "type": "node",
+       "lhId": "page-0-IMG",
+       "path": "1,HTML,1,BODY,0,DIV,1,DIV,0,DIV,1,DIV,0,MAIN,1,DIV,0,DIV,0,SECTION,0,DIV,0,DIV,0,IMG",
+       "selector": "section._productHero_kvpkr_53 > div._gallery_kvpkr_71 > div._imageFrame_kvpkr_79 > img",
+       "boundingRect": {
+        "top": 325,
+        "bottom": 603,
+        "left": 17,
+        "right": 395,
+        "width": 378,
+        "height": 278
+       },
+       "snippet": "<img alt=\"Máy in mã vạch cassette UC-160\" fetchpriority=\"high\" decoding=\"async\" src=\"/uploads/products/1798209796643_Eco-may-in-ma-vach-cassette-uc-160.svg\">",
+       "nodeLabel": "Máy in mã vạch cassette UC-160"
+      }
+     }
+    ]
+   },
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "phase",
+      "valueType": "text",
+      "label": "Phase"
+     },
+     {
+      "key": "percent",
+      "valueType": "text",
+      "label": "% of LCP"
+     },
+     {
+      "key": "timing",
+      "valueType": "ms",
+      "label": "Timing"
+     }
+    ],
+    "items": [
+     {
+      "phase": "TTFB",
+      "timing": 461.5110565314738,
+      "percent": "6%"
+     },
+     {
+      "phase": "Load Delay",
+      "timing": 623.974251290274,
+      "percent": "9%"
+     },
+     {
+      "phase": "Load Time",
+      "timing": 556.2730452375777,
+      "percent": "8%"
+     },
+     {
+      "phase": "Render Delay",
+      "timing": 5514.041401332304,
+      "percent": "77%"
+     }
+    ]
+   }
+  ],
+  "blocking": [
+   [
+    "http://127.0.0.1:19662/assets/index-SRlih2Jw.css",
+    1212
+   ]
+  ]
+ },
+ {
+  "path": "/tin-tuc",
+  "device": "mobile",
+  "run": 1,
+  "time": "2026-12-29T04:34:02.457Z",
+  "version": "12.8.2",
+  "score": 66,
+  "lcp": 11154.929725,
+  "cls": 0.03888213851761847,
+  "tbt": 124,
+  "ttfb": 10.694,
+  "main": 1856.2679999999975,
+  "jsTime": 538.4360000000001,
+  "requests": 36,
+  "bytes": 2713790,
+  "js": 430830,
+  "css": 68831,
+  "img": 1666569,
+  "font": 59332,
+  "api": [
+   [
+    "/api/products",
+    168683
+   ],
+   [
+    "/api/microscopes",
+    69223
+   ],
+   [
+    "/api/forensic-products",
+    6088
+   ],
+   [
+    "/api/picc-products",
+    16153
+   ],
+   [
+    "/api/brands",
+    3176
+   ],
+   [
+    "/api/news",
+    152226
+   ]
+  ],
+  "el": [
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "node",
+      "valueType": "node",
+      "label": "Element"
+     }
+    ],
+    "items": [
+     {
+      "node": {
+       "type": "node",
+       "lhId": "page-0-IMG",
+       "path": "1,HTML,1,BODY,0,DIV,1,DIV,0,DIV,1,DIV,0,MAIN,3,SECTION,0,A,0,DIV,0,IMG",
+       "selector": "section._newsGrid_vcuhp_215 > a._newsCard_vcuhp_229 > div._imageFrame_vcuhp_249 > img._newsImage_vcuhp_263",
+       "boundingRect": {
+        "top": 415,
+        "bottom": 644,
+        "left": 16,
+        "right": 396,
+        "width": 380,
+        "height": 229
+       },
+       "snippet": "<img decoding=\"async\" class=\"_newsImage_vcuhp_263\" alt=\"Máy in cassette UC-160 bên phải đang mở bàn phím ảo, cạnh máy in lam kính …\" loading=\"lazy\" src=\"/uploads/products/1798204324774_citotest-us-100-09.webp\">",
+       "nodeLabel": "Máy in cassette UC-160 bên phải đang mở bàn phím ảo, cạnh máy in lam kính US-10…"
+      }
+     }
+    ]
+   },
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "phase",
+      "valueType": "text",
+      "label": "Phase"
+     },
+     {
+      "key": "percent",
+      "valueType": "text",
+      "label": "% of LCP"
+     },
+     {
+      "key": "timing",
+      "valueType": "ms",
+      "label": "Timing"
+     }
+    ],
+    "items": [
+     {
+      "phase": "TTFB",
+      "timing": 463.65105,
+      "percent": "4%"
+     },
+     {
+      "phase": "Load Delay",
+      "timing": 1739.802381665645,
+      "percent": "16%"
+     },
+     {
+      "phase": "Load Time",
+      "timing": 257.82783695759235,
+      "percent": "2%"
+     },
+     {
+      "phase": "Render Delay",
+      "timing": 8693.648456376763,
+      "percent": "78%"
+     }
+    ]
+   }
+  ],
+  "blocking": [
+   [
+    "http://127.0.0.1:19662/assets/index-SRlih2Jw.css",
+    1514
+   ]
+  ]
+ },
+ {
+  "path": "/tin-tuc/lap-dat-may-in-cassette-citotest-uc-160",
+  "device": "mobile",
+  "run": 1,
+  "time": "2026-12-29T04:34:11.464Z",
+  "version": "12.8.2",
+  "score": 64,
+  "lcp": 8752.671342871345,
+  "cls": 0.03888213851761847,
+  "tbt": 159.50000000000045,
+  "ttfb": 34.496,
+  "main": 1828.1559999999988,
+  "jsTime": 487.60799999999995,
+  "requests": 34,
+  "bytes": 1457034,
+  "js": 432212,
+  "css": 66857,
+  "img": 546700,
+  "font": 59332,
+  "api": [
+   [
+    "/api/products",
+    168683
+   ],
+   [
+    "/api/microscopes",
+    69223
+   ],
+   [
+    "/api/forensic-products",
+    6088
+   ],
+   [
+    "/api/picc-products",
+    16153
+   ],
+   [
+    "/api/brands",
+    3176
+   ]
+  ],
+  "el": [
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "node",
+      "valueType": "node",
+      "label": "Element"
+     }
+    ],
+    "items": [
+     {
+      "node": {
+       "type": "node",
+       "lhId": "page-2-P",
+       "path": "1,HTML,1,BODY,0,DIV,1,DIV,0,DIV,1,DIV,0,MAIN,1,ARTICLE,2,P",
+       "selector": "div._page_1qmrw_1 > main._content_1qmrw_3 > article._article_1qmrw_15 > p._lead_1qmrw_57",
+       "boundingRect": {
+        "top": 532,
+        "bottom": 710,
+        "left": 20,
+        "right": 392,
+        "width": 372,
+        "height": 178
+       },
+       "snippet": "<p class=\"_lead_1qmrw_57\">",
+       "nodeLabel": "Khi một hồ sơ có nhiều cassette, chỉ một ký tự ở cuối mã cũng đủ để phân biệt h…"
+      }
+     }
+    ]
+   },
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "phase",
+      "valueType": "text",
+      "label": "Phase"
+     },
+     {
+      "key": "percent",
+      "valueType": "text",
+      "label": "% of LCP"
+     },
+     {
+      "key": "timing",
+      "valueType": "ms",
+      "label": "Timing"
+     }
+    ],
+    "items": [
+     {
+      "phase": "TTFB",
+      "timing": 462.33466939181267,
+      "percent": "5%"
+     },
+     {
+      "phase": "Load Delay",
+      "timing": 0,
+      "percent": "0%"
+     },
+     {
+      "phase": "Load Time",
+      "timing": 0,
+      "percent": "0%"
+     },
+     {
+      "phase": "Render Delay",
+      "timing": 8290.336673479533,
+      "percent": "95%"
+     }
+    ]
+   }
+  ],
+  "blocking": [
+   [
+    "http://127.0.0.1:19662/assets/index-SRlih2Jw.css",
+    1212
+   ]
+  ]
+ },
+ {
+  "path": "/giai-phau-benh/laminating-machine",
+  "device": "mobile",
+  "run": 1,
+  "time": "2026-12-29T04:34:21.094Z",
+  "version": "12.8.2",
+  "score": 47,
+  "lcp": 8463.193475,
+  "cls": 0.19567192877414108,
+  "tbt": 448,
+  "ttfb": 129.46200000000002,
+  "main": 2265.2799999999975,
+  "jsTime": 628.0400000000005,
+  "requests": 46,
+  "bytes": 2083402,
+  "js": 481616,
+  "css": 79649,
+  "img": 948459,
+  "font": 59332,
+  "api": [
+   [
+    "/api/products",
+    168683
+   ],
+   [
+    "/api/microscopes",
+    69223
+   ],
+   [
+    "/api/forensic-products",
+    6088
+   ],
+   [
+    "/api/picc-products",
+    16153
+   ],
+   [
+    "/api/brands",
+    3176
+   ],
+   [
+    "/api/microscope-categories",
+    1078
+   ],
+   [
+    "/api/products",
+    168683
+   ],
+   [
+    "/api/categories",
+    5821
+   ],
+   [
+    "/api/public/category-guide",
+    2455
+   ]
+  ],
+  "el": [
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "node",
+      "valueType": "node",
+      "label": "Element"
+     }
+    ],
+    "items": [
+     {
+      "node": {
+       "type": "node",
+       "lhId": "page-0-IMG",
+       "path": "1,HTML,1,BODY,0,DIV,1,DIV,0,DIV,1,DIV,0,DIV,0,IMG",
+       "selector": "div._stage_m8j4q_17 > div._page_k3s47_1 > div._heroWrapper_k3s47_21 > img._hero_k3s47_21",
+       "boundingRect": {
+        "top": 156,
+        "bottom": 376,
+        "left": 0,
+        "right": 412,
+        "width": 412,
+        "height": 220
+       },
+       "snippet": "<img sizes=\"(max-width: 600px) 100vw, 1920px\" decoding=\"async\" class=\"_hero_k3s47_21\" alt=\"\" aria-hidden=\"true\" width=\"1920\" height=\"461\" loading=\"eager\" srcset=\"/assetsFull/dna-800.webp 800w, /assetsFull/dna-1920.webp 1920w\" src=\"http://127.0.0.1:19662/assetsFull/dna-800.webp\">",
+       "nodeLabel": "div._stage_m8j4q_17 > div._page_k3s47_1 > div._heroWrapper_k3s47_21 > img._hero_k3s47_21"
+      }
+     }
+    ]
+   },
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "phase",
+      "valueType": "text",
+      "label": "Phase"
+     },
+     {
+      "key": "percent",
+      "valueType": "text",
+      "label": "% of LCP"
+     },
+     {
+      "key": "timing",
+      "valueType": "ms",
+      "label": "Timing"
+     }
+    ],
+    "items": [
+     {
+      "phase": "TTFB",
+      "timing": 467.76245,
+      "percent": "6%"
+     },
+     {
+      "phase": "Load Delay",
+      "timing": 3340.1290881778573,
+      "percent": "39%"
+     },
+     {
+      "phase": "Load Time",
+      "timing": 78.45371793950153,
+      "percent": "1%"
+     },
+     {
+      "phase": "Render Delay",
+      "timing": 4576.848218882641,
+      "percent": "54%"
+     }
+    ]
+   }
+  ],
+  "blocking": [
+   [
+    "http://127.0.0.1:19662/assets/index-SRlih2Jw.css",
+    1368
+   ]
+  ]
+ },
+ {
+  "path": "/",
+  "device": "desktop",
+  "run": 1,
+  "time": "2026-12-29T04:34:30.517Z",
+  "version": "12.8.2",
+  "score": 90,
+  "lcp": 1986.1665000000003,
+  "cls": 0.0237037037037037,
+  "tbt": 13.5,
+  "ttfb": 30.006999999999998,
+  "main": 657.1019999999986,
+  "jsTime": 134.52399999999997,
+  "requests": 53,
+  "bytes": 3418572,
+  "js": 422052,
+  "css": 61766,
+  "img": 2218417,
+  "font": 59332,
+  "api": [
+   [
+    "/api/products",
+    168683
+   ],
+   [
+    "/api/microscopes",
+    69223
+   ],
+   [
+    "/api/forensic-products",
+    6088
+   ],
+   [
+    "/api/picc-products",
+    16153
+   ],
+   [
+    "/api/brands",
+    3176
+   ],
+   [
+    "/api/brands",
+    256
+   ],
+   [
+    "/api/products",
+    168683
+   ],
+   [
+    "/api/news",
+    152226
+   ]
+  ],
+  "el": [
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "node",
+      "valueType": "node",
+      "label": "Element"
+     }
+    ],
+    "items": [
+     {
+      "node": {
+       "type": "node",
+       "lhId": "page-7-SECTION",
+       "path": "1,HTML,1,BODY,0,DIV,1,DIV,0,DIV,1,DIV,0,MAIN,0,SECTION",
+       "selector": "div._stage_m8j4q_17 > div._page_1v5m4_1 > main > section._hero_1v5m4_21",
+       "boundingRect": {
+        "top": 136,
+        "bottom": 741,
+        "left": 0,
+        "right": 1350,
+        "width": 1350,
+        "height": 605
+       },
+       "snippet": "<section class=\"_hero_1v5m4_21\" aria-label=\"Giải pháp công nghệ Ecolink\">",
+       "nodeLabel": "ECOLINK - ĐIỂM TỰA CỦA SỰ CHÍNH XÁC VÀ TIN CẬY\nECOLINK - GIẢI PHÁP CÔNG NGHỆ TI…"
+      }
+     }
+    ]
+   },
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "phase",
+      "valueType": "text",
+      "label": "Phase"
+     },
+     {
+      "key": "percent",
+      "valueType": "text",
+      "label": "% of LCP"
+     },
+     {
+      "key": "timing",
+      "valueType": "ms",
+      "label": "Timing"
+     }
+    ],
+    "items": [
+     {
+      "phase": "TTFB",
+      "timing": 137.8333,
+      "percent": "7%"
+     },
+     {
+      "phase": "Load Delay",
+      "timing": 737.9834961773398,
+      "percent": "37%"
+     },
+     {
+      "phase": "Load Time",
+      "timing": 158.28723716492038,
+      "percent": "8%"
+     },
+     {
+      "phase": "Render Delay",
+      "timing": 952.0624666577401,
+      "percent": "48%"
+     }
+    ]
+   }
+  ],
+  "blocking": [
+   [
+    "http://127.0.0.1:19662/assets/index-SRlih2Jw.css",
+    338
+   ]
+  ]
+ },
+ {
+  "path": "/giai-phau-benh",
+  "device": "desktop",
+  "run": 1,
+  "time": "2026-12-29T04:34:39.845Z",
+  "version": "12.8.2",
+  "score": 92,
+  "lcp": 1671.9778000000001,
+  "cls": 0.023709005040057785,
+  "tbt": 20.499999999999773,
+  "ttfb": 53.18,
+  "main": 783.8399999999982,
+  "jsTime": 223.89000000000004,
+  "requests": 57,
+  "bytes": 3900352,
+  "js": 481616,
+  "css": 79649,
+  "img": 2766582,
+  "font": 59332,
+  "api": [
+   [
+    "/api/products",
+    168683
+   ],
+   [
+    "/api/microscopes",
+    69223
+   ],
+   [
+    "/api/forensic-products",
+    6088
+   ],
+   [
+    "/api/picc-products",
+    16153
+   ],
+   [
+    "/api/brands",
+    3176
+   ],
+   [
+    "/api/microscope-categories",
+    1078
+   ],
+   [
+    "/api/products",
+    168683
+   ],
+   [
+    "/api/categories",
+    5821
+   ]
+  ],
+  "el": [
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "node",
+      "valueType": "node",
+      "label": "Element"
+     }
+    ],
+    "items": [
+     {
+      "node": {
+       "type": "node",
+       "lhId": "page-0-IMG",
+       "path": "1,HTML,1,BODY,0,DIV,1,DIV,0,DIV,1,DIV,0,DIV,0,IMG",
+       "selector": "div._stage_m8j4q_17 > div._page_k3s47_1 > div._heroWrapper_k3s47_21 > img._hero_k3s47_21",
+       "boundingRect": {
+        "top": 136,
+        "bottom": 435,
+        "left": 0,
+        "right": 1350,
+        "width": 1350,
+        "height": 299
+       },
+       "snippet": "<img sizes=\"(max-width: 600px) 100vw, 1920px\" decoding=\"async\" class=\"_hero_k3s47_21\" alt=\"\" aria-hidden=\"true\" width=\"1920\" height=\"461\" loading=\"eager\" srcset=\"/assetsFull/dna-800.webp 800w, /assetsFull/dna-1920.webp 1920w\" src=\"/assetsFull/dna-1920.webp\">",
+       "nodeLabel": "div._stage_m8j4q_17 > div._page_k3s47_1 > div._heroWrapper_k3s47_21 > img._hero_k3s47_21"
+      }
+     }
+    ]
+   },
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "phase",
+      "valueType": "text",
+      "label": "Phase"
+     },
+     {
+      "key": "percent",
+      "valueType": "text",
+      "label": "% of LCP"
+     },
+     {
+      "key": "timing",
+      "valueType": "ms",
+      "label": "Timing"
+     }
+    ],
+    "items": [
+     {
+      "phase": "TTFB",
+      "timing": 134.3596,
+      "percent": "8%"
+     },
+     {
+      "phase": "Load Delay",
+      "timing": 639.2875193844807,
+      "percent": "38%"
+     },
+     {
+      "phase": "Load Time",
+      "timing": 13.123593048750195,
+      "percent": "1%"
+     },
+     {
+      "phase": "Render Delay",
+      "timing": 885.2070875667692,
+      "percent": "53%"
+     }
+    ]
+   }
+  ],
+  "blocking": [
+   [
+    "http://127.0.0.1:19662/assets/index-SRlih2Jw.css",
+    334
+   ]
+  ]
+ },
+ {
+  "path": "/kinh-hien-vi",
+  "device": "desktop",
+  "run": 1,
+  "time": "2026-12-29T04:34:50.420Z",
+  "version": "12.8.2",
+  "score": 93,
+  "lcp": 1593.6862,
+  "cls": 0.023709736258865244,
+  "tbt": 7.5,
+  "ttfb": 45.367,
+  "main": 616.9529999999975,
+  "jsTime": 186.07399999999976,
+  "requests": 57,
+  "bytes": 1614718,
+  "js": 481800,
+  "css": 79649,
+  "img": 581070,
+  "font": 59332,
+  "api": [
+   [
+    "/api/products",
+    168683
+   ],
+   [
+    "/api/microscopes",
+    69223
+   ],
+   [
+    "/api/forensic-products",
+    6088
+   ],
+   [
+    "/api/picc-products",
+    16153
+   ],
+   [
+    "/api/brands",
+    3176
+   ],
+   [
+    "/api/categories",
+    5821
+   ],
+   [
+    "/api/microscope-categories",
+    1078
+   ],
+   [
+    "/api/microscopes",
+    69223
+   ]
+  ],
+  "el": [
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "node",
+      "valueType": "node",
+      "label": "Element"
+     }
+    ],
+    "items": [
+     {
+      "node": {
+       "type": "node",
+       "lhId": "page-0-IMG",
+       "path": "1,HTML,1,BODY,0,DIV,1,DIV,0,DIV,1,DIV,0,DIV,0,IMG",
+       "selector": "div._stage_m8j4q_17 > div._page_k3s47_1 > div._heroWrapper_k3s47_21 > img._hero_k3s47_21",
+       "boundingRect": {
+        "top": 136,
+        "bottom": 435,
+        "left": 0,
+        "right": 1350,
+        "width": 1350,
+        "height": 299
+       },
+       "snippet": "<img sizes=\"(max-width: 600px) 100vw, 1920px\" decoding=\"async\" class=\"_hero_k3s47_21\" alt=\"\" aria-hidden=\"true\" width=\"1920\" height=\"461\" loading=\"eager\" srcset=\"/assetsFull/dna-800.webp 800w, /assetsFull/dna-1920.webp 1920w\" src=\"/assetsFull/dna-1920.webp\">",
+       "nodeLabel": "div._stage_m8j4q_17 > div._page_k3s47_1 > div._heroWrapper_k3s47_21 > img._hero_k3s47_21"
+      }
+     }
+    ]
+   },
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "phase",
+      "valueType": "text",
+      "label": "Phase"
+     },
+     {
+      "key": "percent",
+      "valueType": "text",
+      "label": "% of LCP"
+     },
+     {
+      "key": "timing",
+      "valueType": "ms",
+      "label": "Timing"
+     }
+    ],
+    "items": [
+     {
+      "phase": "TTFB",
+      "timing": 134.2636,
+      "percent": "8%"
+     },
+     {
+      "phase": "Load Delay",
+      "timing": 566.3292566702698,
+      "percent": "36%"
+     },
+     {
+      "phase": "Load Time",
+      "timing": 8.16258608727685,
+      "percent": "1%"
+     },
+     {
+      "phase": "Render Delay",
+      "timing": 884.9307572424534,
+      "percent": "56%"
+     }
+    ]
+   }
+  ],
+  "blocking": [
+   [
+    "http://127.0.0.1:19662/assets/index-SRlih2Jw.css",
+    334
+   ]
+  ]
+ },
+ {
+  "path": "/san-pham/ban-phau-tich-benh-pham",
+  "device": "desktop",
+  "run": 1,
+  "time": "2026-12-29T04:34:59.145Z",
+  "version": "12.8.2",
+  "score": 92,
+  "lcp": 1749.759065992218,
+  "cls": 0.0237037037037037,
+  "tbt": 8,
+  "ttfb": 44.86,
+  "main": 549.9060000000001,
+  "jsTime": 143.69600000000005,
+  "requests": 39,
+  "bytes": 1471685,
+  "js": 468124,
+  "css": 86061,
+  "img": 470904,
+  "font": 59332,
+  "api": [
+   [
+    "/api/products",
+    168683
+   ],
+   [
+    "/api/microscopes",
+    69223
+   ],
+   [
+    "/api/forensic-products",
+    6088
+   ],
+   [
+    "/api/picc-products",
+    16153
+   ],
+   [
+    "/api/brands",
+    3176
+   ]
+  ],
+  "el": [
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "node",
+      "valueType": "node",
+      "label": "Element"
+     }
+    ],
+    "items": [
+     {
+      "node": {
+       "type": "node",
+       "lhId": "page-0-IMG",
+       "path": "1,HTML,1,BODY,0,DIV,1,DIV,0,DIV,1,DIV,0,MAIN,1,DIV,0,DIV,0,SECTION,0,DIV,0,DIV,0,IMG",
+       "selector": "section._productHero_kvpkr_53 > div._gallery_kvpkr_71 > div._imageFrame_kvpkr_79 > img",
+       "boundingRect": {
+        "top": 194,
+        "bottom": 557,
+        "left": 85,
+        "right": 491,
+        "width": 406,
+        "height": 364
+       },
+       "snippet": "<img width=\"1670\" height=\"1402\" alt=\"Bàn phẫu tích Trimming Tech 130 của Bio-Optica với khoang thao tác và tủ c…\" fetchpriority=\"high\" decoding=\"async\" src=\"/images/ban-phau-tich-benh-pham-trimming-tech-130-bio-optica.webp\">",
+       "nodeLabel": "Bàn phẫu tích Trimming Tech 130 của Bio-Optica với khoang thao tác và tủ chứa c…"
+      }
+     }
+    ]
+   },
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "phase",
+      "valueType": "text",
+      "label": "Phase"
+     },
+     {
+      "key": "percent",
+      "valueType": "text",
+      "label": "% of LCP"
+     },
+     {
+      "key": "timing",
+      "valueType": "ms",
+      "label": "Timing"
+     }
+    ],
+    "items": [
+     {
+      "phase": "TTFB",
+      "timing": 138.68346654403962,
+      "percent": "8%"
+     },
+     {
+      "phase": "Load Delay",
+      "timing": 104.35062734627911,
+      "percent": "6%"
+     },
+     {
+      "phase": "Load Time",
+      "timing": 257.4295772240616,
+      "percent": "15%"
+     },
+     {
+      "phase": "Render Delay",
+      "timing": 1249.2953948778377,
+      "percent": "71%"
+     }
+    ]
+   }
+  ],
+  "blocking": [
+   [
+    "http://127.0.0.1:19662/assets/index-SRlih2Jw.css",
+    139
+   ]
+  ]
+ },
+ {
+  "path": "/san-pham/may-xu-ly-mo",
+  "device": "desktop",
+  "run": 1,
+  "time": "2026-12-29T04:35:08.409Z",
+  "version": "12.8.2",
+  "score": 83,
+  "lcp": 2123.6468938027956,
+  "cls": 0.0237037037037037,
+  "tbt": 174,
+  "ttfb": 84.855,
+  "main": 1191.1639999999975,
+  "jsTime": 383.0649999999988,
+  "requests": 39,
+  "bytes": 1474417,
+  "js": 468124,
+  "css": 86061,
+  "img": 476452,
+  "font": 59332,
+  "api": [
+   [
+    "/api/products",
+    168683
+   ],
+   [
+    "/api/microscopes",
+    69223
+   ],
+   [
+    "/api/forensic-products",
+    6088
+   ],
+   [
+    "/api/picc-products",
+    16153
+   ],
+   [
+    "/api/brands",
+    3176
+   ]
+  ],
+  "el": [
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "node",
+      "valueType": "node",
+      "label": "Element"
+     }
+    ],
+    "items": [
+     {
+      "node": {
+       "type": "node",
+       "lhId": "page-0-IMG",
+       "path": "1,HTML,1,BODY,0,DIV,1,DIV,0,DIV,1,DIV,0,MAIN,1,DIV,0,DIV,0,SECTION,0,DIV,0,DIV,0,IMG",
+       "selector": "section._productHero_kvpkr_53 > div._gallery_kvpkr_71 > div._imageFrame_kvpkr_79 > img",
+       "boundingRect": {
+        "top": 194,
+        "bottom": 557,
+        "left": 85,
+        "right": 491,
+        "width": 406,
+        "height": 364
+       },
+       "snippet": "<img width=\"1550\" height=\"1301\" alt=\"Máy xử lý mô Bio-Optica B-PRO450 với màn hình cảm ứng và khoang đặt can th…\" fetchpriority=\"high\" decoding=\"async\" src=\"/images/may-xu-ly-mo-bio-optica-b-pro450.webp\">",
+       "nodeLabel": "Máy xử lý mô Bio-Optica B-PRO450 với màn hình cảm ứng và khoang đặt can thuốc t…"
+      }
+     }
+    ]
+   },
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "phase",
+      "valueType": "text",
+      "label": "Phase"
+     },
+     {
+      "key": "percent",
+      "valueType": "text",
+      "label": "% of LCP"
+     },
+     {
+      "key": "timing",
+      "valueType": "ms",
+      "label": "Timing"
+     }
+    ],
+    "items": [
+     {
+      "phase": "TTFB",
+      "timing": 152.41172345069896,
+      "percent": "7%"
+     },
+     {
+      "phase": "Load Delay",
+      "timing": 67.24633595170391,
+      "percent": "3%"
+     },
+     {
+      "phase": "Load Time",
+      "timing": 353.9920815173409,
+      "percent": "17%"
+     },
+     {
+      "phase": "Render Delay",
+      "timing": 1549.9967528830518,
+      "percent": "73%"
+     }
+    ]
+   }
+  ],
+  "blocking": [
+   [
+    "http://127.0.0.1:19662/assets/index-SRlih2Jw.css",
+    152
+   ]
+  ]
+ },
+ {
+  "path": "/tin-tuc/tram-nhuom-dan-lam-tu-dong-aus240-cvr909-plus",
+  "device": "desktop",
+  "run": 1,
+  "time": "2026-12-29T04:35:20.312Z",
+  "version": "12.8.2",
+  "score": 87,
+  "lcp": 2073.6292000000003,
+  "cls": 0.0237037037037037,
+  "tbt": 13,
+  "ttfb": 42.431,
+  "main": 485.02399999999955,
+  "jsTime": 160.921,
+  "requests": 31,
+  "bytes": 921845,
+  "js": 432212,
+  "css": 66857,
+  "img": 26313,
+  "font": 59332,
+  "api": [
+   [
+    "/api/products",
+    168683
+   ],
+   [
+    "/api/microscopes",
+    69223
+   ],
+   [
+    "/api/forensic-products",
+    6088
+   ],
+   [
+    "/api/picc-products",
+    16153
+   ],
+   [
+    "/api/brands",
+    3176
+   ]
+  ],
+  "el": [
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "node",
+      "valueType": "node",
+      "label": "Element"
+     }
+    ],
+    "items": [
+     {
+      "node": {
+       "type": "node",
+       "lhId": "page-0-IMG",
+       "path": "1,HTML,1,BODY,0,DIV,1,DIV,0,DIV,1,DIV,0,MAIN,1,ARTICLE,3,IMG",
+       "selector": "div._page_1qmrw_1 > main._content_1qmrw_3 > article._article_1qmrw_15 > img._hero_1qmrw_59",
+       "boundingRect": {
+        "top": 398,
+        "bottom": 817,
+        "left": 232,
+        "right": 977,
+        "width": 745,
+        "height": 419
+       },
+       "snippet": "<img class=\"_hero_1qmrw_59\" alt=\"AUS240 Plus và CVR909 Plus: trạm nhuộm, dán lam tự động\" fetchpriority=\"high\" src=\"/news-media/bio-optica-ea820736f3d1a22ce8.webp\">",
+       "nodeLabel": "AUS240 Plus và CVR909 Plus: trạm nhuộm, dán lam tự động"
+      }
+     }
+    ]
+   },
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "phase",
+      "valueType": "text",
+      "label": "Phase"
+     },
+     {
+      "key": "percent",
+      "valueType": "text",
+      "label": "% of LCP"
+     },
+     {
+      "key": "timing",
+      "valueType": "ms",
+      "label": "Timing"
+     }
+    ],
+    "items": [
+     {
+      "phase": "TTFB",
+      "timing": 248.8764,
+      "percent": "12%"
+     },
+     {
+      "phase": "Load Delay",
+      "timing": 163.38657663935578,
+      "percent": "8%"
+     },
+     {
+      "phase": "Load Time",
+      "timing": 1230.882361826286,
+      "percent": "59%"
+     },
+     {
+      "phase": "Render Delay",
+      "timing": 430.48386153435877,
+      "percent": "21%"
+     }
+    ]
+   }
+  ],
+  "blocking": [
+   [
+    "http://127.0.0.1:19662/assets/index-SRlih2Jw.css",
+    329
+   ]
+  ]
+ },
+ {
+  "path": "/san-pham/may-nhuom-hoa-mo-mien-dich-tu-dong-vitrostainer",
+  "device": "desktop",
+  "run": 1,
+  "time": "2026-12-29T04:35:32.077Z",
+  "version": "12.8.2",
+  "score": 81,
+  "lcp": 2555.7518,
+  "cls": 0.10342199228213915,
+  "tbt": 99,
+  "ttfb": 78.5,
+  "main": 999.8179999999986,
+  "jsTime": 276.1819999999995,
+  "requests": 39,
+  "bytes": 2853606,
+  "js": 468124,
+  "css": 86061,
+  "img": 1883116,
+  "font": 59332,
+  "api": [
+   [
+    "/api/products",
+    168683
+   ],
+   [
+    "/api/microscopes",
+    69223
+   ],
+   [
+    "/api/forensic-products",
+    6088
+   ],
+   [
+    "/api/picc-products",
+    16153
+   ],
+   [
+    "/api/brands",
+    3176
+   ]
+  ],
+  "el": [
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "node",
+      "valueType": "node",
+      "label": "Element"
+     }
+    ],
+    "items": [
+     {
+      "node": {
+       "type": "node",
+       "lhId": "page-1-IMG",
+       "path": "1,HTML,1,BODY,0,DIV,1,DIV,0,DIV,1,DIV,0,MAIN,1,DIV,0,DIV,0,SECTION,0,DIV,0,DIV,0,IMG",
+       "selector": "section._productHero_kvpkr_53 > div._gallery_kvpkr_71 > div._imageFrame_kvpkr_79 > img",
+       "boundingRect": {
+        "top": 194,
+        "bottom": 557,
+        "left": 85,
+        "right": 491,
+        "width": 406,
+        "height": 364
+       },
+       "snippet": "<img alt=\"Máy nhuộm hóa mô miễn dịch tự động VitroStainer\" fetchpriority=\"high\" decoding=\"async\" src=\"/webp/f5272bbd7906e26f9ee7dd647b5a61d0256824f849a95638ae8a6b1fd4726e26.gif\">",
+       "nodeLabel": "Máy nhuộm hóa mô miễn dịch tự động VitroStainer"
+      }
+     }
+    ]
+   },
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "phase",
+      "valueType": "text",
+      "label": "Phase"
+     },
+     {
+      "key": "percent",
+      "valueType": "text",
+      "label": "% of LCP"
+     },
+     {
+      "key": "timing",
+      "valueType": "ms",
+      "label": "Timing"
+     }
+    ],
+    "items": [
+     {
+      "phase": "TTFB",
+      "timing": 147.8759,
+      "percent": "6%"
+     },
+     {
+      "phase": "Load Delay",
+      "timing": 183.82057801042993,
+      "percent": "7%"
+     },
+     {
+      "phase": "Load Time",
+      "timing": 371.7918176735632,
+      "percent": "15%"
+     },
+     {
+      "phase": "Render Delay",
+      "timing": 1852.263504316007,
+      "percent": "72%"
+     }
+    ]
+   }
+  ],
+  "blocking": [
+   [
+    "http://127.0.0.1:19662/assets/index-SRlih2Jw.css",
+    268
+   ]
+  ]
+ },
+ {
+  "path": "/san-pham/may-in-ma-vach-cassette-uc-160",
+  "device": "desktop",
+  "run": 1,
+  "time": "2026-12-29T04:35:43.460Z",
+  "version": "12.8.2",
+  "score": 85,
+  "lcp": 2282.919067423579,
+  "cls": 0.08122966261891337,
+  "tbt": 15,
+  "ttfb": 100.15899999999999,
+  "main": 869.0779999999995,
+  "jsTime": 165.63799999999995,
+  "requests": 53,
+  "bytes": 2751491,
+  "js": 468124,
+  "css": 86061,
+  "img": 1776449,
+  "font": 59332,
+  "api": [
+   [
+    "/api/products",
+    168683
+   ],
+   [
+    "/api/microscopes",
+    69223
+   ],
+   [
+    "/api/forensic-products",
+    6088
+   ],
+   [
+    "/api/picc-products",
+    16153
+   ],
+   [
+    "/api/brands",
+    3176
+   ]
+  ],
+  "el": [
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "node",
+      "valueType": "node",
+      "label": "Element"
+     }
+    ],
+    "items": [
+     {
+      "node": {
+       "type": "node",
+       "lhId": "page-0-IMG",
+       "path": "1,HTML,1,BODY,0,DIV,1,DIV,0,DIV,1,DIV,0,MAIN,1,DIV,0,DIV,0,SECTION,0,DIV,0,DIV,0,IMG",
+       "selector": "section._productHero_kvpkr_53 > div._gallery_kvpkr_71 > div._imageFrame_kvpkr_79 > img",
+       "boundingRect": {
+        "top": 194,
+        "bottom": 557,
+        "left": 85,
+        "right": 491,
+        "width": 406,
+        "height": 364
+       },
+       "snippet": "<img alt=\"Máy in mã vạch cassette UC-160\" fetchpriority=\"high\" decoding=\"async\" src=\"/uploads/products/1798209796643_Eco-may-in-ma-vach-cassette-uc-160.svg\">",
+       "nodeLabel": "Máy in mã vạch cassette UC-160"
+      }
+     }
+    ]
+   },
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "phase",
+      "valueType": "text",
+      "label": "Phase"
+     },
+     {
+      "key": "percent",
+      "valueType": "text",
+      "label": "% of LCP"
+     },
+     {
+      "key": "timing",
+      "valueType": "ms",
+      "label": "Timing"
+     }
+    ],
+    "items": [
+     {
+      "phase": "TTFB",
+      "timing": 137.2183180651659,
+      "percent": "6%"
+     },
+     {
+      "phase": "Load Delay",
+      "timing": 91.99668843666927,
+      "percent": "4%"
+     },
+     {
+      "phase": "Load Time",
+      "timing": 563.3444479729062,
+      "percent": "25%"
+     },
+     {
+      "phase": "Render Delay",
+      "timing": 1490.3596129488374,
+      "percent": "65%"
+     }
+    ]
+   }
+  ],
+  "blocking": [
+   [
+    "http://127.0.0.1:19662/assets/index-SRlih2Jw.css",
+    257
+   ]
+  ]
+ },
+ {
+  "path": "/tin-tuc",
+  "device": "desktop",
+  "run": 1,
+  "time": "2026-12-29T04:35:53.910Z",
+  "version": "12.8.2",
+  "score": 80,
+  "lcp": 2095.87295,
+  "cls": 0.1829909377462569,
+  "tbt": 14.5,
+  "ttfb": 11.020999999999999,
+  "main": 578.8239999999998,
+  "jsTime": 181.3390000000003,
+  "requests": 36,
+  "bytes": 2713790,
+  "js": 430830,
+  "css": 68831,
+  "img": 1666569,
+  "font": 59332,
+  "api": [
+   [
+    "/api/products",
+    168683
+   ],
+   [
+    "/api/microscopes",
+    69223
+   ],
+   [
+    "/api/forensic-products",
+    6088
+   ],
+   [
+    "/api/picc-products",
+    16153
+   ],
+   [
+    "/api/brands",
+    3176
+   ],
+   [
+    "/api/news",
+    152226
+   ]
+  ],
+  "el": [
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "node",
+      "valueType": "node",
+      "label": "Element"
+     }
+    ],
+    "items": [
+     {
+      "node": {
+       "type": "node",
+       "lhId": "page-0-IMG",
+       "path": "1,HTML,1,BODY,0,DIV,1,DIV,0,DIV,1,DIV,0,MAIN,3,SECTION,0,A,0,DIV,0,IMG",
+       "selector": "section._newsGrid_vcuhp_215 > a._newsCard_vcuhp_229 > div._imageFrame_vcuhp_249 > img._newsImage_vcuhp_263",
+       "boundingRect": {
+        "top": 307,
+        "bottom": 544,
+        "left": 56,
+        "right": 450,
+        "width": 394,
+        "height": 237
+       },
+       "snippet": "<img decoding=\"async\" class=\"_newsImage_vcuhp_263\" alt=\"Máy in cassette UC-160 bên phải đang mở bàn phím ảo, cạnh máy in lam kính …\" loading=\"lazy\" src=\"/uploads/products/1798204324774_citotest-us-100-09.webp\">",
+       "nodeLabel": "Máy in cassette UC-160 bên phải đang mở bàn phím ảo, cạnh máy in lam kính US-10…"
+      }
+     }
+    ]
+   },
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "phase",
+      "valueType": "text",
+      "label": "Phase"
+     },
+     {
+      "key": "percent",
+      "valueType": "text",
+      "label": "% of LCP"
+     },
+     {
+      "key": "timing",
+      "valueType": "ms",
+      "label": "Timing"
+     }
+    ],
+    "items": [
+     {
+      "phase": "TTFB",
+      "timing": 133.3051,
+      "percent": "6%"
+     },
+     {
+      "phase": "Load Delay",
+      "timing": 170.0040558452545,
+      "percent": "8%"
+     },
+     {
+      "phase": "Load Time",
+      "timing": 47.82393250722106,
+      "percent": "2%"
+     },
+     {
+      "phase": "Render Delay",
+      "timing": 1744.7398616475243,
+      "percent": "83%"
+     }
+    ]
+   }
+  ],
+  "blocking": [
+   [
+    "http://127.0.0.1:19662/assets/index-SRlih2Jw.css",
+    333
+   ]
+  ]
+ },
+ {
+  "path": "/tin-tuc/lap-dat-may-in-cassette-citotest-uc-160",
+  "device": "desktop",
+  "run": 1,
+  "time": "2026-12-29T04:36:02.819Z",
+  "version": "12.8.2",
+  "score": 89,
+  "lcp": 1998.5423,
+  "cls": 0.0237037037037037,
+  "tbt": 10.5,
+  "ttfb": 28.913999999999998,
+  "main": 501.0459999999994,
+  "jsTime": 132.30000000000032,
+  "requests": 41,
+  "bytes": 2383998,
+  "js": 432212,
+  "css": 66857,
+  "img": 1473664,
+  "font": 59332,
+  "api": [
+   [
+    "/api/products",
+    168683
+   ],
+   [
+    "/api/microscopes",
+    69223
+   ],
+   [
+    "/api/forensic-products",
+    6088
+   ],
+   [
+    "/api/picc-products",
+    16153
+   ],
+   [
+    "/api/brands",
+    3176
+   ]
+  ],
+  "el": [
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "node",
+      "valueType": "node",
+      "label": "Element"
+     }
+    ],
+    "items": [
+     {
+      "node": {
+       "type": "node",
+       "lhId": "page-2-IMG",
+       "path": "1,HTML,1,BODY,0,DIV,1,DIV,0,DIV,1,DIV,0,MAIN,1,ARTICLE,3,IMG",
+       "selector": "div._page_1qmrw_1 > main._content_1qmrw_3 > article._article_1qmrw_15 > img._hero_1qmrw_59",
+       "boundingRect": {
+        "top": 423,
+        "bottom": 842,
+        "left": 232,
+        "right": 977,
+        "width": 745,
+        "height": 419
+       },
+       "snippet": "<img class=\"_hero_1qmrw_59\" alt=\"Máy in cassette UC-160 bên phải đang mở bàn phím ảo, cạnh máy in lam kính …\" fetchpriority=\"high\" src=\"/uploads/products/1798204324774_citotest-us-100-09.webp\">",
+       "nodeLabel": "Máy in cassette UC-160 bên phải đang mở bàn phím ảo, cạnh máy in lam kính US-10…"
+      }
+     }
+    ]
+   },
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "phase",
+      "valueType": "text",
+      "label": "Phase"
+     },
+     {
+      "key": "percent",
+      "valueType": "text",
+      "label": "% of LCP"
+     },
+     {
+      "key": "timing",
+      "valueType": "ms",
+      "label": "Timing"
+     }
+    ],
+    "items": [
+     {
+      "phase": "TTFB",
+      "timing": 131.2978,
+      "percent": "7%"
+     },
+     {
+      "phase": "Load Delay",
+      "timing": 160.6570769714079,
+      "percent": "8%"
+     },
+     {
+      "phase": "Load Time",
+      "timing": 97.14462043645102,
+      "percent": "5%"
+     },
+     {
+      "phase": "Render Delay",
+      "timing": 1609.442802592141,
+      "percent": "81%"
+     }
+    ]
+   }
+  ],
+  "blocking": [
+   [
+    "http://127.0.0.1:19662/assets/index-SRlih2Jw.css",
+    251
+   ]
+  ]
+ },
+ {
+  "path": "/giai-phau-benh/laminating-machine",
+  "device": "desktop",
+  "run": 1,
+  "time": "2026-12-29T04:36:11.519Z",
+  "version": "12.8.2",
+  "score": 93,
+  "lcp": 1617.6931749999997,
+  "cls": 0.03480018759303038,
+  "tbt": 5,
+  "ttfb": 105.788,
+  "main": 444.6780000000005,
+  "jsTime": 125.09100000000034,
+  "requests": 45,
+  "bytes": 2070733,
+  "js": 481616,
+  "css": 79649,
+  "img": 935790,
+  "font": 59332,
+  "api": [
+   [
+    "/api/products",
+    168683
+   ],
+   [
+    "/api/microscopes",
+    69223
+   ],
+   [
+    "/api/forensic-products",
+    6088
+   ],
+   [
+    "/api/picc-products",
+    16153
+   ],
+   [
+    "/api/brands",
+    3176
+   ],
+   [
+    "/api/microscope-categories",
+    1078
+   ],
+   [
+    "/api/products",
+    168683
+   ],
+   [
+    "/api/categories",
+    5821
+   ],
+   [
+    "/api/public/category-guide",
+    2455
+   ]
+  ],
+  "el": [
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "node",
+      "valueType": "node",
+      "label": "Element"
+     }
+    ],
+    "items": [
+     {
+      "node": {
+       "type": "node",
+       "lhId": "page-0-IMG",
+       "path": "1,HTML,1,BODY,0,DIV,1,DIV,0,DIV,1,DIV,0,DIV,0,IMG",
+       "selector": "div._stage_m8j4q_17 > div._page_k3s47_1 > div._heroWrapper_k3s47_21 > img._hero_k3s47_21",
+       "boundingRect": {
+        "top": 136,
+        "bottom": 435,
+        "left": 0,
+        "right": 1350,
+        "width": 1350,
+        "height": 299
+       },
+       "snippet": "<img sizes=\"(max-width: 600px) 100vw, 1920px\" decoding=\"async\" class=\"_hero_k3s47_21\" alt=\"\" aria-hidden=\"true\" width=\"1920\" height=\"461\" loading=\"eager\" srcset=\"/assetsFull/dna-800.webp 800w, /assetsFull/dna-1920.webp 1920w\" src=\"/assetsFull/dna-1920.webp\">",
+       "nodeLabel": "div._stage_m8j4q_17 > div._page_k3s47_1 > div._heroWrapper_k3s47_21 > img._hero_k3s47_21"
+      }
+     }
+    ]
+   },
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "phase",
+      "valueType": "text",
+      "label": "Phase"
+     },
+     {
+      "key": "percent",
+      "valueType": "text",
+      "label": "% of LCP"
+     },
+     {
+      "key": "timing",
+      "valueType": "ms",
+      "label": "Timing"
+     }
+    ],
+    "items": [
+     {
+      "phase": "TTFB",
+      "timing": 133.30785,
+      "percent": "8%"
+     },
+     {
+      "phase": "Load Delay",
+      "timing": 602.0469057888334,
+      "percent": "37%"
+     },
+     {
+      "phase": "Load Time",
+      "timing": 17.84595873008675,
+      "percent": "1%"
+     },
+     {
+      "phase": "Render Delay",
+      "timing": 864.4924604810794,
+      "percent": "53%"
+     }
+    ]
+   }
+  ],
+  "blocking": [
+   [
+    "http://127.0.0.1:19662/assets/index-SRlih2Jw.css",
+    333
+   ]
+  ]
+ },
+ {
+  "path": "/",
+  "device": "mobile",
+  "run": 2,
+  "time": "2026-12-29T04:36:20.386Z",
+  "version": "12.8.2",
+  "score": 60,
+  "lcp": 9188.813475,
+  "cls": 0.03888213851761847,
+  "tbt": 294,
+  "ttfb": 24.669,
+  "main": 2110.9639999999995,
+  "jsTime": 419.7279999999999,
+  "requests": 38,
+  "bytes": 2379121,
+  "js": 422052,
+  "css": 61766,
+  "img": 1178966,
+  "font": 59332,
+  "api": [
+   [
+    "/api/products",
+    168683
+   ],
+   [
+    "/api/microscopes",
+    69223
+   ],
+   [
+    "/api/forensic-products",
+    6088
+   ],
+   [
+    "/api/picc-products",
+    16153
+   ],
+   [
+    "/api/brands",
+    3176
+   ],
+   [
+    "/api/brands",
+    256
+   ],
+   [
+    "/api/products",
+    168683
+   ],
+   [
+    "/api/news",
+    152226
+   ]
+  ],
+  "el": [
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "node",
+      "valueType": "node",
+      "label": "Element"
+     }
+    ],
+    "items": [
+     {
+      "node": {
+       "type": "node",
+       "lhId": "page-2-SECTION",
+       "path": "1,HTML,1,BODY,0,DIV,1,DIV,0,DIV,1,DIV,0,MAIN,0,SECTION",
+       "selector": "div._stage_m8j4q_17 > div._page_1v5m4_1 > main > section._hero_1v5m4_21",
+       "boundingRect": {
+        "top": 156,
+        "bottom": 1001,
+        "left": 0,
+        "right": 412,
+        "width": 412,
+        "height": 845
+       },
+       "snippet": "<section class=\"_hero_1v5m4_21\" aria-label=\"Giải pháp công nghệ Ecolink\">",
+       "nodeLabel": "ECOLINK - ĐIỂM TỰA CỦA SỰ CHÍNH XÁC VÀ TIN CẬY\nECOLINK - GIẢI PHÁP CÔNG NGHỆ TI…"
+      }
+     }
+    ]
+   },
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "phase",
+      "valueType": "text",
+      "label": "Phase"
+     },
+     {
+      "key": "percent",
+      "valueType": "text",
+      "label": "% of LCP"
+     },
+     {
+      "key": "timing",
+      "valueType": "ms",
+      "label": "Timing"
+     }
+    ],
+    "items": [
+     {
+      "phase": "TTFB",
+      "timing": 462.95855,
+      "percent": "5%"
+     },
+     {
+      "phase": "Load Delay",
+      "timing": 4432.458749382178,
+      "percent": "48%"
+     },
+     {
+      "phase": "Load Time",
+      "timing": 1048.5909900763281,
+      "percent": "11%"
+     },
+     {
+      "phase": "Render Delay",
+      "timing": 3244.805185541494,
+      "percent": "35%"
+     }
+    ]
+   }
+  ],
+  "blocking": [
+   [
+    "http://127.0.0.1:19662/assets/index-SRlih2Jw.css",
+    1513
+   ]
+  ]
+ },
+ {
+  "path": "/giai-phau-benh",
+  "device": "mobile",
+  "run": 2,
+  "time": "2026-12-29T04:36:29.865Z",
+  "version": "12.8.2",
+  "score": 65,
+  "lcp": 8357.49065,
+  "cls": 0.03888213851761847,
+  "tbt": 154,
+  "ttfb": 36.865,
+  "main": 2269.1239999999984,
+  "jsTime": 611.688000000001,
+  "requests": 51,
+  "bytes": 3270349,
+  "js": 481616,
+  "css": 79649,
+  "img": 2136579,
+  "font": 59332,
+  "api": [
+   [
+    "/api/products",
+    168683
+   ],
+   [
+    "/api/microscopes",
+    69223
+   ],
+   [
+    "/api/forensic-products",
+    6088
+   ],
+   [
+    "/api/picc-products",
+    16153
+   ],
+   [
+    "/api/brands",
+    3176
+   ],
+   [
+    "/api/microscope-categories",
+    1078
+   ],
+   [
+    "/api/products",
+    168683
+   ],
+   [
+    "/api/categories",
+    5821
+   ]
+  ],
+  "el": [
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "node",
+      "valueType": "node",
+      "label": "Element"
+     }
+    ],
+    "items": [
+     {
+      "node": {
+       "type": "node",
+       "lhId": "page-0-IMG",
+       "path": "1,HTML,1,BODY,0,DIV,1,DIV,0,DIV,1,DIV,0,DIV,0,IMG",
+       "selector": "div._stage_m8j4q_17 > div._page_k3s47_1 > div._heroWrapper_k3s47_21 > img._hero_k3s47_21",
+       "boundingRect": {
+        "top": 156,
+        "bottom": 376,
+        "left": 0,
+        "right": 412,
+        "width": 412,
+        "height": 220
+       },
+       "snippet": "<img sizes=\"(max-width: 600px) 100vw, 1920px\" decoding=\"async\" class=\"_hero_k3s47_21\" alt=\"\" aria-hidden=\"true\" width=\"1920\" height=\"461\" loading=\"eager\" srcset=\"/assetsFull/dna-800.webp 800w, /assetsFull/dna-1920.webp 1920w\" src=\"http://127.0.0.1:19662/assetsFull/dna-800.webp\">",
+       "nodeLabel": "div._stage_m8j4q_17 > div._page_k3s47_1 > div._heroWrapper_k3s47_21 > img._hero_k3s47_21"
+      }
+     }
+    ]
+   },
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "phase",
+      "valueType": "text",
+      "label": "Phase"
+     },
+     {
+      "key": "percent",
+      "valueType": "text",
+      "label": "% of LCP"
+     },
+     {
+      "key": "timing",
+      "valueType": "ms",
+      "label": "Timing"
+     }
+    ],
+    "items": [
+     {
+      "phase": "TTFB",
+      "timing": 467.99830000000003,
+      "percent": "6%"
+     },
+     {
+      "phase": "Load Delay",
+      "timing": 4481.544910897022,
+      "percent": "54%"
+     },
+     {
+      "phase": "Load Time",
+      "timing": 90.03166379296181,
+      "percent": "1%"
+     },
+     {
+      "phase": "Render Delay",
+      "timing": 3317.9157753100153,
+      "percent": "40%"
+     }
+    ]
+   }
+  ],
+  "blocking": [
+   [
+    "http://127.0.0.1:19662/assets/index-SRlih2Jw.css",
+    1368
+   ]
+  ]
+ },
+ {
+  "path": "/kinh-hien-vi",
+  "device": "mobile",
+  "run": 2,
+  "time": "2026-12-29T04:36:39.299Z",
+  "version": "12.8.2",
+  "score": 59,
+  "lcp": 7823.0842,
+  "cls": 0.03888213851761847,
+  "tbt": 340,
+  "ttfb": 37.867000000000004,
+  "main": 2150.7359999999917,
+  "jsTime": 577.82,
+  "requests": 51,
+  "bytes": 1287737,
+  "js": 481800,
+  "css": 79649,
+  "img": 254089,
+  "font": 59332,
+  "api": [
+   [
+    "/api/products",
+    168683
+   ],
+   [
+    "/api/microscopes",
+    69223
+   ],
+   [
+    "/api/forensic-products",
+    6088
+   ],
+   [
+    "/api/picc-products",
+    16153
+   ],
+   [
+    "/api/brands",
+    3176
+   ],
+   [
+    "/api/categories",
+    5821
+   ],
+   [
+    "/api/microscope-categories",
+    1078
+   ],
+   [
+    "/api/microscopes",
+    69223
+   ]
+  ],
+  "el": [
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "node",
+      "valueType": "node",
+      "label": "Element"
+     }
+    ],
+    "items": [
+     {
+      "node": {
+       "type": "node",
+       "lhId": "page-0-IMG",
+       "path": "1,HTML,1,BODY,0,DIV,1,DIV,0,DIV,1,DIV,0,DIV,0,IMG",
+       "selector": "div._stage_m8j4q_17 > div._page_k3s47_1 > div._heroWrapper_k3s47_21 > img._hero_k3s47_21",
+       "boundingRect": {
+        "top": 156,
+        "bottom": 376,
+        "left": 0,
+        "right": 412,
+        "width": 412,
+        "height": 220
+       },
+       "snippet": "<img sizes=\"(max-width: 600px) 100vw, 1920px\" decoding=\"async\" class=\"_hero_k3s47_21\" alt=\"\" aria-hidden=\"true\" width=\"1920\" height=\"461\" loading=\"eager\" srcset=\"/assetsFull/dna-800.webp 800w, /assetsFull/dna-1920.webp 1920w\" src=\"http://127.0.0.1:19662/assetsFull/dna-800.webp\">",
+       "nodeLabel": "div._stage_m8j4q_17 > div._page_k3s47_1 > div._heroWrapper_k3s47_21 > img._hero_k3s47_21"
+      }
+     }
+    ]
+   },
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "phase",
+      "valueType": "text",
+      "label": "Phase"
+     },
+     {
+      "key": "percent",
+      "valueType": "text",
+      "label": "% of LCP"
+     },
+     {
+      "key": "timing",
+      "valueType": "ms",
+      "label": "Timing"
+     }
+    ],
+    "items": [
+     {
+      "phase": "TTFB",
+      "timing": 467.9076,
+      "percent": "6%"
+     },
+     {
+      "phase": "Load Delay",
+      "timing": 2929.414342690848,
+      "percent": "37%"
+     },
+     {
+      "phase": "Load Time",
+      "timing": 152.40929499403228,
+      "percent": "2%"
+     },
+     {
+      "phase": "Render Delay",
+      "timing": 4273.35296231512,
+      "percent": "55%"
+     }
+    ]
+   }
+  ],
+  "blocking": [
+   [
+    "http://127.0.0.1:19662/assets/index-SRlih2Jw.css",
+    1518
+   ]
+  ]
+ },
+ {
+  "path": "/san-pham/ban-phau-tich-benh-pham",
+  "device": "mobile",
+  "run": 2,
+  "time": "2026-12-29T04:36:48.635Z",
+  "version": "12.8.2",
+  "score": 56,
+  "lcp": 7814.1277948934,
+  "cls": 0.03888213851761847,
+  "tbt": 412,
+  "ttfb": 52.157,
+  "main": 2487.024000000001,
+  "jsTime": 560.0720000000002,
+  "requests": 37,
+  "bytes": 1135286,
+  "js": 468124,
+  "css": 86061,
+  "img": 134505,
+  "font": 59332,
+  "api": [
+   [
+    "/api/products",
+    168683
+   ],
+   [
+    "/api/microscopes",
+    69223
+   ],
+   [
+    "/api/forensic-products",
+    6088
+   ],
+   [
+    "/api/picc-products",
+    16153
+   ],
+   [
+    "/api/brands",
+    3176
+   ]
+  ],
+  "el": [
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "node",
+      "valueType": "node",
+      "label": "Element"
+     }
+    ],
+    "items": [
+     {
+      "node": {
+       "type": "node",
+       "lhId": "page-2-IMG",
+       "path": "1,HTML,1,BODY,0,DIV,1,DIV,0,DIV,1,DIV,0,MAIN,1,DIV,0,DIV,0,SECTION,0,DIV,0,DIV,0,IMG",
+       "selector": "section._productHero_kvpkr_53 > div._gallery_kvpkr_71 > div._imageFrame_kvpkr_79 > img",
+       "boundingRect": {
+        "top": 373,
+        "bottom": 651,
+        "left": 17,
+        "right": 395,
+        "width": 378,
+        "height": 278
+       },
+       "snippet": "<img width=\"1670\" height=\"1402\" alt=\"Bàn phẫu tích Trimming Tech 130 của Bio-Optica với khoang thao tác và tủ c…\" fetchpriority=\"high\" decoding=\"async\" src=\"/images/ban-phau-tich-benh-pham-trimming-tech-130-bio-optica.webp\">",
+       "nodeLabel": "Bàn phẫu tích Trimming Tech 130 của Bio-Optica với khoang thao tác và tủ chứa c…"
+      }
+     }
+    ]
+   },
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "phase",
+      "valueType": "text",
+      "label": "Phase"
+     },
+     {
+      "key": "percent",
+      "valueType": "text",
+      "label": "% of LCP"
+     },
+     {
+      "key": "timing",
+      "valueType": "ms",
+      "label": "Timing"
+     }
+    ],
+    "items": [
+     {
+      "phase": "TTFB",
+      "timing": 465.37593163113354,
+      "percent": "6%"
+     },
+     {
+      "phase": "Load Delay",
+      "timing": 451.48553753751264,
+      "percent": "6%"
+     },
+     {
+      "phase": "Load Time",
+      "timing": 869.4039975978362,
+      "percent": "11%"
+     },
+     {
+      "phase": "Render Delay",
+      "timing": 6027.862328126917,
+      "percent": "77%"
+     }
+    ]
+   }
+  ],
+  "blocking": [
+   [
+    "http://127.0.0.1:19662/assets/index-SRlih2Jw.css",
+    1215
+   ]
+  ]
+ },
+ {
+  "path": "/san-pham/may-xu-ly-mo",
+  "device": "mobile",
+  "run": 2,
+  "time": "2026-12-29T04:36:57.286Z",
+  "version": "12.8.2",
+  "score": 62,
+  "lcp": 7759.775879516885,
+  "cls": 0.03888213851761847,
+  "tbt": 230,
+  "ttfb": 58.074999999999996,
+  "main": 1652.040000000001,
+  "jsTime": 461.0600000000002,
+  "requests": 37,
+  "bytes": 1115876,
+  "js": 468124,
+  "css": 86061,
+  "img": 117911,
+  "font": 59332,
+  "api": [
+   [
+    "/api/products",
+    168683
+   ],
+   [
+    "/api/microscopes",
+    69223
+   ],
+   [
+    "/api/forensic-products",
+    6088
+   ],
+   [
+    "/api/picc-products",
+    16153
+   ],
+   [
+    "/api/brands",
+    3176
+   ]
+  ],
+  "el": [
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "node",
+      "valueType": "node",
+      "label": "Element"
+     }
+    ],
+    "items": [
+     {
+      "node": {
+       "type": "node",
+       "lhId": "page-2-IMG",
+       "path": "1,HTML,1,BODY,0,DIV,1,DIV,0,DIV,1,DIV,0,MAIN,1,DIV,0,DIV,0,SECTION,0,DIV,0,DIV,0,IMG",
+       "selector": "section._productHero_kvpkr_53 > div._gallery_kvpkr_71 > div._imageFrame_kvpkr_79 > img",
+       "boundingRect": {
+        "top": 325,
+        "bottom": 603,
+        "left": 17,
+        "right": 395,
+        "width": 378,
+        "height": 278
+       },
+       "snippet": "<img width=\"1550\" height=\"1301\" alt=\"Máy xử lý mô Bio-Optica B-PRO450 với màn hình cảm ứng và khoang đặt can th…\" fetchpriority=\"high\" decoding=\"async\" src=\"/images/may-xu-ly-mo-bio-optica-b-pro450.webp\">",
+       "nodeLabel": "Máy xử lý mô Bio-Optica B-PRO450 với màn hình cảm ứng và khoang đặt can thuốc t…"
+      }
+     }
+    ]
+   },
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "phase",
+      "valueType": "text",
+      "label": "Phase"
+     },
+     {
+      "key": "percent",
+      "valueType": "text",
+      "label": "% of LCP"
+     },
+     {
+      "key": "timing",
+      "valueType": "ms",
+      "label": "Timing"
+     }
+    ],
+    "items": [
+     {
+      "phase": "TTFB",
+      "timing": 465.28352878153,
+      "percent": "6%"
+     },
+     {
+      "phase": "Load Delay",
+      "timing": 552.8621960830586,
+      "percent": "7%"
+     },
+     {
+      "phase": "Load Time",
+      "timing": 1799.0311544635094,
+      "percent": "23%"
+     },
+     {
+      "phase": "Render Delay",
+      "timing": 4942.599000188787,
+      "percent": "64%"
+     }
+    ]
+   }
+  ],
+  "blocking": [
+   [
+    "http://127.0.0.1:19662/assets/index-SRlih2Jw.css",
+    1215
+   ]
+  ]
+ },
+ {
+  "path": "/tin-tuc/tram-nhuom-dan-lam-tu-dong-aus240-cvr909-plus",
+  "device": "mobile",
+  "run": 2,
+  "time": "2026-12-29T04:37:06.510Z",
+  "version": "12.8.2",
+  "score": 65,
+  "lcp": 6554.476200000001,
+  "cls": 0.03888213851761847,
+  "tbt": 204,
+  "ttfb": 33.105,
+  "main": 1573.003999999999,
+  "jsTime": 432.52000000000027,
+  "requests": 31,
+  "bytes": 921845,
+  "js": 432212,
+  "css": 66857,
+  "img": 26313,
+  "font": 59332,
+  "api": [
+   [
+    "/api/products",
+    168683
+   ],
+   [
+    "/api/microscopes",
+    69223
+   ],
+   [
+    "/api/forensic-products",
+    6088
+   ],
+   [
+    "/api/picc-products",
+    16153
+   ],
+   [
+    "/api/brands",
+    3176
+   ]
+  ],
+  "el": [
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "node",
+      "valueType": "node",
+      "label": "Element"
+     }
+    ],
+    "items": [
+     {
+      "node": {
+       "type": "node",
+       "lhId": "page-0-IMG",
+       "path": "1,HTML,1,BODY,0,DIV,1,DIV,0,DIV,1,DIV,0,MAIN,1,ARTICLE,3,IMG",
+       "selector": "div._page_1qmrw_1 > main._content_1qmrw_3 > article._article_1qmrw_15 > img._hero_1qmrw_59",
+       "boundingRect": {
+        "top": 585,
+        "bottom": 794,
+        "left": 20,
+        "right": 392,
+        "width": 372,
+        "height": 209
+       },
+       "snippet": "<img class=\"_hero_1qmrw_59\" alt=\"AUS240 Plus và CVR909 Plus: trạm nhuộm, dán lam tự động\" fetchpriority=\"high\" src=\"/news-media/bio-optica-ea820736f3d1a22ce8.webp\">",
+       "nodeLabel": "AUS240 Plus và CVR909 Plus: trạm nhuộm, dán lam tự động"
+      }
+     }
+    ]
+   },
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "phase",
+      "valueType": "text",
+      "label": "Phase"
+     },
+     {
+      "key": "percent",
+      "valueType": "text",
+      "label": "% of LCP"
+     },
+     {
+      "key": "timing",
+      "valueType": "ms",
+      "label": "Timing"
+     }
+    ],
+    "items": [
+     {
+      "phase": "TTFB",
+      "timing": 462.8254,
+      "percent": "7%"
+     },
+     {
+      "phase": "Load Delay",
+      "timing": 1029.7059805366198,
+      "percent": "16%"
+     },
+     {
+      "phase": "Load Time",
+      "timing": 223.3958724696879,
+      "percent": "3%"
+     },
+     {
+      "phase": "Render Delay",
+      "timing": 4838.548946993693,
+      "percent": "74%"
+     }
+    ]
+   }
+  ],
+  "blocking": [
+   [
+    "http://127.0.0.1:19662/assets/index-SRlih2Jw.css",
+    1513
+   ]
+  ]
+ },
+ {
+  "path": "/san-pham/may-nhuom-hoa-mo-mien-dich-tu-dong-vitrostainer",
+  "device": "mobile",
+  "run": 2,
+  "time": "2026-12-29T04:37:14.513Z",
+  "version": "12.8.2",
+  "score": 52,
+  "lcp": 11277.5618,
+  "cls": 0.17546654235962567,
+  "tbt": 287,
+  "ttfb": 70.294,
+  "main": 2117.9399999999996,
+  "jsTime": 486.9359999999995,
+  "requests": 37,
+  "bytes": 1839547,
+  "js": 468124,
+  "css": 86061,
+  "img": 869057,
+  "font": 59332,
+  "api": [
+   [
+    "/api/products",
+    168683
+   ],
+   [
+    "/api/microscopes",
+    69223
+   ],
+   [
+    "/api/forensic-products",
+    6088
+   ],
+   [
+    "/api/picc-products",
+    16153
+   ],
+   [
+    "/api/brands",
+    3176
+   ]
+  ],
+  "el": [
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "node",
+      "valueType": "node",
+      "label": "Element"
+     }
+    ],
+    "items": [
+     {
+      "node": {
+       "type": "node",
+       "lhId": "page-0-IMG",
+       "path": "1,HTML,1,BODY,0,DIV,1,DIV,0,DIV,1,DIV,0,MAIN,1,DIV,0,DIV,0,SECTION,0,DIV,0,DIV,0,IMG",
+       "selector": "section._productHero_kvpkr_53 > div._gallery_kvpkr_71 > div._imageFrame_kvpkr_79 > img",
+       "boundingRect": {
+        "top": 348,
+        "bottom": 626,
+        "left": 17,
+        "right": 395,
+        "width": 378,
+        "height": 278
+       },
+       "snippet": "<img alt=\"Máy nhuộm hóa mô miễn dịch tự động VitroStainer\" fetchpriority=\"high\" decoding=\"async\" src=\"/webp/f5272bbd7906e26f9ee7dd647b5a61d0256824f849a95638ae8a6b1fd4726e26.gif\">",
+       "nodeLabel": "Máy nhuộm hóa mô miễn dịch tự động VitroStainer"
+      }
+     }
+    ]
+   },
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "phase",
+      "valueType": "text",
+      "label": "Phase"
+     },
+     {
+      "key": "percent",
+      "valueType": "text",
+      "label": "% of LCP"
+     },
+     {
+      "key": "timing",
+      "valueType": "ms",
+      "label": "Timing"
+     }
+    ],
+    "items": [
+     {
+      "phase": "TTFB",
+      "timing": 463.7809,
+      "percent": "4%"
+     },
+     {
+      "phase": "Load Delay",
+      "timing": 958.173740563411,
+      "percent": "8%"
+     },
+     {
+      "phase": "Load Time",
+      "timing": 1223.9939504176577,
+      "percent": "11%"
+     },
+     {
+      "phase": "Render Delay",
+      "timing": 8631.613209018931,
+      "percent": "77%"
+     }
+    ]
+   }
+  ],
+  "blocking": [
+   [
+    "http://127.0.0.1:19662/assets/index-SRlih2Jw.css",
+    1214
+   ]
+  ]
+ },
+ {
+  "path": "/san-pham/may-in-ma-vach-cassette-uc-160",
+  "device": "mobile",
+  "run": 2,
+  "time": "2026-12-29T04:37:23.118Z",
+  "version": "12.8.2",
+  "score": 54,
+  "lcp": 7176.797600000001,
+  "cls": 0.13164298538891062,
+  "tbt": 370.0000000000009,
+  "ttfb": 67.995,
+  "main": 2448.4199999999983,
+  "jsTime": 608.3800000000006,
+  "requests": 37,
+  "bytes": 1013763,
+  "js": 468124,
+  "css": 86061,
+  "img": 38721,
+  "font": 59332,
+  "api": [
+   [
+    "/api/products",
+    168683
+   ],
+   [
+    "/api/microscopes",
+    69223
+   ],
+   [
+    "/api/forensic-products",
+    6088
+   ],
+   [
+    "/api/picc-products",
+    16153
+   ],
+   [
+    "/api/brands",
+    3176
+   ]
+  ],
+  "el": [
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "node",
+      "valueType": "node",
+      "label": "Element"
+     }
+    ],
+    "items": [
+     {
+      "node": {
+       "type": "node",
+       "lhId": "page-0-IMG",
+       "path": "1,HTML,1,BODY,0,DIV,1,DIV,0,DIV,1,DIV,0,MAIN,1,DIV,0,DIV,0,SECTION,0,DIV,0,DIV,0,IMG",
+       "selector": "section._productHero_kvpkr_53 > div._gallery_kvpkr_71 > div._imageFrame_kvpkr_79 > img",
+       "boundingRect": {
+        "top": 325,
+        "bottom": 603,
+        "left": 17,
+        "right": 395,
+        "width": 378,
+        "height": 278
+       },
+       "snippet": "<img alt=\"Máy in mã vạch cassette UC-160\" fetchpriority=\"high\" decoding=\"async\" src=\"/uploads/products/1798209796643_Eco-may-in-ma-vach-cassette-uc-160.svg\">",
+       "nodeLabel": "Máy in mã vạch cassette UC-160"
+      }
+     }
+    ]
+   },
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "phase",
+      "valueType": "text",
+      "label": "Phase"
+     },
+     {
+      "key": "percent",
+      "valueType": "text",
+      "label": "% of LCP"
+     },
+     {
+      "key": "timing",
+      "valueType": "ms",
+      "label": "Timing"
+     }
+    ],
+    "items": [
+     {
+      "phase": "TTFB",
+      "timing": 462.9494,
+      "percent": "6%"
+     },
+     {
+      "phase": "Load Delay",
+      "timing": 771.0213138613797,
+      "percent": "11%"
+     },
+     {
+      "phase": "Load Time",
+      "timing": 454.0098972499536,
+      "percent": "6%"
+     },
+     {
+      "phase": "Render Delay",
+      "timing": 5488.816988888668,
+      "percent": "76%"
+     }
+    ]
+   }
+  ],
+  "blocking": [
+   [
+    "http://127.0.0.1:19662/assets/index-SRlih2Jw.css",
+    1213
+   ]
+  ]
+ },
+ {
+  "path": "/tin-tuc",
+  "device": "mobile",
+  "run": 2,
+  "time": "2026-12-29T04:37:32.369Z",
+  "version": "12.8.2",
+  "score": 66,
+  "lcp": 11134.342075,
+  "cls": 0.03888213851761847,
+  "tbt": 113.5,
+  "ttfb": 10.881,
+  "main": 1795.9799999999998,
+  "jsTime": 503.4040000000007,
+  "requests": 36,
+  "bytes": 2713790,
+  "js": 430830,
+  "css": 68831,
+  "img": 1666569,
+  "font": 59332,
+  "api": [
+   [
+    "/api/products",
+    168683
+   ],
+   [
+    "/api/microscopes",
+    69223
+   ],
+   [
+    "/api/forensic-products",
+    6088
+   ],
+   [
+    "/api/picc-products",
+    16153
+   ],
+   [
+    "/api/brands",
+    3176
+   ],
+   [
+    "/api/news",
+    152226
+   ]
+  ],
+  "el": [
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "node",
+      "valueType": "node",
+      "label": "Element"
+     }
+    ],
+    "items": [
+     {
+      "node": {
+       "type": "node",
+       "lhId": "page-0-IMG",
+       "path": "1,HTML,1,BODY,0,DIV,1,DIV,0,DIV,1,DIV,0,MAIN,3,SECTION,0,A,0,DIV,0,IMG",
+       "selector": "section._newsGrid_vcuhp_215 > a._newsCard_vcuhp_229 > div._imageFrame_vcuhp_249 > img._newsImage_vcuhp_263",
+       "boundingRect": {
+        "top": 415,
+        "bottom": 644,
+        "left": 16,
+        "right": 396,
+        "width": 380,
+        "height": 229
+       },
+       "snippet": "<img decoding=\"async\" class=\"_newsImage_vcuhp_263\" alt=\"Máy in cassette UC-160 bên phải đang mở bàn phím ảo, cạnh máy in lam kính …\" loading=\"lazy\" src=\"/uploads/products/1798204324774_citotest-us-100-09.webp\">",
+       "nodeLabel": "Máy in cassette UC-160 bên phải đang mở bàn phím ảo, cạnh máy in lam kính US-10…"
+      }
+     }
+    ]
+   },
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "phase",
+      "valueType": "text",
+      "label": "Phase"
+     },
+     {
+      "key": "percent",
+      "valueType": "text",
+      "label": "% of LCP"
+     },
+     {
+      "key": "timing",
+      "valueType": "ms",
+      "label": "Timing"
+     }
+    ],
+    "items": [
+     {
+      "phase": "TTFB",
+      "timing": 461.40935,
+      "percent": "4%"
+     },
+     {
+      "phase": "Load Delay",
+      "timing": 1820.732332576299,
+      "percent": "16%"
+     },
+     {
+      "phase": "Load Time",
+      "timing": 227.57183488737155,
+      "percent": "2%"
+     },
+     {
+      "phase": "Render Delay",
+      "timing": 8624.628557536329,
+      "percent": "77%"
+     }
+    ]
+   }
+  ],
+  "blocking": [
+   [
+    "http://127.0.0.1:19662/assets/index-SRlih2Jw.css",
+    1511
+   ]
+  ]
+ },
+ {
+  "path": "/tin-tuc/lap-dat-may-in-cassette-citotest-uc-160",
+  "device": "mobile",
+  "run": 2,
+  "time": "2026-12-29T04:37:40.772Z",
+  "version": "12.8.2",
+  "score": 61,
+  "lcp": 8877.508823712722,
+  "cls": 0.03888213851761847,
+  "tbt": 251.99999999999955,
+  "ttfb": 85.402,
+  "main": 2353.079999999996,
+  "jsTime": 590.1600000000011,
+  "requests": 34,
+  "bytes": 1457034,
+  "js": 432212,
+  "css": 66857,
+  "img": 546700,
+  "font": 59332,
+  "api": [
+   [
+    "/api/products",
+    168683
+   ],
+   [
+    "/api/microscopes",
+    69223
+   ],
+   [
+    "/api/forensic-products",
+    6088
+   ],
+   [
+    "/api/picc-products",
+    16153
+   ],
+   [
+    "/api/brands",
+    3176
+   ]
+  ],
+  "el": [
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "node",
+      "valueType": "node",
+      "label": "Element"
+     }
+    ],
+    "items": [
+     {
+      "node": {
+       "type": "node",
+       "lhId": "page-2-P",
+       "path": "1,HTML,1,BODY,0,DIV,1,DIV,0,DIV,1,DIV,0,MAIN,1,ARTICLE,2,P",
+       "selector": "div._page_1qmrw_1 > main._content_1qmrw_3 > article._article_1qmrw_15 > p._lead_1qmrw_57",
+       "boundingRect": {
+        "top": 532,
+        "bottom": 710,
+        "left": 20,
+        "right": 392,
+        "width": 372,
+        "height": 178
+       },
+       "snippet": "<p class=\"_lead_1qmrw_57\">",
+       "nodeLabel": "Khi một hồ sơ có nhiều cassette, chỉ một ký tự ở cuối mã cũng đủ để phân biệt h…"
+      }
+     }
+    ]
+   },
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "phase",
+      "valueType": "text",
+      "label": "Phase"
+     },
+     {
+      "key": "percent",
+      "valueType": "text",
+      "label": "% of LCP"
+     },
+     {
+      "key": "timing",
+      "valueType": "ms",
+      "label": "Timing"
+     }
+    ],
+    "items": [
+     {
+      "phase": "TTFB",
+      "timing": 464.71680677506356,
+      "percent": "5%"
+     },
+     {
+      "phase": "Load Delay",
+      "timing": 0,
+      "percent": "0%"
+     },
+     {
+      "phase": "Load Time",
+      "timing": 0,
+      "percent": "0%"
+     },
+     {
+      "phase": "Render Delay",
+      "timing": 8412.79201693766,
+      "percent": "95%"
+     }
+    ]
+   }
+  ],
+  "blocking": [
+   [
+    "http://127.0.0.1:19662/assets/index-SRlih2Jw.css",
+    1215
+   ]
+  ]
+ },
+ {
+  "path": "/giai-phau-benh/laminating-machine",
+  "device": "mobile",
+  "run": 2,
+  "time": "2026-12-29T04:37:52.991Z",
+  "version": "12.8.2",
+  "score": 47,
+  "lcp": 8488.689525,
+  "cls": 0.1567897902565226,
+  "tbt": 530,
+  "ttfb": 175.60399999999998,
+  "main": 3338.251999999994,
+  "jsTime": 892.5080000000028,
+  "requests": 46,
+  "bytes": 2083402,
+  "js": 481616,
+  "css": 79649,
+  "img": 948459,
+  "font": 59332,
+  "api": [
+   [
+    "/api/products",
+    168683
+   ],
+   [
+    "/api/microscopes",
+    69223
+   ],
+   [
+    "/api/forensic-products",
+    6088
+   ],
+   [
+    "/api/picc-products",
+    16153
+   ],
+   [
+    "/api/brands",
+    3176
+   ],
+   [
+    "/api/microscope-categories",
+    1078
+   ],
+   [
+    "/api/products",
+    168683
+   ],
+   [
+    "/api/categories",
+    5821
+   ],
+   [
+    "/api/public/category-guide",
+    2455
+   ]
+  ],
+  "el": [
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "node",
+      "valueType": "node",
+      "label": "Element"
+     }
+    ],
+    "items": [
+     {
+      "node": {
+       "type": "node",
+       "lhId": "page-0-IMG",
+       "path": "1,HTML,1,BODY,0,DIV,1,DIV,0,DIV,1,DIV,0,DIV,0,IMG",
+       "selector": "div._stage_m8j4q_17 > div._page_k3s47_1 > div._heroWrapper_k3s47_21 > img._hero_k3s47_21",
+       "boundingRect": {
+        "top": 156,
+        "bottom": 376,
+        "left": 0,
+        "right": 412,
+        "width": 412,
+        "height": 220
+       },
+       "snippet": "<img sizes=\"(max-width: 600px) 100vw, 1920px\" decoding=\"async\" class=\"_hero_k3s47_21\" alt=\"\" aria-hidden=\"true\" width=\"1920\" height=\"461\" loading=\"eager\" srcset=\"/assetsFull/dna-800.webp 800w, /assetsFull/dna-1920.webp 1920w\" src=\"http://127.0.0.1:19662/assetsFull/dna-800.webp\">",
+       "nodeLabel": "div._stage_m8j4q_17 > div._page_k3s47_1 > div._heroWrapper_k3s47_21 > img._hero_k3s47_21"
+      }
+     }
+    ]
+   },
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "phase",
+      "valueType": "text",
+      "label": "Phase"
+     },
+     {
+      "key": "percent",
+      "valueType": "text",
+      "label": "% of LCP"
+     },
+     {
+      "key": "timing",
+      "valueType": "ms",
+      "label": "Timing"
+     }
+    ],
+    "items": [
+     {
+      "phase": "TTFB",
+      "timing": 471.94355,
+      "percent": "6%"
+     },
+     {
+      "phase": "Load Delay",
+      "timing": 4797.96895881451,
+      "percent": "57%"
+     },
+     {
+      "phase": "Load Time",
+      "timing": 37.92068768884019,
+      "percent": "0%"
+     },
+     {
+      "phase": "Render Delay",
+      "timing": 3180.8563284966494,
+      "percent": "37%"
+     }
+    ]
+   }
+  ],
+  "blocking": [
+   [
+    "http://127.0.0.1:19662/assets/index-SRlih2Jw.css",
+    1522
+   ]
+  ]
+ },
+ {
+  "path": "/",
+  "device": "desktop",
+  "run": 2,
+  "time": "2026-12-29T04:38:03.318Z",
+  "version": "12.8.2",
+  "score": 90,
+  "lcp": 1995.839,
+  "cls": 0.0237037037037037,
+  "tbt": 38,
+  "ttfb": 75.32000000000001,
+  "main": 807.6839999999995,
+  "jsTime": 167.12800000000027,
+  "requests": 53,
+  "bytes": 3418572,
+  "js": 422052,
+  "css": 61766,
+  "img": 2218417,
+  "font": 59332,
+  "api": [
+   [
+    "/api/products",
+    168683
+   ],
+   [
+    "/api/microscopes",
+    69223
+   ],
+   [
+    "/api/forensic-products",
+    6088
+   ],
+   [
+    "/api/picc-products",
+    16153
+   ],
+   [
+    "/api/brands",
+    3176
+   ],
+   [
+    "/api/brands",
+    256
+   ],
+   [
+    "/api/products",
+    168683
+   ],
+   [
+    "/api/news",
+    152226
+   ]
+  ],
+  "el": [
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "node",
+      "valueType": "node",
+      "label": "Element"
+     }
+    ],
+    "items": [
+     {
+      "node": {
+       "type": "node",
+       "lhId": "page-7-SECTION",
+       "path": "1,HTML,1,BODY,0,DIV,1,DIV,0,DIV,1,DIV,0,MAIN,0,SECTION",
+       "selector": "div._stage_m8j4q_17 > div._page_1v5m4_1 > main > section._hero_1v5m4_21",
+       "boundingRect": {
+        "top": 136,
+        "bottom": 741,
+        "left": 0,
+        "right": 1350,
+        "width": 1350,
+        "height": 605
+       },
+       "snippet": "<section class=\"_hero_1v5m4_21\" aria-label=\"Giải pháp công nghệ Ecolink\">",
+       "nodeLabel": "ECOLINK - ĐIỂM TỰA CỦA SỰ CHÍNH XÁC VÀ TIN CẬY\nECOLINK - GIẢI PHÁP CÔNG NGHỆ TI…"
+      }
+     }
+    ]
+   },
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "phase",
+      "valueType": "text",
+      "label": "Phase"
+     },
+     {
+      "key": "percent",
+      "valueType": "text",
+      "label": "% of LCP"
+     },
+     {
+      "key": "timing",
+      "valueType": "ms",
+      "label": "Timing"
+     }
+    ],
+    "items": [
+     {
+      "phase": "TTFB",
+      "timing": 142.5678,
+      "percent": "7%"
+     },
+     {
+      "phase": "Load Delay",
+      "timing": 880.8132786465208,
+      "percent": "44%"
+     },
+     {
+      "phase": "Load Time",
+      "timing": 233.23712121312724,
+      "percent": "12%"
+     },
+     {
+      "phase": "Render Delay",
+      "timing": 739.2208001403519,
+      "percent": "37%"
+     }
+    ]
+   }
+  ],
+  "blocking": [
+   [
+    "http://127.0.0.1:19662/assets/index-SRlih2Jw.css",
+    303
+   ]
+  ]
+ },
+ {
+  "path": "/giai-phau-benh",
+  "device": "desktop",
+  "run": 2,
+  "time": "2026-12-29T04:38:15.422Z",
+  "version": "12.8.2",
+  "score": 91,
+  "lcp": 1854.2571249999999,
+  "cls": 0.023709005040057785,
+  "tbt": 58.5,
+  "ttfb": 67.034,
+  "main": 993.9249999999969,
+  "jsTime": 346.01899999999875,
+  "requests": 57,
+  "bytes": 3900352,
+  "js": 481616,
+  "css": 79649,
+  "img": 2766582,
+  "font": 59332,
+  "api": [
+   [
+    "/api/products",
+    168683
+   ],
+   [
+    "/api/microscopes",
+    69223
+   ],
+   [
+    "/api/forensic-products",
+    6088
+   ],
+   [
+    "/api/picc-products",
+    16153
+   ],
+   [
+    "/api/brands",
+    3176
+   ],
+   [
+    "/api/microscope-categories",
+    1078
+   ],
+   [
+    "/api/products",
+    168683
+   ],
+   [
+    "/api/categories",
+    5821
+   ]
+  ],
+  "el": [
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "node",
+      "valueType": "node",
+      "label": "Element"
+     }
+    ],
+    "items": [
+     {
+      "node": {
+       "type": "node",
+       "lhId": "page-0-IMG",
+       "path": "1,HTML,1,BODY,0,DIV,1,DIV,0,DIV,1,DIV,0,DIV,0,IMG",
+       "selector": "div._stage_m8j4q_17 > div._page_k3s47_1 > div._heroWrapper_k3s47_21 > img._hero_k3s47_21",
+       "boundingRect": {
+        "top": 136,
+        "bottom": 435,
+        "left": 0,
+        "right": 1350,
+        "width": 1350,
+        "height": 299
+       },
+       "snippet": "<img sizes=\"(max-width: 600px) 100vw, 1920px\" decoding=\"async\" class=\"_hero_k3s47_21\" alt=\"\" aria-hidden=\"true\" width=\"1920\" height=\"461\" loading=\"eager\" srcset=\"/assetsFull/dna-800.webp 800w, /assetsFull/dna-1920.webp 1920w\" src=\"/assetsFull/dna-1920.webp\">",
+       "nodeLabel": "div._stage_m8j4q_17 > div._page_k3s47_1 > div._heroWrapper_k3s47_21 > img._hero_k3s47_21"
+      }
+     }
+    ]
+   },
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "phase",
+      "valueType": "text",
+      "label": "Phase"
+     },
+     {
+      "key": "percent",
+      "valueType": "text",
+      "label": "% of LCP"
+     },
+     {
+      "key": "timing",
+      "valueType": "ms",
+      "label": "Timing"
+     }
+    ],
+    "items": [
+     {
+      "phase": "TTFB",
+      "timing": 149.04675,
+      "percent": "8%"
+     },
+     {
+      "phase": "Load Delay",
+      "timing": 959.6588580903849,
+      "percent": "52%"
+     },
+     {
+      "phase": "Load Time",
+      "timing": 9.814934411913555,
+      "percent": "1%"
+     },
+     {
+      "phase": "Render Delay",
+      "timing": 735.7365824977014,
+      "percent": "40%"
+     }
+    ]
+   }
+  ],
+  "blocking": [
+   [
+    "http://127.0.0.1:19662/assets/index-SRlih2Jw.css",
+    229
+   ]
+  ]
+ },
+ {
+  "path": "/kinh-hien-vi",
+  "device": "desktop",
+  "run": 2,
+  "time": "2026-12-29T04:38:27.739Z",
+  "version": "12.8.2",
+  "score": 91,
+  "lcp": 1739.1499999999999,
+  "cls": 0.023709736258865244,
+  "tbt": 66.5,
+  "ttfb": 80.06099999999999,
+  "main": 961.1469999999966,
+  "jsTime": 307.4569999999995,
+  "requests": 57,
+  "bytes": 1614718,
+  "js": 481800,
+  "css": 79649,
+  "img": 581070,
+  "font": 59332,
+  "api": [
+   [
+    "/api/products",
+    168683
+   ],
+   [
+    "/api/microscopes",
+    69223
+   ],
+   [
+    "/api/forensic-products",
+    6088
+   ],
+   [
+    "/api/picc-products",
+    16153
+   ],
+   [
+    "/api/brands",
+    3176
+   ],
+   [
+    "/api/categories",
+    5821
+   ],
+   [
+    "/api/microscope-categories",
+    1078
+   ],
+   [
+    "/api/microscopes",
+    69223
+   ]
+  ],
+  "el": [
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "node",
+      "valueType": "node",
+      "label": "Element"
+     }
+    ],
+    "items": [
+     {
+      "node": {
+       "type": "node",
+       "lhId": "page-0-IMG",
+       "path": "1,HTML,1,BODY,0,DIV,1,DIV,0,DIV,1,DIV,0,DIV,0,IMG",
+       "selector": "div._stage_m8j4q_17 > div._page_k3s47_1 > div._heroWrapper_k3s47_21 > img._hero_k3s47_21",
+       "boundingRect": {
+        "top": 136,
+        "bottom": 435,
+        "left": 0,
+        "right": 1350,
+        "width": 1350,
+        "height": 299
+       },
+       "snippet": "<img sizes=\"(max-width: 600px) 100vw, 1920px\" decoding=\"async\" class=\"_hero_k3s47_21\" alt=\"\" aria-hidden=\"true\" width=\"1920\" height=\"461\" loading=\"eager\" srcset=\"/assetsFull/dna-800.webp 800w, /assetsFull/dna-1920.webp 1920w\" src=\"/assetsFull/dna-1920.webp\">",
+       "nodeLabel": "div._stage_m8j4q_17 > div._page_k3s47_1 > div._heroWrapper_k3s47_21 > img._hero_k3s47_21"
+      }
+     }
+    ]
+   },
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "phase",
+      "valueType": "text",
+      "label": "Phase"
+     },
+     {
+      "key": "percent",
+      "valueType": "text",
+      "label": "% of LCP"
+     },
+     {
+      "key": "timing",
+      "valueType": "ms",
+      "label": "Timing"
+     }
+    ],
+    "items": [
+     {
+      "phase": "TTFB",
+      "timing": 140.7875,
+      "percent": "8%"
+     },
+     {
+      "phase": "Load Delay",
+      "timing": 680.5093791041413,
+      "percent": "39%"
+     },
+     {
+      "phase": "Load Time",
+      "timing": 17.561599078686072,
+      "percent": "1%"
+     },
+     {
+      "phase": "Render Delay",
+      "timing": 900.2915218171725,
+      "percent": "52%"
+     }
+    ]
+   }
+  ],
+  "blocking": [
+   [
+    "http://127.0.0.1:19662/assets/index-SRlih2Jw.css",
+    341
+   ]
+  ]
+ },
+ {
+  "path": "/san-pham/ban-phau-tich-benh-pham",
+  "device": "desktop",
+  "run": 2,
+  "time": "2026-12-29T04:38:38.900Z",
+  "version": "12.8.2",
+  "score": 90,
+  "lcp": 1878.045810510807,
+  "cls": 0.0237037037037037,
+  "tbt": 87.50000000000023,
+  "ttfb": 150.232,
+  "main": 916.6659999999988,
+  "jsTime": 321.04599999999965,
+  "requests": 39,
+  "bytes": 1471685,
+  "js": 468124,
+  "css": 86061,
+  "img": 470904,
+  "font": 59332,
+  "api": [
+   [
+    "/api/products",
+    168683
+   ],
+   [
+    "/api/microscopes",
+    69223
+   ],
+   [
+    "/api/forensic-products",
+    6088
+   ],
+   [
+    "/api/picc-products",
+    16153
+   ],
+   [
+    "/api/brands",
+    3176
+   ]
+  ],
+  "el": [
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "node",
+      "valueType": "node",
+      "label": "Element"
+     }
+    ],
+    "items": [
+     {
+      "node": {
+       "type": "node",
+       "lhId": "page-0-IMG",
+       "path": "1,HTML,1,BODY,0,DIV,1,DIV,0,DIV,1,DIV,0,MAIN,1,DIV,0,DIV,0,SECTION,0,DIV,0,DIV,0,IMG",
+       "selector": "section._productHero_kvpkr_53 > div._gallery_kvpkr_71 > div._imageFrame_kvpkr_79 > img",
+       "boundingRect": {
+        "top": 194,
+        "bottom": 557,
+        "left": 85,
+        "right": 491,
+        "width": 406,
+        "height": 364
+       },
+       "snippet": "<img width=\"1670\" height=\"1402\" alt=\"Bàn phẫu tích Trimming Tech 130 của Bio-Optica với khoang thao tác và tủ c…\" fetchpriority=\"high\" decoding=\"async\" src=\"/images/ban-phau-tich-benh-pham-trimming-tech-130-bio-optica.webp\">",
+       "nodeLabel": "Bàn phẫu tích Trimming Tech 130 của Bio-Optica với khoang thao tác và tủ chứa c…"
+      }
+     }
+    ]
+   },
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "phase",
+      "valueType": "text",
+      "label": "Phase"
+     },
+     {
+      "key": "percent",
+      "valueType": "text",
+      "label": "% of LCP"
+     },
+     {
+      "key": "timing",
+      "valueType": "ms",
+      "label": "Timing"
+     }
+    ],
+    "items": [
+     {
+      "phase": "TTFB",
+      "timing": 153.87,
+      "percent": "8%"
+     },
+     {
+      "phase": "Load Delay",
+      "timing": 124.35458955180394,
+      "percent": "7%"
+     },
+     {
+      "phase": "Load Time",
+      "timing": 469.17719153978516,
+      "percent": "25%"
+     },
+     {
+      "phase": "Render Delay",
+      "timing": 1130.644029419218,
+      "percent": "60%"
+     }
+    ]
+   }
+  ],
+  "blocking": [
+   [
+    "http://127.0.0.1:19662/assets/index-SRlih2Jw.css",
+    150
+   ]
+  ]
+ },
+ {
+  "path": "/san-pham/may-xu-ly-mo",
+  "device": "desktop",
+  "run": 2,
+  "time": "2026-12-29T04:38:50.676Z",
+  "version": "12.8.2",
+  "score": 87,
+  "lcp": 2030.0807999999997,
+  "cls": 0.0237037037037037,
+  "tbt": 116,
+  "ttfb": 140.39700000000002,
+  "main": 1034.1429999999993,
+  "jsTime": 297.5859999999999,
+  "requests": 39,
+  "bytes": 1474417,
+  "js": 468124,
+  "css": 86061,
+  "img": 476452,
+  "font": 59332,
+  "api": [
+   [
+    "/api/products",
+    168683
+   ],
+   [
+    "/api/microscopes",
+    69223
+   ],
+   [
+    "/api/forensic-products",
+    6088
+   ],
+   [
+    "/api/picc-products",
+    16153
+   ],
+   [
+    "/api/brands",
+    3176
+   ]
+  ],
+  "el": [
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "node",
+      "valueType": "node",
+      "label": "Element"
+     }
+    ],
+    "items": [
+     {
+      "node": {
+       "type": "node",
+       "lhId": "page-0-IMG",
+       "path": "1,HTML,1,BODY,0,DIV,1,DIV,0,DIV,1,DIV,0,MAIN,1,DIV,0,DIV,0,SECTION,0,DIV,0,DIV,0,IMG",
+       "selector": "section._productHero_kvpkr_53 > div._gallery_kvpkr_71 > div._imageFrame_kvpkr_79 > img",
+       "boundingRect": {
+        "top": 194,
+        "bottom": 557,
+        "left": 85,
+        "right": 491,
+        "width": 406,
+        "height": 364
+       },
+       "snippet": "<img width=\"1550\" height=\"1301\" alt=\"Máy xử lý mô Bio-Optica B-PRO450 với màn hình cảm ứng và khoang đặt can th…\" fetchpriority=\"high\" decoding=\"async\" src=\"/images/may-xu-ly-mo-bio-optica-b-pro450.webp\">",
+       "nodeLabel": "Máy xử lý mô Bio-Optica B-PRO450 với màn hình cảm ứng và khoang đặt can thuốc t…"
+      }
+     }
+    ]
+   },
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "phase",
+      "valueType": "text",
+      "label": "Phase"
+     },
+     {
+      "key": "percent",
+      "valueType": "text",
+      "label": "% of LCP"
+     },
+     {
+      "key": "timing",
+      "valueType": "ms",
+      "label": "Timing"
+     }
+    ],
+    "items": [
+     {
+      "phase": "TTFB",
+      "timing": 146.234,
+      "percent": "7%"
+     },
+     {
+      "phase": "Load Delay",
+      "timing": 226.60916694915974,
+      "percent": "11%"
+     },
+     {
+      "phase": "Load Time",
+      "timing": 234.89248326588296,
+      "percent": "12%"
+     },
+     {
+      "phase": "Render Delay",
+      "timing": 1422.345149784957,
+      "percent": "70%"
+     }
+    ]
+   }
+  ],
+  "blocking": [
+   [
+    "http://127.0.0.1:19662/assets/index-SRlih2Jw.css",
+    144
+   ]
+  ]
+ },
+ {
+  "path": "/tin-tuc/tram-nhuom-dan-lam-tu-dong-aus240-cvr909-plus",
+  "device": "desktop",
+  "run": 2,
+  "time": "2026-12-29T04:39:03.217Z",
+  "version": "12.8.2",
+  "score": 93,
+  "lcp": 1683.54865,
+  "cls": 0.0237037037037037,
+  "tbt": 51,
+  "ttfb": 36.235,
+  "main": 653.0420000000005,
+  "jsTime": 226.37700000000052,
+  "requests": 31,
+  "bytes": 921845,
+  "js": 432212,
+  "css": 66857,
+  "img": 26313,
+  "font": 59332,
+  "api": [
+   [
+    "/api/products",
+    168683
+   ],
+   [
+    "/api/microscopes",
+    69223
+   ],
+   [
+    "/api/forensic-products",
+    6088
+   ],
+   [
+    "/api/picc-products",
+    16153
+   ],
+   [
+    "/api/brands",
+    3176
+   ]
+  ],
+  "el": [
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "node",
+      "valueType": "node",
+      "label": "Element"
+     }
+    ],
+    "items": [
+     {
+      "node": {
+       "type": "node",
+       "lhId": "page-0-IMG",
+       "path": "1,HTML,1,BODY,0,DIV,1,DIV,0,DIV,1,DIV,0,MAIN,1,ARTICLE,3,IMG",
+       "selector": "div._page_1qmrw_1 > main._content_1qmrw_3 > article._article_1qmrw_15 > img._hero_1qmrw_59",
+       "boundingRect": {
+        "top": 398,
+        "bottom": 817,
+        "left": 232,
+        "right": 977,
+        "width": 745,
+        "height": 419
+       },
+       "snippet": "<img class=\"_hero_1qmrw_59\" alt=\"AUS240 Plus và CVR909 Plus: trạm nhuộm, dán lam tự động\" fetchpriority=\"high\" src=\"/news-media/bio-optica-ea820736f3d1a22ce8.webp\">",
+       "nodeLabel": "AUS240 Plus và CVR909 Plus: trạm nhuộm, dán lam tự động"
+      }
+     }
+    ]
+   },
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "phase",
+      "valueType": "text",
+      "label": "Phase"
+     },
+     {
+      "key": "percent",
+      "valueType": "text",
+      "label": "% of LCP"
+     },
+     {
+      "key": "timing",
+      "valueType": "ms",
+      "label": "Timing"
+     }
+    ],
+    "items": [
+     {
+      "phase": "TTFB",
+      "timing": 184.84955000000002,
+      "percent": "11%"
+     },
+     {
+      "phase": "Load Delay",
+      "timing": 152.84155515097154,
+      "percent": "9%"
+     },
+     {
+      "phase": "Load Time",
+      "timing": 407.26023172829923,
+      "percent": "24%"
+     },
+     {
+      "phase": "Render Delay",
+      "timing": 938.5973131207292,
+      "percent": "56%"
+     }
+    ]
+   }
+  ],
+  "blocking": [
+   [
+    "http://127.0.0.1:19662/assets/index-SRlih2Jw.css",
+    265
+   ]
+  ]
+ },
+ {
+  "path": "/san-pham/may-nhuom-hoa-mo-mien-dich-tu-dong-vitrostainer",
+  "device": "desktop",
+  "run": 2,
+  "time": "2026-12-29T04:39:13.838Z",
+  "version": "12.8.2",
+  "score": 82,
+  "lcp": 2496.3699,
+  "cls": 0.10342199228213915,
+  "tbt": 93.00000000000023,
+  "ttfb": 122.865,
+  "main": 921.6979999999999,
+  "jsTime": 281.2559999999999,
+  "requests": 39,
+  "bytes": 2853606,
+  "js": 468124,
+  "css": 86061,
+  "img": 1883116,
+  "font": 59332,
+  "api": [
+   [
+    "/api/products",
+    168683
+   ],
+   [
+    "/api/microscopes",
+    69223
+   ],
+   [
+    "/api/forensic-products",
+    6088
+   ],
+   [
+    "/api/picc-products",
+    16153
+   ],
+   [
+    "/api/brands",
+    3176
+   ]
+  ],
+  "el": [
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "node",
+      "valueType": "node",
+      "label": "Element"
+     }
+    ],
+    "items": [
+     {
+      "node": {
+       "type": "node",
+       "lhId": "page-1-IMG",
+       "path": "1,HTML,1,BODY,0,DIV,1,DIV,0,DIV,1,DIV,0,MAIN,1,DIV,0,DIV,0,SECTION,0,DIV,0,DIV,0,IMG",
+       "selector": "section._productHero_kvpkr_53 > div._gallery_kvpkr_71 > div._imageFrame_kvpkr_79 > img",
+       "boundingRect": {
+        "top": 194,
+        "bottom": 557,
+        "left": 85,
+        "right": 491,
+        "width": 406,
+        "height": 364
+       },
+       "snippet": "<img alt=\"Máy nhuộm hóa mô miễn dịch tự động VitroStainer\" fetchpriority=\"high\" decoding=\"async\" src=\"/webp/f5272bbd7906e26f9ee7dd647b5a61d0256824f849a95638ae8a6b1fd4726e26.gif\">",
+       "nodeLabel": "Máy nhuộm hóa mô miễn dịch tự động VitroStainer"
+      }
+     }
+    ]
+   },
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "phase",
+      "valueType": "text",
+      "label": "Phase"
+     },
+     {
+      "key": "percent",
+      "valueType": "text",
+      "label": "% of LCP"
+     },
+     {
+      "key": "timing",
+      "valueType": "ms",
+      "label": "Timing"
+     }
+    ],
+    "items": [
+     {
+      "phase": "TTFB",
+      "timing": 138.18495000000001,
+      "percent": "6%"
+     },
+     {
+      "phase": "Load Delay",
+      "timing": 282.98012003952414,
+      "percent": "11%"
+     },
+     {
+      "phase": "Load Time",
+      "timing": 221.02460016280384,
+      "percent": "9%"
+     },
+     {
+      "phase": "Render Delay",
+      "timing": 1854.1802297976722,
+      "percent": "74%"
+     }
+    ]
+   }
+  ],
+  "blocking": [
+   [
+    "http://127.0.0.1:19662/assets/index-SRlih2Jw.css",
+    258
+   ]
+  ]
+ },
+ {
+  "path": "/san-pham/may-in-ma-vach-cassette-uc-160",
+  "device": "desktop",
+  "run": 2,
+  "time": "2026-12-29T04:39:25.612Z",
+  "version": "12.8.2",
+  "score": 84,
+  "lcp": 2413.4987779428066,
+  "cls": 0.07607915597574114,
+  "tbt": 30.5,
+  "ttfb": 86.999,
+  "main": 933.7709999999995,
+  "jsTime": 256.58600000000024,
+  "requests": 53,
+  "bytes": 2751491,
+  "js": 468124,
+  "css": 86061,
+  "img": 1776449,
+  "font": 59332,
+  "api": [
+   [
+    "/api/products",
+    168683
+   ],
+   [
+    "/api/microscopes",
+    69223
+   ],
+   [
+    "/api/forensic-products",
+    6088
+   ],
+   [
+    "/api/picc-products",
+    16153
+   ],
+   [
+    "/api/brands",
+    3176
+   ]
+  ],
+  "el": [
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "node",
+      "valueType": "node",
+      "label": "Element"
+     }
+    ],
+    "items": [
+     {
+      "node": {
+       "type": "node",
+       "lhId": "page-2-IMG",
+       "path": "1,HTML,1,BODY,0,DIV,1,DIV,0,DIV,1,DIV,0,MAIN,1,DIV,0,DIV,0,SECTION,0,DIV,0,DIV,0,IMG",
+       "selector": "section._productHero_kvpkr_53 > div._gallery_kvpkr_71 > div._imageFrame_kvpkr_79 > img",
+       "boundingRect": {
+        "top": 194,
+        "bottom": 557,
+        "left": 85,
+        "right": 491,
+        "width": 406,
+        "height": 364
+       },
+       "snippet": "<img alt=\"Máy in mã vạch cassette UC-160\" fetchpriority=\"high\" decoding=\"async\" src=\"/uploads/products/1798209796643_Eco-may-in-ma-vach-cassette-uc-160.svg\">",
+       "nodeLabel": "Máy in mã vạch cassette UC-160"
+      }
+     }
+    ]
+   },
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "phase",
+      "valueType": "text",
+      "label": "Phase"
+     },
+     {
+      "key": "percent",
+      "valueType": "text",
+      "label": "% of LCP"
+     },
+     {
+      "key": "timing",
+      "valueType": "ms",
+      "label": "Timing"
+     }
+    ],
+    "items": [
+     {
+      "phase": "TTFB",
+      "timing": 141.4997963238011,
+      "percent": "6%"
+     },
+     {
+      "phase": "Load Delay",
+      "timing": 202.00738591690703,
+      "percent": "8%"
+     },
+     {
+      "phase": "Load Time",
+      "timing": 213.8698887873249,
+      "percent": "9%"
+     },
+     {
+      "phase": "Render Delay",
+      "timing": 1856.1217069147735,
+      "percent": "77%"
+     }
+    ]
+   }
+  ],
+  "blocking": [
+   [
+    "http://127.0.0.1:19662/assets/index-SRlih2Jw.css",
+    261
+   ]
+  ]
+ },
+ {
+  "path": "/tin-tuc",
+  "device": "desktop",
+  "run": 2,
+  "time": "2026-12-29T04:39:45.492Z",
+  "version": "12.8.2",
+  "score": 77,
+  "lcp": 2332.53875,
+  "cls": 0.1829909377462569,
+  "tbt": 41.5,
+  "ttfb": 38.537,
+  "main": 950.0749999999987,
+  "jsTime": 291.19099999999963,
+  "requests": 36,
+  "bytes": 2713790,
+  "js": 430830,
+  "css": 68831,
+  "img": 1666569,
+  "font": 59332,
+  "api": [
+   [
+    "/api/products",
+    168683
+   ],
+   [
+    "/api/microscopes",
+    69223
+   ],
+   [
+    "/api/forensic-products",
+    6088
+   ],
+   [
+    "/api/picc-products",
+    16153
+   ],
+   [
+    "/api/brands",
+    3176
+   ],
+   [
+    "/api/news",
+    152226
+   ]
+  ],
+  "el": [
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "node",
+      "valueType": "node",
+      "label": "Element"
+     }
+    ],
+    "items": [
+     {
+      "node": {
+       "type": "node",
+       "lhId": "page-0-IMG",
+       "path": "1,HTML,1,BODY,0,DIV,1,DIV,0,DIV,1,DIV,0,MAIN,3,SECTION,0,A,0,DIV,0,IMG",
+       "selector": "section._newsGrid_vcuhp_215 > a._newsCard_vcuhp_229 > div._imageFrame_vcuhp_249 > img._newsImage_vcuhp_263",
+       "boundingRect": {
+        "top": 307,
+        "bottom": 544,
+        "left": 56,
+        "right": 450,
+        "width": 394,
+        "height": 237
+       },
+       "snippet": "<img decoding=\"async\" class=\"_newsImage_vcuhp_263\" alt=\"Máy in cassette UC-160 bên phải đang mở bàn phím ảo, cạnh máy in lam kính …\" loading=\"lazy\" src=\"/uploads/products/1798204324774_citotest-us-100-09.webp\">",
+       "nodeLabel": "Máy in cassette UC-160 bên phải đang mở bàn phím ảo, cạnh máy in lam kính US-10…"
+      }
+     }
+    ]
+   },
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "phase",
+      "valueType": "text",
+      "label": "Phase"
+     },
+     {
+      "key": "percent",
+      "valueType": "text",
+      "label": "% of LCP"
+     },
+     {
+      "key": "timing",
+      "valueType": "ms",
+      "label": "Timing"
+     }
+    ],
+    "items": [
+     {
+      "phase": "TTFB",
+      "timing": 160.10775,
+      "percent": "7%"
+     },
+     {
+      "phase": "Load Delay",
+      "timing": 572.672175844266,
+      "percent": "25%"
+     },
+     {
+      "phase": "Load Time",
+      "timing": 231.8537085781188,
+      "percent": "10%"
+     },
+     {
+      "phase": "Render Delay",
+      "timing": 1367.9051155776153,
+      "percent": "59%"
+     }
+    ]
+   }
+  ],
+  "blocking": [
+   [
+    "http://127.0.0.1:19662/assets/index-SRlih2Jw.css",
+    360
+   ]
+  ]
+ },
+ {
+  "path": "/tin-tuc/lap-dat-may-in-cassette-citotest-uc-160",
+  "device": "desktop",
+  "run": 2,
+  "time": "2026-12-29T04:39:57.652Z",
+  "version": "12.8.2",
+  "score": 88,
+  "lcp": 2144.254675,
+  "cls": 0.0237037037037037,
+  "tbt": 31,
+  "ttfb": 56.721000000000004,
+  "main": 730.6499999999996,
+  "jsTime": 212.08200000000028,
+  "requests": 41,
+  "bytes": 2383998,
+  "js": 432212,
+  "css": 66857,
+  "img": 1473664,
+  "font": 59332,
+  "api": [
+   [
+    "/api/products",
+    168683
+   ],
+   [
+    "/api/microscopes",
+    69223
+   ],
+   [
+    "/api/forensic-products",
+    6088
+   ],
+   [
+    "/api/picc-products",
+    16153
+   ],
+   [
+    "/api/brands",
+    3176
+   ]
+  ],
+  "el": [
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "node",
+      "valueType": "node",
+      "label": "Element"
+     }
+    ],
+    "items": [
+     {
+      "node": {
+       "type": "node",
+       "lhId": "page-2-IMG",
+       "path": "1,HTML,1,BODY,0,DIV,1,DIV,0,DIV,1,DIV,0,MAIN,1,ARTICLE,3,IMG",
+       "selector": "div._page_1qmrw_1 > main._content_1qmrw_3 > article._article_1qmrw_15 > img._hero_1qmrw_59",
+       "boundingRect": {
+        "top": 423,
+        "bottom": 842,
+        "left": 232,
+        "right": 977,
+        "width": 745,
+        "height": 419
+       },
+       "snippet": "<img class=\"_hero_1qmrw_59\" alt=\"Máy in cassette UC-160 bên phải đang mở bàn phím ảo, cạnh máy in lam kính …\" fetchpriority=\"high\" src=\"/uploads/products/1798204324774_citotest-us-100-09.webp\">",
+       "nodeLabel": "Máy in cassette UC-160 bên phải đang mở bàn phím ảo, cạnh máy in lam kính US-10…"
+      }
+     }
+    ]
+   },
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "phase",
+      "valueType": "text",
+      "label": "Phase"
+     },
+     {
+      "key": "percent",
+      "valueType": "text",
+      "label": "% of LCP"
+     },
+     {
+      "key": "timing",
+      "valueType": "ms",
+      "label": "Timing"
+     }
+    ],
+    "items": [
+     {
+      "phase": "TTFB",
+      "timing": 140.78705,
+      "percent": "7%"
+     },
+     {
+      "phase": "Load Delay",
+      "timing": 240.28160766361546,
+      "percent": "11%"
+     },
+     {
+      "phase": "Load Time",
+      "timing": 155.89763748991288,
+      "percent": "7%"
+     },
+     {
+      "phase": "Render Delay",
+      "timing": 1607.2883798464718,
+      "percent": "75%"
+     }
+    ]
+   }
+  ],
+  "blocking": [
+   [
+    "http://127.0.0.1:19662/assets/index-SRlih2Jw.css",
+    261
+   ]
+  ]
+ },
+ {
+  "path": "/giai-phau-benh/laminating-machine",
+  "device": "desktop",
+  "run": 2,
+  "time": "2026-12-29T04:40:10.310Z",
+  "version": "12.8.2",
+  "score": 84,
+  "lcp": 1930.275,
+  "cls": 0.03480018759303038,
+  "tbt": 169,
+  "ttfb": 482.18,
+  "main": 1159.1379999999972,
+  "jsTime": 376.090999999998,
+  "requests": 45,
+  "bytes": 2070733,
+  "js": 481616,
+  "css": 79649,
+  "img": 935790,
+  "font": 59332,
+  "api": [
+   [
+    "/api/products",
+    168683
+   ],
+   [
+    "/api/microscopes",
+    69223
+   ],
+   [
+    "/api/forensic-products",
+    6088
+   ],
+   [
+    "/api/picc-products",
+    16153
+   ],
+   [
+    "/api/brands",
+    3176
+   ],
+   [
+    "/api/microscope-categories",
+    1078
+   ],
+   [
+    "/api/products",
+    168683
+   ],
+   [
+    "/api/categories",
+    5821
+   ],
+   [
+    "/api/public/category-guide",
+    2455
+   ]
+  ],
+  "el": [
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "node",
+      "valueType": "node",
+      "label": "Element"
+     }
+    ],
+    "items": [
+     {
+      "node": {
+       "type": "node",
+       "lhId": "page-0-IMG",
+       "path": "1,HTML,1,BODY,0,DIV,1,DIV,0,DIV,1,DIV,0,DIV,0,IMG",
+       "selector": "div._stage_m8j4q_17 > div._page_k3s47_1 > div._heroWrapper_k3s47_21 > img._hero_k3s47_21",
+       "boundingRect": {
+        "top": 136,
+        "bottom": 435,
+        "left": 0,
+        "right": 1350,
+        "width": 1350,
+        "height": 299
+       },
+       "snippet": "<img sizes=\"(max-width: 600px) 100vw, 1920px\" decoding=\"async\" class=\"_hero_k3s47_21\" alt=\"\" aria-hidden=\"true\" width=\"1920\" height=\"461\" loading=\"eager\" srcset=\"/assetsFull/dna-800.webp 800w, /assetsFull/dna-1920.webp 1920w\" src=\"/assetsFull/dna-1920.webp\">",
+       "nodeLabel": "div._stage_m8j4q_17 > div._page_k3s47_1 > div._heroWrapper_k3s47_21 > img._hero_k3s47_21"
+      }
+     }
+    ]
+   },
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "phase",
+      "valueType": "text",
+      "label": "Phase"
+     },
+     {
+      "key": "percent",
+      "valueType": "text",
+      "label": "% of LCP"
+     },
+     {
+      "key": "timing",
+      "valueType": "ms",
+      "label": "Timing"
+     }
+    ],
+    "items": [
+     {
+      "phase": "TTFB",
+      "timing": 498.12699993896484,
+      "percent": "26%"
+     },
+     {
+      "phase": "Load Delay",
+      "timing": 854.6687865133915,
+      "percent": "44%"
+     },
+     {
+      "phase": "Load Time",
+      "timing": 28.701154729655627,
+      "percent": "1%"
+     },
+     {
+      "phase": "Render Delay",
+      "timing": 548.778058817988,
+      "percent": "28%"
+     }
+    ]
+   }
+  ],
+  "blocking": [
+   [
+    "http://127.0.0.1:19662/assets/index-SRlih2Jw.css",
+    351
+   ]
+  ]
+ },
+ {
+  "path": "/",
+  "device": "mobile",
+  "run": 3,
+  "time": "2026-12-29T04:40:24.089Z",
+  "version": "12.8.2",
+  "score": 62,
+  "lcp": 9030.283974999998,
+  "cls": 0,
+  "tbt": 467,
+  "ttfb": 44.815,
+  "main": 2874.143999999999,
+  "jsTime": 661.4320000000015,
+  "requests": 38,
+  "bytes": 2379121,
+  "js": 422052,
+  "css": 61766,
+  "img": 1178966,
+  "font": 59332,
+  "api": [
+   [
+    "/api/products",
+    168683
+   ],
+   [
+    "/api/microscopes",
+    69223
+   ],
+   [
+    "/api/forensic-products",
+    6088
+   ],
+   [
+    "/api/picc-products",
+    16153
+   ],
+   [
+    "/api/brands",
+    3176
+   ],
+   [
+    "/api/brands",
+    256
+   ],
+   [
+    "/api/products",
+    168683
+   ],
+   [
+    "/api/news",
+    152226
+   ]
+  ],
+  "el": [
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "node",
+      "valueType": "node",
+      "label": "Element"
+     }
+    ],
+    "items": [
+     {
+      "node": {
+       "type": "node",
+       "lhId": "page-2-SECTION",
+       "path": "1,HTML,1,BODY,0,DIV,1,DIV,0,DIV,1,DIV,0,MAIN,0,SECTION",
+       "selector": "div._stage_m8j4q_17 > div._page_1v5m4_1 > main > section._hero_1v5m4_21",
+       "boundingRect": {
+        "top": 156,
+        "bottom": 1001,
+        "left": 0,
+        "right": 412,
+        "width": 412,
+        "height": 845
+       },
+       "snippet": "<section class=\"_hero_1v5m4_21\" aria-label=\"Giải pháp công nghệ Ecolink\">",
+       "nodeLabel": "ECOLINK - ĐIỂM TỰA CỦA SỰ CHÍNH XÁC VÀ TIN CẬY\nECOLINK - GIẢI PHÁP CÔNG NGHỆ TI…"
+      }
+     }
+    ]
+   },
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "phase",
+      "valueType": "text",
+      "label": "Phase"
+     },
+     {
+      "key": "percent",
+      "valueType": "text",
+      "label": "% of LCP"
+     },
+     {
+      "key": "timing",
+      "valueType": "ms",
+      "label": "Timing"
+     }
+    ],
+    "items": [
+     {
+      "phase": "TTFB",
+      "timing": 493.50755,
+      "percent": "5%"
+     },
+     {
+      "phase": "Load Delay",
+      "timing": 5585.250658742412,
+      "percent": "62%"
+     },
+     {
+      "phase": "Load Time",
+      "timing": 645.1053929676355,
+      "percent": "7%"
+     },
+     {
+      "phase": "Render Delay",
+      "timing": 2306.4203732899505,
+      "percent": "26%"
+     }
+    ]
+   }
+  ],
+  "blocking": [
+   [
+    "http://127.0.0.1:19662/assets/index-SRlih2Jw.css",
+    794
+   ]
+  ]
+ },
+ {
+  "path": "/giai-phau-benh",
+  "device": "mobile",
+  "run": 3,
+  "time": "2026-12-29T04:40:34.618Z",
+  "version": "12.8.2",
+  "score": 58,
+  "lcp": 8558.964625,
+  "cls": 0.03888213851761847,
+  "tbt": 370,
+  "ttfb": 61.807,
+  "main": 3215.003999999998,
+  "jsTime": 1084.5160000000017,
+  "requests": 51,
+  "bytes": 3270349,
+  "js": 481616,
+  "css": 79649,
+  "img": 2136579,
+  "font": 59332,
+  "api": [
+   [
+    "/api/products",
+    168683
+   ],
+   [
+    "/api/microscopes",
+    69223
+   ],
+   [
+    "/api/forensic-products",
+    6088
+   ],
+   [
+    "/api/picc-products",
+    16153
+   ],
+   [
+    "/api/brands",
+    3176
+   ],
+   [
+    "/api/microscope-categories",
+    1078
+   ],
+   [
+    "/api/products",
+    168683
+   ],
+   [
+    "/api/categories",
+    5821
+   ]
+  ],
+  "el": [
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "node",
+      "valueType": "node",
+      "label": "Element"
+     }
+    ],
+    "items": [
+     {
+      "node": {
+       "type": "node",
+       "lhId": "page-0-IMG",
+       "path": "1,HTML,1,BODY,0,DIV,1,DIV,0,DIV,1,DIV,0,DIV,0,IMG",
+       "selector": "div._stage_m8j4q_17 > div._page_k3s47_1 > div._heroWrapper_k3s47_21 > img._hero_k3s47_21",
+       "boundingRect": {
+        "top": 156,
+        "bottom": 376,
+        "left": 0,
+        "right": 412,
+        "width": 412,
+        "height": 220
+       },
+       "snippet": "<img sizes=\"(max-width: 600px) 100vw, 1920px\" decoding=\"async\" class=\"_hero_k3s47_21\" alt=\"\" aria-hidden=\"true\" width=\"1920\" height=\"461\" loading=\"eager\" srcset=\"/assetsFull/dna-800.webp 800w, /assetsFull/dna-1920.webp 1920w\" src=\"http://127.0.0.1:19662/assetsFull/dna-800.webp\">",
+       "nodeLabel": "div._stage_m8j4q_17 > div._page_k3s47_1 > div._heroWrapper_k3s47_21 > img._hero_k3s47_21"
+      }
+     }
+    ]
+   },
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "phase",
+      "valueType": "text",
+      "label": "Phase"
+     },
+     {
+      "key": "percent",
+      "valueType": "text",
+      "label": "% of LCP"
+     },
+     {
+      "key": "timing",
+      "valueType": "ms",
+      "label": "Timing"
+     }
+    ],
+    "items": [
+     {
+      "phase": "TTFB",
+      "timing": 476.81175,
+      "percent": "6%"
+     },
+     {
+      "phase": "Load Delay",
+      "timing": 4340.10102054456,
+      "percent": "51%"
+     },
+     {
+      "phase": "Load Time",
+      "timing": 69.63105837665626,
+      "percent": "1%"
+     },
+     {
+      "phase": "Render Delay",
+      "timing": 3672.4207960787844,
+      "percent": "43%"
+     }
+    ]
+   }
+  ],
+  "blocking": [
+   [
+    "http://127.0.0.1:19662/assets/index-SRlih2Jw.css",
+    1527
+   ]
+  ]
+ },
+ {
+  "path": "/kinh-hien-vi",
+  "device": "mobile",
+  "run": 3,
+  "time": "2026-12-29T04:40:47.613Z",
+  "version": "12.8.2",
+  "score": 61,
+  "lcp": 7824.952749999999,
+  "cls": 0.03888213851761847,
+  "tbt": 305,
+  "ttfb": 41.528999999999996,
+  "main": 2538.795999999994,
+  "jsTime": 651.4800000000016,
+  "requests": 51,
+  "bytes": 1287737,
+  "js": 481800,
+  "css": 79649,
+  "img": 254089,
+  "font": 59332,
+  "api": [
+   [
+    "/api/products",
+    168683
+   ],
+   [
+    "/api/microscopes",
+    69223
+   ],
+   [
+    "/api/forensic-products",
+    6088
+   ],
+   [
+    "/api/picc-products",
+    16153
+   ],
+   [
+    "/api/brands",
+    3176
+   ],
+   [
+    "/api/categories",
+    5821
+   ],
+   [
+    "/api/microscope-categories",
+    1078
+   ],
+   [
+    "/api/microscopes",
+    69223
+   ]
+  ],
+  "el": [
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "node",
+      "valueType": "node",
+      "label": "Element"
+     }
+    ],
+    "items": [
+     {
+      "node": {
+       "type": "node",
+       "lhId": "page-0-IMG",
+       "path": "1,HTML,1,BODY,0,DIV,1,DIV,0,DIV,1,DIV,0,DIV,0,IMG",
+       "selector": "div._stage_m8j4q_17 > div._page_k3s47_1 > div._heroWrapper_k3s47_21 > img._hero_k3s47_21",
+       "boundingRect": {
+        "top": 156,
+        "bottom": 376,
+        "left": 0,
+        "right": 412,
+        "width": 412,
+        "height": 220
+       },
+       "snippet": "<img sizes=\"(max-width: 600px) 100vw, 1920px\" decoding=\"async\" class=\"_hero_k3s47_21\" alt=\"\" aria-hidden=\"true\" width=\"1920\" height=\"461\" loading=\"eager\" srcset=\"/assetsFull/dna-800.webp 800w, /assetsFull/dna-1920.webp 1920w\" src=\"http://127.0.0.1:19662/assetsFull/dna-800.webp\">",
+       "nodeLabel": "div._stage_m8j4q_17 > div._page_k3s47_1 > div._heroWrapper_k3s47_21 > img._hero_k3s47_21"
+      }
+     }
+    ]
+   },
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "phase",
+      "valueType": "text",
+      "label": "Phase"
+     },
+     {
+      "key": "percent",
+      "valueType": "text",
+      "label": "% of LCP"
+     },
+     {
+      "key": "timing",
+      "valueType": "ms",
+      "label": "Timing"
+     }
+    ],
+    "items": [
+     {
+      "phase": "TTFB",
+      "timing": 473.9895,
+      "percent": "6%"
+     },
+     {
+      "phase": "Load Delay",
+      "timing": 3817.3860471695684,
+      "percent": "49%"
+     },
+     {
+      "phase": "Load Time",
+      "timing": 49.7428558802867,
+      "percent": "1%"
+     },
+     {
+      "phase": "Render Delay",
+      "timing": 3483.8343469501433,
+      "percent": "45%"
+     }
+    ]
+   }
+  ],
+  "blocking": [
+   [
+    "http://127.0.0.1:19662/assets/index-SRlih2Jw.css",
+    1524
+   ]
+  ]
+ },
+ {
+  "path": "/san-pham/ban-phau-tich-benh-pham",
+  "device": "mobile",
+  "run": 3,
+  "time": "2026-12-29T04:40:57.857Z",
+  "version": "12.8.2",
+  "score": 58,
+  "lcp": 7843.6296,
+  "cls": 0.03888213851761847,
+  "tbt": 362,
+  "ttfb": 72.004,
+  "main": 2348.3440000000005,
+  "jsTime": 589.6920000000013,
+  "requests": 37,
+  "bytes": 1135286,
+  "js": 468124,
+  "css": 86061,
+  "img": 134505,
+  "font": 59332,
+  "api": [
+   [
+    "/api/products",
+    168683
+   ],
+   [
+    "/api/microscopes",
+    69223
+   ],
+   [
+    "/api/forensic-products",
+    6088
+   ],
+   [
+    "/api/picc-products",
+    16153
+   ],
+   [
+    "/api/brands",
+    3176
+   ]
+  ],
+  "el": [
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "node",
+      "valueType": "node",
+      "label": "Element"
+     }
+    ],
+    "items": [
+     {
+      "node": {
+       "type": "node",
+       "lhId": "page-2-IMG",
+       "path": "1,HTML,1,BODY,0,DIV,1,DIV,0,DIV,1,DIV,0,MAIN,1,DIV,0,DIV,0,SECTION,0,DIV,0,DIV,0,IMG",
+       "selector": "section._productHero_kvpkr_53 > div._gallery_kvpkr_71 > div._imageFrame_kvpkr_79 > img",
+       "boundingRect": {
+        "top": 373,
+        "bottom": 651,
+        "left": 17,
+        "right": 395,
+        "width": 378,
+        "height": 278
+       },
+       "snippet": "<img width=\"1670\" height=\"1402\" alt=\"Bàn phẫu tích Trimming Tech 130 của Bio-Optica với khoang thao tác và tủ c…\" fetchpriority=\"high\" decoding=\"async\" src=\"/images/ban-phau-tich-benh-pham-trimming-tech-130-bio-optica.webp\">",
+       "nodeLabel": "Bàn phẫu tích Trimming Tech 130 của Bio-Optica với khoang thao tác và tủ chứa c…"
+      }
+     }
+    ]
+   },
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "phase",
+      "valueType": "text",
+      "label": "Phase"
+     },
+     {
+      "key": "percent",
+      "valueType": "text",
+      "label": "% of LCP"
+     },
+     {
+      "key": "timing",
+      "valueType": "ms",
+      "label": "Timing"
+     }
+    ],
+    "items": [
+     {
+      "phase": "TTFB",
+      "timing": 465.6574,
+      "percent": "6%"
+     },
+     {
+      "phase": "Load Delay",
+      "timing": 745.5119536556235,
+      "percent": "10%"
+     },
+     {
+      "phase": "Load Time",
+      "timing": 1367.599765596654,
+      "percent": "17%"
+     },
+     {
+      "phase": "Render Delay",
+      "timing": 5264.860480747722,
+      "percent": "67%"
+     }
+    ]
+   }
+  ],
+  "blocking": [
+   [
+    "http://127.0.0.1:19662/assets/index-SRlih2Jw.css",
+    1216
+   ]
+  ]
+ },
+ {
+  "path": "/san-pham/may-xu-ly-mo",
+  "device": "mobile",
+  "run": 3,
+  "time": "2026-12-29T04:41:07.941Z",
+  "version": "12.8.2",
+  "score": 90,
+  "lcp": 2246.9601000000002,
+  "cls": 0.03888213851761847,
+  "tbt": 213.5,
+  "ttfb": 121.325,
+  "main": 2533.179999999999,
+  "jsTime": 727.8959999999995,
+  "requests": 37,
+  "bytes": 1115876,
+  "js": 468124,
+  "css": 86061,
+  "img": 117911,
+  "font": 59332,
+  "api": [
+   [
+    "/api/products",
+    168683
+   ],
+   [
+    "/api/microscopes",
+    69223
+   ],
+   [
+    "/api/forensic-products",
+    6088
+   ],
+   [
+    "/api/picc-products",
+    16153
+   ],
+   [
+    "/api/brands",
+    3176
+   ]
+  ],
+  "el": [
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "node",
+      "valueType": "node",
+      "label": "Element"
+     }
+    ],
+    "items": [
+     {
+      "node": {
+       "type": "node",
+       "lhId": "page-0-P",
+       "path": "1,ARTICLE,4,P",
+       "selector": "main.seo-initial-product > article > p",
+       "boundingRect": {
+        "top": 0,
+        "bottom": 0,
+        "left": 0,
+        "right": 0,
+        "width": 0,
+        "height": 0
+       },
+       "snippet": "<p>",
+       "nodeLabel": "Máy xử lý mô tự động B-PRO450 của Bio-Optica Milano là hệ thống kín dùng trong …"
+      }
+     }
+    ]
+   },
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "phase",
+      "valueType": "text",
+      "label": "Phase"
+     },
+     {
+      "key": "percent",
+      "valueType": "text",
+      "label": "% of LCP"
+     },
+     {
+      "key": "timing",
+      "valueType": "ms",
+      "label": "Timing"
+     }
+    ],
+    "items": [
+     {
+      "phase": "TTFB",
+      "timing": 523.48005,
+      "percent": "23%"
+     },
+     {
+      "phase": "Load Delay",
+      "timing": 0,
+      "percent": "0%"
+     },
+     {
+      "phase": "Load Time",
+      "timing": 0,
+      "percent": "0%"
+     },
+     {
+      "phase": "Render Delay",
+      "timing": 1723.4800500000001,
+      "percent": "77%"
+     }
+    ]
+   }
+  ],
+  "blocking": [
+   [
+    "http://127.0.0.1:19662/assets/index-SRlih2Jw.css",
+    823
+   ]
+  ]
+ },
+ {
+  "path": "/tin-tuc/tram-nhuom-dan-lam-tu-dong-aus240-cvr909-plus",
+  "device": "mobile",
+  "run": 3,
+  "time": "2026-12-29T04:41:21.329Z",
+  "version": "12.8.2",
+  "score": 58,
+  "lcp": 6813.36885,
+  "cls": 0.03888213851761847,
+  "tbt": 419,
+  "ttfb": 45.912,
+  "main": 2166.5399999999977,
+  "jsTime": 593.4399999999997,
+  "requests": 31,
+  "bytes": 921845,
+  "js": 432212,
+  "css": 66857,
+  "img": 26313,
+  "font": 59332,
+  "api": [
+   [
+    "/api/products",
+    168683
+   ],
+   [
+    "/api/microscopes",
+    69223
+   ],
+   [
+    "/api/forensic-products",
+    6088
+   ],
+   [
+    "/api/picc-products",
+    16153
+   ],
+   [
+    "/api/brands",
+    3176
+   ]
+  ],
+  "el": [
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "node",
+      "valueType": "node",
+      "label": "Element"
+     }
+    ],
+    "items": [
+     {
+      "node": {
+       "type": "node",
+       "lhId": "page-0-IMG",
+       "path": "1,HTML,1,BODY,0,DIV,1,DIV,0,DIV,1,DIV,0,MAIN,1,ARTICLE,3,IMG",
+       "selector": "div._page_1qmrw_1 > main._content_1qmrw_3 > article._article_1qmrw_15 > img._hero_1qmrw_59",
+       "boundingRect": {
+        "top": 585,
+        "bottom": 794,
+        "left": 20,
+        "right": 392,
+        "width": 372,
+        "height": 209
+       },
+       "snippet": "<img class=\"_hero_1qmrw_59\" alt=\"AUS240 Plus và CVR909 Plus: trạm nhuộm, dán lam tự động\" fetchpriority=\"high\" src=\"/news-media/bio-optica-ea820736f3d1a22ce8.webp\">",
+       "nodeLabel": "AUS240 Plus và CVR909 Plus: trạm nhuộm, dán lam tự động"
+      }
+     }
+    ]
+   },
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "phase",
+      "valueType": "text",
+      "label": "Phase"
+     },
+     {
+      "key": "percent",
+      "valueType": "text",
+      "label": "% of LCP"
+     },
+     {
+      "key": "timing",
+      "valueType": "ms",
+      "label": "Timing"
+     }
+    ],
+    "items": [
+     {
+      "phase": "TTFB",
+      "timing": 471.12295,
+      "percent": "7%"
+     },
+     {
+      "phase": "Load Delay",
+      "timing": 1075.3985039110464,
+      "percent": "16%"
+     },
+     {
+      "phase": "Load Time",
+      "timing": 759.991514290148,
+      "percent": "11%"
+     },
+     {
+      "phase": "Render Delay",
+      "timing": 4506.855881798805,
+      "percent": "66%"
+     }
+    ]
+   }
+  ],
+  "blocking": [
+   [
+    "http://127.0.0.1:19662/assets/index-SRlih2Jw.css",
+    1371
+   ]
+  ]
+ },
+ {
+  "path": "/san-pham/may-nhuom-hoa-mo-mien-dich-tu-dong-vitrostainer",
+  "device": "mobile",
+  "run": 3,
+  "time": "2026-12-29T04:41:32.253Z",
+  "version": "12.8.2",
+  "score": 51,
+  "lcp": 11286.4902,
+  "cls": 0.17546654235962567,
+  "tbt": 311,
+  "ttfb": 59.903999999999996,
+  "main": 2135.4240000000004,
+  "jsTime": 596.0080000000002,
+  "requests": 37,
+  "bytes": 1839547,
+  "js": 468124,
+  "css": 86061,
+  "img": 869057,
+  "font": 59332,
+  "api": [
+   [
+    "/api/products",
+    168683
+   ],
+   [
+    "/api/microscopes",
+    69223
+   ],
+   [
+    "/api/forensic-products",
+    6088
+   ],
+   [
+    "/api/picc-products",
+    16153
+   ],
+   [
+    "/api/brands",
+    3176
+   ]
+  ],
+  "el": [
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "node",
+      "valueType": "node",
+      "label": "Element"
+     }
+    ],
+    "items": [
+     {
+      "node": {
+       "type": "node",
+       "lhId": "page-0-IMG",
+       "path": "1,HTML,1,BODY,0,DIV,1,DIV,0,DIV,1,DIV,0,MAIN,1,DIV,0,DIV,0,SECTION,0,DIV,0,DIV,0,IMG",
+       "selector": "section._productHero_kvpkr_53 > div._gallery_kvpkr_71 > div._imageFrame_kvpkr_79 > img",
+       "boundingRect": {
+        "top": 348,
+        "bottom": 626,
+        "left": 17,
+        "right": 395,
+        "width": 378,
+        "height": 278
+       },
+       "snippet": "<img alt=\"Máy nhuộm hóa mô miễn dịch tự động VitroStainer\" fetchpriority=\"high\" decoding=\"async\" src=\"/webp/f5272bbd7906e26f9ee7dd647b5a61d0256824f849a95638ae8a6b1fd4726e26.gif\">",
+       "nodeLabel": "Máy nhuộm hóa mô miễn dịch tự động VitroStainer"
+      }
+     }
+    ]
+   },
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "phase",
+      "valueType": "text",
+      "label": "Phase"
+     },
+     {
+      "key": "percent",
+      "valueType": "text",
+      "label": "% of LCP"
+     },
+     {
+      "key": "timing",
+      "valueType": "ms",
+      "label": "Timing"
+     }
+    ],
+    "items": [
+     {
+      "phase": "TTFB",
+      "timing": 468.2451,
+      "percent": "4%"
+     },
+     {
+      "phase": "Load Delay",
+      "timing": 728.5776970969822,
+      "percent": "6%"
+     },
+     {
+      "phase": "Load Time",
+      "timing": 2245.8656846798567,
+      "percent": "20%"
+     },
+     {
+      "phase": "Render Delay",
+      "timing": 7843.8017182231615,
+      "percent": "69%"
+     }
+    ]
+   }
+  ],
+  "blocking": [
+   [
+    "http://127.0.0.1:19662/assets/index-SRlih2Jw.css",
+    1218
+   ]
+  ]
+ },
+ {
+  "path": "/san-pham/may-in-ma-vach-cassette-uc-160",
+  "device": "mobile",
+  "run": 3,
+  "time": "2026-12-29T04:41:40.972Z",
+  "version": "12.8.2",
+  "score": 52,
+  "lcp": 7181.0812000000005,
+  "cls": 0.13164298538891062,
+  "tbt": 407,
+  "ttfb": 88.306,
+  "main": 2491.5519999999997,
+  "jsTime": 733.4359999999994,
+  "requests": 37,
+  "bytes": 1013763,
+  "js": 468124,
+  "css": 86061,
+  "img": 38721,
+  "font": 59332,
+  "api": [
+   [
+    "/api/products",
+    168683
+   ],
+   [
+    "/api/microscopes",
+    69223
+   ],
+   [
+    "/api/forensic-products",
+    6088
+   ],
+   [
+    "/api/picc-products",
+    16153
+   ],
+   [
+    "/api/brands",
+    3176
+   ]
+  ],
+  "el": [
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "node",
+      "valueType": "node",
+      "label": "Element"
+     }
+    ],
+    "items": [
+     {
+      "node": {
+       "type": "node",
+       "lhId": "page-0-IMG",
+       "path": "1,HTML,1,BODY,0,DIV,1,DIV,0,DIV,1,DIV,0,MAIN,1,DIV,0,DIV,0,SECTION,0,DIV,0,DIV,0,IMG",
+       "selector": "section._productHero_kvpkr_53 > div._gallery_kvpkr_71 > div._imageFrame_kvpkr_79 > img",
+       "boundingRect": {
+        "top": 325,
+        "bottom": 603,
+        "left": 17,
+        "right": 395,
+        "width": 378,
+        "height": 278
+       },
+       "snippet": "<img alt=\"Máy in mã vạch cassette UC-160\" fetchpriority=\"high\" decoding=\"async\" src=\"/uploads/products/1798209796643_Eco-may-in-ma-vach-cassette-uc-160.svg\">",
+       "nodeLabel": "Máy in mã vạch cassette UC-160"
+      }
+     }
+    ]
+   },
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "phase",
+      "valueType": "text",
+      "label": "Phase"
+     },
+     {
+      "key": "percent",
+      "valueType": "text",
+      "label": "% of LCP"
+     },
+     {
+      "key": "timing",
+      "valueType": "ms",
+      "label": "Timing"
+     }
+    ],
+    "items": [
+     {
+      "phase": "TTFB",
+      "timing": 474.2703,
+      "percent": "7%"
+     },
+     {
+      "phase": "Load Delay",
+      "timing": 583.5548736713375,
+      "percent": "8%"
+     },
+     {
+      "phase": "Load Time",
+      "timing": 1135.2233819487444,
+      "percent": "16%"
+     },
+     {
+      "phase": "Render Delay",
+      "timing": 4988.032644379919,
+      "percent": "69%"
+     }
+    ]
+   }
+  ],
+  "blocking": [
+   [
+    "http://127.0.0.1:19662/assets/index-SRlih2Jw.css",
+    1374
+   ]
+  ]
+ },
+ {
+  "path": "/tin-tuc",
+  "device": "mobile",
+  "run": 3,
+  "time": "2026-12-29T04:41:49.557Z",
+  "version": "12.8.2",
+  "score": 63,
+  "lcp": 12414.4241,
+  "cls": 0.03888213851761847,
+  "tbt": 270.5,
+  "ttfb": 7.923,
+  "main": 2561.4959999999974,
+  "jsTime": 775.2199999999988,
+  "requests": 36,
+  "bytes": 2713790,
+  "js": 430830,
+  "css": 68831,
+  "img": 1666569,
+  "font": 59332,
+  "api": [
+   [
+    "/api/products",
+    168683
+   ],
+   [
+    "/api/microscopes",
+    69223
+   ],
+   [
+    "/api/forensic-products",
+    6088
+   ],
+   [
+    "/api/picc-products",
+    16153
+   ],
+   [
+    "/api/brands",
+    3176
+   ],
+   [
+    "/api/news",
+    152226
+   ]
+  ],
+  "el": [
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "node",
+      "valueType": "node",
+      "label": "Element"
+     }
+    ],
+    "items": [
+     {
+      "node": {
+       "type": "node",
+       "lhId": "page-0-IMG",
+       "path": "1,HTML,1,BODY,0,DIV,1,DIV,0,DIV,1,DIV,0,MAIN,3,SECTION,0,A,0,DIV,0,IMG",
+       "selector": "section._newsGrid_vcuhp_215 > a._newsCard_vcuhp_229 > div._imageFrame_vcuhp_249 > img._newsImage_vcuhp_263",
+       "boundingRect": {
+        "top": 415,
+        "bottom": 644,
+        "left": 16,
+        "right": 396,
+        "width": 380,
+        "height": 229
+       },
+       "snippet": "<img decoding=\"async\" class=\"_newsImage_vcuhp_263\" alt=\"Máy in cassette UC-160 bên phải đang mở bàn phím ảo, cạnh máy in lam kính …\" loading=\"lazy\" src=\"/uploads/products/1798204324774_citotest-us-100-09.webp\">",
+       "nodeLabel": "Máy in cassette UC-160 bên phải đang mở bàn phím ảo, cạnh máy in lam kính US-10…"
+      }
+     }
+    ]
+   },
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "phase",
+      "valueType": "text",
+      "label": "Phase"
+     },
+     {
+      "key": "percent",
+      "valueType": "text",
+      "label": "% of LCP"
+     },
+     {
+      "key": "timing",
+      "valueType": "ms",
+      "label": "Timing"
+     }
+    ],
+    "items": [
+     {
+      "phase": "TTFB",
+      "timing": 629.6498,
+      "percent": "5%"
+     },
+     {
+      "phase": "Load Delay",
+      "timing": 3174.6231388327537,
+      "percent": "26%"
+     },
+     {
+      "phase": "Load Time",
+      "timing": 3375.855724886242,
+      "percent": "27%"
+     },
+     {
+      "phase": "Render Delay",
+      "timing": 5234.295436281004,
+      "percent": "42%"
+     }
+    ]
+   }
+  ],
+  "blocking": [
+   [
+    "http://127.0.0.1:19662/assets/index-SRlih2Jw.css",
+    1080
+   ]
+  ]
+ },
+ {
+  "path": "/tin-tuc/lap-dat-may-in-cassette-citotest-uc-160",
+  "device": "mobile",
+  "run": 3,
+  "time": "2026-12-29T04:42:01.897Z",
+  "version": "12.8.2",
+  "score": 72,
+  "lcp": 7426.84185,
+  "cls": 0.03888213851761847,
+  "tbt": 131.5,
+  "ttfb": 35.185,
+  "main": 1606.208,
+  "jsTime": 451.7480000000005,
+  "requests": 34,
+  "bytes": 1457034,
+  "js": 432212,
+  "css": 66857,
+  "img": 546700,
+  "font": 59332,
+  "api": [
+   [
+    "/api/products",
+    168683
+   ],
+   [
+    "/api/microscopes",
+    69223
+   ],
+   [
+    "/api/forensic-products",
+    6088
+   ],
+   [
+    "/api/picc-products",
+    16153
+   ],
+   [
+    "/api/brands",
+    3176
+   ]
+  ],
+  "el": [
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "node",
+      "valueType": "node",
+      "label": "Element"
+     }
+    ],
+    "items": [
+     {
+      "node": {
+       "type": "node",
+       "lhId": "page-2-P",
+       "path": "1,HTML,1,BODY,0,DIV,1,DIV,0,DIV,1,DIV,0,MAIN,1,ARTICLE,2,P",
+       "selector": "div._page_1qmrw_1 > main._content_1qmrw_3 > article._article_1qmrw_15 > p._lead_1qmrw_57",
+       "boundingRect": {
+        "top": 532,
+        "bottom": 710,
+        "left": 20,
+        "right": 392,
+        "width": 372,
+        "height": 178
+       },
+       "snippet": "<p class=\"_lead_1qmrw_57\">",
+       "nodeLabel": "Khi một hồ sơ có nhiều cassette, chỉ một ký tự ở cuối mã cũng đủ để phân biệt h…"
+      }
+     }
+    ]
+   },
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "phase",
+      "valueType": "text",
+      "label": "Phase"
+     },
+     {
+      "key": "percent",
+      "valueType": "text",
+      "label": "% of LCP"
+     },
+     {
+      "key": "timing",
+      "valueType": "ms",
+      "label": "Timing"
+     }
+    ],
+    "items": [
+     {
+      "phase": "TTFB",
+      "timing": 483.61395000000005,
+      "percent": "7%"
+     },
+     {
+      "phase": "Load Delay",
+      "timing": 0,
+      "percent": "0%"
+     },
+     {
+      "phase": "Load Time",
+      "timing": 0,
+      "percent": "0%"
+     },
+     {
+      "phase": "Render Delay",
+      "timing": 6943.2279,
+      "percent": "93%"
+     }
+    ]
+   }
+  ],
+  "blocking": [
+   [
+    "http://127.0.0.1:19662/assets/index-SRlih2Jw.css",
+    634
+   ]
+  ]
+ },
+ {
+  "path": "/giai-phau-benh/laminating-machine",
+  "device": "mobile",
+  "run": 3,
+  "time": "2026-12-29T04:42:11.834Z",
+  "version": "12.8.2",
+  "score": 30,
+  "lcp": 8798.227200000001,
+  "cls": 0.1567897902565226,
+  "tbt": 1510.500000000001,
+  "ttfb": 715.159,
+  "main": 6197.7999999999965,
+  "jsTime": 1217.0999999999979,
+  "requests": 46,
+  "bytes": 2083402,
+  "js": 481616,
+  "css": 79649,
+  "img": 948459,
+  "font": 59332,
+  "api": [
+   [
+    "/api/products",
+    168683
+   ],
+   [
+    "/api/microscopes",
+    69223
+   ],
+   [
+    "/api/forensic-products",
+    6088
+   ],
+   [
+    "/api/picc-products",
+    16153
+   ],
+   [
+    "/api/brands",
+    3176
+   ],
+   [
+    "/api/microscope-categories",
+    1078
+   ],
+   [
+    "/api/products",
+    168683
+   ],
+   [
+    "/api/categories",
+    5821
+   ],
+   [
+    "/api/public/category-guide",
+    2455
+   ]
+  ],
+  "el": [
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "node",
+      "valueType": "node",
+      "label": "Element"
+     }
+    ],
+    "items": [
+     {
+      "node": {
+       "type": "node",
+       "lhId": "page-1-IMG",
+       "path": "1,HTML,1,BODY,0,DIV,1,DIV,0,DIV,1,DIV,0,DIV,0,IMG",
+       "selector": "div._stage_m8j4q_17 > div._page_k3s47_1 > div._heroWrapper_k3s47_21 > img._hero_k3s47_21",
+       "boundingRect": {
+        "top": 156,
+        "bottom": 376,
+        "left": 0,
+        "right": 412,
+        "width": 412,
+        "height": 220
+       },
+       "snippet": "<img sizes=\"(max-width: 600px) 100vw, 1920px\" decoding=\"async\" class=\"_hero_k3s47_21\" alt=\"\" aria-hidden=\"true\" width=\"1920\" height=\"461\" loading=\"eager\" srcset=\"/assetsFull/dna-800.webp 800w, /assetsFull/dna-1920.webp 1920w\" src=\"http://127.0.0.1:19662/assetsFull/dna-800.webp\">",
+       "nodeLabel": "div._stage_m8j4q_17 > div._page_k3s47_1 > div._heroWrapper_k3s47_21 > img._hero_k3s47_21"
+      }
+     }
+    ]
+   },
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "phase",
+      "valueType": "text",
+      "label": "Phase"
+     },
+     {
+      "key": "percent",
+      "valueType": "text",
+      "label": "% of LCP"
+     },
+     {
+      "key": "timing",
+      "valueType": "ms",
+      "label": "Timing"
+     }
+    ],
+    "items": [
+     {
+      "phase": "TTFB",
+      "timing": 718.139,
+      "percent": "8%"
+     },
+     {
+      "phase": "Load Delay",
+      "timing": 5929.784687755712,
+      "percent": "67%"
+     },
+     {
+      "phase": "Load Time",
+      "timing": 1943.298253802217,
+      "percent": "22%"
+     },
+     {
+      "phase": "Render Delay",
+      "timing": 207.00525844207186,
+      "percent": "2%"
+     }
+    ]
+   }
+  ],
+  "blocking": [
+   [
+    "http://127.0.0.1:19662/assets/index-SRlih2Jw.css",
+    1113
+   ]
+  ]
+ },
+ {
+  "path": "/",
+  "device": "desktop",
+  "run": 3,
+  "time": "2026-12-29T04:42:25.010Z",
+  "version": "12.8.2",
+  "score": 87,
+  "lcp": 2055.6023999999998,
+  "cls": 0.0237037037037037,
+  "tbt": 70.5,
+  "ttfb": 31.45,
+  "main": 1201.340999999998,
+  "jsTime": 195.51300000000026,
+  "requests": 53,
+  "bytes": 3418572,
+  "js": 422052,
+  "css": 61766,
+  "img": 2218417,
+  "font": 59332,
+  "api": [
+   [
+    "/api/products",
+    168683
+   ],
+   [
+    "/api/microscopes",
+    69223
+   ],
+   [
+    "/api/forensic-products",
+    6088
+   ],
+   [
+    "/api/picc-products",
+    16153
+   ],
+   [
+    "/api/brands",
+    3176
+   ],
+   [
+    "/api/brands",
+    256
+   ],
+   [
+    "/api/products",
+    168683
+   ],
+   [
+    "/api/news",
+    152226
+   ]
+  ],
+  "el": [
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "node",
+      "valueType": "node",
+      "label": "Element"
+     }
+    ],
+    "items": [
+     {
+      "node": {
+       "type": "node",
+       "lhId": "page-7-SECTION",
+       "path": "1,HTML,1,BODY,0,DIV,1,DIV,0,DIV,1,DIV,0,MAIN,0,SECTION",
+       "selector": "div._stage_m8j4q_17 > div._page_1v5m4_1 > main > section._hero_1v5m4_21",
+       "boundingRect": {
+        "top": 136,
+        "bottom": 741,
+        "left": 0,
+        "right": 1350,
+        "width": 1350,
+        "height": 605
+       },
+       "snippet": "<section class=\"_hero_1v5m4_21\" aria-label=\"Giải pháp công nghệ Ecolink\">",
+       "nodeLabel": "ECOLINK - ĐIỂM TỰA CỦA SỰ CHÍNH XÁC VÀ TIN CẬY\nECOLINK - GIẢI PHÁP CÔNG NGHỆ TI…"
+      }
+     }
+    ]
+   },
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "phase",
+      "valueType": "text",
+      "label": "Phase"
+     },
+     {
+      "key": "percent",
+      "valueType": "text",
+      "label": "% of LCP"
+     },
+     {
+      "key": "timing",
+      "valueType": "ms",
+      "label": "Timing"
+     }
+    ],
+    "items": [
+     {
+      "phase": "TTFB",
+      "timing": 154.4672,
+      "percent": "8%"
+     },
+     {
+      "phase": "Load Delay",
+      "timing": 1424.7646003440088,
+      "percent": "69%"
+     },
+     {
+      "phase": "Load Time",
+      "timing": 28.44247986021378,
+      "percent": "1%"
+     },
+     {
+      "phase": "Render Delay",
+      "timing": 447.9281197957771,
+      "percent": "22%"
+     }
+    ]
+   }
+  ],
+  "blocking": [
+   [
+    "http://127.0.0.1:19662/assets/index-SRlih2Jw.css",
+    234
+   ]
+  ]
+ },
+ {
+  "path": "/giai-phau-benh",
+  "device": "desktop",
+  "run": 3,
+  "time": "2026-12-29T04:42:36.957Z",
+  "version": "12.8.2",
+  "score": 92,
+  "lcp": 1709.1702500000001,
+  "cls": 0.023709005040057785,
+  "tbt": 6,
+  "ttfb": 36.357,
+  "main": 550.2119999999995,
+  "jsTime": 126.5730000000003,
+  "requests": 57,
+  "bytes": 3900352,
+  "js": 481616,
+  "css": 79649,
+  "img": 2766582,
+  "font": 59332,
+  "api": [
+   [
+    "/api/products",
+    168683
+   ],
+   [
+    "/api/microscopes",
+    69223
+   ],
+   [
+    "/api/forensic-products",
+    6088
+   ],
+   [
+    "/api/picc-products",
+    16153
+   ],
+   [
+    "/api/brands",
+    3176
+   ],
+   [
+    "/api/microscope-categories",
+    1078
+   ],
+   [
+    "/api/products",
+    168683
+   ],
+   [
+    "/api/categories",
+    5821
+   ]
+  ],
+  "el": [
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "node",
+      "valueType": "node",
+      "label": "Element"
+     }
+    ],
+    "items": [
+     {
+      "node": {
+       "type": "node",
+       "lhId": "page-0-IMG",
+       "path": "1,HTML,1,BODY,0,DIV,1,DIV,0,DIV,1,DIV,0,DIV,0,IMG",
+       "selector": "div._stage_m8j4q_17 > div._page_k3s47_1 > div._heroWrapper_k3s47_21 > img._hero_k3s47_21",
+       "boundingRect": {
+        "top": 136,
+        "bottom": 435,
+        "left": 0,
+        "right": 1350,
+        "width": 1350,
+        "height": 299
+       },
+       "snippet": "<img sizes=\"(max-width: 600px) 100vw, 1920px\" decoding=\"async\" class=\"_hero_k3s47_21\" alt=\"\" aria-hidden=\"true\" width=\"1920\" height=\"461\" loading=\"eager\" srcset=\"/assetsFull/dna-800.webp 800w, /assetsFull/dna-1920.webp 1920w\" src=\"/assetsFull/dna-1920.webp\">",
+       "nodeLabel": "div._stage_m8j4q_17 > div._page_k3s47_1 > div._heroWrapper_k3s47_21 > img._hero_k3s47_21"
+      }
+     }
+    ]
+   },
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "phase",
+      "valueType": "text",
+      "label": "Phase"
+     },
+     {
+      "key": "percent",
+      "valueType": "text",
+      "label": "% of LCP"
+     },
+     {
+      "key": "timing",
+      "valueType": "ms",
+      "label": "Timing"
+     }
+    ],
+    "items": [
+     {
+      "phase": "TTFB",
+      "timing": 141.4855,
+      "percent": "8%"
+     },
+     {
+      "phase": "Load Delay",
+      "timing": 779.2368660915909,
+      "percent": "46%"
+     },
+     {
+      "phase": "Load Time",
+      "timing": 126.22170938141335,
+      "percent": "7%"
+     },
+     {
+      "phase": "Render Delay",
+      "timing": 662.2261745269959,
+      "percent": "39%"
+     }
+    ]
+   }
+  ],
+  "blocking": [
+   [
+    "http://127.0.0.1:19662/assets/index-SRlih2Jw.css",
+    301
+   ]
+  ]
+ },
+ {
+  "path": "/kinh-hien-vi",
+  "device": "desktop",
+  "run": 3,
+  "time": "2026-12-29T04:42:47.958Z",
+  "version": "12.8.2",
+  "score": 64,
+  "lcp": 5394.8854,
+  "cls": 0.0237037037037037,
+  "tbt": 64,
+  "ttfb": 235.575,
+  "main": 1005.8939999999989,
+  "jsTime": 337.404,
+  "requests": 57,
+  "bytes": 1614718,
+  "js": 481800,
+  "css": 79649,
+  "img": 581070,
+  "font": 59332,
+  "api": [
+   [
+    "/api/products",
+    168683
+   ],
+   [
+    "/api/microscopes",
+    69223
+   ],
+   [
+    "/api/forensic-products",
+    6088
+   ],
+   [
+    "/api/picc-products",
+    16153
+   ],
+   [
+    "/api/brands",
+    3176
+   ],
+   [
+    "/api/categories",
+    5821
+   ],
+   [
+    "/api/microscope-categories",
+    1078
+   ],
+   [
+    "/api/microscopes",
+    69223
+   ]
+  ],
+  "el": [
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "node",
+      "valueType": "node",
+      "label": "Element"
+     }
+    ],
+    "items": [
+     {
+      "node": {
+       "type": "node",
+       "lhId": "page-0-IMG",
+       "path": "1,HTML,1,BODY,0,DIV,1,DIV,0,DIV,1,DIV,0,DIV,0,IMG",
+       "selector": "div._stage_m8j4q_17 > div._page_k3s47_1 > div._heroWrapper_k3s47_21 > img._hero_k3s47_21",
+       "boundingRect": {
+        "top": 136,
+        "bottom": 435,
+        "left": 0,
+        "right": 1350,
+        "width": 1350,
+        "height": 299
+       },
+       "snippet": "<img sizes=\"(max-width: 600px) 100vw, 1920px\" decoding=\"async\" class=\"_hero_k3s47_21\" alt=\"\" aria-hidden=\"true\" width=\"1920\" height=\"461\" loading=\"eager\" srcset=\"/assetsFull/dna-800.webp 800w, /assetsFull/dna-1920.webp 1920w\" src=\"/assetsFull/dna-1920.webp\">",
+       "nodeLabel": "div._stage_m8j4q_17 > div._page_k3s47_1 > div._heroWrapper_k3s47_21 > img._hero_k3s47_21"
+      }
+     }
+    ]
+   },
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "phase",
+      "valueType": "text",
+      "label": "Phase"
+     },
+     {
+      "key": "percent",
+      "valueType": "text",
+      "label": "% of LCP"
+     },
+     {
+      "key": "timing",
+      "valueType": "ms",
+      "label": "Timing"
+     }
+    ],
+    "items": [
+     {
+      "phase": "TTFB",
+      "timing": 584.7516,
+      "percent": "11%"
+     },
+     {
+      "phase": "Load Delay",
+      "timing": 4048.3754930991786,
+      "percent": "75%"
+     },
+     {
+      "phase": "Load Time",
+      "timing": 662.2193303636395,
+      "percent": "12%"
+     },
+     {
+      "phase": "Render Delay",
+      "timing": 99.53897653718195,
+      "percent": "2%"
+     }
+    ]
+   }
+  ],
+  "blocking": [
+   [
+    "http://127.0.0.1:19662/assets/index-SRlih2Jw.css",
+    625
+   ]
+  ]
+ },
+ {
+  "path": "/san-pham/ban-phau-tich-benh-pham",
+  "device": "desktop",
+  "run": 3,
+  "time": "2026-12-29T04:43:04.257Z",
+  "version": "12.8.2",
+  "score": 92,
+  "lcp": 1747.2148208687156,
+  "cls": 0.0237037037037037,
+  "tbt": 20,
+  "ttfb": 82.988,
+  "main": 739.1269999999996,
+  "jsTime": 203.00999999999976,
+  "requests": 39,
+  "bytes": 1471685,
+  "js": 468124,
+  "css": 86061,
+  "img": 470904,
+  "font": 59332,
+  "api": [
+   [
+    "/api/products",
+    168683
+   ],
+   [
+    "/api/microscopes",
+    69223
+   ],
+   [
+    "/api/forensic-products",
+    6088
+   ],
+   [
+    "/api/picc-products",
+    16153
+   ],
+   [
+    "/api/brands",
+    3176
+   ]
+  ],
+  "el": [
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "node",
+      "valueType": "node",
+      "label": "Element"
+     }
+    ],
+    "items": [
+     {
+      "node": {
+       "type": "node",
+       "lhId": "page-0-IMG",
+       "path": "1,HTML,1,BODY,0,DIV,1,DIV,0,DIV,1,DIV,0,MAIN,1,DIV,0,DIV,0,SECTION,0,DIV,0,DIV,0,IMG",
+       "selector": "section._productHero_kvpkr_53 > div._gallery_kvpkr_71 > div._imageFrame_kvpkr_79 > img",
+       "boundingRect": {
+        "top": 194,
+        "bottom": 557,
+        "left": 85,
+        "right": 491,
+        "width": 406,
+        "height": 364
+       },
+       "snippet": "<img width=\"1670\" height=\"1402\" alt=\"Bàn phẫu tích Trimming Tech 130 của Bio-Optica với khoang thao tác và tủ c…\" fetchpriority=\"high\" decoding=\"async\" src=\"/images/ban-phau-tich-benh-pham-trimming-tech-130-bio-optica.webp\">",
+       "nodeLabel": "Bàn phẫu tích Trimming Tech 130 của Bio-Optica với khoang thao tác và tủ chứa c…"
+      }
+     }
+    ]
+   },
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "phase",
+      "valueType": "text",
+      "label": "Phase"
+     },
+     {
+      "key": "percent",
+      "valueType": "text",
+      "label": "% of LCP"
+     },
+     {
+      "key": "timing",
+      "valueType": "ms",
+      "label": "Timing"
+     }
+    ],
+    "items": [
+     {
+      "phase": "TTFB",
+      "timing": 136.6328059624903,
+      "percent": "8%"
+     },
+     {
+      "phase": "Load Delay",
+      "timing": 81.93236795560856,
+      "percent": "5%"
+     },
+     {
+      "phase": "Load Time",
+      "timing": 267.7334632532362,
+      "percent": "15%"
+     },
+     {
+      "phase": "Render Delay",
+      "timing": 1260.9161836973806,
+      "percent": "72%"
+     }
+    ]
+   }
+  ],
+  "blocking": [
+   [
+    "http://127.0.0.1:19662/assets/index-SRlih2Jw.css",
+    137
+   ]
+  ]
+ },
+ {
+  "path": "/san-pham/may-xu-ly-mo",
+  "device": "desktop",
+  "run": 3,
+  "time": "2026-12-29T04:43:13.787Z",
+  "version": "12.8.2",
+  "score": 85,
+  "lcp": 2146.79475,
+  "cls": 0.0237037037037037,
+  "tbt": 31,
+  "ttfb": 173.813,
+  "main": 680.1529999999997,
+  "jsTime": 162.414,
+  "requests": 39,
+  "bytes": 1474417,
+  "js": 468124,
+  "css": 86061,
+  "img": 476452,
+  "font": 59332,
+  "api": [
+   [
+    "/api/products",
+    168683
+   ],
+   [
+    "/api/microscopes",
+    69223
+   ],
+   [
+    "/api/forensic-products",
+    6088
+   ],
+   [
+    "/api/picc-products",
+    16153
+   ],
+   [
+    "/api/brands",
+    3176
+   ]
+  ],
+  "el": [
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "node",
+      "valueType": "node",
+      "label": "Element"
+     }
+    ],
+    "items": [
+     {
+      "node": {
+       "type": "node",
+       "lhId": "page-0-IMG",
+       "path": "1,HTML,1,BODY,0,DIV,1,DIV,0,DIV,1,DIV,0,MAIN,1,DIV,0,DIV,0,SECTION,0,DIV,0,DIV,0,IMG",
+       "selector": "section._productHero_kvpkr_53 > div._gallery_kvpkr_71 > div._imageFrame_kvpkr_79 > img",
+       "boundingRect": {
+        "top": 194,
+        "bottom": 557,
+        "left": 85,
+        "right": 491,
+        "width": 406,
+        "height": 364
+       },
+       "snippet": "<img width=\"1550\" height=\"1301\" alt=\"Máy xử lý mô Bio-Optica B-PRO450 với màn hình cảm ứng và khoang đặt can th…\" fetchpriority=\"high\" decoding=\"async\" src=\"/images/may-xu-ly-mo-bio-optica-b-pro450.webp\">",
+       "nodeLabel": "Máy xử lý mô Bio-Optica B-PRO450 với màn hình cảm ứng và khoang đặt can thuốc t…"
+      }
+     }
+    ]
+   },
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "phase",
+      "valueType": "text",
+      "label": "Phase"
+     },
+     {
+      "key": "percent",
+      "valueType": "text",
+      "label": "% of LCP"
+     },
+     {
+      "key": "timing",
+      "valueType": "ms",
+      "label": "Timing"
+     }
+    ],
+    "items": [
+     {
+      "phase": "TTFB",
+      "timing": 177.329,
+      "percent": "8%"
+     },
+     {
+      "phase": "Load Delay",
+      "timing": 0,
+      "percent": "0%"
+     },
+     {
+      "phase": "Load Time",
+      "timing": 1602.1398484678325,
+      "percent": "75%"
+     },
+     {
+      "phase": "Render Delay",
+      "timing": 367.32590153216756,
+      "percent": "17%"
+     }
+    ]
+   }
+  ],
+  "blocking": [
+   [
+    "http://127.0.0.1:19662/assets/index-SRlih2Jw.css",
+    167
+   ]
+  ]
+ },
+ {
+  "path": "/tin-tuc/tram-nhuom-dan-lam-tu-dong-aus240-cvr909-plus",
+  "device": "desktop",
+  "run": 3,
+  "time": "2026-12-29T04:43:28.539Z",
+  "version": "12.8.2",
+  "score": 96,
+  "lcp": 1334.2039,
+  "cls": 0.0237037037037037,
+  "tbt": 1,
+  "ttfb": 30.701999999999998,
+  "main": 505.9689999999998,
+  "jsTime": 172.27100000000002,
+  "requests": 31,
+  "bytes": 921845,
+  "js": 432212,
+  "css": 66857,
+  "img": 26313,
+  "font": 59332,
+  "api": [
+   [
+    "/api/products",
+    168683
+   ],
+   [
+    "/api/microscopes",
+    69223
+   ],
+   [
+    "/api/forensic-products",
+    6088
+   ],
+   [
+    "/api/picc-products",
+    16153
+   ],
+   [
+    "/api/brands",
+    3176
+   ]
+  ],
+  "el": [
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "node",
+      "valueType": "node",
+      "label": "Element"
+     }
+    ],
+    "items": [
+     {
+      "node": {
+       "type": "node",
+       "lhId": "page-0-IMG",
+       "path": "1,HTML,1,BODY,0,DIV,1,DIV,0,DIV,1,DIV,0,MAIN,1,ARTICLE,3,IMG",
+       "selector": "div._page_1qmrw_1 > main._content_1qmrw_3 > article._article_1qmrw_15 > img._hero_1qmrw_59",
+       "boundingRect": {
+        "top": 398,
+        "bottom": 817,
+        "left": 232,
+        "right": 977,
+        "width": 745,
+        "height": 419
+       },
+       "snippet": "<img class=\"_hero_1qmrw_59\" alt=\"AUS240 Plus và CVR909 Plus: trạm nhuộm, dán lam tự động\" fetchpriority=\"high\" src=\"/news-media/bio-optica-ea820736f3d1a22ce8.webp\">",
+       "nodeLabel": "AUS240 Plus và CVR909 Plus: trạm nhuộm, dán lam tự động"
+      }
+     }
+    ]
+   },
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "phase",
+      "valueType": "text",
+      "label": "Phase"
+     },
+     {
+      "key": "percent",
+      "valueType": "text",
+      "label": "% of LCP"
+     },
+     {
+      "key": "timing",
+      "valueType": "ms",
+      "label": "Timing"
+     }
+    ],
+    "items": [
+     {
+      "phase": "TTFB",
+      "timing": 131.4013,
+      "percent": "10%"
+     },
+     {
+      "phase": "Load Delay",
+      "timing": 133.4521958891513,
+      "percent": "10%"
+     },
+     {
+      "phase": "Load Time",
+      "timing": 76.86887696467278,
+      "percent": "6%"
+     },
+     {
+      "phase": "Render Delay",
+      "timing": 992.481527146176,
+      "percent": "74%"
+     }
+    ]
+   }
+  ],
+  "blocking": [
+   [
+    "http://127.0.0.1:19662/assets/index-SRlih2Jw.css",
+    331
+   ]
+  ]
+ },
+ {
+  "path": "/san-pham/may-nhuom-hoa-mo-mien-dich-tu-dong-vitrostainer",
+  "device": "desktop",
+  "run": 3,
+  "time": "2026-12-29T04:43:36.353Z",
+  "version": "12.8.2",
+  "score": 77,
+  "lcp": 3060.5428,
+  "cls": 0.10342199228213915,
+  "tbt": 16,
+  "ttfb": 70.541,
+  "main": 716.7319999999995,
+  "jsTime": 188.21299999999977,
+  "requests": 39,
+  "bytes": 2853606,
+  "js": 468124,
+  "css": 86061,
+  "img": 1883116,
+  "font": 59332,
+  "api": [
+   [
+    "/api/products",
+    168683
+   ],
+   [
+    "/api/microscopes",
+    69223
+   ],
+   [
+    "/api/forensic-products",
+    6088
+   ],
+   [
+    "/api/picc-products",
+    16153
+   ],
+   [
+    "/api/brands",
+    3176
+   ]
+  ],
+  "el": [
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "node",
+      "valueType": "node",
+      "label": "Element"
+     }
+    ],
+    "items": [
+     {
+      "node": {
+       "type": "node",
+       "lhId": "page-1-IMG",
+       "path": "1,HTML,1,BODY,0,DIV,1,DIV,0,DIV,1,DIV,0,MAIN,1,DIV,0,DIV,0,SECTION,0,DIV,0,DIV,0,IMG",
+       "selector": "section._productHero_kvpkr_53 > div._gallery_kvpkr_71 > div._imageFrame_kvpkr_79 > img",
+       "boundingRect": {
+        "top": 194,
+        "bottom": 557,
+        "left": 85,
+        "right": 491,
+        "width": 406,
+        "height": 364
+       },
+       "snippet": "<img alt=\"Máy nhuộm hóa mô miễn dịch tự động VitroStainer\" fetchpriority=\"high\" decoding=\"async\" src=\"/webp/f5272bbd7906e26f9ee7dd647b5a61d0256824f849a95638ae8a6b1fd4726e26.gif\">",
+       "nodeLabel": "Máy nhuộm hóa mô miễn dịch tự động VitroStainer"
+      }
+     }
+    ]
+   },
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "phase",
+      "valueType": "text",
+      "label": "Phase"
+     },
+     {
+      "key": "percent",
+      "valueType": "text",
+      "label": "% of LCP"
+     },
+     {
+      "key": "timing",
+      "valueType": "ms",
+      "label": "Timing"
+     }
+    ],
+    "items": [
+     {
+      "phase": "TTFB",
+      "timing": 147.56785,
+      "percent": "5%"
+     },
+     {
+      "phase": "Load Delay",
+      "timing": 8.888973848705461,
+      "percent": "0%"
+     },
+     {
+      "phase": "Load Time",
+      "timing": 2311.0992932325616,
+      "percent": "76%"
+     },
+     {
+      "phase": "Render Delay",
+      "timing": 592.9866829187331,
+      "percent": "19%"
+     }
+    ]
+   }
+  ],
+  "blocking": [
+   [
+    "http://127.0.0.1:19662/assets/index-SRlih2Jw.css",
+    228
+   ]
+  ]
+ },
+ {
+  "path": "/san-pham/may-in-ma-vach-cassette-uc-160",
+  "device": "desktop",
+  "run": 3,
+  "time": "2026-12-29T04:43:48.375Z",
+  "version": "12.8.2",
+  "score": 84,
+  "lcp": 2591.3349999999987,
+  "cls": 0.0237037037037037,
+  "tbt": 21.5,
+  "ttfb": 130.22400000000002,
+  "main": 754.9589999999989,
+  "jsTime": 220.5440000000001,
+  "requests": 53,
+  "bytes": 2751491,
+  "js": 468124,
+  "css": 86061,
+  "img": 1776449,
+  "font": 59332,
+  "api": [
+   [
+    "/api/products",
+    168683
+   ],
+   [
+    "/api/microscopes",
+    69223
+   ],
+   [
+    "/api/forensic-products",
+    6088
+   ],
+   [
+    "/api/picc-products",
+    16153
+   ],
+   [
+    "/api/brands",
+    3176
+   ]
+  ],
+  "el": [
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "node",
+      "valueType": "node",
+      "label": "Element"
+     }
+    ],
+    "items": [
+     {
+      "node": {
+       "type": "node",
+       "lhId": "page-2-IMG",
+       "path": "1,HTML,1,BODY,0,DIV,1,DIV,0,DIV,1,DIV,0,MAIN,1,DIV,0,DIV,0,SECTION,0,DIV,0,DIV,0,IMG",
+       "selector": "section._productHero_kvpkr_53 > div._gallery_kvpkr_71 > div._imageFrame_kvpkr_79 > img",
+       "boundingRect": {
+        "top": 194,
+        "bottom": 557,
+        "left": 85,
+        "right": 491,
+        "width": 406,
+        "height": 364
+       },
+       "snippet": "<img alt=\"Máy in mã vạch cassette UC-160\" fetchpriority=\"high\" decoding=\"async\" src=\"/uploads/products/1798209796643_Eco-may-in-ma-vach-cassette-uc-160.svg\">",
+       "nodeLabel": "Máy in mã vạch cassette UC-160"
+      }
+     }
+    ]
+   },
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "phase",
+      "valueType": "text",
+      "label": "Phase"
+     },
+     {
+      "key": "percent",
+      "valueType": "text",
+      "label": "% of LCP"
+     },
+     {
+      "key": "timing",
+      "valueType": "ms",
+      "label": "Timing"
+     }
+    ],
+    "items": [
+     {
+      "phase": "TTFB",
+      "timing": 159.978,
+      "percent": "6%"
+     },
+     {
+      "phase": "Load Delay",
+      "timing": 202.4549187325551,
+      "percent": "8%"
+     },
+     {
+      "phase": "Load Time",
+      "timing": 615.9454935853373,
+      "percent": "24%"
+     },
+     {
+      "phase": "Render Delay",
+      "timing": 1612.9565876821061,
+      "percent": "62%"
+     }
+    ]
+   }
+  ],
+  "blocking": [
+   [
+    "http://127.0.0.1:19662/assets/index-SRlih2Jw.css",
+    280
+   ]
+  ]
+ },
+ {
+  "path": "/tin-tuc",
+  "device": "desktop",
+  "run": 3,
+  "time": "2026-12-29T04:44:02.237Z",
+  "version": "12.8.2",
+  "score": 81,
+  "lcp": 2064.2251,
+  "cls": 0.1829909377462569,
+  "tbt": 3.9999999999998863,
+  "ttfb": 10.663,
+  "main": 555.4470000000005,
+  "jsTime": 160.91100000000026,
+  "requests": 36,
+  "bytes": 2713790,
+  "js": 430830,
+  "css": 68831,
+  "img": 1666569,
+  "font": 59332,
+  "api": [
+   [
+    "/api/products",
+    168683
+   ],
+   [
+    "/api/microscopes",
+    69223
+   ],
+   [
+    "/api/forensic-products",
+    6088
+   ],
+   [
+    "/api/picc-products",
+    16153
+   ],
+   [
+    "/api/brands",
+    3176
+   ],
+   [
+    "/api/news",
+    152226
+   ]
+  ],
+  "el": [
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "node",
+      "valueType": "node",
+      "label": "Element"
+     }
+    ],
+    "items": [
+     {
+      "node": {
+       "type": "node",
+       "lhId": "page-0-IMG",
+       "path": "1,HTML,1,BODY,0,DIV,1,DIV,0,DIV,1,DIV,0,MAIN,3,SECTION,0,A,0,DIV,0,IMG",
+       "selector": "section._newsGrid_vcuhp_215 > a._newsCard_vcuhp_229 > div._imageFrame_vcuhp_249 > img._newsImage_vcuhp_263",
+       "boundingRect": {
+        "top": 307,
+        "bottom": 544,
+        "left": 56,
+        "right": 450,
+        "width": 394,
+        "height": 237
+       },
+       "snippet": "<img decoding=\"async\" class=\"_newsImage_vcuhp_263\" alt=\"Máy in cassette UC-160 bên phải đang mở bàn phím ảo, cạnh máy in lam kính …\" loading=\"lazy\" src=\"/uploads/products/1798204324774_citotest-us-100-09.webp\">",
+       "nodeLabel": "Máy in cassette UC-160 bên phải đang mở bàn phím ảo, cạnh máy in lam kính US-10…"
+      }
+     }
+    ]
+   },
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "phase",
+      "valueType": "text",
+      "label": "Phase"
+     },
+     {
+      "key": "percent",
+      "valueType": "text",
+      "label": "% of LCP"
+     },
+     {
+      "key": "timing",
+      "valueType": "ms",
+      "label": "Timing"
+     }
+    ],
+    "items": [
+     {
+      "phase": "TTFB",
+      "timing": 130.8278,
+      "percent": "6%"
+     },
+     {
+      "phase": "Load Delay",
+      "timing": 224.64825989990666,
+      "percent": "11%"
+     },
+     {
+      "phase": "Load Time",
+      "timing": 55.82590910551221,
+      "percent": "3%"
+     },
+     {
+      "phase": "Render Delay",
+      "timing": 1652.9231309945812,
+      "percent": "80%"
+     }
+    ]
+   }
+  ],
+  "blocking": [
+   [
+    "http://127.0.0.1:19662/assets/index-SRlih2Jw.css",
+    331
+   ]
+  ]
+ },
+ {
+  "path": "/tin-tuc/lap-dat-may-in-cassette-citotest-uc-160",
+  "device": "desktop",
+  "run": 3,
+  "time": "2026-12-29T04:44:11.330Z",
+  "version": "12.8.2",
+  "score": 89,
+  "lcp": 2107.7674249999995,
+  "cls": 0.0237037037037037,
+  "tbt": 4.000000000000227,
+  "ttfb": 30.186,
+  "main": 526.6559999999996,
+  "jsTime": 141.23400000000015,
+  "requests": 41,
+  "bytes": 2383998,
+  "js": 432212,
+  "css": 66857,
+  "img": 1473664,
+  "font": 59332,
+  "api": [
+   [
+    "/api/products",
+    168683
+   ],
+   [
+    "/api/microscopes",
+    69223
+   ],
+   [
+    "/api/forensic-products",
+    6088
+   ],
+   [
+    "/api/picc-products",
+    16153
+   ],
+   [
+    "/api/brands",
+    3176
+   ]
+  ],
+  "el": [
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "node",
+      "valueType": "node",
+      "label": "Element"
+     }
+    ],
+    "items": [
+     {
+      "node": {
+       "type": "node",
+       "lhId": "page-2-IMG",
+       "path": "1,HTML,1,BODY,0,DIV,1,DIV,0,DIV,1,DIV,0,MAIN,1,ARTICLE,3,IMG",
+       "selector": "div._page_1qmrw_1 > main._content_1qmrw_3 > article._article_1qmrw_15 > img._hero_1qmrw_59",
+       "boundingRect": {
+        "top": 423,
+        "bottom": 842,
+        "left": 232,
+        "right": 977,
+        "width": 745,
+        "height": 419
+       },
+       "snippet": "<img class=\"_hero_1qmrw_59\" alt=\"Máy in cassette UC-160 bên phải đang mở bàn phím ảo, cạnh máy in lam kính …\" fetchpriority=\"high\" src=\"/uploads/products/1798204324774_citotest-us-100-09.webp\">",
+       "nodeLabel": "Máy in cassette UC-160 bên phải đang mở bàn phím ảo, cạnh máy in lam kính US-10…"
+      }
+     }
+    ]
+   },
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "phase",
+      "valueType": "text",
+      "label": "Phase"
+     },
+     {
+      "key": "percent",
+      "valueType": "text",
+      "label": "% of LCP"
+     },
+     {
+      "key": "timing",
+      "valueType": "ms",
+      "label": "Timing"
+     }
+    ],
+    "items": [
+     {
+      "phase": "TTFB",
+      "timing": 131.93355,
+      "percent": "6%"
+     },
+     {
+      "phase": "Load Delay",
+      "timing": 299.41619791270523,
+      "percent": "14%"
+     },
+     {
+      "phase": "Load Time",
+      "timing": 212.56816250614474,
+      "percent": "10%"
+     },
+     {
+      "phase": "Render Delay",
+      "timing": 1463.8495145811496,
+      "percent": "69%"
+     }
+    ]
+   }
+  ],
+  "blocking": [
+   [
+    "http://127.0.0.1:19662/assets/index-SRlih2Jw.css",
+    252
+   ]
+  ]
+ },
+ {
+  "path": "/giai-phau-benh/laminating-machine",
+  "device": "desktop",
+  "run": 3,
+  "time": "2026-12-29T04:44:20.845Z",
+  "version": "12.8.2",
+  "score": 92,
+  "lcp": 1726.2509999999997,
+  "cls": 0.03480018759303038,
+  "tbt": 43.99999999999977,
+  "ttfb": 142.519,
+  "main": 743.6750000000001,
+  "jsTime": 218.9490000000002,
+  "requests": 45,
+  "bytes": 2070733,
+  "js": 481616,
+  "css": 79649,
+  "img": 935790,
+  "font": 59332,
+  "api": [
+   [
+    "/api/products",
+    168683
+   ],
+   [
+    "/api/microscopes",
+    69223
+   ],
+   [
+    "/api/forensic-products",
+    6088
+   ],
+   [
+    "/api/picc-products",
+    16153
+   ],
+   [
+    "/api/brands",
+    3176
+   ],
+   [
+    "/api/microscope-categories",
+    1078
+   ],
+   [
+    "/api/products",
+    168683
+   ],
+   [
+    "/api/categories",
+    5821
+   ],
+   [
+    "/api/public/category-guide",
+    2455
+   ]
+  ],
+  "el": [
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "node",
+      "valueType": "node",
+      "label": "Element"
+     }
+    ],
+    "items": [
+     {
+      "node": {
+       "type": "node",
+       "lhId": "page-0-IMG",
+       "path": "1,HTML,1,BODY,0,DIV,1,DIV,0,DIV,1,DIV,0,DIV,0,IMG",
+       "selector": "div._stage_m8j4q_17 > div._page_k3s47_1 > div._heroWrapper_k3s47_21 > img._hero_k3s47_21",
+       "boundingRect": {
+        "top": 136,
+        "bottom": 435,
+        "left": 0,
+        "right": 1350,
+        "width": 1350,
+        "height": 299
+       },
+       "snippet": "<img sizes=\"(max-width: 600px) 100vw, 1920px\" decoding=\"async\" class=\"_hero_k3s47_21\" alt=\"\" aria-hidden=\"true\" width=\"1920\" height=\"461\" loading=\"eager\" srcset=\"/assetsFull/dna-800.webp 800w, /assetsFull/dna-1920.webp 1920w\" src=\"/assetsFull/dna-1920.webp\">",
+       "nodeLabel": "div._stage_m8j4q_17 > div._page_k3s47_1 > div._heroWrapper_k3s47_21 > img._hero_k3s47_21"
+      }
+     }
+    ]
+   },
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "phase",
+      "valueType": "text",
+      "label": "Phase"
+     },
+     {
+      "key": "percent",
+      "valueType": "text",
+      "label": "% of LCP"
+     },
+     {
+      "key": "timing",
+      "valueType": "ms",
+      "label": "Timing"
+     }
+    ],
+    "items": [
+     {
+      "phase": "TTFB",
+      "timing": 145.8,
+      "percent": "8%"
+     },
+     {
+      "phase": "Load Delay",
+      "timing": 747.8458124668389,
+      "percent": "43%"
+     },
+     {
+      "phase": "Load Time",
+      "timing": 10.680935614740406,
+      "percent": "1%"
+     },
+     {
+      "phase": "Render Delay",
+      "timing": 821.9242519184205,
+      "percent": "48%"
+     }
+    ]
+   }
+  ],
+  "blocking": [
+   [
+    "http://127.0.0.1:19662/assets/index-SRlih2Jw.css",
+    337
+   ]
+  ]
+ }
+]

@@ -1,0 +1,119 @@
+{
+ "stats": {
+  "live": {
+   "other": 65,
+   "imageLoc": 166,
+   "svg": 49,
+   "noOgAlt": 168,
+   "noTwitterImage": 168,
+   "flags35": 35,
+   "product": 57,
+   "withoutOffersOrReview": 57,
+   "models": 41,
+   "pdf": 57,
+   "ogSVG": 47,
+   "primarySVG": 47,
+   "withPost": 21,
+   "article": 46,
+   "withProduct": 25,
+   "urls": 168,
+   "depth": 3,
+   "uniquePDF": 43,
+   "duplicatesTitle": 0,
+   "duplicateDesc": 0,
+   "external": 137
+  },
+  "before": {
+   "other": 65,
+   "imageLoc": 166,
+   "svg": 47,
+   "noOgAlt": 168,
+   "noTwitterImage": 168,
+   "flags35": 35,
+   "product": 57,
+   "withoutOffersOrReview": 57,
+   "models": 43,
+   "pdf": 57,
+   "ogSVG": 47,
+   "primarySVG": 47,
+   "withPost": 23,
+   "article": 46,
+   "withProduct": 27,
+   "urls": 168,
+   "depth": 3,
+   "uniquePDF": 43,
+   "duplicatesTitle": 0,
+   "duplicateDesc": 0,
+   "external": 137
+  },
+  "after": {
+   "other": 65,
+   "imageLoc": 166,
+   "svg": 47,
+   "noOgAlt": 168,
+   "noTwitterImage": 168,
+   "flags35": 35,
+   "product": 57,
+   "withoutOffersOrReview": 57,
+   "models": 43,
+   "pdf": 57,
+   "ogSVG": 47,
+   "primarySVG": 47,
+   "withPost": 23,
+   "article": 46,
+   "withProduct": 27,
+   "urls": 168,
+   "depth": 3,
+   "uniquePDF": 43,
+   "duplicatesTitle": 0,
+   "duplicateDesc": 0,
+   "external": 137
+  }
+ },
+ "issues": [
+  [
+   "live",
+   "/san-pham/ban-phau-tich-benh-pham",
+   [
+    "cover absent or duplicate",
+    "cover not first"
+   ]
+  ],
+  [
+   "live",
+   "/san-pham/may-xu-ly-mo",
+   [
+    "cover absent or duplicate",
+    "cover not first"
+   ]
+  ],
+  [
+   "live",
+   "/san-pham/may-quet-tieu-ban-tu-dong-tissuescope-le",
+   [
+    "cover not first"
+   ]
+  ],
+  [
+   "live",
+   "/san-pham/may-in-ma-vach-cassette-uc-160",
+   [
+    "cover not first"
+   ]
+  ],
+  [
+   "live",
+   "/san-pham/may-in-ma-vach-lam-kinh-us-100",
+   [
+    "cover not first"
+   ]
+  ],
+  [
+   "live",
+   "/san-pham/kinh-hien-vi-so-sanh-fs-c-fs-m",
+   [
+    "cover not first"
+   ]
+  ]
+ ]
+}

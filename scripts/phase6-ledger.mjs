@@ -1,3 +1,4 @@
+const phase61=process.argv.includes('--phase61')
 // Offline integration harness. Build two isolated releases under tmp/p6 first.
 // No server listener, live login, cookies, credential files or production data directory.
 import fs from 'node:fs'
@@ -6,7 +7,7 @@ import {execFileSync} from 'node:child_process'
 import {pathToFileURL} from 'node:url'
 import assert from 'node:assert/strict'
 import {createHash} from 'node:crypto'
-const root=path.resolve('tmp/p6'),out=path.resolve('reports/phase6/lastmod.json')
+const root=path.resolve('tmp/p6'),out=path.resolve(phase61?'reports/phase61/seo/lastmod.json':'reports/phase6/lastmod.json')
 const trial=fs.mkdtempSync(path.join(root,'ledger-'))
 const env={...process.env,NODE_ENV:'production',SITE_URL:'https://eco-link.vn'}
 Object.assign(process.env,{NODE_ENV:env.NODE_ENV,SITE_URL:env.SITE_URL})
@@ -18,7 +19,7 @@ const preview=()=>run('--preview')
 const activate=()=>run('--activate',preview().token)
 activate()
 const old=json('public-revisions')
-for(const sub of ['server','src','dist'])fs.cpSync(path.join(root,'final',sub),path.join(trial,sub),{recursive:true,filter:f=>!f.endsWith(path.join('server','data'))})
+for(const sub of ['server','src','dist'])fs.cpSync(path.join(phase61?path.resolve('tmp/p61/optimized'):path.join(root,'final'),sub),path.join(trial,sub),{recursive:true,filter:f=>!f.endsWith(path.join('server','data'))})
 const changed=activate(), repeat=preview()
 assert.deepEqual(repeat.changed,[])
 run('--rollback')

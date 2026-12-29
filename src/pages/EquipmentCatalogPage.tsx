@@ -1,3 +1,4 @@
+import { initialPage, responsive } from '../lib/responsive'
 import { pathologyOnly, histologyOnly, histologyDescription, histologyFilterUrl, histologyIntro, histologyNote, histologyPath, histologyTitle, visibleEquipment } from '../data/forensicHistology'
 import { ModelRow } from '../components/ModelRow'
 import { useEffect, useMemo, useState } from 'react'
@@ -54,7 +55,8 @@ export function EquipmentCatalogPage({ categorySlug, histology = false }: Props)
   const products = useMemo(() => equipment.filter(item => histology ? !pathologyOnly(item) : !histologyOnly(item)), [equipment, histology])
   const childCategories = useMemo(() => visibleChildCategories(categories, 'equipment'), [categories])
   const requestedSlug = histology ? search.get('nhom') : categorySlug ?? routeCategorySlug
-  const selectedSlug = requestedSlug && childCategories.some((item) => item.slug === requestedSlug) ? requestedSlug : 'all'
+  const initialTitle = !histology && loading && requestedSlug && initialPage?.path === equipmentCategoryUrl(requestedSlug) ? initialPage.title : ''
+  const selectedSlug = requestedSlug && (initialTitle || childCategories.some((item) => item.slug === requestedSlug)) ? requestedSlug : 'all'
   const counts = useMemo(() => {
     const result = new Map<string, number>()
     products.forEach((item) => {
@@ -68,7 +70,7 @@ export function EquipmentCatalogPage({ categorySlug, histology = false }: Props)
       .sort(compareByDisplayOrder),
     [products, selectedSlug],
   )
-  const title = selectedSlug === 'all' ? rootTitle : getChildCategoryLabel(categories, 'equipment', selectedSlug)
+  const title = initialTitle || (selectedSlug === 'all' ? rootTitle : getChildCategoryLabel(categories, 'equipment', selectedSlug))
 
   const selectedCategory = childCategories.find((item) => item.slug === selectedSlug)
   const canonical = histology || selectedSlug === 'all' ? rootPath : equipmentCategoryUrl(selectedSlug)
@@ -105,7 +107,7 @@ export function EquipmentCatalogPage({ categorySlug, histology = false }: Props)
                 const image = productMainImageUrl(item)
                 const note = histology && histologyNote(item)
                 return <Link className={`${styles.productcard} ${styles.equipmentCard}`} to={productUrl(item)} key={item.id}>
-                  {image ? <img src={image} alt={item.title} loading="lazy" /> : <div className={styles.imagePlaceholder} />}
+                  {image ? <img {...responsive(image)} src={image} alt={item.title} loading="lazy" /> : <div className={styles.imagePlaceholder} />}
                   <div className={styles.productcardContent}>
                     <h3>{item.title}</h3>
                     <dl className={styles.equipmentMeta}>

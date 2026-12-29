@@ -3,7 +3,6 @@ import { SeoHead } from './components/SeoHead'
 import { lazy, Suspense } from 'react'
 import { BrowserRouter, Link, Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import { FigmaScaledLayout } from './layouts/FigmaScaledLayout'
-import { HomePage } from './pages/HomePage'
 import { RequireAdmin } from './pages/admin/RequireAdmin'
 import { ScrollToTop } from './components/ScrollToTop'
 import { OrganizationJsonLd } from './components/OrganizationJsonLd'
@@ -12,6 +11,7 @@ import { FloatingHotline } from './components/FloatingHotline'
 import { LanguageProvider } from './i18n/LanguageProvider'
 import { DocumentTranslator } from './i18n/DocumentTranslator'
 
+const HomePage = lazy(() => import('./pages/HomePage').then(module => ({default:module.HomePage})))
 const ContactPage = lazy(() => import('./pages/ContactPage').then((module) => ({ default: module.ContactPage })))
 const AboutPage = lazy(() => import('./pages/AboutPage').then((module) => ({ default: module.AboutPage })))
 const ProductDetailPage = lazy(() => import('./pages/ProductDetailPage').then((module) => ({ default: module.ProductDetailPage })))

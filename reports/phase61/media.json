@@ -1,0 +1,5680 @@
+{
+ "stats": {
+  "uploads": 189,
+  "svg": 51,
+  "wrapperBytes": 8688017,
+  "rasterBytes": 6504776,
+  "formats": {
+   "avif": 2,
+   "png": 7,
+   "webp": 26,
+   "jpeg": 15,
+   "gif": 1
+  },
+  "variants": 596,
+  "unique": 523,
+  "extraBytes": 24994840,
+  "svgWithVariants": 45
+ },
+ "details": [
+  {
+   "url": "/uploads/1798209502070_Eco-kinh-hien-vi-vi-phau-laser-leica-lmd6.svg",
+   "mime": "avif",
+   "bytes": 48724,
+   "svg": 65255,
+   "alternatives": [
+    [
+     360,
+     14590
+    ],
+    [
+     800,
+     48724
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/1798209502704_Eco-healthport-lp.svg",
+   "mime": "png",
+   "bytes": 260466,
+   "svg": 347539,
+   "alternatives": [
+    [
+     360,
+     6592
+    ],
+    [
+     720,
+     18732
+    ],
+    [
+     945,
+     260466
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/1798209565436_Eco-kinh-hien-vi-thang-dung-visoria-b.svg",
+   "mime": "webp",
+   "bytes": 33040,
+   "svg": 44336,
+   "alternatives": [
+    [
+     360,
+     11470
+    ],
+    [
+     740,
+     33040
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/1798209566575_Eco-kinh-hien-vi-ky-thuat-so-dvm6-a.svg",
+   "mime": "webp",
+   "bytes": 10364,
+   "svg": 14099,
+   "alternatives": [
+    [
+     360,
+     4276
+    ],
+    [
+     740,
+     10364
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/1798209567783_Eco-kinh-hien-vi-thang-dung-dm4-b-dm6-b.svg",
+   "mime": "webp",
+   "bytes": 22740,
+   "svg": 30608,
+   "alternatives": [
+    [
+     360,
+     8900
+    ],
+    [
+     740,
+     22740
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/1798209568924_Eco-healthport-minimax.svg",
+   "mime": "png",
+   "bytes": 553476,
+   "svg": 738224,
+   "alternatives": [
+    [
+     360,
+     7946
+    ],
+    [
+     720,
+     17418
+    ],
+    [
+     1217,
+     553476
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/1798209569993_Eco-healthport-plp.svg",
+   "mime": "jpeg",
+   "bytes": 366683,
+   "svg": 489165,
+   "alternatives": [
+    [
+     360,
+     5902
+    ],
+    [
+     720,
+     13198
+    ],
+    [
+     1353,
+     366683
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/1798209600955_Eco-kinh-hien-vi-thang-dung-dm500.svg",
+   "mime": "webp",
+   "bytes": 14176,
+   "svg": 19180,
+   "alternatives": [
+    [
+     360,
+     5642
+    ],
+    [
+     740,
+     14176
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/1798209602110_Eco-kinh-hien-vi-thang-dung-dm750.svg",
+   "mime": "webp",
+   "bytes": 10784,
+   "svg": 14656,
+   "alternatives": [
+    [
+     360,
+     4428
+    ],
+    [
+     740,
+     10784
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/1798209606836_Eco-healthport-power-ti.svg",
+   "mime": "png",
+   "bytes": 642312,
+   "svg": 856673,
+   "alternatives": [
+    [
+     360,
+     8898
+    ],
+    [
+     720,
+     20238
+    ],
+    [
+     1267,
+     642312
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/1798209608006_Eco-healthport-power-lpt.svg",
+   "mime": "png",
+   "bytes": 417846,
+   "svg": 557390,
+   "alternatives": [
+    [
+     360,
+     4780
+    ],
+    [
+     720,
+     10860
+    ],
+    [
+     1200,
+     417846
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/1798209645734_Eco-kinh-hien-vi-dao-nguoc-mateo.svg",
+   "mime": "webp",
+   "bytes": 20484,
+   "svg": 27588,
+   "alternatives": [
+    [
+     360,
+     9552
+    ],
+    [
+     740,
+     20484
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/1798209646852_Eco-kinh-hien-vi-dao-nguoc-thunder.svg",
+   "mime": "webp",
+   "bytes": 26522,
+   "svg": 35642,
+   "alternatives": [
+    [
+     360,
+     9854
+    ],
+    [
+     740,
+     26522
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/1798209647918_Eco-kinh-hien-vi-dao-nguoc-dm-il-led.svg",
+   "mime": "webp",
+   "bytes": 23898,
+   "svg": 32144,
+   "alternatives": [
+    [
+     360,
+     9884
+    ],
+    [
+     740,
+     23898
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/1798209691651_Eco-kinh-hien-vi-dao-nguoc-dmi8-m-c-a.svg",
+   "mime": "webp",
+   "bytes": 12660,
+   "svg": 17161,
+   "alternatives": [
+    [
+     360,
+     5094
+    ],
+    [
+     740,
+     12660
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/1798209692760_Eco-kinh-hien-vi-dao-nguoc-dm-ilm.svg",
+   "mime": "webp",
+   "bytes": 14662,
+   "svg": 19829,
+   "alternatives": [
+    [
+     360,
+     5490
+    ],
+    [
+     740,
+     14662
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/1798209693834_Eco-kinh-hien-vi-dao-nguoc-dmi1.svg",
+   "mime": "webp",
+   "bytes": 12680,
+   "svg": 17183,
+   "alternatives": [
+    [
+     360,
+     5204
+    ],
+    [
+     740,
+     12680
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/1798209716042_Eco-kinh-hien-vi-soi-noi-leica-ivesta-3.svg",
+   "mime": "jpeg",
+   "bytes": 97389,
+   "svg": 130131,
+   "alternatives": [
+    [
+     360,
+     8308
+    ],
+    [
+     720,
+     21276
+    ],
+    [
+     1200,
+     47008
+    ],
+    [
+     1600,
+     97389
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/1798209717087_Eco-kinh-hien-vi-vi-phau-laser-leica-lmd7.svg",
+   "mime": "avif",
+   "bytes": 41320,
+   "svg": 55383,
+   "alternatives": [
+    [
+     360,
+     12174
+    ],
+    [
+     800,
+     41320
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/products/1798208694816_HURON-HT540.svg",
+   "mime": "webp",
+   "bytes": 57470,
+   "svg": 76878,
+   "alternatives": [
+    [
+     360,
+     16714
+    ],
+    [
+     720,
+     42950
+    ],
+    [
+     1346,
+     57470
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/products/1798209501441_Eco-bo-be-nhuom-lien-hoan-12-be-bio-optica-10-10.svg",
+   "mime": "jpeg",
+   "bytes": 68899,
+   "svg": 92161,
+   "alternatives": [
+    [
+     360,
+     9076
+    ],
+    [
+     720,
+     23870
+    ],
+    [
+     1346,
+     68899
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/products/1798209560766_Eco-sap-parafin.svg",
+   "mime": "webp",
+   "bytes": 26898,
+   "svg": 36115,
+   "alternatives": [
+    [
+     360,
+     19330
+    ],
+    [
+     638,
+     26898
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/products/1798209561955_Eco-be-nhuom-tieu-ban-300ml-bio-optica-10-30.svg",
+   "mime": "jpeg",
+   "bytes": 68899,
+   "svg": 92155,
+   "alternatives": [
+    [
+     360,
+     9076
+    ],
+    [
+     720,
+     23870
+    ],
+    [
+     1346,
+     68899
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/products/1798209563159_Eco-gia-nhuom-tieu-ban-25-lam-bio-optica-10-42.svg",
+   "mime": "jpeg",
+   "bytes": 68899,
+   "svg": 92155,
+   "alternatives": [
+    [
+     360,
+     9076
+    ],
+    [
+     720,
+     23870
+    ],
+    [
+     1346,
+     68899
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/products/1798209594985_Eco-lam-kinh-tich-dien-duong-pci.svg",
+   "mime": "jpeg",
+   "bytes": 97781,
+   "svg": 130650,
+   "alternatives": [
+    [
+     360,
+     8668
+    ],
+    [
+     640,
+     97781
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/products/1798209596121_Eco-lamen-phu-lam-kinh.svg",
+   "mime": "webp",
+   "bytes": 8152,
+   "svg": 11132,
+   "alternatives": []
+  },
+  {
+   "url": "/uploads/products/1798209643578_Eco-harris-hematoxylin.svg",
+   "mime": "jpeg",
+   "bytes": 28411,
+   "svg": 38141,
+   "alternatives": [
+    [
+     360,
+     16604
+    ],
+    [
+     453,
+     28411
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/products/1798209644709_Eco-papanicolaou-ea50.svg",
+   "mime": "jpeg",
+   "bytes": 28411,
+   "svg": 38140,
+   "alternatives": [
+    [
+     360,
+     16604
+    ],
+    [
+     453,
+     28411
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/products/1798209661842_Eco-casette-co-nap.svg",
+   "mime": "webp",
+   "bytes": 14932,
+   "svg": 20169,
+   "alternatives": [
+    [
+     360,
+     12246
+    ],
+    [
+     640,
+     14932
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/products/1798209688303_Eco-cassette-khong-co-nap.svg",
+   "mime": "webp",
+   "bytes": 9602,
+   "svg": 13068,
+   "alternatives": [
+    [
+     360,
+     8430
+    ],
+    [
+     640,
+     9602
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/products/1798209689395_Eco-papanicolaou-og6.svg",
+   "mime": "jpeg",
+   "bytes": 28411,
+   "svg": 38139,
+   "alternatives": [
+    [
+     360,
+     16604
+    ],
+    [
+     453,
+     28411
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/products/1798209690496_Eco-khuon-duc-inox-co-the-tai-su-dung.svg",
+   "mime": "webp",
+   "bytes": 21694,
+   "svg": 29211,
+   "alternatives": [
+    [
+     360,
+     16106
+    ],
+    [
+     640,
+     21694
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/products/1798209712562_Eco-ban-phau-tich-benh-pham.svg",
+   "mime": "webp",
+   "bytes": 124942,
+   "svg": 166862,
+   "alternatives": [
+    [
+     360,
+     8796
+    ],
+    [
+     720,
+     25424
+    ],
+    [
+     1200,
+     53482
+    ],
+    [
+     1670,
+     124942
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/products/1798209713728_Eco-may-xu-ly-mo.svg",
+   "mime": "webp",
+   "bytes": 108348,
+   "svg": 144720,
+   "alternatives": [
+    [
+     360,
+     7842
+    ],
+    [
+     720,
+     21526
+    ],
+    [
+     1200,
+     44806
+    ],
+    [
+     1550,
+     108348
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/products/1798209714902_Eco-may-duc-benh-pham.svg",
+   "mime": "webp",
+   "bytes": 143010,
+   "svg": 190943,
+   "alternatives": [
+    [
+     360,
+     6210
+    ],
+    [
+     720,
+     16756
+    ],
+    [
+     1200,
+     37368
+    ],
+    [
+     1774,
+     143010
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/products/1798209736851_Eco-be-cang-mo.svg",
+   "mime": "webp",
+   "bytes": 266952,
+   "svg": 356189,
+   "alternatives": [
+    [
+     360,
+     15436
+    ],
+    [
+     720,
+     51646
+    ],
+    [
+     1200,
+     117554
+    ],
+    [
+     1536,
+     266952
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/products/1798209738185_Eco-ban-say-tieu-ban.svg",
+   "mime": "webp",
+   "bytes": 104442,
+   "svg": 139517,
+   "alternatives": [
+    [
+     360,
+     8560
+    ],
+    [
+     720,
+     21710
+    ],
+    [
+     1200,
+     44706
+    ],
+    [
+     1536,
+     104442
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/products/1798209739497_Eco-may-nhuom-hoa-mo-mien-dich-tu-dong-vitrostainer.svg",
+   "mime": "gif",
+   "bytes": 859477,
+   "svg": 1146271,
+   "alternatives": [],
+   "skip": "non-standard SVG"
+  },
+  {
+   "url": "/uploads/products/1798209756921_Eco-may-dan-lamen-tu-dong-ipi-pathomat.svg",
+   "mime": "png",
+   "bytes": 882663,
+   "svg": 1177163,
+   "alternatives": [
+    [
+     360,
+     16450
+    ],
+    [
+     720,
+     36110
+    ],
+    [
+     1220,
+     882663
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/products/1798209758217_Eco-may-dan-lamen-tung-lam-ipi-pathoslide.svg",
+   "mime": "png",
+   "bytes": 141560,
+   "svg": 189027,
+   "alternatives": [
+    [
+     360,
+     17648
+    ],
+    [
+     450,
+     141560
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/products/1798209759383_Eco-may-quet-tieu-ban-tu-dong-tissuescope-le.svg",
+   "mime": "jpeg",
+   "bytes": 69122,
+   "svg": 92453,
+   "alternatives": [
+    [
+     360,
+     7662
+    ],
+    [
+     600,
+     69122
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/products/1798209778947_Eco-may-quet-tieu-ban-tu-dong-tissuescope-le120.svg",
+   "mime": "jpeg",
+   "bytes": 85143,
+   "svg": 113819,
+   "alternatives": [
+    [
+     360,
+     9834
+    ],
+    [
+     600,
+     85143
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/products/1798209780081_Eco-may-quet-tieu-ban-tu-dong-vx504.svg",
+   "mime": "webp",
+   "bytes": 53464,
+   "svg": 71568,
+   "alternatives": [
+    [
+     360,
+     10548
+    ],
+    [
+     720,
+     25344
+    ],
+    [
+     2028,
+     53464
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/products/1798209781243_Eco-may-in-ma-vach-cassette-uc-600.svg",
+   "mime": "webp",
+   "bytes": 70318,
+   "svg": 94033,
+   "alternatives": [
+    [
+     360,
+     5100
+    ],
+    [
+     720,
+     15120
+    ],
+    [
+     1200,
+     34270
+    ],
+    [
+     1494,
+     70318
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/products/1798209796643_Eco-may-in-ma-vach-cassette-uc-160.svg",
+   "mime": "webp",
+   "bytes": 21658,
+   "svg": 29153,
+   "alternatives": [
+    [
+     360,
+     8564
+    ],
+    [
+     800,
+     21658
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/products/1798209797771_Eco-may-in-ma-vach-lam-kinh-us-100.svg",
+   "mime": "webp",
+   "bytes": 15410,
+   "svg": 20822,
+   "alternatives": [
+    [
+     360,
+     8208
+    ],
+    [
+     800,
+     15410
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/products/1798209799039_Eco-may-quet-tieu-ban-tissuescope-iq-huron.svg",
+   "mime": "png",
+   "bytes": 285938,
+   "svg": 381527,
+   "alternatives": [
+    [
+     360,
+     11560
+    ],
+    [
+     700,
+     285938
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/products/1798209902579_Eco-eosin-y-alcoholic-solution-0-5.svg",
+   "mime": "jpeg",
+   "bytes": 28411,
+   "svg": 38413,
+   "alternatives": [],
+   "skip": "non-standard SVG"
+  },
+  {
+   "url": "/uploads/products/1798209903814_Eco-dung-dich-periodic-acid-1.svg",
+   "mime": "jpeg",
+   "bytes": 28411,
+   "svg": 38410,
+   "alternatives": [],
+   "skip": "non-standard SVG"
+  },
+  {
+   "url": "/uploads/products/1798209905083_Eco-thuoc-thu-schiff-reagent-hotchkiss-mcmanus.svg",
+   "mime": "jpeg",
+   "bytes": 28411,
+   "svg": 38428,
+   "alternatives": [],
+   "skip": "non-standard SVG"
+  },
+  {
+   "url": "/uploads/products/1798209906303_Eco-mayer-hematoxylin.svg",
+   "mime": "jpeg",
+   "bytes": 28411,
+   "svg": 38399,
+   "alternatives": [],
+   "skip": "non-standard SVG"
+  }
+ ],
+ "assets": [
+  {
+   "url": "/assetsFull/Aus240.png",
+   "width": 1920,
+   "height": 1338,
+   "bytes": 1214821,
+   "variants": [
+    [
+     360,
+     12322
+    ],
+    [
+     720,
+     31670
+    ],
+    [
+     1200,
+     60988
+    ]
+   ]
+  },
+  {
+   "url": "/assetsFull/BCP150.png",
+   "width": 600,
+   "height": 200,
+   "bytes": 70206,
+   "variants": [
+    [
+     360,
+     7912
+    ]
+   ]
+  },
+  {
+   "url": "/assetsFull/Chemicals.png",
+   "width": 510,
+   "height": 264,
+   "bytes": 125443,
+   "variants": [
+    [
+     360,
+     9204
+    ]
+   ]
+  },
+  {
+   "url": "/assetsFull/FSC1.webp",
+   "width": 1772,
+   "height": 1181,
+   "bytes": 1383846,
+   "variants": [
+    [
+     360,
+     14828
+    ],
+    [
+     720,
+     42652
+    ],
+    [
+     1200,
+     95848
+    ]
+   ]
+  },
+  {
+   "url": "/assetsFull/GDSHH.jpg",
+   "width": 612,
+   "height": 344,
+   "bytes": 51120,
+   "variants": [
+    [
+     360,
+     24940
+    ]
+   ]
+  },
+  {
+   "url": "/assetsFull/GPB.jpg",
+   "width": 1280,
+   "height": 1280,
+   "bytes": 150123,
+   "variants": [
+    [
+     360,
+     18864
+    ],
+    [
+     720,
+     44284
+    ]
+   ]
+  },
+  {
+   "url": "/assetsFull/GPBBANER.webp",
+   "width": 950,
+   "height": 712,
+   "bytes": 38578,
+   "variants": [
+    [
+     360,
+     13848
+    ],
+    [
+     720,
+     31654
+    ]
+   ]
+  },
+  {
+   "url": "/assetsFull/Giamdinh.png",
+   "width": 1718,
+   "height": 916,
+   "bytes": 2391907,
+   "variants": [
+    [
+     360,
+     25972
+    ],
+    [
+     720,
+     80162
+    ],
+    [
+     1200,
+     171454
+    ]
+   ]
+  },
+  {
+   "url": "/assetsFull/GioiThieu.png",
+   "width": 790,
+   "height": 644,
+   "bytes": 736387,
+   "variants": [
+    [
+     360,
+     30362
+    ]
+   ]
+  },
+  {
+   "url": "/assetsFull/HT540.webp",
+   "width": 1346,
+   "height": 1461,
+   "bytes": 57470,
+   "variants": [
+    [
+     360,
+     16714
+    ],
+    [
+     720,
+     42950
+    ]
+   ]
+  },
+  {
+   "url": "/assetsFull/IPI Pathomat.avif",
+   "width": 683,
+   "height": 542,
+   "bytes": 23001,
+   "variants": [
+    [
+     360,
+     15358
+    ]
+   ]
+  },
+  {
+   "url": "/assetsFull/IPI Pathoslide.png",
+   "width": 450,
+   "height": 321,
+   "bytes": 141560,
+   "variants": [
+    [
+     360,
+     17648
+    ]
+   ]
+  },
+  {
+   "url": "/assetsFull/Mica.webp",
+   "width": 740,
+   "height": 416,
+   "bytes": 14272,
+   "variants": [
+    [
+     360,
+     6362
+    ]
+   ]
+  },
+  {
+   "url": "/assetsFull/PICC4F.avif",
+   "width": 1755,
+   "height": 1089,
+   "bytes": 23654,
+   "variants": [
+    [
+     360,
+     10588
+    ]
+   ]
+  },
+  {
+   "url": "/assetsFull/PICC5FR1N.avif",
+   "width": 2048,
+   "height": 1229,
+   "bytes": 26507,
+   "variants": [
+    [
+     360,
+     6982
+    ],
+    [
+     720,
+     16618
+    ]
+   ]
+  },
+  {
+   "url": "/assetsFull/PICC5FR2N.avif",
+   "width": 1800,
+   "height": 1350,
+   "bytes": 34133,
+   "variants": [
+    [
+     360,
+     6856
+    ],
+    [
+     720,
+     17134
+    ]
+   ]
+  },
+  {
+   "url": "/assetsFull/Pathoslide.png",
+   "width": 450,
+   "height": 321,
+   "bytes": 141560,
+   "variants": [
+    [
+     360,
+     17648
+    ]
+   ]
+  },
+  {
+   "url": "/assetsFull/UC160.webp",
+   "width": 800,
+   "height": 800,
+   "bytes": 21658,
+   "variants": [
+    [
+     360,
+     8564
+    ]
+   ]
+  },
+  {
+   "url": "/assetsFull/VTTH.png",
+   "width": 510,
+   "height": 264,
+   "bytes": 159991,
+   "variants": [
+    [
+     360,
+     13242
+    ]
+   ]
+  },
+  {
+   "url": "/assetsFull/VX504.webp",
+   "width": 2028,
+   "height": 1612,
+   "bytes": 53464,
+   "variants": [
+    [
+     360,
+     10548
+    ],
+    [
+     720,
+     25344
+    ]
+   ]
+  },
+  {
+   "url": "/assetsFull/bec150-170.jpg",
+   "width": 500,
+   "height": 300,
+   "bytes": 44251,
+   "variants": [
+    [
+     360,
+     5316
+    ]
+   ]
+  },
+  {
+   "url": "/assetsFull/citotest.webp",
+   "width": 3333,
+   "height": 524,
+   "bytes": 20758,
+   "variants": [
+    [
+     360,
+     2854
+    ],
+    [
+     720,
+     5466
+    ],
+    [
+     1200,
+     9220
+    ]
+   ]
+  },
+  {
+   "url": "/assetsFull/citotest/citotest-adlm-2024-chicago-1.png",
+   "width": 1241,
+   "height": 287,
+   "bytes": 130109,
+   "variants": [
+    [
+     360,
+     5466
+    ],
+    [
+     720,
+     11872
+    ]
+   ]
+  },
+  {
+   "url": "/assetsFull/citotest/citotest-analytica-china-2023-1.png",
+   "width": 1422,
+   "height": 418,
+   "bytes": 865754,
+   "variants": [
+    [
+     360,
+     12262
+    ],
+    [
+     720,
+     35284
+    ],
+    [
+     1200,
+     71184
+    ]
+   ]
+  },
+  {
+   "url": "/assetsFull/citotest/citotest-analytica-china-2024-1.png",
+   "width": 973,
+   "height": 166,
+   "bytes": 98017,
+   "variants": [
+    [
+     360,
+     5408
+    ],
+    [
+     720,
+     12822
+    ]
+   ]
+  },
+  {
+   "url": "/assetsFull/citotest/citotest-cmef-shanghai-2023-1.jpg",
+   "width": 1480,
+   "height": 2043,
+   "bytes": 1367589,
+   "variants": [
+    [
+     360,
+     26090
+    ],
+    [
+     720,
+     70716
+    ],
+    [
+     1200,
+     159052
+    ]
+   ]
+  },
+  {
+   "url": "/assetsFull/citotest/citotest-expomed-eurasia-2023-1.png",
+   "width": 1346,
+   "height": 426,
+   "bytes": 449640,
+   "variants": [
+    [
+     360,
+     8256
+    ],
+    [
+     720,
+     19202
+    ]
+   ]
+  },
+  {
+   "url": "/assetsFull/citotest/citotest-fime-2024-florida-1.jpg",
+   "width": 1484,
+   "height": 2043,
+   "bytes": 425876,
+   "variants": [
+    [
+     360,
+     17300
+    ],
+    [
+     720,
+     38544
+    ],
+    [
+     1200,
+     69258
+    ]
+   ]
+  },
+  {
+   "url": "/assetsFull/citotest/citotest-fime-2024-florida-2.png",
+   "width": 1239,
+   "height": 511,
+   "bytes": 567636,
+   "variants": [
+    [
+     360,
+     13196
+    ],
+    [
+     720,
+     37348
+    ]
+   ]
+  },
+  {
+   "url": "/assetsFull/citotest/citotest-hospitalar-27th-edition-2.png",
+   "width": 570,
+   "height": 333,
+   "bytes": 362125,
+   "variants": [
+    [
+     360,
+     18966
+    ]
+   ]
+  },
+  {
+   "url": "/assetsFull/citotest/citotest-hospitalar-may-2023-1.jpg",
+   "width": 1480,
+   "height": 2043,
+   "bytes": 664464,
+   "variants": [
+    [
+     360,
+     20624
+    ],
+    [
+     720,
+     48636
+    ],
+    [
+     1200,
+     91866
+    ]
+   ]
+  },
+  {
+   "url": "/assetsFull/citotest/citotest-labvolution-2023-1.jpg",
+   "width": 1480,
+   "height": 2043,
+   "bytes": 652369,
+   "variants": [
+    [
+     360,
+     20856
+    ],
+    [
+     720,
+     49258
+    ],
+    [
+     1200,
+     90854
+    ]
+   ]
+  },
+  {
+   "url": "/assetsFull/citotest/citotest-medica-2022-dusseldorf-1.jpg",
+   "width": 1480,
+   "height": 2043,
+   "bytes": 786724,
+   "variants": [
+    [
+     360,
+     22002
+    ],
+    [
+     720,
+     53596
+    ],
+    [
+     1200,
+     105886
+    ]
+   ]
+  },
+  {
+   "url": "/assetsFull/citotest/citotest-medica-2023-1.png",
+   "width": 1057,
+   "height": 178,
+   "bytes": 73145,
+   "variants": [
+    [
+     360,
+     4816
+    ],
+    [
+     720,
+     11010
+    ]
+   ]
+  },
+  {
+   "url": "/assetsFull/citotest/citotest-medica-2026-1.jpg",
+   "width": 1480,
+   "height": 2043,
+   "bytes": 870835,
+   "variants": [
+    [
+     360,
+     31486
+    ],
+    [
+     720,
+     90426
+    ],
+    [
+     1200,
+     180326
+    ]
+   ]
+  },
+  {
+   "url": "/assetsFull/citotest/citotest-medica-germany-2024-1.png",
+   "width": 1030,
+   "height": 182,
+   "bytes": 96896,
+   "variants": [
+    [
+     360,
+     5178
+    ],
+    [
+     720,
+     11946
+    ]
+   ]
+  },
+  {
+   "url": "/assetsFull/citotest/citotest-medical-fair-asia-2024-1.png",
+   "width": 1032,
+   "height": 199,
+   "bytes": 142878,
+   "variants": [
+    [
+     360,
+     7174
+    ],
+    [
+     720,
+     21196
+    ]
+   ]
+  },
+  {
+   "url": "/assetsFull/citotest/citotest-medical-fair-china-2024-1.png",
+   "width": 1873,
+   "height": 383,
+   "bytes": 764631,
+   "variants": [
+    [
+     360,
+     9502
+    ],
+    [
+     720,
+     29960
+    ],
+    [
+     1200,
+     63124
+    ]
+   ]
+  },
+  {
+   "url": "/assetsFull/citotest/citotest-medlab-middle-east-2023-1.png",
+   "width": 692,
+   "height": 531,
+   "bytes": 674566,
+   "variants": [
+    [
+     360,
+     22960
+    ]
+   ]
+  },
+  {
+   "url": "/assetsFull/citotest/citotest-us-aacc-2023-1.jpg",
+   "width": 1480,
+   "height": 2043,
+   "bytes": 839164,
+   "variants": [
+    [
+     360,
+     25542
+    ],
+    [
+     720,
+     61424
+    ],
+    [
+     1200,
+     118264
+    ]
+   ]
+  },
+  {
+   "url": "/assetsFull/covid.png",
+   "width": 470,
+   "height": 303,
+   "bytes": 296754,
+   "variants": [
+    [
+     360,
+     28882
+    ]
+   ]
+  },
+  {
+   "url": "/assetsFull/dna-1920.webp",
+   "width": 1920,
+   "height": 762,
+   "bytes": 43188,
+   "variants": [
+    [
+     360,
+     4100
+    ],
+    [
+     720,
+     11612
+    ],
+    [
+     1200,
+     24076
+    ]
+   ]
+  },
+  {
+   "url": "/assetsFull/dna-800.webp",
+   "width": 800,
+   "height": 317,
+   "bytes": 12310,
+   "variants": [
+    [
+     360,
+     4018
+    ]
+   ]
+  },
+  {
+   "url": "/assetsFull/ecolink-building.png",
+   "width": 1536,
+   "height": 1024,
+   "bytes": 2611488,
+   "variants": [
+    [
+     360,
+     26830
+    ],
+    [
+     720,
+     83822
+    ],
+    [
+     1200,
+     188742
+    ]
+   ]
+  },
+  {
+   "url": "/assetsFull/home-banner.png",
+   "width": 1717,
+   "height": 916,
+   "bytes": 1977002,
+   "variants": [
+    [
+     360,
+     11720
+    ],
+    [
+     720,
+     34646
+    ],
+    [
+     1200,
+     72584
+    ]
+   ]
+  },
+  {
+   "url": "/assetsFull/home-dna-banner.png",
+   "width": 1991,
+   "height": 790,
+   "bytes": 1876090,
+   "variants": [
+    [
+     360,
+     4130
+    ],
+    [
+     720,
+     12832
+    ],
+    [
+     1200,
+     27424
+    ]
+   ]
+  },
+  {
+   "url": "/assetsFull/image (1).png",
+   "width": 800,
+   "height": 600,
+   "bytes": 160077,
+   "variants": [
+    [
+     360,
+     5296
+    ]
+   ]
+  },
+  {
+   "url": "/assetsFull/image (11).png",
+   "width": 640,
+   "height": 640,
+   "bytes": 233653,
+   "variants": [
+    [
+     360,
+     15022
+    ]
+   ]
+  },
+  {
+   "url": "/assetsFull/image (12).png",
+   "width": 800,
+   "height": 800,
+   "bytes": 179317,
+   "variants": [
+    [
+     360,
+     7344
+    ]
+   ]
+  },
+  {
+   "url": "/assetsFull/image (13).png",
+   "width": 800,
+   "height": 780,
+   "bytes": 228520,
+   "variants": [
+    [
+     360,
+     8468
+    ]
+   ]
+  },
+  {
+   "url": "/assetsFull/image (15).png",
+   "width": 600,
+   "height": 510,
+   "bytes": 179836,
+   "variants": [
+    [
+     360,
+     9834
+    ]
+   ]
+  },
+  {
+   "url": "/assetsFull/image (2).png",
+   "width": 2495,
+   "height": 1260,
+   "bytes": 1637966,
+   "variants": [
+    [
+     360,
+     9278
+    ],
+    [
+     720,
+     23584
+    ],
+    [
+     1200,
+     48700
+    ]
+   ]
+  },
+  {
+   "url": "/assetsFull/image (7).png",
+   "width": 1427,
+   "height": 600,
+   "bytes": 150019,
+   "variants": [
+    [
+     360,
+     9126
+    ],
+    [
+     720,
+     20052
+    ],
+    [
+     1200,
+     34604
+    ]
+   ]
+  },
+  {
+   "url": "/assetsFull/image (8).png",
+   "width": 3333,
+   "height": 524,
+   "bytes": 137274,
+   "variants": [
+    [
+     360,
+     2562
+    ],
+    [
+     720,
+     4812
+    ],
+    [
+     1200,
+     8256
+    ]
+   ]
+  },
+  {
+   "url": "/assetsFull/image (9).png",
+   "width": 600,
+   "height": 370,
+   "bytes": 237665,
+   "variants": [
+    [
+     360,
+     13584
+    ]
+   ]
+  },
+  {
+   "url": "/assetsFull/image.png",
+   "width": 1920,
+   "height": 502,
+   "bytes": 382917,
+   "variants": [
+    [
+     360,
+     5748
+    ],
+    [
+     720,
+     17764
+    ],
+    [
+     1200,
+     35566
+    ]
+   ]
+  },
+  {
+   "url": "/assetsFull/khhss.jpeg",
+   "width": 532,
+   "height": 1024,
+   "bytes": 111205,
+   "variants": [
+    [
+     360,
+     44114
+    ]
+   ]
+  },
+  {
+   "url": "/assetsFull/ks.jpg",
+   "width": 800,
+   "height": 600,
+   "bytes": 72217,
+   "variants": [
+    [
+     360,
+     29130
+    ]
+   ]
+  },
+  {
+   "url": "/assetsFull/logoecolink.png",
+   "width": 1089,
+   "height": 955,
+   "bytes": 62508,
+   "variants": [
+    [
+     360,
+     28196
+    ]
+   ]
+  },
+  {
+   "url": "/assetsFull/lupetec.png",
+   "width": 566,
+   "height": 145,
+   "bytes": 22258,
+   "variants": [
+    [
+     360,
+     13812
+    ]
+   ]
+  },
+  {
+   "url": "/assetsFull/maycat.png",
+   "width": 1920,
+   "height": 1080,
+   "bytes": 1270892,
+   "variants": [
+    [
+     360,
+     12962
+    ],
+    [
+     720,
+     28524
+    ],
+    [
+     1200,
+     53124
+    ]
+   ]
+  },
+  {
+   "url": "/assetsFull/mayduc.png",
+   "width": 2248,
+   "height": 1500,
+   "bytes": 1124267,
+   "variants": [
+    [
+     360,
+     8706
+    ],
+    [
+     720,
+     22532
+    ],
+    [
+     1200,
+     48976
+    ]
+   ]
+  },
+  {
+   "url": "/assetsFull/mayquet1.jpg",
+   "width": 600,
+   "height": 450,
+   "bytes": 69122,
+   "variants": [
+    [
+     360,
+     7662
+    ]
+   ]
+  },
+  {
+   "url": "/assetsFull/mayquet2.jpg",
+   "width": 600,
+   "height": 510,
+   "bytes": 85143,
+   "variants": [
+    [
+     360,
+     9834
+    ]
+   ]
+  },
+  {
+   "url": "/assetsFull/mayquet3.png",
+   "width": 700,
+   "height": 484,
+   "bytes": 285938,
+   "variants": [
+    [
+     360,
+     11560
+    ]
+   ]
+  },
+  {
+   "url": "/assetsFull/mayxuly.png",
+   "width": 816,
+   "height": 1301,
+   "bytes": 710214,
+   "variants": [
+    [
+     360,
+     37318
+    ]
+   ]
+  },
+  {
+   "url": "/assetsFull/page-banner-dna.png",
+   "width": 1991,
+   "height": 790,
+   "bytes": 1876090,
+   "variants": [
+    [
+     360,
+     4130
+    ],
+    [
+     720,
+     12832
+    ],
+    [
+     1200,
+     27424
+    ]
+   ]
+  },
+  {
+   "url": "/assetsFull/testimonial.png",
+   "width": 1920,
+   "height": 461,
+   "bytes": 851519,
+   "variants": [
+    [
+     360,
+     8520
+    ],
+    [
+     720,
+     21956
+    ],
+    [
+     1200,
+     46724
+    ]
+   ]
+  },
+  {
+   "url": "/assetsFull/tintuc1.png",
+   "width": 500,
+   "height": 300,
+   "bytes": 207666,
+   "variants": [
+    [
+     360,
+     15622
+    ]
+   ]
+  },
+  {
+   "url": "/assetsFull/tintuc2.png",
+   "width": 500,
+   "height": 300,
+   "bytes": 244651,
+   "variants": [
+    [
+     360,
+     22126
+    ]
+   ]
+  },
+  {
+   "url": "/assetsFull/tintuc3.png",
+   "width": 500,
+   "height": 300,
+   "bytes": 151462,
+   "variants": [
+    [
+     360,
+     14248
+    ]
+   ]
+  },
+  {
+   "url": "/assetsFull/tintuc4.png",
+   "width": 500,
+   "height": 300,
+   "bytes": 183930,
+   "variants": [
+    [
+     360,
+     13076
+    ]
+   ]
+  },
+  {
+   "url": "/assetsFull/vitro-antibody-hero-leica.png",
+   "width": 2123,
+   "height": 741,
+   "bytes": 2387389,
+   "variants": [
+    [
+     360,
+     9032
+    ],
+    [
+     720,
+     35484
+    ],
+    [
+     1200,
+     97378
+    ]
+   ]
+  },
+  {
+   "url": "/assetsFull/vitro-antibody-hero-original.webp",
+   "width": 1806,
+   "height": 630,
+   "bytes": 205354,
+   "variants": [
+    [
+     360,
+     8512
+    ],
+    [
+     720,
+     33432
+    ],
+    [
+     1200,
+     89230
+    ]
+   ]
+  },
+  {
+   "url": "/assetsFull/vitro-banner-leica-dm4-b.webp",
+   "width": 3600,
+   "height": 2399,
+   "bytes": 172168,
+   "variants": [
+    [
+     360,
+     6144
+    ],
+    [
+     720,
+     16158
+    ],
+    [
+     1200,
+     33862
+    ]
+   ]
+  },
+  {
+   "url": "/assetsFull/vitro.png",
+   "width": 1916,
+   "height": 597,
+   "bytes": 39511,
+   "variants": [
+    [
+     360,
+     18376
+    ]
+   ]
+  },
+  {
+   "url": "/images/ban-phau-tich-benh-pham-trimming-tech-130-bio-optica.webp",
+   "width": 1670,
+   "height": 1402,
+   "bytes": 124942,
+   "variants": [
+    [
+     360,
+     8796
+    ],
+    [
+     720,
+     25424
+    ],
+    [
+     1200,
+     53482
+    ]
+   ]
+  },
+  {
+   "url": "/images/bio-optica-b-print-c.webp",
+   "width": 479,
+   "height": 911,
+   "bytes": 53210,
+   "variants": [
+    [
+     360,
+     30080
+    ]
+   ]
+  },
+  {
+   "url": "/images/bio-optica-trimming-tech-150.webp",
+   "width": 564,
+   "height": 705,
+   "bytes": 39146,
+   "variants": [
+    [
+     360,
+     15806
+    ]
+   ]
+  },
+  {
+   "url": "/images/bio-optica-trimming-tech-180.webp",
+   "width": 573,
+   "height": 721,
+   "bytes": 38804,
+   "variants": [
+    [
+     360,
+     15682
+    ]
+   ]
+  },
+  {
+   "url": "/images/bio-optica-wb100.webp",
+   "width": 1024,
+   "height": 558,
+   "bytes": 25034,
+   "variants": [
+    [
+     360,
+     5798
+    ],
+    [
+     720,
+     15682
+    ]
+   ]
+  },
+  {
+   "url": "/images/may-xu-ly-mo-bio-optica-b-pro450.webp",
+   "width": 1550,
+   "height": 1301,
+   "bytes": 108348,
+   "variants": [
+    [
+     360,
+     7842
+    ],
+    [
+     720,
+     21526
+    ],
+    [
+     1200,
+     44806
+    ]
+   ]
+  },
+  {
+   "url": "/news-media/bio-optica-057f4a347c62eb33b5.webp",
+   "width": 500,
+   "height": 300,
+   "bytes": 23782,
+   "variants": [
+    [
+     360,
+     12224
+    ]
+   ]
+  },
+  {
+   "url": "/news-media/bio-optica-0f64f4b42dc607a7fa.webp",
+   "width": 500,
+   "height": 300,
+   "bytes": 24212,
+   "variants": [
+    [
+     360,
+     12252
+    ]
+   ]
+  },
+  {
+   "url": "/news-media/bio-optica-16669f01b0085802af.webp",
+   "width": 750,
+   "height": 450,
+   "bytes": 27930,
+   "variants": [
+    [
+     360,
+     9288
+    ]
+   ]
+  },
+  {
+   "url": "/news-media/bio-optica-21490e2ea2f6eb42aa.webp",
+   "width": 500,
+   "height": 275,
+   "bytes": 21864,
+   "variants": [
+    [
+     360,
+     11206
+    ]
+   ]
+  },
+  {
+   "url": "/news-media/bio-optica-2af7620c6af2966e3c.webp",
+   "width": 500,
+   "height": 300,
+   "bytes": 22664,
+   "variants": [
+    [
+     360,
+     12564
+    ]
+   ]
+  },
+  {
+   "url": "/news-media/bio-optica-4d91fc933e99affff0.webp",
+   "width": 500,
+   "height": 330,
+   "bytes": 14652,
+   "variants": [
+    [
+     360,
+     8126
+    ]
+   ]
+  },
+  {
+   "url": "/news-media/bio-optica-639a8a7cfdb3e57678.webp",
+   "width": 500,
+   "height": 335,
+   "bytes": 17950,
+   "variants": [
+    [
+     360,
+     8920
+    ]
+   ]
+  },
+  {
+   "url": "/news-media/bio-optica-71343ba567ddfea712.webp",
+   "width": 500,
+   "height": 300,
+   "bytes": 24810,
+   "variants": [
+    [
+     360,
+     13560
+    ]
+   ]
+  },
+  {
+   "url": "/news-media/bio-optica-78a7974979e2b3357a.webp",
+   "width": 500,
+   "height": 300,
+   "bytes": 24950,
+   "variants": [
+    [
+     360,
+     13786
+    ]
+   ]
+  },
+  {
+   "url": "/news-media/bio-optica-7ac073f99f92346b41.webp",
+   "width": 500,
+   "height": 300,
+   "bytes": 24642,
+   "variants": [
+    [
+     360,
+     12152
+    ]
+   ]
+  },
+  {
+   "url": "/news-media/bio-optica-7ee54dbd89d98884bc.webp",
+   "width": 500,
+   "height": 300,
+   "bytes": 16856,
+   "variants": [
+    [
+     360,
+     9444
+    ]
+   ]
+  },
+  {
+   "url": "/news-media/bio-optica-897e4d2461b14ff6c6.webp",
+   "width": 500,
+   "height": 300,
+   "bytes": 16652,
+   "variants": [
+    [
+     360,
+     8830
+    ]
+   ]
+  },
+  {
+   "url": "/news-media/bio-optica-9a9e79f84d63a97f1b.webp",
+   "width": 500,
+   "height": 300,
+   "bytes": 25172,
+   "variants": [
+    [
+     360,
+     13082
+    ]
+   ]
+  },
+  {
+   "url": "/news-media/bio-optica-a2c578158c41b63df7.webp",
+   "width": 500,
+   "height": 300,
+   "bytes": 18938,
+   "variants": [
+    [
+     360,
+     9990
+    ]
+   ]
+  },
+  {
+   "url": "/news-media/bio-optica-a92da027f09e906bbd.webp",
+   "width": 500,
+   "height": 300,
+   "bytes": 23358,
+   "variants": [
+    [
+     360,
+     12724
+    ]
+   ]
+  },
+  {
+   "url": "/news-media/bio-optica-ab96954f6a665e4016.webp",
+   "width": 500,
+   "height": 334,
+   "bytes": 27364,
+   "variants": [
+    [
+     360,
+     13492
+    ]
+   ]
+  },
+  {
+   "url": "/news-media/bio-optica-c6cba37099fa40683c.webp",
+   "width": 500,
+   "height": 300,
+   "bytes": 24986,
+   "variants": [
+    [
+     360,
+     13100
+    ]
+   ]
+  },
+  {
+   "url": "/news-media/bio-optica-c7664a20fe41fd80ff.webp",
+   "width": 500,
+   "height": 334,
+   "bytes": 17112,
+   "variants": [
+    [
+     360,
+     8350
+    ]
+   ]
+  },
+  {
+   "url": "/news-media/bio-optica-d2650a65b04535c329.webp",
+   "width": 500,
+   "height": 300,
+   "bytes": 21768,
+   "variants": [
+    [
+     360,
+     12158
+    ]
+   ]
+  },
+  {
+   "url": "/news-media/bio-optica-ddd4c34cfef17a3784.webp",
+   "width": 500,
+   "height": 300,
+   "bytes": 44032,
+   "variants": [
+    [
+     360,
+     22706
+    ]
+   ]
+  },
+  {
+   "url": "/news-media/bio-optica-de8933c969846eb823.webp",
+   "width": 500,
+   "height": 300,
+   "bytes": 22826,
+   "variants": [
+    [
+     360,
+     11066
+    ]
+   ]
+  },
+  {
+   "url": "/news-media/bio-optica-e6379d8151f8ae7035.webp",
+   "width": 500,
+   "height": 300,
+   "bytes": 20898,
+   "variants": [
+    [
+     360,
+     11052
+    ]
+   ]
+  },
+  {
+   "url": "/news-media/bio-optica-e8b4bd41c09b21bc3a.webp",
+   "width": 500,
+   "height": 300,
+   "bytes": 21034,
+   "variants": [
+    [
+     360,
+     11334
+    ]
+   ]
+  },
+  {
+   "url": "/news-media/bio-optica-ea820736f3d1a22ce8.webp",
+   "width": 500,
+   "height": 281,
+   "bytes": 16752,
+   "variants": [
+    [
+     360,
+     9054
+    ]
+   ]
+  },
+  {
+   "url": "/news-media/citotest-pci-b0028d0ef6a382358d.webp",
+   "width": 640,
+   "height": 640,
+   "bytes": 21130,
+   "variants": [
+    [
+     360,
+     8212
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/1794194610129_DM4-6B.webp",
+   "width": 740,
+   "height": 416,
+   "bytes": 22740,
+   "variants": [
+    [
+     360,
+     8900
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/1794194765083_Visoria_B.webp",
+   "width": 740,
+   "height": 416,
+   "bytes": 33040,
+   "variants": [
+    [
+     360,
+     11470
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/1794194828802_DM500.webp",
+   "width": 740,
+   "height": 494,
+   "bytes": 14176,
+   "variants": [
+    [
+     360,
+     5642
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/1794897901431_MaTeo_TL_FL.webp",
+   "width": 740,
+   "height": 416,
+   "bytes": 20484,
+   "variants": [
+    [
+     360,
+     9552
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/1794898899620_THUNDER.webp",
+   "width": 740,
+   "height": 416,
+   "bytes": 26522,
+   "variants": [
+    [
+     360,
+     9854
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/1794899233308_DMIL_Led.webp",
+   "width": 740,
+   "height": 494,
+   "bytes": 23898,
+   "variants": [
+    [
+     360,
+     9884
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/1794899355221_DMi8_M_C_A.webp",
+   "width": 740,
+   "height": 494,
+   "bytes": 12660,
+   "variants": [
+    [
+     360,
+     5094
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/1794899824546_DM_ILM.webp",
+   "width": 740,
+   "height": 494,
+   "bytes": 14662,
+   "variants": [
+    [
+     360,
+     5490
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/1794899979708_Dmi1.webp",
+   "width": 740,
+   "height": 494,
+   "bytes": 12680,
+   "variants": [
+    [
+     360,
+     5204
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/1794907143218_LOGO-VITRO-MASTER-DIAGNOSTICA__1_.png",
+   "width": 1916,
+   "height": 597,
+   "bytes": 39511,
+   "variants": [
+    [
+     360,
+     18376
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/1795012295213_MINIMAX.png",
+   "width": 1217,
+   "height": 963,
+   "bytes": 553476,
+   "variants": [
+    [
+     360,
+     7946
+    ],
+    [
+     720,
+     17418
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/1795012350744_LP.png",
+   "width": 945,
+   "height": 769,
+   "bytes": 260466,
+   "variants": [
+    [
+     360,
+     6592
+    ],
+    [
+     720,
+     18732
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/1795012393621_PLP.jpg",
+   "width": 1353,
+   "height": 1134,
+   "bytes": 366683,
+   "variants": [
+    [
+     360,
+     5902
+    ],
+    [
+     720,
+     13198
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/1795012436534_POWER_TI.png",
+   "width": 1267,
+   "height": 988,
+   "bytes": 642312,
+   "variants": [
+    [
+     360,
+     8898
+    ],
+    [
+     720,
+     20238
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/1795012463273_LPT.png",
+   "width": 1200,
+   "height": 1008,
+   "bytes": 417846,
+   "variants": [
+    [
+     360,
+     4780
+    ],
+    [
+     720,
+     10860
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/1796214470829_codex-clipboard-847b7c50-4855-4363-9fd0-c139304fbe06.png",
+   "width": 960,
+   "height": 1280,
+   "bytes": 1272399,
+   "variants": [
+    [
+     360,
+     46024
+    ],
+    [
+     720,
+     128390
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/1796269172009_csm_Ivesta3-Greenough-Stereo-Microscopes_5cc5fa063b.jpg",
+   "width": 1600,
+   "height": 1067,
+   "bytes": 97389,
+   "variants": [
+    [
+     360,
+     8308
+    ],
+    [
+     720,
+     21276
+    ],
+    [
+     1200,
+     47008
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/1796917167724_codex-clipboard-9d072914-b821-488d-8b4e-adac02a7ae3b.png",
+   "width": 1180,
+   "height": 2560,
+   "bytes": 1081688,
+   "variants": [
+    [
+     360,
+     25530
+    ],
+    [
+     720,
+     68212
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/1796917218769_codex-clipboard-73d1ba87-c16a-4a1d-82e8-77aa9da8610b.png",
+   "width": 1180,
+   "height": 2560,
+   "bytes": 1383967,
+   "variants": [
+    [
+     360,
+     33816
+    ],
+    [
+     720,
+     86842
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/1796917219424_codex-clipboard-f2fcb577-4781-4777-b9a9-0c66d36baa74.png",
+   "width": 1180,
+   "height": 2560,
+   "bytes": 1569219,
+   "variants": [
+    [
+     360,
+     37542
+    ],
+    [
+     720,
+     102698
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/1796917220364_codex-clipboard-e69378e9-b443-45fb-bde8-cc4e290131b2.png",
+   "width": 1180,
+   "height": 2560,
+   "bytes": 1770952,
+   "variants": [
+    [
+     360,
+     43502
+    ],
+    [
+     720,
+     118722
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/1798187325639_LMD6.avif",
+   "width": 800,
+   "height": 900,
+   "bytes": 48724,
+   "variants": [
+    [
+     360,
+     14590
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/1798187346336_LMD7.avif",
+   "width": 800,
+   "height": 540,
+   "bytes": 41320,
+   "variants": [
+    [
+     360,
+     12174
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/1798194212259_dvm6-a-01.webp",
+   "width": 1600,
+   "height": 1200,
+   "bytes": 136432,
+   "variants": [
+    [
+     360,
+     18730
+    ],
+    [
+     720,
+     50556
+    ],
+    [
+     1200,
+     96206
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/1798194212287_dvm6-a-02.webp",
+   "width": 960,
+   "height": 1280,
+   "bytes": 63926,
+   "variants": [
+    [
+     360,
+     20574
+    ],
+    [
+     720,
+     47040
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/1798194212311_dvm6-a-03.webp",
+   "width": 1280,
+   "height": 960,
+   "bytes": 80950,
+   "variants": [
+    [
+     360,
+     18090
+    ],
+    [
+     720,
+     43128
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/1798194212384_dvm6-a-04.webp",
+   "width": 1280,
+   "height": 960,
+   "bytes": 96486,
+   "variants": [
+    [
+     360,
+     19666
+    ],
+    [
+     720,
+     50726
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/1798194212429_dvm6-a-05.webp",
+   "width": 1600,
+   "height": 1200,
+   "bytes": 173588,
+   "variants": [
+    [
+     360,
+     19160
+    ],
+    [
+     720,
+     57484
+    ],
+    [
+     1200,
+     122768
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/1798194212460_dvm6-a-06.webp",
+   "width": 1600,
+   "height": 1200,
+   "bytes": 143132,
+   "variants": [
+    [
+     360,
+     20162
+    ],
+    [
+     720,
+     53076
+    ],
+    [
+     1200,
+     100530
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/1798194212481_dvm6-a-07.webp",
+   "width": 1280,
+   "height": 960,
+   "bytes": 86378,
+   "variants": [
+    [
+     360,
+     18242
+    ],
+    [
+     720,
+     45934
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/1798194212504_dvm6-a-08.webp",
+   "width": 1600,
+   "height": 1200,
+   "bytes": 165550,
+   "variants": [
+    [
+     360,
+     22120
+    ],
+    [
+     720,
+     58548
+    ],
+    [
+     1200,
+     116338
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/1798194212525_dvm6-a-09.webp",
+   "width": 1600,
+   "height": 1200,
+   "bytes": 144606,
+   "variants": [
+    [
+     360,
+     19360
+    ],
+    [
+     720,
+     53958
+    ],
+    [
+     1200,
+     105436
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/1798202310529_bio-optica-b-pro450-01.webp",
+   "width": 1086,
+   "height": 1448,
+   "bytes": 56244,
+   "variants": [
+    [
+     360,
+     13130
+    ],
+    [
+     720,
+     34070
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/1798202310619_bio-optica-b-pro450-03.webp",
+   "width": 1086,
+   "height": 1448,
+   "bytes": 110672,
+   "variants": [
+    [
+     360,
+     22896
+    ],
+    [
+     720,
+     63388
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/1798202310685_bio-optica-b-pro450-05.webp",
+   "width": 1086,
+   "height": 1448,
+   "bytes": 60968,
+   "variants": [
+    [
+     360,
+     13952
+    ],
+    [
+     720,
+     35858
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/1798202310731_bio-optica-b-pro450-06.webp",
+   "width": 1448,
+   "height": 1086,
+   "bytes": 67350,
+   "variants": [
+    [
+     360,
+     10330
+    ],
+    [
+     720,
+     27490
+    ],
+    [
+     1200,
+     53566
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/1798202310756_bio-optica-b-pro450-07.webp",
+   "width": 1086,
+   "height": 1448,
+   "bytes": 95650,
+   "variants": [
+    [
+     360,
+     18338
+    ],
+    [
+     720,
+     52984
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/1798202310778_bio-optica-b-pro450-09.webp",
+   "width": 1086,
+   "height": 1448,
+   "bytes": 61856,
+   "variants": [
+    [
+     360,
+     11806
+    ],
+    [
+     720,
+     33654
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/1798202310813_bio-optica-b-pro450-10.webp",
+   "width": 1086,
+   "height": 1448,
+   "bytes": 95550,
+   "variants": [
+    [
+     360,
+     20712
+    ],
+    [
+     720,
+     53930
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/1798202310836_bio-optica-b-pro450-11.webp",
+   "width": 1086,
+   "height": 1448,
+   "bytes": 79804,
+   "variants": [
+    [
+     360,
+     14878
+    ],
+    [
+     720,
+     42216
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/1798202310868_bio-optica-b-pro450-12.webp",
+   "width": 1086,
+   "height": 1448,
+   "bytes": 171560,
+   "variants": [
+    [
+     360,
+     27484
+    ],
+    [
+     720,
+     86716
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/1798206257636_leica-fs-c-01.webp",
+   "width": 1750,
+   "height": 1313,
+   "bytes": 330694,
+   "variants": [
+    [
+     360,
+     18396
+    ],
+    [
+     720,
+     55658
+    ],
+    [
+     1200,
+     134696
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/1798206257760_leica-fs-c-02.webp",
+   "width": 1750,
+   "height": 1313,
+   "bytes": 183794,
+   "variants": [
+    [
+     360,
+     13670
+    ],
+    [
+     720,
+     37018
+    ],
+    [
+     1200,
+     76804
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/1798206257823_leica-fs-c-03.webp",
+   "width": 1200,
+   "height": 1600,
+   "bytes": 133638,
+   "variants": [
+    [
+     360,
+     21532
+    ],
+    [
+     720,
+     54618
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/1798206257867_leica-fs-c-04.webp",
+   "width": 1750,
+   "height": 1313,
+   "bytes": 292892,
+   "variants": [
+    [
+     360,
+     17926
+    ],
+    [
+     720,
+     58160
+    ],
+    [
+     1200,
+     132028
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/1798206257965_leica-fs-c-05.webp",
+   "width": 1750,
+   "height": 1313,
+   "bytes": 391978,
+   "variants": [
+    [
+     360,
+     28448
+    ],
+    [
+     720,
+     94028
+    ],
+    [
+     1200,
+     201430
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/1798206258020_leica-fs-c-06.webp",
+   "width": 1750,
+   "height": 1313,
+   "bytes": 191600,
+   "variants": [
+    [
+     360,
+     16114
+    ],
+    [
+     720,
+     43094
+    ],
+    [
+     1200,
+     91556
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/1798206258064_leica-fs-c-07.webp",
+   "width": 1600,
+   "height": 1200,
+   "bytes": 171538,
+   "variants": [
+    [
+     360,
+     17834
+    ],
+    [
+     720,
+     48910
+    ],
+    [
+     1200,
+     108132
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/1798206258177_leica-fs-c-08.webp",
+   "width": 1200,
+   "height": 1600,
+   "bytes": 329510,
+   "variants": [
+    [
+     360,
+     33252
+    ],
+    [
+     720,
+     110984
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/1798209502070_Eco-kinh-hien-vi-vi-phau-laser-leica-lmd6.svg",
+   "width": 800,
+   "height": 900,
+   "bytes": 65255,
+   "variants": [
+    [
+     360,
+     14590
+    ],
+    [
+     800,
+     48724
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/1798209502704_Eco-healthport-lp.svg",
+   "width": 945,
+   "height": 769,
+   "bytes": 347539,
+   "variants": [
+    [
+     360,
+     6592
+    ],
+    [
+     720,
+     18732
+    ],
+    [
+     945,
+     260466
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/1798209565436_Eco-kinh-hien-vi-thang-dung-visoria-b.svg",
+   "width": 740,
+   "height": 416,
+   "bytes": 44336,
+   "variants": [
+    [
+     360,
+     11470
+    ],
+    [
+     740,
+     33040
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/1798209566575_Eco-kinh-hien-vi-ky-thuat-so-dvm6-a.svg",
+   "width": 740,
+   "height": 494,
+   "bytes": 14099,
+   "variants": [
+    [
+     360,
+     4276
+    ],
+    [
+     740,
+     10364
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/1798209567783_Eco-kinh-hien-vi-thang-dung-dm4-b-dm6-b.svg",
+   "width": 740,
+   "height": 416,
+   "bytes": 30608,
+   "variants": [
+    [
+     360,
+     8900
+    ],
+    [
+     740,
+     22740
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/1798209568924_Eco-healthport-minimax.svg",
+   "width": 1217,
+   "height": 963,
+   "bytes": 738224,
+   "variants": [
+    [
+     360,
+     7946
+    ],
+    [
+     720,
+     17418
+    ],
+    [
+     1217,
+     553476
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/1798209569993_Eco-healthport-plp.svg",
+   "width": 1353,
+   "height": 1134,
+   "bytes": 489165,
+   "variants": [
+    [
+     360,
+     5902
+    ],
+    [
+     720,
+     13198
+    ],
+    [
+     1353,
+     366683
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/1798209600955_Eco-kinh-hien-vi-thang-dung-dm500.svg",
+   "width": 740,
+   "height": 494,
+   "bytes": 19180,
+   "variants": [
+    [
+     360,
+     5642
+    ],
+    [
+     740,
+     14176
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/1798209602110_Eco-kinh-hien-vi-thang-dung-dm750.svg",
+   "width": 740,
+   "height": 494,
+   "bytes": 14656,
+   "variants": [
+    [
+     360,
+     4428
+    ],
+    [
+     740,
+     10784
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/1798209606836_Eco-healthport-power-ti.svg",
+   "width": 1267,
+   "height": 988,
+   "bytes": 856673,
+   "variants": [
+    [
+     360,
+     8898
+    ],
+    [
+     720,
+     20238
+    ],
+    [
+     1267,
+     642312
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/1798209608006_Eco-healthport-power-lpt.svg",
+   "width": 1200,
+   "height": 1008,
+   "bytes": 557390,
+   "variants": [
+    [
+     360,
+     4780
+    ],
+    [
+     720,
+     10860
+    ],
+    [
+     1200,
+     417846
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/1798209645734_Eco-kinh-hien-vi-dao-nguoc-mateo.svg",
+   "width": 740,
+   "height": 416,
+   "bytes": 27588,
+   "variants": [
+    [
+     360,
+     9552
+    ],
+    [
+     740,
+     20484
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/1798209646852_Eco-kinh-hien-vi-dao-nguoc-thunder.svg",
+   "width": 740,
+   "height": 416,
+   "bytes": 35642,
+   "variants": [
+    [
+     360,
+     9854
+    ],
+    [
+     740,
+     26522
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/1798209647918_Eco-kinh-hien-vi-dao-nguoc-dm-il-led.svg",
+   "width": 740,
+   "height": 494,
+   "bytes": 32144,
+   "variants": [
+    [
+     360,
+     9884
+    ],
+    [
+     740,
+     23898
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/1798209691651_Eco-kinh-hien-vi-dao-nguoc-dmi8-m-c-a.svg",
+   "width": 740,
+   "height": 494,
+   "bytes": 17161,
+   "variants": [
+    [
+     360,
+     5094
+    ],
+    [
+     740,
+     12660
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/1798209692760_Eco-kinh-hien-vi-dao-nguoc-dm-ilm.svg",
+   "width": 740,
+   "height": 494,
+   "bytes": 19829,
+   "variants": [
+    [
+     360,
+     5490
+    ],
+    [
+     740,
+     14662
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/1798209693834_Eco-kinh-hien-vi-dao-nguoc-dmi1.svg",
+   "width": 740,
+   "height": 494,
+   "bytes": 17183,
+   "variants": [
+    [
+     360,
+     5204
+    ],
+    [
+     740,
+     12680
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/1798209716042_Eco-kinh-hien-vi-soi-noi-leica-ivesta-3.svg",
+   "width": 1600,
+   "height": 1067,
+   "bytes": 130131,
+   "variants": [
+    [
+     360,
+     8308
+    ],
+    [
+     720,
+     21276
+    ],
+    [
+     1200,
+     47008
+    ],
+    [
+     1600,
+     97389
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/1798209717087_Eco-kinh-hien-vi-vi-phau-laser-leica-lmd7.svg",
+   "width": 800,
+   "height": 540,
+   "bytes": 55383,
+   "variants": [
+    [
+     360,
+     12174
+    ],
+    [
+     800,
+     41320
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/1798210201973_image__6_.png",
+   "width": 1024,
+   "height": 901,
+   "bytes": 581566,
+   "variants": [
+    [
+     360,
+     15340
+    ],
+    [
+     720,
+     37050
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/products/1789619322396_bec150-170.jpg",
+   "width": 500,
+   "height": 300,
+   "bytes": 44251,
+   "variants": [
+    [
+     360,
+     5316
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/products/1789619400541_microtomo-transparente-tamanho-grande-com-sombra-510x382.png",
+   "width": 510,
+   "height": 382,
+   "bytes": 162712,
+   "variants": [
+    [
+     360,
+     23190
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/products/1789619506594_1784100062719_image__9_.png",
+   "width": 600,
+   "height": 370,
+   "bytes": 237665,
+   "variants": [
+    [
+     360,
+     13584
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/products/1789619963576_IPI-Pathomat-freigestellt.png",
+   "width": 1220,
+   "height": 965,
+   "bytes": 882663,
+   "variants": [
+    [
+     360,
+     16450
+    ],
+    [
+     720,
+     36110
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/products/1789620071438_IPI_Pathoslide_closeup.png",
+   "width": 450,
+   "height": 321,
+   "bytes": 141560,
+   "variants": [
+    [
+     360,
+     17648
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/products/1789620131384_LE-optimized-without-CE-0004.jpg",
+   "width": 600,
+   "height": 450,
+   "bytes": 69122,
+   "variants": [
+    [
+     360,
+     7662
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/products/1789627498338_LE120-optimized-without-CE-0004.jpg",
+   "width": 600,
+   "height": 510,
+   "bytes": 85143,
+   "variants": [
+    [
+     360,
+     9834
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/products/1789627775800_VX504-trimmed.webp",
+   "width": 2028,
+   "height": 1612,
+   "bytes": 53464,
+   "variants": [
+    [
+     360,
+     10548
+    ],
+    [
+     720,
+     25344
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/products/1789627851831_HT540-trimmed.webp",
+   "width": 1346,
+   "height": 1461,
+   "bytes": 57470,
+   "variants": [
+    [
+     360,
+     16714
+    ],
+    [
+     720,
+     42950
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/products/1789628142646_UC-160.webp",
+   "width": 800,
+   "height": 800,
+   "bytes": 21658,
+   "variants": [
+    [
+     360,
+     8564
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/products/1789628242030_in_lam_kinnhs.webp",
+   "width": 800,
+   "height": 780,
+   "bytes": 15410,
+   "variants": [
+    [
+     360,
+     8208
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/products/1793331629460_118-640-640.webp",
+   "width": 640,
+   "height": 640,
+   "bytes": 14932,
+   "variants": [
+    [
+     360,
+     12246
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/products/1793331908878_DSC_137212-800-800.webp",
+   "width": 638,
+   "height": 800,
+   "bytes": 26898,
+   "variants": [
+    [
+     360,
+     19330
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/products/1793331983222_buxiugangdimo-640-640.webp",
+   "width": 640,
+   "height": 640,
+   "bytes": 21694,
+   "variants": [
+    [
+     360,
+     16106
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/products/1795013411902_B___nh_l___lympho.webp",
+   "width": 1000,
+   "height": 600,
+   "bytes": 140784,
+   "variants": [
+    [
+     360,
+     37000
+    ],
+    [
+     720,
+     88106
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/products/1795013483360_B___nh_l___ph___i_v___m__ng_ph___i.webp",
+   "width": 1000,
+   "height": 600,
+   "bytes": 224552,
+   "variants": [
+    [
+     360,
+     42986
+    ],
+    [
+     720,
+     130392
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/products/1795013531814_B___nh_l___m___m___m.webp",
+   "width": 1000,
+   "height": 600,
+   "bytes": 61462,
+   "variants": [
+    [
+     360,
+     17212
+    ],
+    [
+     720,
+     39130
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/products/1795013574585_B___nh_l___th___n_kinh.webp",
+   "width": 1000,
+   "height": 600,
+   "bytes": 200702,
+   "variants": [
+    [
+     360,
+     44646
+    ],
+    [
+     720,
+     128970
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/products/1795013601092_B___nh_l___ti___t_ni___u.webp",
+   "width": 1000,
+   "height": 600,
+   "bytes": 194136,
+   "variants": [
+    [
+     360,
+     40960
+    ],
+    [
+     720,
+     116154
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/products/1795013631094_B___nh_l___tuy___n_gi__p.webp",
+   "width": 1000,
+   "height": 600,
+   "bytes": 292164,
+   "variants": [
+    [
+     360,
+     50834
+    ],
+    [
+     720,
+     169596
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/products/1795013661319_B___nh_l___tuy___n_y__n.webp",
+   "width": 1000,
+   "height": 600,
+   "bytes": 177344,
+   "variants": [
+    [
+     360,
+     37818
+    ],
+    [
+     720,
+     106120
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/products/1795013688121_B___nh_truy___n_nhi___m.webp",
+   "width": 1000,
+   "height": 600,
+   "bytes": 148144,
+   "variants": [
+    [
+     360,
+     35964
+    ],
+    [
+     720,
+     91992
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/products/1797603331829_B__n_x____l___b___nh_ph___m_Bio-Optica-7.png",
+   "width": 1086,
+   "height": 1448,
+   "bytes": 2262011,
+   "variants": [
+    [
+     360,
+     31954
+    ],
+    [
+     720,
+     105274
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/products/1797603332150_Tr___m_l__m_vi___c_inox_trong_ph__ng_lab-6.png",
+   "width": 1086,
+   "height": 1448,
+   "bytes": 2271282,
+   "variants": [
+    [
+     360,
+     31018
+    ],
+    [
+     720,
+     105790
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/products/1797603332401_Tr___m_l__m_vi___c_y_t____Bio-Optica-4.png",
+   "width": 1086,
+   "height": 1448,
+   "bytes": 2271193,
+   "variants": [
+    [
+     360,
+     30758
+    ],
+    [
+     720,
+     103342
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/products/1797603332619_Tr___m_thi___t_b____y_t____inox-5.png",
+   "width": 1086,
+   "height": 1448,
+   "bytes": 2144486,
+   "variants": [
+    [
+     360,
+     28340
+    ],
+    [
+     720,
+     98026
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/products/1797603332892_Tr___m_y_t_____v__i_n_____c___ang_ch___y-2.png",
+   "width": 1086,
+   "height": 1448,
+   "bytes": 2286796,
+   "variants": [
+    [
+     360,
+     29228
+    ],
+    [
+     720,
+     106056
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/products/1797603333117_B__n_inox_y_t______ang_l___p______t-3.png",
+   "width": 1086,
+   "height": 1448,
+   "bytes": 2085972,
+   "variants": [
+    [
+     360,
+     27870
+    ],
+    [
+     720,
+     83974
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/products/1797603333522_B__n_inox_y_t____v___i_v__i_n_____c-9.png",
+   "width": 1448,
+   "height": 1086,
+   "bytes": 2495045,
+   "variants": [
+    [
+     360,
+     28882
+    ],
+    [
+     720,
+     90742
+    ],
+    [
+     1200,
+     204012
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/products/1797603333746_B___n_r___a_inox_y_t____s__ng_s___ch-1.png",
+   "width": 1448,
+   "height": 1086,
+   "bytes": 2418166,
+   "variants": [
+    [
+     360,
+     20878
+    ],
+    [
+     720,
+     67754
+    ],
+    [
+     1200,
+     165120
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/products/1797603333980_C___n_c___nh_b___n_r___a_inox_y_t___-8.png",
+   "width": 1086,
+   "height": 1448,
+   "bytes": 2160701,
+   "variants": [
+    [
+     360,
+     15942
+    ],
+    [
+     720,
+     63302
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/products/1797603334255_T____y_t____di______ng_v___i_b__n______p-10.png",
+   "width": 1448,
+   "height": 1086,
+   "bytes": 2243244,
+   "variants": [
+    [
+     360,
+     11140
+    ],
+    [
+     720,
+     41520
+    ],
+    [
+     1200,
+     116234
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/products/1797988280460_Bio-Optica_B-PRO450_t___i_hi___n_tr_____ng-7.png",
+   "width": 1086,
+   "height": 1448,
+   "bytes": 1902672,
+   "variants": [
+    [
+     360,
+     20124
+    ],
+    [
+     720,
+     59246
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/products/1797988280555_Bio-Optica_B-PRO450_trong___nh_s__ng_t____nhi__n-6.png",
+   "width": 1086,
+   "height": 1448,
+   "bytes": 1810646,
+   "variants": [
+    [
+     360,
+     17464
+    ],
+    [
+     720,
+     46120
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/products/1797988280630_M__y_x____l___m___Bio-Optica_B-PRO450-1.png",
+   "width": 1086,
+   "height": 1448,
+   "bytes": 2065722,
+   "variants": [
+    [
+     360,
+     35920
+    ],
+    [
+     720,
+     106544
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/products/1797988280694_M__y_x____l___m___Bio-Optica_B-PRO450-2.png",
+   "width": 1086,
+   "height": 1448,
+   "bytes": 1877860,
+   "variants": [
+    [
+     360,
+     19128
+    ],
+    [
+     720,
+     52652
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/products/1797988280755_M__y_x____l___m___Bio-Optica_B-PRO450-3.png",
+   "width": 1086,
+   "height": 1448,
+   "bytes": 1987675,
+   "variants": [
+    [
+     360,
+     28260
+    ],
+    [
+     720,
+     81572
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/products/1797988280844_M__y_x____l___m___Bio-Optica_B-PRO450-4.png",
+   "width": 1086,
+   "height": 1448,
+   "bytes": 2137218,
+   "variants": [
+    [
+     360,
+     25900
+    ],
+    [
+     720,
+     83368
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/products/1797988280921_M__y_x____l___m___Bio-Optica_B-PRO450-5.png",
+   "width": 1086,
+   "height": 1448,
+   "bytes": 1817678,
+   "variants": [
+    [
+     360,
+     20074
+    ],
+    [
+     720,
+     53098
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/products/1798200644593_huron-tissuescope-le-01.webp",
+   "width": 1448,
+   "height": 1086,
+   "bytes": 184146,
+   "variants": [
+    [
+     360,
+     15106
+    ],
+    [
+     720,
+     53188
+    ],
+    [
+     1200,
+     127260
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/products/1798200644655_huron-tissuescope-le-02.webp",
+   "width": 1448,
+   "height": 1086,
+   "bytes": 88536,
+   "variants": [
+    [
+     360,
+     10644
+    ],
+    [
+     720,
+     32624
+    ],
+    [
+     1200,
+     67200
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/products/1798200644683_huron-tissuescope-le-03.webp",
+   "width": 1847,
+   "height": 851,
+   "bytes": 110146,
+   "variants": [
+    [
+     360,
+     6738
+    ],
+    [
+     720,
+     24204
+    ],
+    [
+     1200,
+     57224
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/products/1798200644757_huron-tissuescope-le-04.webp",
+   "width": 1448,
+   "height": 1086,
+   "bytes": 133492,
+   "variants": [
+    [
+     360,
+     10738
+    ],
+    [
+     720,
+     39746
+    ],
+    [
+     1200,
+     96764
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/products/1798200644787_huron-tissuescope-le-05.webp",
+   "width": 1448,
+   "height": 1086,
+   "bytes": 95848,
+   "variants": [
+    [
+     360,
+     13348
+    ],
+    [
+     720,
+     35578
+    ],
+    [
+     1200,
+     73386
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/products/1798200644814_huron-tissuescope-le-06.webp",
+   "width": 1847,
+   "height": 851,
+   "bytes": 96800,
+   "variants": [
+    [
+     360,
+     7140
+    ],
+    [
+     720,
+     21502
+    ],
+    [
+     1200,
+     49358
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/products/1798200644850_huron-tissuescope-le-07.webp",
+   "width": 1448,
+   "height": 1086,
+   "bytes": 211274,
+   "variants": [
+    [
+     360,
+     17970
+    ],
+    [
+     720,
+     65282
+    ],
+    [
+     1200,
+     153208
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/products/1798200644871_huron-tissuescope-le-08.webp",
+   "width": 1448,
+   "height": 1086,
+   "bytes": 99376,
+   "variants": [
+    [
+     360,
+     9520
+    ],
+    [
+     720,
+     31368
+    ],
+    [
+     1200,
+     73590
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/products/1798200644937_huron-tissuescope-le-09.webp",
+   "width": 1448,
+   "height": 1086,
+   "bytes": 143318,
+   "variants": [
+    [
+     360,
+     13196
+    ],
+    [
+     720,
+     45532
+    ],
+    [
+     1200,
+     106756
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/products/1798200644979_huron-tissuescope-le-10.webp",
+   "width": 1086,
+   "height": 1448,
+   "bytes": 41476,
+   "variants": [
+    [
+     360,
+     7760
+    ],
+    [
+     720,
+     23198
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/products/1798203379099_bio-optica-b-pro450-02.webp",
+   "width": 851,
+   "height": 1847,
+   "bytes": 166074,
+   "variants": [
+    [
+     360,
+     46720
+    ],
+    [
+     720,
+     124926
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/products/1798203379153_bio-optica-b-pro450-04.webp",
+   "width": 1086,
+   "height": 1448,
+   "bytes": 71964,
+   "variants": [
+    [
+     360,
+     15174
+    ],
+    [
+     720,
+     40320
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/products/1798203379234_bio-optica-b-pro450-08.webp",
+   "width": 941,
+   "height": 1672,
+   "bytes": 55680,
+   "variants": [
+    [
+     360,
+     14572
+    ],
+    [
+     720,
+     35982
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/products/1798204324059_citotest-us-100-01.webp",
+   "width": 1038,
+   "height": 1515,
+   "bytes": 76296,
+   "variants": [
+    [
+     360,
+     12868
+    ],
+    [
+     720,
+     36758
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/products/1798204324255_citotest-us-100-02.webp",
+   "width": 1502,
+   "height": 1047,
+   "bytes": 225468,
+   "variants": [
+    [
+     360,
+     20524
+    ],
+    [
+     720,
+     65870
+    ],
+    [
+     1200,
+     142112
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/products/1798204324334_citotest-us-100-03.webp",
+   "width": 1074,
+   "height": 1464,
+   "bytes": 205906,
+   "variants": [
+    [
+     360,
+     32618
+    ],
+    [
+     720,
+     101662
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/products/1798204324395_citotest-us-100-04.webp",
+   "width": 1024,
+   "height": 1536,
+   "bytes": 142934,
+   "variants": [
+    [
+     360,
+     21656
+    ],
+    [
+     720,
+     69116
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/products/1798204324461_citotest-us-100-05.webp",
+   "width": 1585,
+   "height": 992,
+   "bytes": 83210,
+   "variants": [
+    [
+     360,
+     8568
+    ],
+    [
+     720,
+     22854
+    ],
+    [
+     1200,
+     47908
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/products/1798204324581_citotest-us-100-06.webp",
+   "width": 1009,
+   "height": 1559,
+   "bytes": 224984,
+   "variants": [
+    [
+     360,
+     35472
+    ],
+    [
+     720,
+     116364
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/products/1798204324628_citotest-us-100-07.webp",
+   "width": 1139,
+   "height": 1381,
+   "bytes": 94646,
+   "variants": [
+    [
+     360,
+     12870
+    ],
+    [
+     720,
+     39798
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/products/1798204324679_citotest-us-100-08.webp",
+   "width": 1026,
+   "height": 1533,
+   "bytes": 59540,
+   "variants": [
+    [
+     360,
+     12794
+    ],
+    [
+     720,
+     33366
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/products/1798204324774_citotest-us-100-09.webp",
+   "width": 1638,
+   "height": 960,
+   "bytes": 192336,
+   "variants": [
+    [
+     360,
+     12968
+    ],
+    [
+     720,
+     43804
+    ],
+    [
+     1200,
+     103706
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/products/1798204324810_citotest-us-100-10.webp",
+   "width": 1611,
+   "height": 976,
+   "bytes": 101398,
+   "variants": [
+    [
+     360,
+     8840
+    ],
+    [
+     720,
+     25612
+    ],
+    [
+     1200,
+     58082
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/products/1798204324908_citotest-us-100-11.webp",
+   "width": 1851,
+   "height": 850,
+   "bytes": 120434,
+   "variants": [
+    [
+     360,
+     9748
+    ],
+    [
+     720,
+     26440
+    ],
+    [
+     1200,
+     56192
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/products/1798205395666_citotest-uc-160-01.webp",
+   "width": 1231,
+   "height": 1278,
+   "bytes": 91142,
+   "variants": [
+    [
+     360,
+     13038
+    ],
+    [
+     720,
+     36378
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/products/1798205395730_citotest-uc-160-02.webp",
+   "width": 956,
+   "height": 1645,
+   "bytes": 97084,
+   "variants": [
+    [
+     360,
+     19356
+    ],
+    [
+     720,
+     55848
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/products/1798205395841_citotest-uc-160-03.webp",
+   "width": 1007,
+   "height": 1562,
+   "bytes": 155478,
+   "variants": [
+    [
+     360,
+     26894
+    ],
+    [
+     720,
+     79108
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/products/1798205395894_citotest-uc-160-04.webp",
+   "width": 1086,
+   "height": 1448,
+   "bytes": 87052,
+   "variants": [
+    [
+     360,
+     14710
+    ],
+    [
+     720,
+     40826
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/products/1798205395944_citotest-uc-160-05.webp",
+   "width": 992,
+   "height": 1586,
+   "bytes": 118616,
+   "variants": [
+    [
+     360,
+     21698
+    ],
+    [
+     720,
+     64394
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/products/1798205396063_citotest-uc-160-06.webp",
+   "width": 945,
+   "height": 1665,
+   "bytes": 134252,
+   "variants": [
+    [
+     360,
+     21858
+    ],
+    [
+     720,
+     68022
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/products/1798205396176_citotest-uc-160-07.webp",
+   "width": 1101,
+   "height": 1428,
+   "bytes": 156936,
+   "variants": [
+    [
+     360,
+     25170
+    ],
+    [
+     720,
+     76830
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/products/1798205396224_citotest-uc-160-08.webp",
+   "width": 1086,
+   "height": 1448,
+   "bytes": 100688,
+   "variants": [
+    [
+     360,
+     15004
+    ],
+    [
+     720,
+     41694
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/products/1798208694816_HURON-HT540.svg",
+   "width": 1346,
+   "height": 1461,
+   "bytes": 76878,
+   "variants": [
+    [
+     360,
+     16714
+    ],
+    [
+     720,
+     42950
+    ],
+    [
+     1346,
+     57470
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/products/1798209501441_Eco-bo-be-nhuom-lien-hoan-12-be-bio-optica-10-10.svg",
+   "width": 1346,
+   "height": 898,
+   "bytes": 92161,
+   "variants": [
+    [
+     360,
+     9076
+    ],
+    [
+     720,
+     23870
+    ],
+    [
+     1346,
+     68899
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/products/1798209560766_Eco-sap-parafin.svg",
+   "width": 638,
+   "height": 800,
+   "bytes": 36115,
+   "variants": [
+    [
+     360,
+     19330
+    ],
+    [
+     638,
+     26898
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/products/1798209561955_Eco-be-nhuom-tieu-ban-300ml-bio-optica-10-30.svg",
+   "width": 1346,
+   "height": 898,
+   "bytes": 92155,
+   "variants": [
+    [
+     360,
+     9076
+    ],
+    [
+     720,
+     23870
+    ],
+    [
+     1346,
+     68899
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/products/1798209563159_Eco-gia-nhuom-tieu-ban-25-lam-bio-optica-10-42.svg",
+   "width": 1346,
+   "height": 898,
+   "bytes": 92155,
+   "variants": [
+    [
+     360,
+     9076
+    ],
+    [
+     720,
+     23870
+    ],
+    [
+     1346,
+     68899
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/products/1798209594985_Eco-lam-kinh-tich-dien-duong-pci.svg",
+   "width": 640,
+   "height": 640,
+   "bytes": 130650,
+   "variants": [
+    [
+     360,
+     8668
+    ],
+    [
+     640,
+     97781
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/products/1798209643578_Eco-harris-hematoxylin.svg",
+   "width": 453,
+   "height": 500,
+   "bytes": 38141,
+   "variants": [
+    [
+     360,
+     16604
+    ],
+    [
+     453,
+     28411
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/products/1798209644709_Eco-papanicolaou-ea50.svg",
+   "width": 453,
+   "height": 500,
+   "bytes": 38140,
+   "variants": [
+    [
+     360,
+     16604
+    ],
+    [
+     453,
+     28411
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/products/1798209661842_Eco-casette-co-nap.svg",
+   "width": 640,
+   "height": 640,
+   "bytes": 20169,
+   "variants": [
+    [
+     360,
+     12246
+    ],
+    [
+     640,
+     14932
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/products/1798209688303_Eco-cassette-khong-co-nap.svg",
+   "width": 640,
+   "height": 640,
+   "bytes": 13068,
+   "variants": [
+    [
+     360,
+     8430
+    ],
+    [
+     640,
+     9602
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/products/1798209689395_Eco-papanicolaou-og6.svg",
+   "width": 453,
+   "height": 500,
+   "bytes": 38139,
+   "variants": [
+    [
+     360,
+     16604
+    ],
+    [
+     453,
+     28411
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/products/1798209690496_Eco-khuon-duc-inox-co-the-tai-su-dung.svg",
+   "width": 640,
+   "height": 640,
+   "bytes": 29211,
+   "variants": [
+    [
+     360,
+     16106
+    ],
+    [
+     640,
+     21694
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/products/1798209712562_Eco-ban-phau-tich-benh-pham.svg",
+   "width": 1670,
+   "height": 1402,
+   "bytes": 166862,
+   "variants": [
+    [
+     360,
+     8796
+    ],
+    [
+     720,
+     25424
+    ],
+    [
+     1200,
+     53482
+    ],
+    [
+     1670,
+     124942
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/products/1798209713728_Eco-may-xu-ly-mo.svg",
+   "width": 1550,
+   "height": 1301,
+   "bytes": 144720,
+   "variants": [
+    [
+     360,
+     7842
+    ],
+    [
+     720,
+     21526
+    ],
+    [
+     1200,
+     44806
+    ],
+    [
+     1550,
+     108348
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/products/1798209714902_Eco-may-duc-benh-pham.svg",
+   "width": 1774,
+   "height": 887,
+   "bytes": 190943,
+   "variants": [
+    [
+     360,
+     6210
+    ],
+    [
+     720,
+     16756
+    ],
+    [
+     1200,
+     37368
+    ],
+    [
+     1774,
+     143010
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/products/1798209736851_Eco-be-cang-mo.svg",
+   "width": 1536,
+   "height": 1024,
+   "bytes": 356189,
+   "variants": [
+    [
+     360,
+     15436
+    ],
+    [
+     720,
+     51646
+    ],
+    [
+     1200,
+     117554
+    ],
+    [
+     1536,
+     266952
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/products/1798209738185_Eco-ban-say-tieu-ban.svg",
+   "width": 1536,
+   "height": 1024,
+   "bytes": 139517,
+   "variants": [
+    [
+     360,
+     8560
+    ],
+    [
+     720,
+     21710
+    ],
+    [
+     1200,
+     44706
+    ],
+    [
+     1536,
+     104442
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/products/1798209756921_Eco-may-dan-lamen-tu-dong-ipi-pathomat.svg",
+   "width": 1220,
+   "height": 965,
+   "bytes": 1177163,
+   "variants": [
+    [
+     360,
+     16450
+    ],
+    [
+     720,
+     36110
+    ],
+    [
+     1220,
+     882663
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/products/1798209758217_Eco-may-dan-lamen-tung-lam-ipi-pathoslide.svg",
+   "width": 450,
+   "height": 321,
+   "bytes": 189027,
+   "variants": [
+    [
+     360,
+     17648
+    ],
+    [
+     450,
+     141560
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/products/1798209759383_Eco-may-quet-tieu-ban-tu-dong-tissuescope-le.svg",
+   "width": 600,
+   "height": 450,
+   "bytes": 92453,
+   "variants": [
+    [
+     360,
+     7662
+    ],
+    [
+     600,
+     69122
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/products/1798209778947_Eco-may-quet-tieu-ban-tu-dong-tissuescope-le120.svg",
+   "width": 600,
+   "height": 510,
+   "bytes": 113819,
+   "variants": [
+    [
+     360,
+     9834
+    ],
+    [
+     600,
+     85143
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/products/1798209780081_Eco-may-quet-tieu-ban-tu-dong-vx504.svg",
+   "width": 2028,
+   "height": 1612,
+   "bytes": 71568,
+   "variants": [
+    [
+     360,
+     10548
+    ],
+    [
+     720,
+     25344
+    ],
+    [
+     2028,
+     53464
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/products/1798209781243_Eco-may-in-ma-vach-cassette-uc-600.svg",
+   "width": 1494,
+   "height": 1254,
+   "bytes": 94033,
+   "variants": [
+    [
+     360,
+     5100
+    ],
+    [
+     720,
+     15120
+    ],
+    [
+     1200,
+     34270
+    ],
+    [
+     1494,
+     70318
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/products/1798209796643_Eco-may-in-ma-vach-cassette-uc-160.svg",
+   "width": 800,
+   "height": 800,
+   "bytes": 29153,
+   "variants": [
+    [
+     360,
+     8564
+    ],
+    [
+     800,
+     21658
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/products/1798209797771_Eco-may-in-ma-vach-lam-kinh-us-100.svg",
+   "width": 800,
+   "height": 780,
+   "bytes": 20822,
+   "variants": [
+    [
+     360,
+     8208
+    ],
+    [
+     800,
+     15410
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/products/1798209799039_Eco-may-quet-tieu-ban-tissuescope-iq-huron.svg",
+   "width": 700,
+   "height": 484,
+   "bytes": 381527,
+   "variants": [
+    [
+     360,
+     11560
+    ],
+    [
+     700,
+     285938
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/products/1798452438652_bio-optica-trimming-tech-150.jpeg",
+   "width": 564,
+   "height": 705,
+   "bytes": 46168,
+   "variants": [
+    [
+     360,
+     16942
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/products/1798452528112_bio-optica-trimming-tech-180.jpeg",
+   "width": 573,
+   "height": 721,
+   "bytes": 45360,
+   "variants": [
+    [
+     360,
+     16636
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/products/1798452558283_bio-optica-b-macro.jpeg",
+   "width": 500,
+   "height": 300,
+   "bytes": 22575,
+   "variants": [
+    [
+     360,
+     10834
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/products/1798452587962_bio-optica-wb100.jpeg",
+   "width": 1024,
+   "height": 558,
+   "bytes": 27370,
+   "variants": [
+    [
+     360,
+     7228
+    ],
+    [
+     720,
+     19590
+    ]
+   ]
+  },
+  {
+   "url": "/uploads/products/1798452619257_bio-optica-b-print-c.jpeg",
+   "width": 435,
+   "height": 863,
+   "bytes": 45946,
+   "variants": [
+    [
+     360,
+     24306
+    ]
+   ]
+  },
+  {
+   "url": "/webp/1a27188f0808066b6dd7461aa18b77cbad6d60ee7a6d483b42b161cb8ac23eca.webp",
+   "width": 1086,
+   "height": 1448,
+   "bytes": 116996,
+   "variants": [
+    [
+     360,
+     19246
+    ],
+    [
+     720,
+     49576
+    ]
+   ]
+  },
+  {
+   "url": "/webp/37556ce550b583f1cd82931edf36cb464e7dbb2c7fe6bd38756a4190ea88556d.webp",
+   "width": 1086,
+   "height": 1448,
+   "bytes": 116966,
+   "variants": [
+    [
+     360,
+     18314
+    ],
+    [
+     720,
+     48984
+    ]
+   ]
+  },
+  {
+   "url": "/webp/389e00e24de1b8da71bed1aefdbc535edc64d6cf8769e3f03e0104b777ac449e.webp",
+   "width": 1448,
+   "height": 1086,
+   "bytes": 321946,
+   "variants": [
+    [
+     360,
+     28360
+    ],
+    [
+     720,
+     80768
+    ],
+    [
+     1200,
+     174660
+    ]
+   ]
+  },
+  {
+   "url": "/webp/3d3d9ca447ef53599e69827d2fbb82b82f8c0450ad663f80b1ca698a24ba3adb.png",
+   "width": 1220,
+   "height": 965,
+   "bytes": 882663,
+   "variants": [
+    [
+     360,
+     16450
+    ],
+    [
+     720,
+     36110
+    ]
+   ]
+  },
+  {
+   "url": "/webp/58192a2a9c3e10cfd7e719962551292e3874bcef2a8e9badef1ff1dd8c4bbe8c.webp",
+   "width": 1180,
+   "height": 2560,
+   "bytes": 139830,
+   "variants": [
+    [
+     360,
+     24152
+    ],
+    [
+     720,
+     63740
+    ]
+   ]
+  },
+  {
+   "url": "/webp/64f35d2cb93d6688b7529720395c56e086f8b958ca9974cf8663bdbc15d92a87.webp",
+   "width": 1086,
+   "height": 1448,
+   "bytes": 236682,
+   "variants": [
+    [
+     360,
+     30330
+    ],
+    [
+     720,
+     94242
+    ]
+   ]
+  },
+  {
+   "url": "/webp/85dbc3c6a9477b74305c0caa525a6ebe623a94a7faf05a328671751542b6db09.webp",
+   "width": 1086,
+   "height": 1448,
+   "bytes": 185642,
+   "variants": [
+    [
+     360,
+     27258
+    ],
+    [
+     720,
+     73106
+    ]
+   ]
+  },
+  {
+   "url": "/webp/92577943874f7a81ceae10b1cc7ac0b166ca09c5ab6e5599c4762363bf2ed50a.webp",
+   "width": 1086,
+   "height": 1448,
+   "bytes": 235600,
+   "variants": [
+    [
+     360,
+     29522
+    ],
+    [
+     720,
+     91404
+    ]
+   ]
+  },
+  {
+   "url": "/webp/94fdc4f4aa1171ca2fd598953719d627f387592eb41a4a76f5486ed0ae3c63e7.webp",
+   "width": 1086,
+   "height": 1448,
+   "bytes": 102358,
+   "variants": [
+    [
+     360,
+     16946
+    ],
+    [
+     720,
+     44174
+    ]
+   ]
+  },
+  {
+   "url": "/webp/a0f2ca8ee3d930f52a86060b435c4946b1255de5a13d96fd062c6b896180e12f.webp",
+   "width": 960,
+   "height": 1280,
+   "bytes": 201792,
+   "variants": [
+    [
+     360,
+     44228
+    ],
+    [
+     720,
+     116680
+    ]
+   ]
+  },
+  {
+   "url": "/webp/a591636b4da1639c2395582979da4c3fd9347518146bab46e3a02e3b813b7f5f.webp",
+   "width": 1448,
+   "height": 1086,
+   "bytes": 189800,
+   "variants": [
+    [
+     360,
+     11248
+    ],
+    [
+     720,
+     38302
+    ],
+    [
+     1200,
+     88890
+    ]
+   ]
+  },
+  {
+   "url": "/webp/b0ce092046d9ecc3760bad0d3f6dda1992470d08a77b347010c4be0703197195.webp",
+   "width": 1086,
+   "height": 1448,
+   "bytes": 230782,
+   "variants": [
+    [
+     360,
+     34576
+    ],
+    [
+     720,
+     100280
+    ]
+   ]
+  },
+  {
+   "url": "/webp/b44742756bc82667c731a28e710191bf7a1ae321af5031000cb96a8e8f30cc7d.webp",
+   "width": 1086,
+   "height": 1448,
+   "bytes": 166672,
+   "variants": [
+    [
+     360,
+     15336
+    ],
+    [
+     720,
+     53248
+    ]
+   ]
+  },
+  {
+   "url": "/webp/bf45c009c1d1277104d6b269a7ff4b3b3767925d79cc61bef6d8017c08717dd5.webp",
+   "width": 1086,
+   "height": 1448,
+   "bytes": 136356,
+   "variants": [
+    [
+     360,
+     19508
+    ],
+    [
+     720,
+     55120
+    ]
+   ]
+  },
+  {
+   "url": "/webp/c42c48c5f1600545fd0bdd6b083593eb4c9ec9b548363e37b002804c8df99d94.webp",
+   "width": 1448,
+   "height": 1086,
+   "bytes": 250174,
+   "variants": [
+    [
+     360,
+     20636
+    ],
+    [
+     720,
+     62820
+    ],
+    [
+     1200,
+     138176
+    ]
+   ]
+  },
+  {
+   "url": "/webp/c6ae7f264a8560e1b2eb038ca473089e6e37dbba2d7aff9d9bdb52bcb8b0b1d6.webp",
+   "width": 1086,
+   "height": 1448,
+   "bytes": 197828,
+   "variants": [
+    [
+     360,
+     24668
+    ],
+    [
+     720,
+     72116
+    ]
+   ]
+  },
+  {
+   "url": "/webp/c835dcc6d008635f034e3711c520d5dd315785b1748fa35804a35bd4347d04a3.webp",
+   "width": 1086,
+   "height": 1448,
+   "bytes": 226576,
+   "variants": [
+    [
+     360,
+     27586
+    ],
+    [
+     720,
+     89446
+    ]
+   ]
+  },
+  {
+   "url": "/webp/d6f250a4b4df3da9938473306aa441656966c0226b2e4ea45b571394a2e3a6c2.webp",
+   "width": 1086,
+   "height": 1448,
+   "bytes": 249154,
+   "variants": [
+    [
+     360,
+     28224
+    ],
+    [
+     720,
+     94944
+    ]
+   ]
+  },
+  {
+   "url": "/webp/e405d103c0f8712845c60a17be8560268f1b113d6ced022c06e21bc2c8094007.webp",
+   "width": 1086,
+   "height": 1448,
+   "bytes": 239378,
+   "variants": [
+    [
+     360,
+     29496
+    ],
+    [
+     720,
+     93370
+    ]
+   ]
+  },
+  {
+   "url": "/webp/f5272bbd7906e26f9ee7dd647b5a61d0256824f849a95638ae8a6b1fd4726e26.gif",
+   "width": 950,
+   "height": 634,
+   "bytes": 859477,
+   "variants": [
+    [
+     360,
+     142810
+    ],
+    [
+     720,
+     536425
+    ]
+   ],
+   "animation": {
+    "pages": 8,
+    "loop": 0,
+    "delay": [
+     0,
+     0,
+     0,
+     2000,
+     0,
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "url": "/webp/f864262f9fa0f2011cec2dd0eb4ca4776daaef9f126d0b457019686879f2da06.webp",
+   "width": 1086,
+   "height": 1448,
+   "bytes": 174788,
+   "variants": [
+    [
+     360,
+     26600
+    ],
+    [
+     720,
+     76580
+    ]
+   ]
+  }
+ ]
+}

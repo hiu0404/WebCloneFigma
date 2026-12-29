@@ -1,0 +1,3799 @@
+[
+ {
+  "url": "https://eco-link.vn/assetsFull/BPRO450.jpg",
+  "at": "2026-12-29T04:38:09.024471+00:00",
+  "chain": [
+   [
+    200,
+    "https://eco-link.vn/assetsFull/BPRO450.jpg"
+   ]
+  ],
+  "status": 200,
+  "final": "https://eco-link.vn/assetsFull/BPRO450.jpg",
+  "robotsHeader": "",
+  "mime": "image/jpeg",
+  "range": "",
+  "size": 8983,
+  "sec": 0.19,
+  "decoded": "JPEG",
+  "dimensions": [
+   200,
+   200
+  ]
+ },
+ {
+  "url": "https://eco-link.vn/assetsFull/Lecia.svg",
+  "at": "2026-12-29T04:38:09.025469+00:00",
+  "chain": [
+   [
+    200,
+    "https://eco-link.vn/assetsFull/Lecia.svg"
+   ]
+  ],
+  "status": 200,
+  "final": "https://eco-link.vn/assetsFull/Lecia.svg",
+  "robotsHeader": "",
+  "mime": "image/svg+xml",
+  "range": "",
+  "size": 7251,
+  "sec": 0.36,
+  "svg": "0 0 123 76",
+  "external": 0,
+  "scripts": 0
+ },
+ {
+  "url": "https://eco-link.vn/assetsFull/Plan1Health.png",
+  "at": "2026-12-29T04:38:09.026473+00:00",
+  "chain": [
+   [
+    200,
+    "https://eco-link.vn/assetsFull/Plan1Health.png"
+   ]
+  ],
+  "status": 200,
+  "final": "https://eco-link.vn/assetsFull/Plan1Health.png",
+  "robotsHeader": "",
+  "mime": "image/png",
+  "range": "",
+  "size": 16393,
+  "sec": 0.55,
+  "decoded": "PNG",
+  "dimensions": [
+   349,
+   50
+  ]
+ },
+ {
+  "url": "https://eco-link.vn/assetsFull/TrimmingTech130.jpg",
+  "at": "2026-12-29T04:38:09.381551+00:00",
+  "chain": [
+   [
+    200,
+    "https://eco-link.vn/assetsFull/TrimmingTech130.jpg"
+   ]
+  ],
+  "status": 200,
+  "final": "https://eco-link.vn/assetsFull/TrimmingTech130.jpg",
+  "robotsHeader": "",
+  "mime": "image/jpeg",
+  "range": "",
+  "size": 11446,
+  "sec": 0.38,
+  "decoded": "JPEG",
+  "dimensions": [
+   200,
+   200
+  ]
+ },
+ {
+  "url": "https://eco-link.vn/assetsFull/VT42.gif",
+  "at": "2026-12-29T04:38:09.470572+00:00",
+  "chain": [
+   [
+    200,
+    "https://eco-link.vn/assetsFull/VT42.gif"
+   ]
+  ],
+  "status": 200,
+  "final": "https://eco-link.vn/assetsFull/VT42.gif",
+  "robotsHeader": "",
+  "mime": "image/gif",
+  "range": "",
+  "size": 859477,
+  "sec": 0.52,
+  "decoded": "GIF",
+  "dimensions": [
+   950,
+   634
+  ]
+ },
+ {
+  "url": "https://eco-link.vn/assetsFull/bio.png",
+  "at": "2026-12-29T04:38:09.565595+00:00",
+  "chain": [
+   [
+    200,
+    "https://eco-link.vn/assetsFull/bio.png"
+   ]
+  ],
+  "status": 200,
+  "final": "https://eco-link.vn/assetsFull/bio.png",
+  "robotsHeader": "",
+  "mime": "image/png",
+  "range": "",
+  "size": 21378,
+  "sec": 0.59,
+  "decoded": "PNG",
+  "dimensions": [
+   450,
+   118
+  ]
+ },
+ {
+  "url": "https://eco-link.vn/assetsFull/citotest.webp",
+  "at": "2026-12-29T04:38:09.753637+00:00",
+  "chain": [
+   [
+    200,
+    "https://eco-link.vn/assetsFull/citotest.webp"
+   ]
+  ],
+  "status": 200,
+  "final": "https://eco-link.vn/assetsFull/citotest.webp",
+  "robotsHeader": "",
+  "mime": "image/webp",
+  "range": "",
+  "size": 20758,
+  "sec": 0.59,
+  "decoded": "WEBP",
+  "dimensions": [
+   3333,
+   524
+  ]
+ },
+ {
+  "url": "https://eco-link.vn/assetsFull/ecolink-building.png",
+  "at": "2026-12-29T04:38:09.997691+00:00",
+  "chain": [
+   [
+    200,
+    "https://eco-link.vn/assetsFull/ecolink-building.png"
+   ]
+  ],
+  "status": 200,
+  "final": "https://eco-link.vn/assetsFull/ecolink-building.png",
+  "robotsHeader": "",
+  "mime": "image/png",
+  "range": "",
+  "size": 2611488,
+  "sec": 0.69,
+  "decoded": "PNG",
+  "dimensions": [
+   1536,
+   1024
+  ]
+ },
+ {
+  "url": "https://eco-link.vn/assetsFull/image 1.png",
+  "at": "2026-12-29T04:38:10.168140+00:00",
+  "chain": [
+   [
+    200,
+    "https://eco-link.vn/assetsFull/image 1.png"
+   ]
+  ],
+  "status": 200,
+  "final": "https://eco-link.vn/assetsFull/image 1.png",
+  "robotsHeader": "",
+  "mime": "image/png",
+  "range": "",
+  "size": 33846,
+  "sec": 0.72,
+  "decoded": "PNG",
+  "dimensions": [
+   265,
+   102
+  ]
+ },
+ {
+  "url": "https://eco-link.vn/assetsFull/logo HR 1.png",
+  "at": "2026-12-29T04:38:10.738269+00:00",
+  "chain": [
+   [
+    200,
+    "https://eco-link.vn/assetsFull/logo HR 1.png"
+   ]
+  ],
+  "status": 200,
+  "final": "https://eco-link.vn/assetsFull/logo HR 1.png",
+  "robotsHeader": "",
+  "mime": "image/png",
+  "range": "",
+  "size": 7371,
+  "sec": 0.34,
+  "decoded": "PNG",
+  "dimensions": [
+   338,
+   86
+  ]
+ },
+ {
+  "url": "https://eco-link.vn/assetsFull/mayquet1.jpg",
+  "at": "2026-12-29T04:38:10.749271+00:00",
+  "chain": [
+   [
+    200,
+    "https://eco-link.vn/assetsFull/mayquet1.jpg"
+   ]
+  ],
+  "status": 200,
+  "final": "https://eco-link.vn/assetsFull/mayquet1.jpg",
+  "robotsHeader": "",
+  "mime": "image/jpeg",
+  "range": "",
+  "size": 69122,
+  "sec": 0.55,
+  "decoded": "JPEG",
+  "dimensions": [
+   600,
+   450
+  ]
+ },
+ {
+  "url": "https://eco-link.vn/assetsFull/mayquet2.jpg",
+  "at": "2026-12-29T04:38:10.889304+00:00",
+  "chain": [
+   [
+    200,
+    "https://eco-link.vn/assetsFull/mayquet2.jpg"
+   ]
+  ],
+  "status": 200,
+  "final": "https://eco-link.vn/assetsFull/mayquet2.jpg",
+  "robotsHeader": "",
+  "mime": "image/jpeg",
+  "range": "",
+  "size": 85143,
+  "sec": 0.59,
+  "decoded": "JPEG",
+  "dimensions": [
+   600,
+   510
+  ]
+ },
+ {
+  "url": "https://eco-link.vn/assetsFull/mayquet3.png",
+  "at": "2026-12-29T04:38:11.089350+00:00",
+  "chain": [
+   [
+    200,
+    "https://eco-link.vn/assetsFull/mayquet3.png"
+   ]
+  ],
+  "status": 200,
+  "final": "https://eco-link.vn/assetsFull/mayquet3.png",
+  "robotsHeader": "",
+  "mime": "image/png",
+  "range": "",
+  "size": 285938,
+  "sec": 0.62,
+  "decoded": "PNG",
+  "dimensions": [
+   700,
+   484
+  ]
+ },
+ {
+  "url": "https://eco-link.vn/assetsFull/vitro-antibody-hero-leica.png",
+  "at": "2026-12-29T04:38:11.296076+00:00",
+  "chain": [
+   [
+    200,
+    "https://eco-link.vn/assetsFull/vitro-antibody-hero-leica.png"
+   ]
+  ],
+  "status": 200,
+  "final": "https://eco-link.vn/assetsFull/vitro-antibody-hero-leica.png",
+  "robotsHeader": "",
+  "mime": "image/png",
+  "range": "",
+  "size": 2387389,
+  "sec": 0.77,
+  "decoded": "PNG",
+  "dimensions": [
+   2123,
+   741
+  ]
+ },
+ {
+  "url": "https://eco-link.vn/assetsFull/vitro.png",
+  "at": "2026-12-29T04:38:11.490120+00:00",
+  "chain": [
+   [
+    200,
+    "https://eco-link.vn/assetsFull/vitro.png"
+   ]
+  ],
+  "status": 200,
+  "final": "https://eco-link.vn/assetsFull/vitro.png",
+  "robotsHeader": "",
+  "mime": "image/png",
+  "range": "",
+  "size": 39511,
+  "sec": 0.77,
+  "decoded": "PNG",
+  "dimensions": [
+   1916,
+   597
+  ]
+ },
+ {
+  "url": "https://eco-link.vn/images/ban-phau-tich-benh-pham-trimming-tech-130-bio-optica.webp",
+  "at": "2026-12-29T04:38:11.721783+00:00",
+  "chain": [
+   [
+    200,
+    "https://eco-link.vn/images/ban-phau-tich-benh-pham-trimming-tech-130-bio-optica.webp"
+   ]
+  ],
+  "status": 200,
+  "final": "https://eco-link.vn/images/ban-phau-tich-benh-pham-trimming-tech-130-bio-optica.webp",
+  "robotsHeader": "",
+  "mime": "image/webp",
+  "range": "",
+  "size": 124942,
+  "sec": 0.75,
+  "decoded": "WEBP",
+  "dimensions": [
+   1670,
+   1402
+  ]
+ },
+ {
+  "url": "https://eco-link.vn/images/bio-optica-b-print-c.webp",
+  "at": "2026-12-29T04:38:12.106556+00:00",
+  "chain": [
+   [
+    200,
+    "https://eco-link.vn/images/bio-optica-b-print-c.webp"
+   ]
+  ],
+  "status": 200,
+  "final": "https://eco-link.vn/images/bio-optica-b-print-c.webp",
+  "robotsHeader": "",
+  "mime": "image/webp",
+  "range": "",
+  "size": 53210,
+  "sec": 0.56,
+  "decoded": "WEBP",
+  "dimensions": [
+   479,
+   911
+  ]
+ },
+ {
+  "url": "https://eco-link.vn/images/bio-optica-trimming-tech-150.webp",
+  "at": "2026-12-29T04:38:12.257287+00:00",
+  "chain": [
+   [
+    200,
+    "https://eco-link.vn/images/bio-optica-trimming-tech-150.webp"
+   ]
+  ],
+  "status": 200,
+  "final": "https://eco-link.vn/images/bio-optica-trimming-tech-150.webp",
+  "robotsHeader": "",
+  "mime": "image/webp",
+  "range": "",
+  "size": 39146,
+  "sec": 0.64,
+  "decoded": "WEBP",
+  "dimensions": [
+   564,
+   705
+  ]
+ },
+ {
+  "url": "https://eco-link.vn/images/bio-optica-trimming-tech-180.webp",
+  "at": "2026-12-29T04:38:12.538761+00:00",
+  "chain": [
+   [
+    200,
+    "https://eco-link.vn/images/bio-optica-trimming-tech-180.webp"
+   ]
+  ],
+  "status": 200,
+  "final": "https://eco-link.vn/images/bio-optica-trimming-tech-180.webp",
+  "robotsHeader": "",
+  "mime": "image/webp",
+  "range": "",
+  "size": 38804,
+  "sec": 0.55,
+  "decoded": "WEBP",
+  "dimensions": [
+   573,
+   721
+  ]
+ },
+ {
+  "url": "https://eco-link.vn/images/bio-optica-wb100.webp",
+  "at": "2026-12-29T04:38:12.698034+00:00",
+  "chain": [
+   [
+    200,
+    "https://eco-link.vn/images/bio-optica-wb100.webp"
+   ]
+  ],
+  "status": 200,
+  "final": "https://eco-link.vn/images/bio-optica-wb100.webp",
+  "robotsHeader": "",
+  "mime": "image/webp",
+  "range": "",
+  "size": 25034,
+  "sec": 0.59,
+  "decoded": "WEBP",
+  "dimensions": [
+   1024,
+   558
+  ]
+ },
+ {
+  "url": "https://eco-link.vn/images/may-xu-ly-mo-bio-optica-b-pro450.webp",
+  "at": "2026-12-29T04:38:12.900810+00:00",
+  "chain": [
+   [
+    200,
+    "https://eco-link.vn/images/may-xu-ly-mo-bio-optica-b-pro450.webp"
+   ]
+  ],
+  "status": 200,
+  "final": "https://eco-link.vn/images/may-xu-ly-mo-bio-optica-b-pro450.webp",
+  "robotsHeader": "",
+  "mime": "image/webp",
+  "range": "",
+  "size": 108348,
+  "sec": 0.61,
+  "decoded": "WEBP",
+  "dimensions": [
+   1550,
+   1301
+  ]
+ },
+ {
+  "url": "https://eco-link.vn/news-media/bio-optica-057f4a347c62eb33b5.webp",
+  "at": "2026-12-29T04:38:13.093864+00:00",
+  "chain": [
+   [
+    200,
+    "https://eco-link.vn/news-media/bio-optica-057f4a347c62eb33b5.webp"
+   ]
+  ],
+  "status": 200,
+  "final": "https://eco-link.vn/news-media/bio-optica-057f4a347c62eb33b5.webp",
+  "robotsHeader": "",
+  "mime": "image/webp",
+  "range": "",
+  "size": 23782,
+  "sec": 0.59,
+  "decoded": "WEBP",
+  "dimensions": [
+   500,
+   300
+  ]
+ },
+ {
+  "url": "https://eco-link.vn/news-media/bio-optica-0f64f4b42dc607a7fa.webp",
+  "at": "2026-12-29T04:38:13.309847+00:00",
+  "chain": [
+   [
+    200,
+    "https://eco-link.vn/news-media/bio-optica-0f64f4b42dc607a7fa.webp"
+   ]
+  ],
+  "status": 200,
+  "final": "https://eco-link.vn/news-media/bio-optica-0f64f4b42dc607a7fa.webp",
+  "robotsHeader": "",
+  "mime": "image/webp",
+  "range": "",
+  "size": 24212,
+  "sec": 0.59,
+  "decoded": "WEBP",
+  "dimensions": [
+   500,
+   300
+  ]
+ },
+ {
+  "url": "https://eco-link.vn/news-media/bio-optica-16669f01b0085802af.webp",
+  "at": "2026-12-29T04:38:13.595271+00:00",
+  "chain": [
+   [
+    200,
+    "https://eco-link.vn/news-media/bio-optica-16669f01b0085802af.webp"
+   ]
+  ],
+  "status": 200,
+  "final": "https://eco-link.vn/news-media/bio-optica-16669f01b0085802af.webp",
+  "robotsHeader": "",
+  "mime": "image/webp",
+  "range": "",
+  "size": 27930,
+  "sec": 0.52,
+  "decoded": "WEBP",
+  "dimensions": [
+   750,
+   450
+  ]
+ },
+ {
+  "url": "https://eco-link.vn/news-media/bio-optica-21490e2ea2f6eb42aa.webp",
+  "at": "2026-12-29T04:38:13.704294+00:00",
+  "chain": [
+   [
+    200,
+    "https://eco-link.vn/news-media/bio-optica-21490e2ea2f6eb42aa.webp"
+   ]
+  ],
+  "status": 200,
+  "final": "https://eco-link.vn/news-media/bio-optica-21490e2ea2f6eb42aa.webp",
+  "robotsHeader": "",
+  "mime": "image/webp",
+  "range": "",
+  "size": 21864,
+  "sec": 0.61,
+  "decoded": "WEBP",
+  "dimensions": [
+   500,
+   275
+  ]
+ },
+ {
+  "url": "https://eco-link.vn/news-media/bio-optica-2af7620c6af2966e3c.webp",
+  "at": "2026-12-29T04:38:13.922104+00:00",
+  "chain": [
+   [
+    200,
+    "https://eco-link.vn/news-media/bio-optica-2af7620c6af2966e3c.webp"
+   ]
+  ],
+  "status": 200,
+  "final": "https://eco-link.vn/news-media/bio-optica-2af7620c6af2966e3c.webp",
+  "robotsHeader": "",
+  "mime": "image/webp",
+  "range": "",
+  "size": 22664,
+  "sec": 0.61,
+  "decoded": "WEBP",
+  "dimensions": [
+   500,
+   300
+  ]
+ },
+ {
+  "url": "https://eco-link.vn/news-media/bio-optica-4d91fc933e99affff0.webp",
+  "at": "2026-12-29T04:38:14.125838+00:00",
+  "chain": [
+   [
+    200,
+    "https://eco-link.vn/news-media/bio-optica-4d91fc933e99affff0.webp"
+   ]
+  ],
+  "status": 200,
+  "final": "https://eco-link.vn/news-media/bio-optica-4d91fc933e99affff0.webp",
+  "robotsHeader": "",
+  "mime": "image/webp",
+  "range": "",
+  "size": 14652,
+  "sec": 0.59,
+  "decoded": "WEBP",
+  "dimensions": [
+   500,
+   330
+  ]
+ },
+ {
+  "url": "https://eco-link.vn/news-media/bio-optica-639a8a7cfdb3e57678.webp",
+  "at": "2026-12-29T04:38:14.324603+00:00",
+  "chain": [
+   [
+    200,
+    "https://eco-link.vn/news-media/bio-optica-639a8a7cfdb3e57678.webp"
+   ]
+  ],
+  "status": 200,
+  "final": "https://eco-link.vn/news-media/bio-optica-639a8a7cfdb3e57678.webp",
+  "robotsHeader": "",
+  "mime": "image/webp",
+  "range": "",
+  "size": 17950,
+  "sec": 0.59,
+  "decoded": "WEBP",
+  "dimensions": [
+   500,
+   335
+  ]
+ },
+ {
+  "url": "https://eco-link.vn/news-media/bio-optica-71343ba567ddfea712.webp",
+  "at": "2026-12-29T04:38:14.540640+00:00",
+  "chain": [
+   [
+    200,
+    "https://eco-link.vn/news-media/bio-optica-71343ba567ddfea712.webp"
+   ]
+  ],
+  "status": 200,
+  "final": "https://eco-link.vn/news-media/bio-optica-71343ba567ddfea712.webp",
+  "robotsHeader": "",
+  "mime": "image/webp",
+  "range": "",
+  "size": 24810,
+  "sec": 0.59,
+  "decoded": "WEBP",
+  "dimensions": [
+   500,
+   300
+  ]
+ },
+ {
+  "url": "https://eco-link.vn/news-media/bio-optica-78a7974979e2b3357a.webp",
+  "at": "2026-12-29T04:38:14.737690+00:00",
+  "chain": [
+   [
+    200,
+    "https://eco-link.vn/news-media/bio-optica-78a7974979e2b3357a.webp"
+   ]
+  ],
+  "status": 200,
+  "final": "https://eco-link.vn/news-media/bio-optica-78a7974979e2b3357a.webp",
+  "robotsHeader": "",
+  "mime": "image/webp",
+  "range": "",
+  "size": 24950,
+  "sec": 0.59,
+  "decoded": "WEBP",
+  "dimensions": [
+   500,
+   300
+  ]
+ },
+ {
+  "url": "https://eco-link.vn/news-media/bio-optica-7ac073f99f92346b41.webp",
+  "at": "2026-12-29T04:38:14.936735+00:00",
+  "chain": [
+   [
+    200,
+    "https://eco-link.vn/news-media/bio-optica-7ac073f99f92346b41.webp"
+   ]
+  ],
+  "status": 200,
+  "final": "https://eco-link.vn/news-media/bio-optica-7ac073f99f92346b41.webp",
+  "robotsHeader": "",
+  "mime": "image/webp",
+  "range": "",
+  "size": 24642,
+  "sec": 0.62,
+  "decoded": "WEBP",
+  "dimensions": [
+   500,
+   300
+  ]
+ },
+ {
+  "url": "https://eco-link.vn/news-media/bio-optica-7ee54dbd89d98884bc.webp",
+  "at": "2026-12-29T04:38:15.130775+00:00",
+  "chain": [
+   [
+    200,
+    "https://eco-link.vn/news-media/bio-optica-7ee54dbd89d98884bc.webp"
+   ]
+  ],
+  "status": 200,
+  "final": "https://eco-link.vn/news-media/bio-optica-7ee54dbd89d98884bc.webp",
+  "robotsHeader": "",
+  "mime": "image/webp",
+  "range": "",
+  "size": 16856,
+  "sec": 0.62,
+  "decoded": "WEBP",
+  "dimensions": [
+   500,
+   300
+  ]
+ },
+ {
+  "url": "https://eco-link.vn/news-media/bio-optica-897e4d2461b14ff6c6.webp",
+  "at": "2026-12-29T04:38:15.342841+00:00",
+  "chain": [
+   [
+    200,
+    "https://eco-link.vn/news-media/bio-optica-897e4d2461b14ff6c6.webp"
+   ]
+  ],
+  "status": 200,
+  "final": "https://eco-link.vn/news-media/bio-optica-897e4d2461b14ff6c6.webp",
+  "robotsHeader": "",
+  "mime": "image/webp",
+  "range": "",
+  "size": 16652,
+  "sec": 0.62,
+  "decoded": "WEBP",
+  "dimensions": [
+   500,
+   300
+  ]
+ },
+ {
+  "url": "https://eco-link.vn/news-media/bio-optica-9a9e79f84d63a97f1b.webp",
+  "at": "2026-12-29T04:38:15.566205+00:00",
+  "chain": [
+   [
+    200,
+    "https://eco-link.vn/news-media/bio-optica-9a9e79f84d63a97f1b.webp"
+   ]
+  ],
+  "status": 200,
+  "final": "https://eco-link.vn/news-media/bio-optica-9a9e79f84d63a97f1b.webp",
+  "robotsHeader": "",
+  "mime": "image/webp",
+  "range": "",
+  "size": 25172,
+  "sec": 0.59,
+  "decoded": "WEBP",
+  "dimensions": [
+   500,
+   300
+  ]
+ },
+ {
+  "url": "https://eco-link.vn/news-media/bio-optica-a2c578158c41b63df7.webp",
+  "at": "2026-12-29T04:38:15.763266+00:00",
+  "chain": [
+   [
+    200,
+    "https://eco-link.vn/news-media/bio-optica-a2c578158c41b63df7.webp"
+   ]
+  ],
+  "status": 200,
+  "final": "https://eco-link.vn/news-media/bio-optica-a2c578158c41b63df7.webp",
+  "robotsHeader": "",
+  "mime": "image/webp",
+  "range": "",
+  "size": 18938,
+  "sec": 0.58,
+  "decoded": "WEBP",
+  "dimensions": [
+   500,
+   300
+  ]
+ },
+ {
+  "url": "https://eco-link.vn/news-media/bio-optica-a92da027f09e906bbd.webp",
+  "at": "2026-12-29T04:38:15.973419+00:00",
+  "chain": [
+   [
+    200,
+    "https://eco-link.vn/news-media/bio-optica-a92da027f09e906bbd.webp"
+   ]
+  ],
+  "status": 200,
+  "final": "https://eco-link.vn/news-media/bio-optica-a92da027f09e906bbd.webp",
+  "robotsHeader": "",
+  "mime": "image/webp",
+  "range": "",
+  "size": 23358,
+  "sec": 0.61,
+  "decoded": "WEBP",
+  "dimensions": [
+   500,
+   300
+  ]
+ },
+ {
+  "url": "https://eco-link.vn/news-media/bio-optica-ab96954f6a665e4016.webp",
+  "at": "2026-12-29T04:38:16.167824+00:00",
+  "chain": [
+   [
+    200,
+    "https://eco-link.vn/news-media/bio-optica-ab96954f6a665e4016.webp"
+   ]
+  ],
+  "status": 200,
+  "final": "https://eco-link.vn/news-media/bio-optica-ab96954f6a665e4016.webp",
+  "robotsHeader": "",
+  "mime": "image/webp",
+  "range": "",
+  "size": 27364,
+  "sec": 0.61,
+  "decoded": "WEBP",
+  "dimensions": [
+   500,
+   334
+  ]
+ },
+ {
+  "url": "https://eco-link.vn/news-media/bio-optica-c6cba37099fa40683c.webp",
+  "at": "2026-12-29T04:38:16.357766+00:00",
+  "chain": [
+   [
+    200,
+    "https://eco-link.vn/news-media/bio-optica-c6cba37099fa40683c.webp"
+   ]
+  ],
+  "status": 200,
+  "final": "https://eco-link.vn/news-media/bio-optica-c6cba37099fa40683c.webp",
+  "robotsHeader": "",
+  "mime": "image/webp",
+  "range": "",
+  "size": 24986,
+  "sec": 0.62,
+  "decoded": "WEBP",
+  "dimensions": [
+   500,
+   300
+  ]
+ },
+ {
+  "url": "https://eco-link.vn/news-media/bio-optica-c7664a20fe41fd80ff.webp",
+  "at": "2026-12-29T04:38:16.591990+00:00",
+  "chain": [
+   [
+    200,
+    "https://eco-link.vn/news-media/bio-optica-c7664a20fe41fd80ff.webp"
+   ]
+  ],
+  "status": 200,
+  "final": "https://eco-link.vn/news-media/bio-optica-c7664a20fe41fd80ff.webp",
+  "robotsHeader": "",
+  "mime": "image/webp",
+  "range": "",
+  "size": 17112,
+  "sec": 0.58,
+  "decoded": "WEBP",
+  "dimensions": [
+   500,
+   334
+  ]
+ },
+ {
+  "url": "https://eco-link.vn/news-media/bio-optica-d2650a65b04535c329.webp",
+  "at": "2026-12-29T04:38:16.790715+00:00",
+  "chain": [
+   [
+    200,
+    "https://eco-link.vn/news-media/bio-optica-d2650a65b04535c329.webp"
+   ]
+  ],
+  "status": 200,
+  "final": "https://eco-link.vn/news-media/bio-optica-d2650a65b04535c329.webp",
+  "robotsHeader": "",
+  "mime": "image/webp",
+  "range": "",
+  "size": 21768,
+  "sec": 0.59,
+  "decoded": "WEBP",
+  "dimensions": [
+   500,
+   300
+  ]
+ },
+ {
+  "url": "https://eco-link.vn/news-media/bio-optica-ddd4c34cfef17a3784.webp",
+  "at": "2026-12-29T04:38:16.999763+00:00",
+  "chain": [
+   [
+    200,
+    "https://eco-link.vn/news-media/bio-optica-ddd4c34cfef17a3784.webp"
+   ]
+  ],
+  "status": 200,
+  "final": "https://eco-link.vn/news-media/bio-optica-ddd4c34cfef17a3784.webp",
+  "robotsHeader": "",
+  "mime": "image/webp",
+  "range": "",
+  "size": 44032,
+  "sec": 0.58,
+  "decoded": "WEBP",
+  "dimensions": [
+   500,
+   300
+  ]
+ },
+ {
+  "url": "https://eco-link.vn/news-media/bio-optica-de8933c969846eb823.webp",
+  "at": "2026-12-29T04:38:17.185804+00:00",
+  "chain": [
+   [
+    200,
+    "https://eco-link.vn/news-media/bio-optica-de8933c969846eb823.webp"
+   ]
+  ],
+  "status": 200,
+  "final": "https://eco-link.vn/news-media/bio-optica-de8933c969846eb823.webp",
+  "robotsHeader": "",
+  "mime": "image/webp",
+  "range": "",
+  "size": 22826,
+  "sec": 0.59,
+  "decoded": "WEBP",
+  "dimensions": [
+   500,
+   300
+  ]
+ },
+ {
+  "url": "https://eco-link.vn/news-media/bio-optica-e6379d8151f8ae7035.webp",
+  "at": "2026-12-29T04:38:17.397857+00:00",
+  "chain": [
+   [
+    200,
+    "https://eco-link.vn/news-media/bio-optica-e6379d8151f8ae7035.webp"
+   ]
+  ],
+  "status": 200,
+  "final": "https://eco-link.vn/news-media/bio-optica-e6379d8151f8ae7035.webp",
+  "robotsHeader": "",
+  "mime": "image/webp",
+  "range": "",
+  "size": 20898,
+  "sec": 0.58,
+  "decoded": "WEBP",
+  "dimensions": [
+   500,
+   300
+  ]
+ },
+ {
+  "url": "https://eco-link.vn/news-media/bio-optica-e8b4bd41c09b21bc3a.webp",
+  "at": "2026-12-29T04:38:17.596900+00:00",
+  "chain": [
+   [
+    200,
+    "https://eco-link.vn/news-media/bio-optica-e8b4bd41c09b21bc3a.webp"
+   ]
+  ],
+  "status": 200,
+  "final": "https://eco-link.vn/news-media/bio-optica-e8b4bd41c09b21bc3a.webp",
+  "robotsHeader": "",
+  "mime": "image/webp",
+  "range": "",
+  "size": 21034,
+  "sec": 0.56,
+  "decoded": "WEBP",
+  "dimensions": [
+   500,
+   300
+  ]
+ },
+ {
+  "url": "https://eco-link.vn/news-media/bio-optica-ea820736f3d1a22ce8.webp",
+  "at": "2026-12-29T04:38:17.796615+00:00",
+  "chain": [
+   [
+    200,
+    "https://eco-link.vn/news-media/bio-optica-ea820736f3d1a22ce8.webp"
+   ]
+  ],
+  "status": 200,
+  "final": "https://eco-link.vn/news-media/bio-optica-ea820736f3d1a22ce8.webp",
+  "robotsHeader": "",
+  "mime": "image/webp",
+  "range": "",
+  "size": 16752,
+  "sec": 0.55,
+  "decoded": "WEBP",
+  "dimensions": [
+   500,
+   281
+  ]
+ },
+ {
+  "url": "https://eco-link.vn/news-media/citotest-pci-b0028d0ef6a382358d.webp",
+  "at": "2026-12-29T04:38:17.982659+00:00",
+  "chain": [
+   [
+    200,
+    "https://eco-link.vn/news-media/citotest-pci-b0028d0ef6a382358d.webp"
+   ]
+  ],
+  "status": 200,
+  "final": "https://eco-link.vn/news-media/citotest-pci-b0028d0ef6a382358d.webp",
+  "robotsHeader": "",
+  "mime": "image/webp",
+  "range": "",
+  "size": 21130,
+  "sec": 0.69,
+  "decoded": "WEBP",
+  "dimensions": [
+   640,
+   640
+  ]
+ },
+ {
+  "url": "https://eco-link.vn/notices/2412-2026-scan-preview.png",
+  "at": "2026-12-29T04:38:18.170702+00:00",
+  "chain": [
+   [
+    200,
+    "https://eco-link.vn/notices/2412-2026-scan-preview.png"
+   ]
+  ],
+  "status": 200,
+  "final": "https://eco-link.vn/notices/2412-2026-scan-preview.png",
+  "robotsHeader": "",
+  "mime": "image/png",
+  "range": "",
+  "size": 776956,
+  "sec": 0.72,
+  "decoded": "PNG",
+  "dimensions": [
+   956,
+   1350
+  ]
+ },
+ {
+  "url": "https://eco-link.vn/uploads/1794194765083_Visoria_B.webp",
+  "at": "2026-12-29T04:38:18.344739+00:00",
+  "chain": [
+   [
+    200,
+    "https://eco-link.vn/uploads/1794194765083_Visoria_B.webp"
+   ]
+  ],
+  "status": 200,
+  "final": "https://eco-link.vn/uploads/1794194765083_Visoria_B.webp",
+  "robotsHeader": "",
+  "mime": "image/webp",
+  "range": "",
+  "size": 33040,
+  "sec": 0.75,
+  "decoded": "WEBP",
+  "dimensions": [
+   740,
+   416
+  ]
+ },
+ {
+  "url": "https://eco-link.vn/uploads/1794897901431_MaTeo_TL_FL.webp",
+  "at": "2026-12-29T04:38:18.684817+00:00",
+  "chain": [
+   [
+    200,
+    "https://eco-link.vn/uploads/1794897901431_MaTeo_TL_FL.webp"
+   ]
+  ],
+  "status": 200,
+  "final": "https://eco-link.vn/uploads/1794897901431_MaTeo_TL_FL.webp",
+  "robotsHeader": "",
+  "mime": "image/webp",
+  "range": "",
+  "size": 20484,
+  "sec": 0.61,
+  "decoded": "WEBP",
+  "dimensions": [
+   740,
+   416
+  ]
+ },
+ {
+  "url": "https://eco-link.vn/uploads/1794907143218_LOGO-VITRO-MASTER-DIAGNOSTICA__1_.png",
+  "at": "2026-12-29T04:38:18.916869+00:00",
+  "chain": [
+   [
+    200,
+    "https://eco-link.vn/uploads/1794907143218_LOGO-VITRO-MASTER-DIAGNOSTICA__1_.png"
+   ]
+  ],
+  "status": 200,
+  "final": "https://eco-link.vn/uploads/1794907143218_LOGO-VITRO-MASTER-DIAGNOSTICA__1_.png",
+  "robotsHeader": "",
+  "mime": "image/png",
+  "range": "",
+  "size": 39511,
+  "sec": 0.59,
+  "decoded": "PNG",
+  "dimensions": [
+   1916,
+   597
+  ]
+ },
+ {
+  "url": "https://eco-link.vn/uploads/1794907431595_IPI.avif",
+  "at": "2026-12-29T04:38:19.106759+00:00",
+  "chain": [
+   [
+    200,
+    "https://eco-link.vn/uploads/1794907431595_IPI.avif"
+   ]
+  ],
+  "status": 200,
+  "final": "https://eco-link.vn/uploads/1794907431595_IPI.avif",
+  "robotsHeader": "",
+  "mime": "image/avif",
+  "range": "",
+  "size": 2135,
+  "sec": 0.58,
+  "decoded": "AVIF",
+  "dimensions": [
+   210,
+   174
+  ]
+ },
+ {
+  "url": "https://eco-link.vn/uploads/1798194212259_dvm6-a-01.webp",
+  "at": "2026-12-29T04:38:19.311807+00:00",
+  "chain": [
+   [
+    200,
+    "https://eco-link.vn/uploads/1798194212259_dvm6-a-01.webp"
+   ]
+  ],
+  "status": 200,
+  "final": "https://eco-link.vn/uploads/1798194212259_dvm6-a-01.webp",
+  "robotsHeader": "",
+  "mime": "image/webp",
+  "range": "",
+  "size": 136432,
+  "sec": 0.58,
+  "decoded": "WEBP",
+  "dimensions": [
+   1600,
+   1200
+  ]
+ },
+ {
+  "url": "https://eco-link.vn/uploads/1798202310529_bio-optica-b-pro450-01.webp",
+  "at": "2026-12-29T04:38:19.508850+00:00",
+  "chain": [
+   [
+    200,
+    "https://eco-link.vn/uploads/1798202310529_bio-optica-b-pro450-01.webp"
+   ]
+  ],
+  "status": 200,
+  "final": "https://eco-link.vn/uploads/1798202310529_bio-optica-b-pro450-01.webp",
+  "robotsHeader": "",
+  "mime": "image/webp",
+  "range": "",
+  "size": 56244,
+  "sec": 0.61,
+  "decoded": "WEBP",
+  "dimensions": [
+   1086,
+   1448
+  ]
+ },
+ {
+  "url": "https://eco-link.vn/uploads/1798202310619_bio-optica-b-pro450-03.webp",
+  "at": "2026-12-29T04:38:19.814919+00:00",
+  "chain": [
+   [
+    200,
+    "https://eco-link.vn/uploads/1798202310619_bio-optica-b-pro450-03.webp"
+   ]
+  ],
+  "status": 200,
+  "final": "https://eco-link.vn/uploads/1798202310619_bio-optica-b-pro450-03.webp",
+  "robotsHeader": "",
+  "mime": "image/webp",
+  "range": "",
+  "size": 110672,
+  "sec": 0.5,
+  "decoded": "WEBP",
+  "dimensions": [
+   1086,
+   1448
+  ]
+ },
+ {
+  "url": "https://eco-link.vn/uploads/1798202310685_bio-optica-b-pro450-05.webp",
+  "at": "2026-12-29T04:38:19.969953+00:00",
+  "chain": [
+   [
+    200,
+    "https://eco-link.vn/uploads/1798202310685_bio-optica-b-pro450-05.webp"
+   ]
+  ],
+  "status": 200,
+  "final": "https://eco-link.vn/uploads/1798202310685_bio-optica-b-pro450-05.webp",
+  "robotsHeader": "",
+  "mime": "image/webp",
+  "range": "",
+  "size": 60968,
+  "sec": 0.56,
+  "decoded": "WEBP",
+  "dimensions": [
+   1086,
+   1448
+  ]
+ },
+ {
+  "url": "https://eco-link.vn/uploads/1798202310731_bio-optica-b-pro450-06.webp",
+  "at": "2026-12-29T04:38:20.176008+00:00",
+  "chain": [
+   [
+    200,
+    "https://eco-link.vn/uploads/1798202310731_bio-optica-b-pro450-06.webp"
+   ]
+  ],
+  "status": 200,
+  "final": "https://eco-link.vn/uploads/1798202310731_bio-optica-b-pro450-06.webp",
+  "robotsHeader": "",
+  "mime": "image/webp",
+  "range": "",
+  "size": 67350,
+  "sec": 0.61,
+  "decoded": "WEBP",
+  "dimensions": [
+   1448,
+   1086
+  ]
+ },
+ {
+  "url": "https://eco-link.vn/uploads/1798202310756_bio-optica-b-pro450-07.webp",
+  "at": "2026-12-29T04:38:20.380547+00:00",
+  "chain": [
+   [
+    200,
+    "https://eco-link.vn/uploads/1798202310756_bio-optica-b-pro450-07.webp"
+   ]
+  ],
+  "status": 200,
+  "final": "https://eco-link.vn/uploads/1798202310756_bio-optica-b-pro450-07.webp",
+  "robotsHeader": "",
+  "mime": "image/webp",
+  "range": "",
+  "size": 95650,
+  "sec": 0.62,
+  "decoded": "WEBP",
+  "dimensions": [
+   1086,
+   1448
+  ]
+ },
+ {
+  "url": "https://eco-link.vn/uploads/1798202310778_bio-optica-b-pro450-09.webp",
+  "at": "2026-12-29T04:38:20.600606+00:00",
+  "chain": [
+   [
+    200,
+    "https://eco-link.vn/uploads/1798202310778_bio-optica-b-pro450-09.webp"
+   ]
+  ],
+  "status": 200,
+  "final": "https://eco-link.vn/uploads/1798202310778_bio-optica-b-pro450-09.webp",
+  "robotsHeader": "",
+  "mime": "image/webp",
+  "range": "",
+  "size": 61856,
+  "sec": 0.59,
+  "decoded": "WEBP",
+  "dimensions": [
+   1086,
+   1448
+  ]
+ },
+ {
+  "url": "https://eco-link.vn/uploads/1798202310813_bio-optica-b-pro450-10.webp",
+  "at": "2026-12-29T04:38:20.855656+00:00",
+  "chain": [
+   [
+    200,
+    "https://eco-link.vn/uploads/1798202310813_bio-optica-b-pro450-10.webp"
+   ]
+  ],
+  "status": 200,
+  "final": "https://eco-link.vn/uploads/1798202310813_bio-optica-b-pro450-10.webp",
+  "robotsHeader": "",
+  "mime": "image/webp",
+  "range": "",
+  "size": 95550,
+  "sec": 0.56,
+  "decoded": "WEBP",
+  "dimensions": [
+   1086,
+   1448
+  ]
+ },
+ {
+  "url": "https://eco-link.vn/uploads/1798202310836_bio-optica-b-pro450-11.webp",
+  "at": "2026-12-29T04:38:21.060702+00:00",
+  "chain": [
+   [
+    200,
+    "https://eco-link.vn/uploads/1798202310836_bio-optica-b-pro450-11.webp"
+   ]
+  ],
+  "status": 200,
+  "final": "https://eco-link.vn/uploads/1798202310836_bio-optica-b-pro450-11.webp",
+  "robotsHeader": "",
+  "mime": "image/webp",
+  "range": "",
+  "size": 79804,
+  "sec": 0.53,
+  "decoded": "WEBP",
+  "dimensions": [
+   1086,
+   1448
+  ]
+ },
+ {
+  "url": "https://eco-link.vn/uploads/1798202310868_bio-optica-b-pro450-12.webp",
+  "at": "2026-12-29T04:38:21.245743+00:00",
+  "chain": [
+   [
+    200,
+    "https://eco-link.vn/uploads/1798202310868_bio-optica-b-pro450-12.webp"
+   ]
+  ],
+  "status": 200,
+  "final": "https://eco-link.vn/uploads/1798202310868_bio-optica-b-pro450-12.webp",
+  "robotsHeader": "",
+  "mime": "image/webp",
+  "range": "",
+  "size": 171560,
+  "sec": 0.55,
+  "decoded": "WEBP",
+  "dimensions": [
+   1086,
+   1448
+  ]
+ },
+ {
+  "url": "https://eco-link.vn/uploads/1798206257636_leica-fs-c-01.webp",
+  "at": "2026-12-29T04:38:21.458170+00:00",
+  "chain": [
+   [
+    200,
+    "https://eco-link.vn/uploads/1798206257636_leica-fs-c-01.webp"
+   ]
+  ],
+  "status": 200,
+  "final": "https://eco-link.vn/uploads/1798206257636_leica-fs-c-01.webp",
+  "robotsHeader": "",
+  "mime": "image/webp",
+  "range": "",
+  "size": 330694,
+  "sec": 0.55,
+  "decoded": "WEBP",
+  "dimensions": [
+   1750,
+   1313
+  ]
+ },
+ {
+  "url": "https://eco-link.vn/uploads/1798206257760_leica-fs-c-02.webp",
+  "at": "2026-12-29T04:38:21.639796+00:00",
+  "chain": [
+   [
+    200,
+    "https://eco-link.vn/uploads/1798206257760_leica-fs-c-02.webp"
+   ]
+  ],
+  "status": 200,
+  "final": "https://eco-link.vn/uploads/1798206257760_leica-fs-c-02.webp",
+  "robotsHeader": "",
+  "mime": "image/webp",
+  "range": "",
+  "size": 183794,
+  "sec": 0.58,
+  "decoded": "WEBP",
+  "dimensions": [
+   1750,
+   1313
+  ]
+ },
+ {
+  "url": "https://eco-link.vn/uploads/1798206257823_leica-fs-c-03.webp",
+  "at": "2026-12-29T04:38:21.844841+00:00",
+  "chain": [
+   [
+    200,
+    "https://eco-link.vn/uploads/1798206257823_leica-fs-c-03.webp"
+   ]
+  ],
+  "status": 200,
+  "final": "https://eco-link.vn/uploads/1798206257823_leica-fs-c-03.webp",
+  "robotsHeader": "",
+  "mime": "image/webp",
+  "range": "",
+  "size": 133638,
+  "sec": 0.61,
+  "decoded": "WEBP",
+  "dimensions": [
+   1200,
+   1600
+  ]
+ },
+ {
+  "url": "https://eco-link.vn/uploads/1798206257867_leica-fs-c-04.webp",
+  "at": "2026-12-29T04:38:22.083895+00:00",
+  "chain": [
+   [
+    200,
+    "https://eco-link.vn/uploads/1798206257867_leica-fs-c-04.webp"
+   ]
+  ],
+  "status": 200,
+  "final": "https://eco-link.vn/uploads/1798206257867_leica-fs-c-04.webp",
+  "robotsHeader": "",
+  "mime": "image/webp",
+  "range": "",
+  "size": 292892,
+  "sec": 0.59,
+  "decoded": "WEBP",
+  "dimensions": [
+   1750,
+   1313
+  ]
+ },
+ {
+  "url": "https://eco-link.vn/uploads/1798206257965_leica-fs-c-05.webp",
+  "at": "2026-12-29T04:38:22.292942+00:00",
+  "chain": [
+   [
+    200,
+    "https://eco-link.vn/uploads/1798206257965_leica-fs-c-05.webp"
+   ]
+  ],
+  "status": 200,
+  "final": "https://eco-link.vn/uploads/1798206257965_leica-fs-c-05.webp",
+  "robotsHeader": "",
+  "mime": "image/webp",
+  "range": "",
+  "size": 391978,
+  "sec": 0.61,
+  "decoded": "WEBP",
+  "dimensions": [
+   1750,
+   1313
+  ]
+ },
+ {
+  "url": "https://eco-link.vn/uploads/1798206258020_leica-fs-c-06.webp",
+  "at": "2026-12-29T04:38:22.537848+00:00",
+  "chain": [
+   [
+    200,
+    "https://eco-link.vn/uploads/1798206258020_leica-fs-c-06.webp"
+   ]
+  ],
+  "status": 200,
+  "final": "https://eco-link.vn/uploads/1798206258020_leica-fs-c-06.webp",
+  "robotsHeader": "",
+  "mime": "image/webp",
+  "range": "",
+  "size": 191600,
+  "sec": 0.67,
+  "decoded": "WEBP",
+  "dimensions": [
+   1750,
+   1313
+  ]
+ },
+ {
+  "url": "https://eco-link.vn/uploads/1798206258064_leica-fs-c-07.webp",
+  "at": "2026-12-29T04:38:22.791604+00:00",
+  "chain": [
+   [
+    200,
+    "https://eco-link.vn/uploads/1798206258064_leica-fs-c-07.webp"
+   ]
+  ],
+  "status": 200,
+  "final": "https://eco-link.vn/uploads/1798206258064_leica-fs-c-07.webp",
+  "robotsHeader": "",
+  "mime": "image/webp",
+  "range": "",
+  "size": 171538,
+  "sec": 0.64,
+  "decoded": "WEBP",
+  "dimensions": [
+   1600,
+   1200
+  ]
+ },
+ {
+  "url": "https://eco-link.vn/uploads/1798206258177_leica-fs-c-08.webp",
+  "at": "2026-12-29T04:38:23.030656+00:00",
+  "chain": [
+   [
+    200,
+    "https://eco-link.vn/uploads/1798206258177_leica-fs-c-08.webp"
+   ]
+  ],
+  "status": 200,
+  "final": "https://eco-link.vn/uploads/1798206258177_leica-fs-c-08.webp",
+  "robotsHeader": "",
+  "mime": "image/webp",
+  "range": "",
+  "size": 329510,
+  "sec": 0.59,
+  "decoded": "WEBP",
+  "dimensions": [
+   1200,
+   1600
+  ]
+ },
+ {
+  "url": "https://eco-link.vn/uploads/1798209502070_Eco-kinh-hien-vi-vi-phau-laser-leica-lmd6.svg",
+  "at": "2026-12-29T04:38:23.281715+00:00",
+  "chain": [
+   [
+    200,
+    "https://eco-link.vn/uploads/1798209502070_Eco-kinh-hien-vi-vi-phau-laser-leica-lmd6.svg"
+   ]
+  ],
+  "status": 200,
+  "final": "https://eco-link.vn/uploads/1798209502070_Eco-kinh-hien-vi-vi-phau-laser-leica-lmd6.svg",
+  "robotsHeader": "",
+  "mime": "image/svg+xml",
+  "range": "",
+  "size": 65255,
+  "sec": 0.55,
+  "svg": null,
+  "external": 0,
+  "scripts": 0,
+  "decoded": "AVIF",
+  "dimensions": [
+   800,
+   900
+  ]
+ },
+ {
+  "url": "https://eco-link.vn/uploads/1798209502704_Eco-healthport-lp.svg",
+  "at": "2026-12-29T04:38:23.468756+00:00",
+  "chain": [
+   [
+    200,
+    "https://eco-link.vn/uploads/1798209502704_Eco-healthport-lp.svg"
+   ]
+  ],
+  "status": 200,
+  "final": "https://eco-link.vn/uploads/1798209502704_Eco-healthport-lp.svg",
+  "robotsHeader": "",
+  "mime": "image/svg+xml",
+  "range": "",
+  "size": 347539,
+  "sec": 0.58,
+  "svg": null,
+  "external": 0,
+  "scripts": 0,
+  "decoded": "PNG",
+  "dimensions": [
+   945,
+   769
+  ]
+ },
+ {
+  "url": "https://eco-link.vn/uploads/1798209565436_Eco-kinh-hien-vi-thang-dung-visoria-b.svg",
+  "at": "2026-12-29T04:38:23.704973+00:00",
+  "chain": [
+   [
+    200,
+    "https://eco-link.vn/uploads/1798209565436_Eco-kinh-hien-vi-thang-dung-visoria-b.svg"
+   ]
+  ],
+  "status": 200,
+  "final": "https://eco-link.vn/uploads/1798209565436_Eco-kinh-hien-vi-thang-dung-visoria-b.svg",
+  "robotsHeader": "",
+  "mime": "image/svg+xml",
+  "range": "",
+  "size": 44336,
+  "sec": 0.58,
+  "svg": null,
+  "external": 0,
+  "scripts": 0,
+  "decoded": "WEBP",
+  "dimensions": [
+   740,
+   416
+  ]
+ },
+ {
+  "url": "https://eco-link.vn/uploads/1798209566575_Eco-kinh-hien-vi-ky-thuat-so-dvm6-a.svg",
+  "at": "2026-12-29T04:38:23.879013+00:00",
+  "chain": [
+   [
+    200,
+    "https://eco-link.vn/uploads/1798209566575_Eco-kinh-hien-vi-ky-thuat-so-dvm6-a.svg"
+   ]
+  ],
+  "status": 200,
+  "final": "https://eco-link.vn/uploads/1798209566575_Eco-kinh-hien-vi-ky-thuat-so-dvm6-a.svg",
+  "robotsHeader": "",
+  "mime": "image/svg+xml",
+  "range": "",
+  "size": 14099,
+  "sec": 0.59,
+  "svg": null,
+  "external": 0,
+  "scripts": 0,
+  "decoded": "WEBP",
+  "dimensions": [
+   740,
+   494
+  ]
+ },
+ {
+  "url": "https://eco-link.vn/uploads/1798209567783_Eco-kinh-hien-vi-thang-dung-dm4-b-dm6-b.svg",
+  "at": "2026-12-29T04:38:24.070055+00:00",
+  "chain": [
+   [
+    200,
+    "https://eco-link.vn/uploads/1798209567783_Eco-kinh-hien-vi-thang-dung-dm4-b-dm6-b.svg"
+   ]
+  ],
+  "status": 200,
+  "final": "https://eco-link.vn/uploads/1798209567783_Eco-kinh-hien-vi-thang-dung-dm4-b-dm6-b.svg",
+  "robotsHeader": "",
+  "mime": "image/svg+xml",
+  "range": "",
+  "size": 30608,
+  "sec": 0.61,
+  "svg": null,
+  "external": 0,
+  "scripts": 0,
+  "decoded": "WEBP",
+  "dimensions": [
+   740,
+   416
+  ]
+ },
+ {
+  "url": "https://eco-link.vn/uploads/1798209568924_Eco-healthport-minimax.svg",
+  "at": "2026-12-29T04:38:24.297107+00:00",
+  "chain": [
+   [
+    200,
+    "https://eco-link.vn/uploads/1798209568924_Eco-healthport-minimax.svg"
+   ]
+  ],
+  "status": 200,
+  "final": "https://eco-link.vn/uploads/1798209568924_Eco-healthport-minimax.svg",
+  "robotsHeader": "",
+  "mime": "image/svg+xml",
+  "range": "",
+  "size": 738224,
+  "sec": 0.59,
+  "svg": null,
+  "external": 0,
+  "scripts": 0,
+  "decoded": "PNG",
+  "dimensions": [
+   1217,
+   963
+  ]
+ },
+ {
+  "url": "https://eco-link.vn/uploads/1798209569993_Eco-healthport-plp.svg",
+  "at": "2026-12-29T04:38:24.486150+00:00",
+  "chain": [
+   [
+    200,
+    "https://eco-link.vn/uploads/1798209569993_Eco-healthport-plp.svg"
+   ]
+  ],
+  "status": 200,
+  "final": "https://eco-link.vn/uploads/1798209569993_Eco-healthport-plp.svg",
+  "robotsHeader": "",
+  "mime": "image/svg+xml",
+  "range": "",
+  "size": 489165,
+  "sec": 0.64,
+  "svg": null,
+  "external": 0,
+  "scripts": 0,
+  "decoded": "JPEG",
+  "dimensions": [
+   1353,
+   1134
+  ]
+ },
+ {
+  "url": "https://eco-link.vn/uploads/1798209600955_Eco-kinh-hien-vi-thang-dung-dm500.svg",
+  "at": "2026-12-29T04:38:24.720581+00:00",
+  "chain": [
+   [
+    200,
+    "https://eco-link.vn/uploads/1798209600955_Eco-kinh-hien-vi-thang-dung-dm500.svg"
+   ]
+  ],
+  "status": 200,
+  "final": "https://eco-link.vn/uploads/1798209600955_Eco-kinh-hien-vi-thang-dung-dm500.svg",
+  "robotsHeader": "",
+  "mime": "image/svg+xml",
+  "range": "",
+  "size": 19180,
+  "sec": 0.59,
+  "svg": null,
+  "external": 0,
+  "scripts": 0,
+  "decoded": "WEBP",
+  "dimensions": [
+   740,
+   494
+  ]
+ },
+ {
+  "url": "https://eco-link.vn/uploads/1798209602110_Eco-kinh-hien-vi-thang-dung-dm750.svg",
+  "at": "2026-12-29T04:38:24.922206+00:00",
+  "chain": [
+   [
+    200,
+    "https://eco-link.vn/uploads/1798209602110_Eco-kinh-hien-vi-thang-dung-dm750.svg"
+   ]
+  ],
+  "status": 200,
+  "final": "https://eco-link.vn/uploads/1798209602110_Eco-kinh-hien-vi-thang-dung-dm750.svg",
+  "robotsHeader": "",
+  "mime": "image/svg+xml",
+  "range": "",
+  "size": 14656,
+  "sec": 0.61,
+  "svg": null,
+  "external": 0,
+  "scripts": 0,
+  "decoded": "WEBP",
+  "dimensions": [
+   740,
+   494
+  ]
+ },
+ {
+  "url": "https://eco-link.vn/uploads/1798209606836_Eco-healthport-power-ti.svg",
+  "at": "2026-12-29T04:38:25.179388+00:00",
+  "chain": [
+   [
+    200,
+    "https://eco-link.vn/uploads/1798209606836_Eco-healthport-power-ti.svg"
+   ]
+  ],
+  "status": 200,
+  "final": "https://eco-link.vn/uploads/1798209606836_Eco-healthport-power-ti.svg",
+  "robotsHeader": "",
+  "mime": "image/svg+xml",
+  "range": "",
+  "size": 856673,
+  "sec": 0.61,
+  "svg": null,
+  "external": 0,
+  "scripts": 0,
+  "decoded": "PNG",
+  "dimensions": [
+   1267,
+   988
+  ]
+ },
+ {
+  "url": "https://eco-link.vn/uploads/1798209608006_Eco-healthport-power-lpt.svg",
+  "at": "2026-12-29T04:38:25.333436+00:00",
+  "chain": [
+   [
+    200,
+    "https://eco-link.vn/uploads/1798209608006_Eco-healthport-power-lpt.svg"
+   ]
+  ],
+  "status": 200,
+  "final": "https://eco-link.vn/uploads/1798209608006_Eco-healthport-power-lpt.svg",
+  "robotsHeader": "",
+  "mime": "image/svg+xml",
+  "range": "",
+  "size": 557390,
+  "sec": 0.67,
+  "svg": null,
+  "external": 0,
+  "scripts": 0,
+  "decoded": "PNG",
+  "dimensions": [
+   1200,
+   1008
+  ]
+ },
+ {
+  "url": "https://eco-link.vn/uploads/1798209645734_Eco-kinh-hien-vi-dao-nguoc-mateo.svg",
+  "at": "2026-12-29T04:38:25.564488+00:00",
+  "chain": [
+   [
+    200,
+    "https://eco-link.vn/uploads/1798209645734_Eco-kinh-hien-vi-dao-nguoc-mateo.svg"
+   ]
+  ],
+  "status": 200,
+  "final": "https://eco-link.vn/uploads/1798209645734_Eco-kinh-hien-vi-dao-nguoc-mateo.svg",
+  "robotsHeader": "",
+  "mime": "image/svg+xml",
+  "range": "",
+  "size": 27588,
+  "sec": 0.64,
+  "svg": null,
+  "external": 0,
+  "scripts": 0,
+  "decoded": "WEBP",
+  "dimensions": [
+   740,
+   416
+  ]
+ },
+ {
+  "url": "https://eco-link.vn/uploads/1798209646852_Eco-kinh-hien-vi-dao-nguoc-thunder.svg",
+  "at": "2026-12-29T04:38:25.822125+00:00",
+  "chain": [
+   [
+    200,
+    "https://eco-link.vn/uploads/1798209646852_Eco-kinh-hien-vi-dao-nguoc-thunder.svg"
+   ]
+  ],
+  "status": 200,
+  "final": "https://eco-link.vn/uploads/1798209646852_Eco-kinh-hien-vi-dao-nguoc-thunder.svg",
+  "robotsHeader": "",
+  "mime": "image/svg+xml",
+  "range": "",
+  "size": 35642,
+  "sec": 0.58,
+  "svg": null,
+  "external": 0,
+  "scripts": 0,
+  "decoded": "WEBP",
+  "dimensions": [
+   740,
+   416
+  ]
+ },
+ {
+  "url": "https://eco-link.vn/uploads/1798209647918_Eco-kinh-hien-vi-dao-nguoc-dm-il-led.svg",
+  "at": "2026-12-29T04:38:26.025166+00:00",
+  "chain": [
+   [
+    200,
+    "https://eco-link.vn/uploads/1798209647918_Eco-kinh-hien-vi-dao-nguoc-dm-il-led.svg"
+   ]
+  ],
+  "status": 200,
+  "final": "https://eco-link.vn/uploads/1798209647918_Eco-kinh-hien-vi-dao-nguoc-dm-il-led.svg",
+  "robotsHeader": "",
+  "mime": "image/svg+xml",
+  "range": "",
+  "size": 32144,
+  "sec": 0.59,
+  "svg": null,
+  "external": 0,
+  "scripts": 0,
+  "decoded": "WEBP",
+  "dimensions": [
+   740,
+   494
+  ]
+ },
+ {
+  "url": "https://eco-link.vn/uploads/1798209691651_Eco-kinh-hien-vi-dao-nguoc-dmi8-m-c-a.svg",
+  "at": "2026-12-29T04:38:26.213758+00:00",
+  "chain": [
+   [
+    200,
+    "https://eco-link.vn/uploads/1798209691651_Eco-kinh-hien-vi-dao-nguoc-dmi8-m-c-a.svg"
+   ]
+  ],
+  "status": 200,
+  "final": "https://eco-link.vn/uploads/1798209691651_Eco-kinh-hien-vi-dao-nguoc-dmi8-m-c-a.svg",
+  "robotsHeader": "",
+  "mime": "image/svg+xml",
+  "range": "",
+  "size": 17161,
+  "sec": 0.59,
+  "svg": null,
+  "external": 0,
+  "scripts": 0,
+  "decoded": "WEBP",
+  "dimensions": [
+   740,
+   494
+  ]
+ },
+ {
+  "url": "https://eco-link.vn/uploads/1798209692760_Eco-kinh-hien-vi-dao-nguoc-dm-ilm.svg",
+  "at": "2026-12-29T04:38:26.403798+00:00",
+  "chain": [
+   [
+    200,
+    "https://eco-link.vn/uploads/1798209692760_Eco-kinh-hien-vi-dao-nguoc-dm-ilm.svg"
+   ]
+  ],
+  "status": 200,
+  "final": "https://eco-link.vn/uploads/1798209692760_Eco-kinh-hien-vi-dao-nguoc-dm-ilm.svg",
+  "robotsHeader": "",
+  "mime": "image/svg+xml",
+  "range": "",
+  "size": 19829,
+  "sec": 0.59,
+  "svg": null,
+  "external": 0,
+  "scripts": 0,
+  "decoded": "WEBP",
+  "dimensions": [
+   740,
+   494
+  ]
+ },
+ {
+  "url": "https://eco-link.vn/uploads/1798209693834_Eco-kinh-hien-vi-dao-nguoc-dmi1.svg",
+  "at": "2026-12-29T04:38:26.627070+00:00",
+  "chain": [
+   [
+    200,
+    "https://eco-link.vn/uploads/1798209693834_Eco-kinh-hien-vi-dao-nguoc-dmi1.svg"
+   ]
+  ],
+  "status": 200,
+  "final": "https://eco-link.vn/uploads/1798209693834_Eco-kinh-hien-vi-dao-nguoc-dmi1.svg",
+  "robotsHeader": "",
+  "mime": "image/svg+xml",
+  "range": "",
+  "size": 17183,
+  "sec": 0.59,
+  "svg": null,
+  "external": 0,
+  "scripts": 0,
+  "decoded": "WEBP",
+  "dimensions": [
+   740,
+   494
+  ]
+ },
+ {
+  "url": "https://eco-link.vn/uploads/1798209716042_Eco-kinh-hien-vi-soi-noi-leica-ivesta-3.svg",
+  "at": "2026-12-29T04:38:26.822111+00:00",
+  "chain": [
+   [
+    200,
+    "https://eco-link.vn/uploads/1798209716042_Eco-kinh-hien-vi-soi-noi-leica-ivesta-3.svg"
+   ]
+  ],
+  "status": 200,
+  "final": "https://eco-link.vn/uploads/1798209716042_Eco-kinh-hien-vi-soi-noi-leica-ivesta-3.svg",
+  "robotsHeader": "",
+  "mime": "image/svg+xml",
+  "range": "",
+  "size": 130131,
+  "sec": 0.64,
+  "svg": null,
+  "external": 0,
+  "scripts": 0,
+  "decoded": "JPEG",
+  "dimensions": [
+   1600,
+   1067
+  ]
+ },
+ {
+  "url": "https://eco-link.vn/uploads/1798209717087_Eco-kinh-hien-vi-vi-phau-laser-leica-lmd7.svg",
+  "at": "2026-12-29T04:38:27.025305+00:00",
+  "chain": [
+   [
+    200,
+    "https://eco-link.vn/uploads/1798209717087_Eco-kinh-hien-vi-vi-phau-laser-leica-lmd7.svg"
+   ]
+  ],
+  "status": 200,
+  "final": "https://eco-link.vn/uploads/1798209717087_Eco-kinh-hien-vi-vi-phau-laser-leica-lmd7.svg",
+  "robotsHeader": "",
+  "mime": "image/svg+xml",
+  "range": "",
+  "size": 55383,
+  "sec": 0.64,
+  "svg": null,
+  "external": 0,
+  "scripts": 0,
+  "decoded": "AVIF",
+  "dimensions": [
+   800,
+   540
+  ]
+ },
+ {
+  "url": "https://eco-link.vn/uploads/1798210201973_image__6_.png",
+  "at": "2026-12-29T04:38:27.240353+00:00",
+  "chain": [
+   [
+    200,
+    "https://eco-link.vn/uploads/1798210201973_image__6_.png"
+   ]
+  ],
+  "status": 200,
+  "final": "https://eco-link.vn/uploads/1798210201973_image__6_.png",
+  "robotsHeader": "",
+  "mime": "image/png",
+  "range": "",
+  "size": 581566,
+  "sec": 0.67,
+  "decoded": "PNG",
+  "dimensions": [
+   1024,
+   901
+  ]
+ },
+ {
+  "url": "https://eco-link.vn/uploads/products/1793331629460_118-640-640.webp",
+  "at": "2026-12-29T04:38:27.495417+00:00",
+  "chain": [
+   [
+    200,
+    "https://eco-link.vn/uploads/products/1793331629460_118-640-640.webp"
+   ]
+  ],
+  "status": 200,
+  "final": "https://eco-link.vn/uploads/products/1793331629460_118-640-640.webp",
+  "robotsHeader": "",
+  "mime": "image/webp",
+  "range": "",
+  "size": 14932,
+  "sec": 0.61,
+  "decoded": "WEBP",
+  "dimensions": [
+   640,
+   640
+  ]
+ },
+ {
+  "url": "https://eco-link.vn/uploads/products/1798200644593_huron-tissuescope-le-01.webp",
+  "at": "2026-12-29T04:38:27.689456+00:00",
+  "chain": [
+   [
+    200,
+    "https://eco-link.vn/uploads/products/1798200644593_huron-tissuescope-le-01.webp"
+   ]
+  ],
+  "status": 200,
+  "final": "https://eco-link.vn/uploads/products/1798200644593_huron-tissuescope-le-01.webp",
+  "robotsHeader": "",
+  "mime": "image/webp",
+  "range": "",
+  "size": 184146,
+  "sec": 0.64,
+  "decoded": "WEBP",
+  "dimensions": [
+   1448,
+   1086
+  ]
+ },
+ {
+  "url": "https://eco-link.vn/uploads/products/1798200644655_huron-tissuescope-le-02.webp",
+  "at": "2026-12-29T04:38:27.914509+00:00",
+  "chain": [
+   [
+    200,
+    "https://eco-link.vn/uploads/products/1798200644655_huron-tissuescope-le-02.webp"
+   ]
+  ],
+  "status": 200,
+  "final": "https://eco-link.vn/uploads/products/1798200644655_huron-tissuescope-le-02.webp",
+  "robotsHeader": "",
+  "mime": "image/webp",
+  "range": "",
+  "size": 88536,
+  "sec": 0.64,
+  "decoded": "WEBP",
+  "dimensions": [
+   1448,
+   1086
+  ]
+ },
+ {
+  "url": "https://eco-link.vn/uploads/products/1798200644683_huron-tissuescope-le-03.webp",
+  "at": "2026-12-29T04:38:28.123374+00:00",
+  "chain": [
+   [
+    200,
+    "https://eco-link.vn/uploads/products/1798200644683_huron-tissuescope-le-03.webp"
+   ]
+  ],
+  "status": 200,
+  "final": "https://eco-link.vn/uploads/products/1798200644683_huron-tissuescope-le-03.webp",
+  "robotsHeader": "",
+  "mime": "image/webp",
+  "range": "",
+  "size": 110146,
+  "sec": 0.62,
+  "decoded": "WEBP",
+  "dimensions": [
+   1847,
+   851
+  ]
+ },
+ {
+  "url": "https://eco-link.vn/uploads/products/1798200644757_huron-tissuescope-le-04.webp",
+  "at": "2026-12-29T04:38:28.414442+00:00",
+  "chain": [
+   [
+    200,
+    "https://eco-link.vn/uploads/products/1798200644757_huron-tissuescope-le-04.webp"
+   ]
+  ],
+  "status": 200,
+  "final": "https://eco-link.vn/uploads/products/1798200644757_huron-tissuescope-le-04.webp",
+  "robotsHeader": "",
+  "mime": "image/webp",
+  "range": "",
+  "size": 133492,
+  "sec": 0.58,
+  "decoded": "WEBP",
+  "dimensions": [
+   1448,
+   1086
+  ]
+ },
+ {
+  "url": "https://eco-link.vn/uploads/products/1798200644787_huron-tissuescope-le-05.webp",
+  "at": "2026-12-29T04:38:28.622485+00:00",
+  "chain": [
+   [
+    200,
+    "https://eco-link.vn/uploads/products/1798200644787_huron-tissuescope-le-05.webp"
+   ]
+  ],
+  "status": 200,
+  "final": "https://eco-link.vn/uploads/products/1798200644787_huron-tissuescope-le-05.webp",
+  "robotsHeader": "",
+  "mime": "image/webp",
+  "range": "",
+  "size": 95848,
+  "sec": 0.62,
+  "decoded": "WEBP",
+  "dimensions": [
+   1448,
+   1086
+  ]
+ },
+ {
+  "url": "https://eco-link.vn/uploads/products/1798200644814_huron-tissuescope-le-06.webp",
+  "at": "2026-12-29T04:38:28.844542+00:00",
+  "chain": [
+   [
+    200,
+    "https://eco-link.vn/uploads/products/1798200644814_huron-tissuescope-le-06.webp"
+   ]
+  ],
+  "status": 200,
+  "final": "https://eco-link.vn/uploads/products/1798200644814_huron-tissuescope-le-06.webp",
+  "robotsHeader": "",
+  "mime": "image/webp",
+  "range": "",
+  "size": 96800,
+  "sec": 0.61,
+  "decoded": "WEBP",
+  "dimensions": [
+   1847,
+   851
+  ]
+ },
+ {
+  "url": "https://eco-link.vn/uploads/products/1798200644850_huron-tissuescope-le-07.webp",
+  "at": "2026-12-29T04:38:29.066589+00:00",
+  "chain": [
+   [
+    200,
+    "https://eco-link.vn/uploads/products/1798200644850_huron-tissuescope-le-07.webp"
+   ]
+  ],
+  "status": 200,
+  "final": "https://eco-link.vn/uploads/products/1798200644850_huron-tissuescope-le-07.webp",
+  "robotsHeader": "",
+  "mime": "image/webp",
+  "range": "",
+  "size": 211274,
+  "sec": 0.59,
+  "decoded": "WEBP",
+  "dimensions": [
+   1448,
+   1086
+  ]
+ },
+ {
+  "url": "https://eco-link.vn/uploads/products/1798200644871_huron-tissuescope-le-08.webp",
+  "at": "2026-12-29T04:38:29.326077+00:00",
+  "chain": [
+   [
+    200,
+    "https://eco-link.vn/uploads/products/1798200644871_huron-tissuescope-le-08.webp"
+   ]
+  ],
+  "status": 200,
+  "final": "https://eco-link.vn/uploads/products/1798200644871_huron-tissuescope-le-08.webp",
+  "robotsHeader": "",
+  "mime": "image/webp",
+  "range": "",
+  "size": 99376,
+  "sec": 0.55,
+  "decoded": "WEBP",
+  "dimensions": [
+   1448,
+   1086
+  ]
+ },
+ {
+  "url": "https://eco-link.vn/uploads/products/1798200644937_huron-tissuescope-le-09.webp",
+  "at": "2026-12-29T04:38:29.520111+00:00",
+  "chain": [
+   [
+    200,
+    "https://eco-link.vn/uploads/products/1798200644937_huron-tissuescope-le-09.webp"
+   ]
+  ],
+  "status": 200,
+  "final": "https://eco-link.vn/uploads/products/1798200644937_huron-tissuescope-le-09.webp",
+  "robotsHeader": "",
+  "mime": "image/webp",
+  "range": "",
+  "size": 143318,
+  "sec": 0.59,
+  "decoded": "WEBP",
+  "dimensions": [
+   1448,
+   1086
+  ]
+ },
+ {
+  "url": "https://eco-link.vn/uploads/products/1798200644979_huron-tissuescope-le-10.webp",
+  "at": "2026-12-29T04:38:29.743165+00:00",
+  "chain": [
+   [
+    200,
+    "https://eco-link.vn/uploads/products/1798200644979_huron-tissuescope-le-10.webp"
+   ]
+  ],
+  "status": 200,
+  "final": "https://eco-link.vn/uploads/products/1798200644979_huron-tissuescope-le-10.webp",
+  "robotsHeader": "",
+  "mime": "image/webp",
+  "range": "",
+  "size": 41476,
+  "sec": 0.62,
+  "decoded": "WEBP",
+  "dimensions": [
+   1086,
+   1448
+  ]
+ },
+ {
+  "url": "https://eco-link.vn/uploads/products/1798203379099_bio-optica-b-pro450-02.webp",
+  "at": "2026-12-29T04:38:29.946210+00:00",
+  "chain": [
+   [
+    200,
+    "https://eco-link.vn/uploads/products/1798203379099_bio-optica-b-pro450-02.webp"
+   ]
+  ],
+  "status": 200,
+  "final": "https://eco-link.vn/uploads/products/1798203379099_bio-optica-b-pro450-02.webp",
+  "robotsHeader": "",
+  "mime": "image/webp",
+  "range": "",
+  "size": 166074,
+  "sec": 0.66,
+  "decoded": "WEBP",
+  "dimensions": [
+   851,
+   1847
+  ]
+ },
+ {
+  "url": "https://eco-link.vn/uploads/products/1798203379153_bio-optica-b-pro450-04.webp",
+  "at": "2026-12-29T04:38:30.175259+00:00",
+  "chain": [
+   [
+    200,
+    "https://eco-link.vn/uploads/products/1798203379153_bio-optica-b-pro450-04.webp"
+   ]
+  ],
+  "status": 200,
+  "final": "https://eco-link.vn/uploads/products/1798203379153_bio-optica-b-pro450-04.webp",
+  "robotsHeader": "",
+  "mime": "image/webp",
+  "range": "",
+  "size": 71964,
+  "sec": 0.64,
+  "decoded": "WEBP",
+  "dimensions": [
+   1086,
+   1448
+  ]
+ },
+ {
+  "url": "https://eco-link.vn/uploads/products/1798203379234_bio-optica-b-pro450-08.webp",
+  "at": "2026-12-29T04:38:30.427866+00:00",
+  "chain": [
+   [
+    200,
+    "https://eco-link.vn/uploads/products/1798203379234_bio-optica-b-pro450-08.webp"
+   ]
+  ],
+  "status": 200,
+  "final": "https://eco-link.vn/uploads/products/1798203379234_bio-optica-b-pro450-08.webp",
+  "robotsHeader": "",
+  "mime": "image/webp",
+  "range": "",
+  "size": 55680,
+  "sec": 0.59,
+  "decoded": "WEBP",
+  "dimensions": [
+   941,
+   1672
+  ]
+ },
+ {
+  "url": "https://eco-link.vn/uploads/products/1798204324059_citotest-us-100-01.webp",
+  "at": "2026-12-29T04:38:30.680930+00:00",
+  "chain": [
+   [
+    200,
+    "https://eco-link.vn/uploads/products/1798204324059_citotest-us-100-01.webp"
+   ]
+  ],
+  "status": 200,
+  "final": "https://eco-link.vn/uploads/products/1798204324059_citotest-us-100-01.webp",
+  "robotsHeader": "",
+  "mime": "image/webp",
+  "range": "",
+  "size": 76296,
+  "sec": 0.55,
+  "decoded": "WEBP",
+  "dimensions": [
+   1038,
+   1515
+  ]
+ },
+ {
+  "url": "https://eco-link.vn/uploads/products/1798204324255_citotest-us-100-02.webp",
+  "at": "2026-12-29T04:38:30.880974+00:00",
+  "chain": [
+   [
+    200,
+    "https://eco-link.vn/uploads/products/1798204324255_citotest-us-100-02.webp"
+   ]
+  ],
+  "status": 200,
+  "final": "https://eco-link.vn/uploads/products/1798204324255_citotest-us-100-02.webp",
+  "robotsHeader": "",
+  "mime": "image/webp",
+  "range": "",
+  "size": 225468,
+  "sec": 0.58,
+  "decoded": "WEBP",
+  "dimensions": [
+   1502,
+   1047
+  ]
+ },
+ {
+  "url": "https://eco-link.vn/uploads/products/1798204324334_citotest-us-100-03.webp",
+  "at": "2026-12-29T04:38:31.095024+00:00",
+  "chain": [
+   [
+    200,
+    "https://eco-link.vn/uploads/products/1798204324334_citotest-us-100-03.webp"
+   ]
+  ],
+  "status": 200,
+  "final": "https://eco-link.vn/uploads/products/1798204324334_citotest-us-100-03.webp",
+  "robotsHeader": "",
+  "mime": "image/webp",
+  "range": "",
+  "size": 205906,
+  "sec": 0.58,
+  "decoded": "WEBP",
+  "dimensions": [
+   1074,
+   1464
+  ]
+ },
+ {
+  "url": "https://eco-link.vn/uploads/products/1798204324395_citotest-us-100-04.webp",
+  "at": "2026-12-29T04:38:31.269057+00:00",
+  "chain": [
+   [
+    200,
+    "https://eco-link.vn/uploads/products/1798204324395_citotest-us-100-04.webp"
+   ]
+  ],
+  "status": 200,
+  "final": "https://eco-link.vn/uploads/products/1798204324395_citotest-us-100-04.webp",
+  "robotsHeader": "",
+  "mime": "image/webp",
+  "range": "",
+  "size": 142934,
+  "sec": 0.62,
+  "decoded": "WEBP",
+  "dimensions": [
+   1024,
+   1536
+  ]
+ },
+ {
+  "url": "https://eco-link.vn/uploads/products/1798204324461_citotest-us-100-05.webp",
+  "at": "2026-12-29T04:38:31.544656+00:00",
+  "chain": [
+   [
+    200,
+    "https://eco-link.vn/uploads/products/1798204324461_citotest-us-100-05.webp"
+   ]
+  ],
+  "status": 200,
+  "final": "https://eco-link.vn/uploads/products/1798204324461_citotest-us-100-05.webp",
+  "robotsHeader": "",
+  "mime": "image/webp",
+  "range": "",
+  "size": 83210,
+  "sec": 0.56,
+  "decoded": "WEBP",
+  "dimensions": [
+   1585,
+   992
+  ]
+ },
+ {
+  "url": "https://eco-link.vn/uploads/products/1798204324581_citotest-us-100-06.webp",
+  "at": "2026-12-29T04:38:31.771705+00:00",
+  "chain": [
+   [
+    200,
+    "https://eco-link.vn/uploads/products/1798204324581_citotest-us-100-06.webp"
+   ]
+  ],
+  "status": 200,
+  "final": "https://eco-link.vn/uploads/products/1798204324581_citotest-us-100-06.webp",
+  "robotsHeader": "",
+  "mime": "image/webp",
+  "range": "",
+  "size": 224984,
+  "sec": 0.56,
+  "decoded": "WEBP",
+  "dimensions": [
+   1009,
+   1559
+  ]
+ },
+ {
+  "url": "https://eco-link.vn/uploads/products/1798204324628_citotest-us-100-07.webp",
+  "at": "2026-12-29T04:38:31.977752+00:00",
+  "chain": [
+   [
+    200,
+    "https://eco-link.vn/uploads/products/1798204324628_citotest-us-100-07.webp"
+   ]
+  ],
+  "status": 200,
+  "final": "https://eco-link.vn/uploads/products/1798204324628_citotest-us-100-07.webp",
+  "robotsHeader": "",
+  "mime": "image/webp",
+  "range": "",
+  "size": 94646,
+  "sec": 0.59,
+  "decoded": "WEBP",
+  "dimensions": [
+   1139,
+   1381
+  ]
+ },
+ {
+  "url": "https://eco-link.vn/uploads/products/1798204324679_citotest-us-100-08.webp",
+  "at": "2026-12-29T04:38:32.187800+00:00",
+  "chain": [
+   [
+    200,
+    "https://eco-link.vn/uploads/products/1798204324679_citotest-us-100-08.webp"
+   ]
+  ],
+  "status": 200,
+  "final": "https://eco-link.vn/uploads/products/1798204324679_citotest-us-100-08.webp",
+  "robotsHeader": "",
+  "mime": "image/webp",
+  "range": "",
+  "size": 59540,
+  "sec": 0.58,
+  "decoded": "WEBP",
+  "dimensions": [
+   1026,
+   1533
+  ]
+ },
+ {
+  "url": "https://eco-link.vn/uploads/products/1798204324774_citotest-us-100-09.webp",
+  "at": "2026-12-29T04:38:32.434857+00:00",
+  "chain": [
+   [
+    200,
+    "https://eco-link.vn/uploads/products/1798204324774_citotest-us-100-09.webp"
+   ]
+  ],
+  "status": 200,
+  "final": "https://eco-link.vn/uploads/products/1798204324774_citotest-us-100-09.webp",
+  "robotsHeader": "",
+  "mime": "image/webp",
+  "range": "",
+  "size": 192336,
+  "sec": 0.55,
+  "decoded": "WEBP",
+  "dimensions": [
+   1638,
+   960
+  ]
+ },
+ {
+  "url": "https://eco-link.vn/uploads/products/1798204324810_citotest-us-100-10.webp",
+  "at": "2026-12-29T04:38:32.638373+00:00",
+  "chain": [
+   [
+    200,
+    "https://eco-link.vn/uploads/products/1798204324810_citotest-us-100-10.webp"
+   ]
+  ],
+  "status": 200,
+  "final": "https://eco-link.vn/uploads/products/1798204324810_citotest-us-100-10.webp",
+  "robotsHeader": "",
+  "mime": "image/webp",
+  "range": "",
+  "size": 101398,
+  "sec": 0.56,
+  "decoded": "WEBP",
+  "dimensions": [
+   1611,
+   976
+  ]
+ },
+ {
+  "url": "https://eco-link.vn/uploads/products/1798204324908_citotest-us-100-11.webp",
+  "at": "2026-12-29T04:38:32.836417+00:00",
+  "chain": [
+   [
+    200,
+    "https://eco-link.vn/uploads/products/1798204324908_citotest-us-100-11.webp"
+   ]
+  ],
+  "status": 200,
+  "final": "https://eco-link.vn/uploads/products/1798204324908_citotest-us-100-11.webp",
+  "robotsHeader": "",
+  "mime": "image/webp",
+  "range": "",
+  "size": 120434,
+  "sec": 0.59,
+  "decoded": "WEBP",
+  "dimensions": [
+   1851,
+   850
+  ]
+ },
+ {
+  "url": "https://eco-link.vn/uploads/products/1798205395666_citotest-uc-160-01.webp",
+  "at": "2026-12-29T04:38:33.087473+00:00",
+  "chain": [
+   [
+    200,
+    "https://eco-link.vn/uploads/products/1798205395666_citotest-uc-160-01.webp"
+   ]
+  ],
+  "status": 200,
+  "final": "https://eco-link.vn/uploads/products/1798205395666_citotest-uc-160-01.webp",
+  "robotsHeader": "",
+  "mime": "image/webp",
+  "range": "",
+  "size": 91142,
+  "sec": 0.56,
+  "decoded": "WEBP",
+  "dimensions": [
+   1231,
+   1278
+  ]
+ },
+ {
+  "url": "https://eco-link.vn/uploads/products/1798205395730_citotest-uc-160-02.webp",
+  "at": "2026-12-29T04:38:33.278513+00:00",
+  "chain": [
+   [
+    200,
+    "https://eco-link.vn/uploads/products/1798205395730_citotest-uc-160-02.webp"
+   ]
+  ],
+  "status": 200,
+  "final": "https://eco-link.vn/uploads/products/1798205395730_citotest-uc-160-02.webp",
+  "robotsHeader": "",
+  "mime": "image/webp",
+  "range": "",
+  "size": 97084,
+  "sec": 0.58,
+  "decoded": "WEBP",
+  "dimensions": [
+   956,
+   1645
+  ]
+ },
+ {
+  "url": "https://eco-link.vn/uploads/products/1798205395841_citotest-uc-160-03.webp",
+  "at": "2026-12-29T04:38:33.520571+00:00",
+  "chain": [
+   [
+    200,
+    "https://eco-link.vn/uploads/products/1798205395841_citotest-uc-160-03.webp"
+   ]
+  ],
+  "status": 200,
+  "final": "https://eco-link.vn/uploads/products/1798205395841_citotest-uc-160-03.webp",
+  "robotsHeader": "",
+  "mime": "image/webp",
+  "range": "",
+  "size": 155478,
+  "sec": 0.55,
+  "decoded": "WEBP",
+  "dimensions": [
+   1007,
+   1562
+  ]
+ },
+ {
+  "url": "https://eco-link.vn/uploads/products/1798205395894_citotest-uc-160-04.webp",
+  "at": "2026-12-29T04:38:33.700367+00:00",
+  "chain": [
+   [
+    200,
+    "https://eco-link.vn/uploads/products/1798205395894_citotest-uc-160-04.webp"
+   ]
+  ],
+  "status": 200,
+  "final": "https://eco-link.vn/uploads/products/1798205395894_citotest-uc-160-04.webp",
+  "robotsHeader": "",
+  "mime": "image/webp",
+  "range": "",
+  "size": 87052,
+  "sec": 0.56,
+  "decoded": "WEBP",
+  "dimensions": [
+   1086,
+   1448
+  ]
+ },
+ {
+  "url": "https://eco-link.vn/uploads/products/1798205395944_citotest-uc-160-05.webp",
+  "at": "2026-12-29T04:38:33.929420+00:00",
+  "chain": [
+   [
+    200,
+    "https://eco-link.vn/uploads/products/1798205395944_citotest-uc-160-05.webp"
+   ]
+  ],
+  "status": 200,
+  "final": "https://eco-link.vn/uploads/products/1798205395944_citotest-uc-160-05.webp",
+  "robotsHeader": "",
+  "mime": "image/webp",
+  "range": "",
+  "size": 118616,
+  "sec": 0.56,
+  "decoded": "WEBP",
+  "dimensions": [
+   992,
+   1586
+  ]
+ },
+ {
+  "url": "https://eco-link.vn/uploads/products/1798205396063_citotest-uc-160-06.webp",
+  "at": "2026-12-29T04:38:34.142466+00:00",
+  "chain": [
+   [
+    200,
+    "https://eco-link.vn/uploads/products/1798205396063_citotest-uc-160-06.webp"
+   ]
+  ],
+  "status": 200,
+  "final": "https://eco-link.vn/uploads/products/1798205396063_citotest-uc-160-06.webp",
+  "robotsHeader": "",
+  "mime": "image/webp",
+  "range": "",
+  "size": 134252,
+  "sec": 0.56,
+  "decoded": "WEBP",
+  "dimensions": [
+   945,
+   1665
+  ]
+ },
+ {
+  "url": "https://eco-link.vn/uploads/products/1798205396176_citotest-uc-160-07.webp",
+  "at": "2026-12-29T04:38:34.331509+00:00",
+  "chain": [
+   [
+    200,
+    "https://eco-link.vn/uploads/products/1798205396176_citotest-uc-160-07.webp"
+   ]
+  ],
+  "status": 200,
+  "final": "https://eco-link.vn/uploads/products/1798205396176_citotest-uc-160-07.webp",
+  "robotsHeader": "",
+  "mime": "image/webp",
+  "range": "",
+  "size": 156936,
+  "sec": 0.58,
+  "decoded": "WEBP",
+  "dimensions": [
+   1101,
+   1428
+  ]
+ },
+ {
+  "url": "https://eco-link.vn/uploads/products/1798205396224_citotest-uc-160-08.webp",
+  "at": "2026-12-29T04:38:34.549563+00:00",
+  "chain": [
+   [
+    200,
+    "https://eco-link.vn/uploads/products/1798205396224_citotest-uc-160-08.webp"
+   ]
+  ],
+  "status": 200,
+  "final": "https://eco-link.vn/uploads/products/1798205396224_citotest-uc-160-08.webp",
+  "robotsHeader": "",
+  "mime": "image/webp",
+  "range": "",
+  "size": 100688,
+  "sec": 0.56,
+  "decoded": "WEBP",
+  "dimensions": [
+   1086,
+   1448
+  ]
+ },
+ {
+  "url": "https://eco-link.vn/uploads/products/1798208694816_HURON-HT540.svg",
+  "at": "2026-12-29T04:38:34.768611+00:00",
+  "chain": [
+   [
+    200,
+    "https://eco-link.vn/uploads/products/1798208694816_HURON-HT540.svg"
+   ]
+  ],
+  "status": 200,
+  "final": "https://eco-link.vn/uploads/products/1798208694816_HURON-HT540.svg",
+  "robotsHeader": "",
+  "mime": "image/svg+xml",
+  "range": "",
+  "size": 76878,
+  "sec": 0.55,
+  "svg": null,
+  "external": 0,
+  "scripts": 0,
+  "decoded": "WEBP",
+  "dimensions": [
+   1346,
+   1461
+  ]
+ },
+ {
+  "url": "https://eco-link.vn/uploads/products/1798209501441_Eco-bo-be-nhuom-lien-hoan-12-be-bio-optica-10-10.svg",
+  "at": "2026-12-29T04:38:34.979387+00:00",
+  "chain": [
+   [
+    200,
+    "https://eco-link.vn/uploads/products/1798209501441_Eco-bo-be-nhuom-lien-hoan-12-be-bio-optica-10-10.svg"
+   ]
+  ],
+  "status": 200,
+  "final": "https://eco-link.vn/uploads/products/1798209501441_Eco-bo-be-nhuom-lien-hoan-12-be-bio-optica-10-10.svg",
+  "robotsHeader": "",
+  "mime": "image/svg+xml",
+  "range": "",
+  "size": 92161,
+  "sec": 0.56,
+  "svg": null,
+  "external": 0,
+  "scripts": 0,
+  "decoded": "JPEG",
+  "dimensions": [
+   1346,
+   898
+  ]
+ },
+ {
+  "url": "https://eco-link.vn/uploads/products/1798209560766_Eco-sap-parafin.svg",
+  "at": "2026-12-29T04:38:35.190432+00:00",
+  "chain": [
+   [
+    200,
+    "https://eco-link.vn/uploads/products/1798209560766_Eco-sap-parafin.svg"
+   ]
+  ],
+  "status": 200,
+  "final": "https://eco-link.vn/uploads/products/1798209560766_Eco-sap-parafin.svg",
+  "robotsHeader": "",
+  "mime": "image/svg+xml",
+  "range": "",
+  "size": 36115,
+  "sec": 0.55,
+  "svg": null,
+  "external": 0,
+  "scripts": 0,
+  "decoded": "WEBP",
+  "dimensions": [
+   638,
+   800
+  ]
+ },
+ {
+  "url": "https://eco-link.vn/uploads/products/1798209561955_Eco-be-nhuom-tieu-ban-300ml-bio-optica-10-30.svg",
+  "at": "2026-12-29T04:38:35.404484+00:00",
+  "chain": [
+   [
+    200,
+    "https://eco-link.vn/uploads/products/1798209561955_Eco-be-nhuom-tieu-ban-300ml-bio-optica-10-30.svg"
+   ]
+  ],
+  "status": 200,
+  "final": "https://eco-link.vn/uploads/products/1798209561955_Eco-be-nhuom-tieu-ban-300ml-bio-optica-10-30.svg",
+  "robotsHeader": "",
+  "mime": "image/svg+xml",
+  "range": "",
+  "size": 92155,
+  "sec": 0.55,
+  "svg": null,
+  "external": 0,
+  "scripts": 0,
+  "decoded": "JPEG",
+  "dimensions": [
+   1346,
+   898
+  ]
+ },
+ {
+  "url": "https://eco-link.vn/uploads/products/1798209563159_Eco-gia-nhuom-tieu-ban-25-lam-bio-optica-10-42.svg",
+  "at": "2026-12-29T04:38:35.546514+00:00",
+  "chain": [
+   [
+    200,
+    "https://eco-link.vn/uploads/products/1798209563159_Eco-gia-nhuom-tieu-ban-25-lam-bio-optica-10-42.svg"
+   ]
+  ],
+  "status": 200,
+  "final": "https://eco-link.vn/uploads/products/1798209563159_Eco-gia-nhuom-tieu-ban-25-lam-bio-optica-10-42.svg",
+  "robotsHeader": "",
+  "mime": "image/svg+xml",
+  "range": "",
+  "size": 92155,
+  "sec": 0.62,
+  "svg": null,
+  "external": 0,
+  "scripts": 0,
+  "decoded": "JPEG",
+  "dimensions": [
+   1346,
+   898
+  ]
+ },
+ {
+  "url": "https://eco-link.vn/uploads/products/1798209594985_Eco-lam-kinh-tich-dien-duong-pci.svg",
+  "at": "2026-12-29T04:38:35.768567+00:00",
+  "chain": [
+   [
+    200,
+    "https://eco-link.vn/uploads/products/1798209594985_Eco-lam-kinh-tich-dien-duong-pci.svg"
+   ]
+  ],
+  "status": 200,
+  "final": "https://eco-link.vn/uploads/products/1798209594985_Eco-lam-kinh-tich-dien-duong-pci.svg",
+  "robotsHeader": "",
+  "mime": "image/svg+xml",
+  "range": "",
+  "size": 130650,
+  "sec": 0.61,
+  "svg": null,
+  "external": 0,
+  "scripts": 0,
+  "decoded": "JPEG",
+  "dimensions": [
+   640,
+   640
+  ]
+ },
+ {
+  "url": "https://eco-link.vn/uploads/products/1798209596121_Eco-lamen-phu-lam-kinh.svg",
+  "at": "2026-12-29T04:38:35.979608+00:00",
+  "chain": [
+   [
+    200,
+    "https://eco-link.vn/uploads/products/1798209596121_Eco-lamen-phu-lam-kinh.svg"
+   ]
+  ],
+  "status": 200,
+  "final": "https://eco-link.vn/uploads/products/1798209596121_Eco-lamen-phu-lam-kinh.svg",
+  "robotsHeader": "",
+  "mime": "image/svg+xml",
+  "range": "",
+  "size": 11132,
+  "sec": 0.59,
+  "svg": null,
+  "external": 0,
+  "scripts": 0,
+  "decoded": "WEBP",
+  "dimensions": [
+   640,
+   640
+  ]
+ },
+ {
+  "url": "https://eco-link.vn/uploads/products/1798209643578_Eco-harris-hematoxylin.svg",
+  "at": "2026-12-29T04:38:36.190374+00:00",
+  "chain": [
+   [
+    200,
+    "https://eco-link.vn/uploads/products/1798209643578_Eco-harris-hematoxylin.svg"
+   ]
+  ],
+  "status": 200,
+  "final": "https://eco-link.vn/uploads/products/1798209643578_Eco-harris-hematoxylin.svg",
+  "robotsHeader": "",
+  "mime": "image/svg+xml",
+  "range": "",
+  "size": 38141,
+  "sec": 0.58,
+  "svg": null,
+  "external": 0,
+  "scripts": 0,
+  "decoded": "JPEG",
+  "dimensions": [
+   453,
+   500
+  ]
+ },
+ {
+  "url": "https://eco-link.vn/uploads/products/1798209644709_Eco-papanicolaou-ea50.svg",
+  "at": "2026-12-29T04:38:36.390421+00:00",
+  "chain": [
+   [
+    200,
+    "https://eco-link.vn/uploads/products/1798209644709_Eco-papanicolaou-ea50.svg"
+   ]
+  ],
+  "status": 200,
+  "final": "https://eco-link.vn/uploads/products/1798209644709_Eco-papanicolaou-ea50.svg",
+  "robotsHeader": "",
+  "mime": "image/svg+xml",
+  "range": "",
+  "size": 38140,
+  "sec": 0.59,
+  "svg": null,
+  "external": 0,
+  "scripts": 0,
+  "decoded": "JPEG",
+  "dimensions": [
+   453,
+   500
+  ]
+ },
+ {
+  "url": "https://eco-link.vn/uploads/products/1798209661842_Eco-casette-co-nap.svg",
+  "at": "2026-12-29T04:38:36.575646+00:00",
+  "chain": [
+   [
+    200,
+    "https://eco-link.vn/uploads/products/1798209661842_Eco-casette-co-nap.svg"
+   ]
+  ],
+  "status": 200,
+  "final": "https://eco-link.vn/uploads/products/1798209661842_Eco-casette-co-nap.svg",
+  "robotsHeader": "",
+  "mime": "image/svg+xml",
+  "range": "",
+  "size": 20169,
+  "sec": 0.59,
+  "svg": null,
+  "external": 0,
+  "scripts": 0,
+  "decoded": "WEBP",
+  "dimensions": [
+   640,
+   640
+  ]
+ },
+ {
+  "url": "https://eco-link.vn/uploads/products/1798209688303_Eco-cassette-khong-co-nap.svg",
+  "at": "2026-12-29T04:38:36.774926+00:00",
+  "chain": [
+   [
+    200,
+    "https://eco-link.vn/uploads/products/1798209688303_Eco-cassette-khong-co-nap.svg"
+   ]
+  ],
+  "status": 200,
+  "final": "https://eco-link.vn/uploads/products/1798209688303_Eco-cassette-khong-co-nap.svg",
+  "robotsHeader": "",
+  "mime": "image/svg+xml",
+  "range": "",
+  "size": 13068,
+  "sec": 0.61,
+  "svg": null,
+  "external": 0,
+  "scripts": 0,
+  "decoded": "WEBP",
+  "dimensions": [
+   640,
+   640
+  ]
+ },
+ {
+  "url": "https://eco-link.vn/uploads/products/1798209689395_Eco-papanicolaou-og6.svg",
+  "at": "2026-12-29T04:38:36.985978+00:00",
+  "chain": [
+   [
+    200,
+    "https://eco-link.vn/uploads/products/1798209689395_Eco-papanicolaou-og6.svg"
+   ]
+  ],
+  "status": 200,
+  "final": "https://eco-link.vn/uploads/products/1798209689395_Eco-papanicolaou-og6.svg",
+  "robotsHeader": "",
+  "mime": "image/svg+xml",
+  "range": "",
+  "size": 38139,
+  "sec": 0.58,
+  "svg": null,
+  "external": 0,
+  "scripts": 0,
+  "decoded": "JPEG",
+  "dimensions": [
+   453,
+   500
+  ]
+ },
+ {
+  "url": "https://eco-link.vn/uploads/products/1798209690496_Eco-khuon-duc-inox-co-the-tai-su-dung.svg",
+  "at": "2026-12-29T04:38:37.189850+00:00",
+  "chain": [
+   [
+    200,
+    "https://eco-link.vn/uploads/products/1798209690496_Eco-khuon-duc-inox-co-the-tai-su-dung.svg"
+   ]
+  ],
+  "status": 200,
+  "final": "https://eco-link.vn/uploads/products/1798209690496_Eco-khuon-duc-inox-co-the-tai-su-dung.svg",
+  "robotsHeader": "",
+  "mime": "image/svg+xml",
+  "range": "",
+  "size": 29211,
+  "sec": 0.58,
+  "svg": null,
+  "external": 0,
+  "scripts": 0,
+  "decoded": "WEBP",
+  "dimensions": [
+   640,
+   640
+  ]
+ },
+ {
+  "url": "https://eco-link.vn/uploads/products/1798209712562_Eco-ban-phau-tich-benh-pham.svg",
+  "at": "2026-12-29T04:38:37.396903+00:00",
+  "chain": [
+   [
+    200,
+    "https://eco-link.vn/uploads/products/1798209712562_Eco-ban-phau-tich-benh-pham.svg"
+   ]
+  ],
+  "status": 200,
+  "final": "https://eco-link.vn/uploads/products/1798209712562_Eco-ban-phau-tich-benh-pham.svg",
+  "robotsHeader": "",
+  "mime": "image/svg+xml",
+  "range": "",
+  "size": 166862,
+  "sec": 0.61,
+  "svg": null,
+  "external": 0,
+  "scripts": 0,
+  "decoded": "WEBP",
+  "dimensions": [
+   1670,
+   1402
+  ]
+ },
+ {
+  "url": "https://eco-link.vn/uploads/products/1798209713728_Eco-may-xu-ly-mo.svg",
+  "at": "2026-12-29T04:38:37.574939+00:00",
+  "chain": [
+   [
+    200,
+    "https://eco-link.vn/uploads/products/1798209713728_Eco-may-xu-ly-mo.svg"
+   ]
+  ],
+  "status": 200,
+  "final": "https://eco-link.vn/uploads/products/1798209713728_Eco-may-xu-ly-mo.svg",
+  "robotsHeader": "",
+  "mime": "image/svg+xml",
+  "range": "",
+  "size": 144720,
+  "sec": 0.66,
+  "svg": null,
+  "external": 0,
+  "scripts": 0,
+  "decoded": "WEBP",
+  "dimensions": [
+   1550,
+   1301
+  ]
+ },
+ {
+  "url": "https://eco-link.vn/uploads/products/1798209714902_Eco-may-duc-benh-pham.svg",
+  "at": "2026-12-29T04:38:37.794989+00:00",
+  "chain": [
+   [
+    200,
+    "https://eco-link.vn/uploads/products/1798209714902_Eco-may-duc-benh-pham.svg"
+   ]
+  ],
+  "status": 200,
+  "final": "https://eco-link.vn/uploads/products/1798209714902_Eco-may-duc-benh-pham.svg",
+  "robotsHeader": "",
+  "mime": "image/svg+xml",
+  "range": "",
+  "size": 190943,
+  "sec": 0.66,
+  "svg": null,
+  "external": 0,
+  "scripts": 0,
+  "decoded": "WEBP",
+  "dimensions": [
+   1774,
+   887
+  ]
+ },
+ {
+  "url": "https://eco-link.vn/uploads/products/1798209736851_Eco-be-cang-mo.svg",
+  "at": "2026-12-29T04:38:38.125067+00:00",
+  "chain": [
+   [
+    200,
+    "https://eco-link.vn/uploads/products/1798209736851_Eco-be-cang-mo.svg"
+   ]
+  ],
+  "status": 200,
+  "final": "https://eco-link.vn/uploads/products/1798209736851_Eco-be-cang-mo.svg",
+  "robotsHeader": "",
+  "mime": "image/svg+xml",
+  "range": "",
+  "size": 356189,
+  "sec": 0.56,
+  "svg": null,
+  "external": 0,
+  "scripts": 0,
+  "decoded": "WEBP",
+  "dimensions": [
+   1536,
+   1024
+  ]
+ },
+ {
+  "url": "https://eco-link.vn/uploads/products/1798209738185_Eco-ban-say-tieu-ban.svg",
+  "at": "2026-12-29T04:38:38.350971+00:00",
+  "chain": [
+   [
+    200,
+    "https://eco-link.vn/uploads/products/1798209738185_Eco-ban-say-tieu-ban.svg"
+   ]
+  ],
+  "status": 200,
+  "final": "https://eco-link.vn/uploads/products/1798209738185_Eco-ban-say-tieu-ban.svg",
+  "robotsHeader": "",
+  "mime": "image/svg+xml",
+  "range": "",
+  "size": 139517,
+  "sec": 0.56,
+  "svg": null,
+  "external": 0,
+  "scripts": 0,
+  "decoded": "WEBP",
+  "dimensions": [
+   1536,
+   1024
+  ]
+ },
+ {
+  "url": "https://eco-link.vn/uploads/products/1798209758217_Eco-may-dan-lamen-tung-lam-ipi-pathoslide.svg",
+  "at": "2026-12-29T04:38:38.548009+00:00",
+  "chain": [
+   [
+    200,
+    "https://eco-link.vn/uploads/products/1798209758217_Eco-may-dan-lamen-tung-lam-ipi-pathoslide.svg"
+   ]
+  ],
+  "status": 200,
+  "final": "https://eco-link.vn/uploads/products/1798209758217_Eco-may-dan-lamen-tung-lam-ipi-pathoslide.svg",
+  "robotsHeader": "",
+  "mime": "image/svg+xml",
+  "range": "",
+  "size": 189027,
+  "sec": 0.56,
+  "svg": null,
+  "external": 0,
+  "scripts": 0,
+  "decoded": "PNG",
+  "dimensions": [
+   450,
+   321
+  ]
+ },
+ {
+  "url": "https://eco-link.vn/uploads/products/1798209759383_Eco-may-quet-tieu-ban-tu-dong-tissuescope-le.svg",
+  "at": "2026-12-29T04:38:38.744056+00:00",
+  "chain": [
+   [
+    200,
+    "https://eco-link.vn/uploads/products/1798209759383_Eco-may-quet-tieu-ban-tu-dong-tissuescope-le.svg"
+   ]
+  ],
+  "status": 200,
+  "final": "https://eco-link.vn/uploads/products/1798209759383_Eco-may-quet-tieu-ban-tu-dong-tissuescope-le.svg",
+  "robotsHeader": "",
+  "mime": "image/svg+xml",
+  "range": "",
+  "size": 92453,
+  "sec": 0.58,
+  "svg": null,
+  "external": 0,
+  "scripts": 0,
+  "decoded": "JPEG",
+  "dimensions": [
+   600,
+   450
+  ]
+ },
+ {
+  "url": "https://eco-link.vn/uploads/products/1798209778947_Eco-may-quet-tieu-ban-tu-dong-tissuescope-le120.svg",
+  "at": "2026-12-29T04:38:38.959106+00:00",
+  "chain": [
+   [
+    200,
+    "https://eco-link.vn/uploads/products/1798209778947_Eco-may-quet-tieu-ban-tu-dong-tissuescope-le120.svg"
+   ]
+  ],
+  "status": 200,
+  "final": "https://eco-link.vn/uploads/products/1798209778947_Eco-may-quet-tieu-ban-tu-dong-tissuescope-le120.svg",
+  "robotsHeader": "",
+  "mime": "image/svg+xml",
+  "range": "",
+  "size": 113819,
+  "sec": 0.58,
+  "svg": null,
+  "external": 0,
+  "scripts": 0,
+  "decoded": "JPEG",
+  "dimensions": [
+   600,
+   510
+  ]
+ },
+ {
+  "url": "https://eco-link.vn/uploads/products/1798209780081_Eco-may-quet-tieu-ban-tu-dong-vx504.svg",
+  "at": "2026-12-29T04:38:39.117821+00:00",
+  "chain": [
+   [
+    200,
+    "https://eco-link.vn/uploads/products/1798209780081_Eco-may-quet-tieu-ban-tu-dong-vx504.svg"
+   ]
+  ],
+  "status": 200,
+  "final": "https://eco-link.vn/uploads/products/1798209780081_Eco-may-quet-tieu-ban-tu-dong-vx504.svg",
+  "robotsHeader": "",
+  "mime": "image/svg+xml",
+  "range": "",
+  "size": 71568,
+  "sec": 0.64,
+  "svg": null,
+  "external": 0,
+  "scripts": 0,
+  "decoded": "WEBP",
+  "dimensions": [
+   2028,
+   1612
+  ]
+ },
+ {
+  "url": "https://eco-link.vn/uploads/products/1798209781243_Eco-may-in-ma-vach-cassette-uc-600.svg",
+  "at": "2026-12-29T04:38:39.321959+00:00",
+  "chain": [
+   [
+    200,
+    "https://eco-link.vn/uploads/products/1798209781243_Eco-may-in-ma-vach-cassette-uc-600.svg"
+   ]
+  ],
+  "status": 200,
+  "final": "https://eco-link.vn/uploads/products/1798209781243_Eco-may-in-ma-vach-cassette-uc-600.svg",
+  "robotsHeader": "",
+  "mime": "image/svg+xml",
+  "range": "",
+  "size": 94033,
+  "sec": 0.66,
+  "svg": null,
+  "external": 0,
+  "scripts": 0,
+  "decoded": "WEBP",
+  "dimensions": [
+   1494,
+   1254
+  ]
+ },
+ {
+  "url": "https://eco-link.vn/uploads/products/1798209796643_Eco-may-in-ma-vach-cassette-uc-160.svg",
+  "at": "2026-12-29T04:38:39.543587+00:00",
+  "chain": [
+   [
+    200,
+    "https://eco-link.vn/uploads/products/1798209796643_Eco-may-in-ma-vach-cassette-uc-160.svg"
+   ]
+  ],
+  "status": 200,
+  "final": "https://eco-link.vn/uploads/products/1798209796643_Eco-may-in-ma-vach-cassette-uc-160.svg",
+  "robotsHeader": "",
+  "mime": "image/svg+xml",
+  "range": "",
+  "size": 29153,
+  "sec": 0.64,
+  "svg": null,
+  "external": 0,
+  "scripts": 0,
+  "decoded": "WEBP",
+  "dimensions": [
+   800,
+   800
+  ]
+ },
+ {
+  "url": "https://eco-link.vn/uploads/products/1798209797771_Eco-may-in-ma-vach-lam-kinh-us-100.svg",
+  "at": "2026-12-29T04:38:39.942790+00:00",
+  "chain": [
+   [
+    200,
+    "https://eco-link.vn/uploads/products/1798209797771_Eco-may-in-ma-vach-lam-kinh-us-100.svg"
+   ]
+  ],
+  "status": 200,
+  "final": "https://eco-link.vn/uploads/products/1798209797771_Eco-may-in-ma-vach-lam-kinh-us-100.svg",
+  "robotsHeader": "",
+  "mime": "image/svg+xml",
+  "range": "",
+  "size": 20822,
+  "sec": 0.5,
+  "svg": null,
+  "external": 0,
+  "scripts": 0,
+  "decoded": "WEBP",
+  "dimensions": [
+   800,
+   780
+  ]
+ },
+ {
+  "url": "https://eco-link.vn/uploads/products/1798209799039_Eco-may-quet-tieu-ban-tissuescope-iq-huron.svg",
+  "at": "2026-12-29T04:38:40.082829+00:00",
+  "chain": [
+   [
+    200,
+    "https://eco-link.vn/uploads/products/1798209799039_Eco-may-quet-tieu-ban-tissuescope-iq-huron.svg"
+   ]
+  ],
+  "status": 200,
+  "final": "https://eco-link.vn/uploads/products/1798209799039_Eco-may-quet-tieu-ban-tissuescope-iq-huron.svg",
+  "robotsHeader": "",
+  "mime": "image/svg+xml",
+  "range": "",
+  "size": 381527,
+  "sec": 0.58,
+  "svg": null,
+  "external": 0,
+  "scripts": 0,
+  "decoded": "PNG",
+  "dimensions": [
+   700,
+   484
+  ]
+ },
+ {
+  "url": "https://eco-link.vn/uploads/products/1798209902579_Eco-eosin-y-alcoholic-solution-0-5.svg",
+  "at": "2026-12-29T04:38:40.204850+00:00",
+  "chain": [
+   [
+    200,
+    "https://eco-link.vn/uploads/products/1798209902579_Eco-eosin-y-alcoholic-solution-0-5.svg"
+   ]
+  ],
+  "status": 200,
+  "final": "https://eco-link.vn/uploads/products/1798209902579_Eco-eosin-y-alcoholic-solution-0-5.svg",
+  "robotsHeader": "",
+  "mime": "image/svg+xml",
+  "range": "",
+  "size": 38413,
+  "sec": 0.66,
+  "svg": null,
+  "external": 0,
+  "scripts": 0,
+  "decoded": "JPEG",
+  "dimensions": [
+   453,
+   500
+  ]
+ },
+ {
+  "url": "https://eco-link.vn/uploads/products/1798209903814_Eco-dung-dich-periodic-acid-1.svg",
+  "at": "2026-12-29T04:38:40.467606+00:00",
+  "chain": [
+   [
+    200,
+    "https://eco-link.vn/uploads/products/1798209903814_Eco-dung-dich-periodic-acid-1.svg"
+   ]
+  ],
+  "status": 200,
+  "final": "https://eco-link.vn/uploads/products/1798209903814_Eco-dung-dich-periodic-acid-1.svg",
+  "robotsHeader": "",
+  "mime": "image/svg+xml",
+  "range": "",
+  "size": 38410,
+  "sec": 0.59,
+  "svg": null,
+  "external": 0,
+  "scripts": 0,
+  "decoded": "JPEG",
+  "dimensions": [
+   453,
+   500
+  ]
+ },
+ {
+  "url": "https://eco-link.vn/uploads/products/1798209905083_Eco-thuoc-thu-schiff-reagent-hotchkiss-mcmanus.svg",
+  "at": "2026-12-29T04:38:40.679648+00:00",
+  "chain": [
+   [
+    200,
+    "https://eco-link.vn/uploads/products/1798209905083_Eco-thuoc-thu-schiff-reagent-hotchkiss-mcmanus.svg"
+   ]
+  ],
+  "status": 200,
+  "final": "https://eco-link.vn/uploads/products/1798209905083_Eco-thuoc-thu-schiff-reagent-hotchkiss-mcmanus.svg",
+  "robotsHeader": "",
+  "mime": "image/svg+xml",
+  "range": "",
+  "size": 38428,
+  "sec": 0.59,
+  "svg": null,
+  "external": 0,
+  "scripts": 0,
+  "decoded": "JPEG",
+  "dimensions": [
+   453,
+   500
+  ]
+ },
+ {
+  "url": "https://eco-link.vn/uploads/products/1798209906303_Eco-mayer-hematoxylin.svg",
+  "at": "2026-12-29T04:38:40.864693+00:00",
+  "chain": [
+   [
+    200,
+    "https://eco-link.vn/uploads/products/1798209906303_Eco-mayer-hematoxylin.svg"
+   ]
+  ],
+  "status": 200,
+  "final": "https://eco-link.vn/uploads/products/1798209906303_Eco-mayer-hematoxylin.svg",
+  "robotsHeader": "",
+  "mime": "image/svg+xml",
+  "range": "",
+  "size": 38399,
+  "sec": 0.62,
+  "svg": null,
+  "external": 0,
+  "scripts": 0,
+  "decoded": "JPEG",
+  "dimensions": [
+   453,
+   500
+  ]
+ },
+ {
+  "url": "https://eco-link.vn/uploads/products/1798452558283_bio-optica-b-macro.jpeg",
+  "at": "2026-12-29T04:38:41.063375+00:00",
+  "chain": [
+   [
+    200,
+    "https://eco-link.vn/uploads/products/1798452558283_bio-optica-b-macro.jpeg"
+   ]
+  ],
+  "status": 200,
+  "final": "https://eco-link.vn/uploads/products/1798452558283_bio-optica-b-macro.jpeg",
+  "robotsHeader": "",
+  "mime": "image/jpeg",
+  "range": "",
+  "size": 22575,
+  "sec": 0.62,
+  "decoded": "JPEG",
+  "dimensions": [
+   500,
+   300
+  ]
+ },
+ {
+  "url": "https://eco-link.vn/webp/389e00e24de1b8da71bed1aefdbc535edc64d6cf8769e3f03e0104b777ac449e.webp",
+  "at": "2026-12-29T04:38:41.273429+00:00",
+  "chain": [
+   [
+    200,
+    "https://eco-link.vn/webp/389e00e24de1b8da71bed1aefdbc535edc64d6cf8769e3f03e0104b777ac449e.webp"
+   ]
+  ],
+  "status": 200,
+  "final": "https://eco-link.vn/webp/389e00e24de1b8da71bed1aefdbc535edc64d6cf8769e3f03e0104b777ac449e.webp",
+  "robotsHeader": "",
+  "mime": "image/webp",
+  "range": "",
+  "size": 321946,
+  "sec": 0.62,
+  "decoded": "WEBP",
+  "dimensions": [
+   1448,
+   1086
+  ]
+ },
+ {
+  "url": "https://eco-link.vn/webp/3d3d9ca447ef53599e69827d2fbb82b82f8c0450ad663f80b1ca698a24ba3adb.png",
+  "at": "2026-12-29T04:38:41.486371+00:00",
+  "chain": [
+   [
+    200,
+    "https://eco-link.vn/webp/3d3d9ca447ef53599e69827d2fbb82b82f8c0450ad663f80b1ca698a24ba3adb.png"
+   ]
+  ],
+  "status": 200,
+  "final": "https://eco-link.vn/webp/3d3d9ca447ef53599e69827d2fbb82b82f8c0450ad663f80b1ca698a24ba3adb.png",
+  "robotsHeader": "",
+  "mime": "image/png",
+  "range": "",
+  "size": 882663,
+  "sec": 0.67,
+  "decoded": "PNG",
+  "dimensions": [
+   1220,
+   965
+  ]
+ },
+ {
+  "url": "https://eco-link.vn/webp/58192a2a9c3e10cfd7e719962551292e3874bcef2a8e9badef1ff1dd8c4bbe8c.webp",
+  "at": "2026-12-29T04:38:41.698391+00:00",
+  "chain": [
+   [
+    200,
+    "https://eco-link.vn/webp/58192a2a9c3e10cfd7e719962551292e3874bcef2a8e9badef1ff1dd8c4bbe8c.webp"
+   ]
+  ],
+  "status": 200,
+  "final": "https://eco-link.vn/webp/58192a2a9c3e10cfd7e719962551292e3874bcef2a8e9badef1ff1dd8c4bbe8c.webp",
+  "robotsHeader": "",
+  "mime": "image/webp",
+  "range": "",
+  "size": 139830,
+  "sec": 0.69,
+  "decoded": "WEBP",
+  "dimensions": [
+   1180,
+   2560
+  ]
+ },
+ {
+  "url": "https://eco-link.vn/webp/64f35d2cb93d6688b7529720395c56e086f8b958ca9974cf8663bdbc15d92a87.webp",
+  "at": "2026-12-29T04:38:41.988049+00:00",
+  "chain": [
+   [
+    200,
+    "https://eco-link.vn/webp/64f35d2cb93d6688b7529720395c56e086f8b958ca9974cf8663bdbc15d92a87.webp"
+   ]
+  ],
+  "status": 200,
+  "final": "https://eco-link.vn/webp/64f35d2cb93d6688b7529720395c56e086f8b958ca9974cf8663bdbc15d92a87.webp",
+  "robotsHeader": "",
+  "mime": "image/webp",
+  "range": "",
+  "size": 236682,
+  "sec": 0.64,
+  "decoded": "WEBP",
+  "dimensions": [
+   1086,
+   1448
+  ]
+ },
+ {
+  "url": "https://eco-link.vn/webp/92577943874f7a81ceae10b1cc7ac0b166ca09c5ab6e5599c4762363bf2ed50a.webp",
+  "at": "2026-12-29T04:38:42.197097+00:00",
+  "chain": [
+   [
+    200,
+    "https://eco-link.vn/webp/92577943874f7a81ceae10b1cc7ac0b166ca09c5ab6e5599c4762363bf2ed50a.webp"
+   ]
+  ],
+  "status": 200,
+  "final": "https://eco-link.vn/webp/92577943874f7a81ceae10b1cc7ac0b166ca09c5ab6e5599c4762363bf2ed50a.webp",
+  "robotsHeader": "",
+  "mime": "image/webp",
+  "range": "",
+  "size": 235600,
+  "sec": 0.64,
+  "decoded": "WEBP",
+  "dimensions": [
+   1086,
+   1448
+  ]
+ },
+ {
+  "url": "https://eco-link.vn/webp/a591636b4da1639c2395582979da4c3fd9347518146bab46e3a02e3b813b7f5f.webp",
+  "at": "2026-12-29T04:38:42.612972+00:00",
+  "chain": [
+   [
+    200,
+    "https://eco-link.vn/webp/a591636b4da1639c2395582979da4c3fd9347518146bab46e3a02e3b813b7f5f.webp"
+   ]
+  ],
+  "status": 200,
+  "final": "https://eco-link.vn/webp/a591636b4da1639c2395582979da4c3fd9347518146bab46e3a02e3b813b7f5f.webp",
+  "robotsHeader": "",
+  "mime": "image/webp",
+  "range": "",
+  "size": 189800,
+  "sec": 0.47,
+  "decoded": "WEBP",
+  "dimensions": [
+   1448,
+   1086
+  ]
+ },
+ {
+  "url": "https://eco-link.vn/webp/b44742756bc82667c731a28e710191bf7a1ae321af5031000cb96a8e8f30cc7d.webp",
+  "at": "2026-12-29T04:38:42.713536+00:00",
+  "chain": [
+   [
+    200,
+    "https://eco-link.vn/webp/b44742756bc82667c731a28e710191bf7a1ae321af5031000cb96a8e8f30cc7d.webp"
+   ]
+  ],
+  "status": 200,
+  "final": "https://eco-link.vn/webp/b44742756bc82667c731a28e710191bf7a1ae321af5031000cb96a8e8f30cc7d.webp",
+  "robotsHeader": "",
+  "mime": "image/webp",
+  "range": "",
+  "size": 166672,
+  "sec": 0.62,
+  "decoded": "WEBP",
+  "dimensions": [
+   1086,
+   1448
+  ]
+ },
+ {
+  "url": "https://eco-link.vn/webp/c42c48c5f1600545fd0bdd6b083593eb4c9ec9b548363e37b002804c8df99d94.webp",
+  "at": "2026-12-29T04:38:42.902124+00:00",
+  "chain": [
+   [
+    200,
+    "https://eco-link.vn/webp/c42c48c5f1600545fd0bdd6b083593eb4c9ec9b548363e37b002804c8df99d94.webp"
+   ]
+  ],
+  "status": 200,
+  "final": "https://eco-link.vn/webp/c42c48c5f1600545fd0bdd6b083593eb4c9ec9b548363e37b002804c8df99d94.webp",
+  "robotsHeader": "",
+  "mime": "image/webp",
+  "range": "",
+  "size": 250174,
+  "sec": 0.66,
+  "decoded": "WEBP",
+  "dimensions": [
+   1448,
+   1086
+  ]
+ },
+ {
+  "url": "https://eco-link.vn/webp/c835dcc6d008635f034e3711c520d5dd315785b1748fa35804a35bd4347d04a3.webp",
+  "at": "2026-12-29T04:38:43.190189+00:00",
+  "chain": [
+   [
+    200,
+    "https://eco-link.vn/webp/c835dcc6d008635f034e3711c520d5dd315785b1748fa35804a35bd4347d04a3.webp"
+   ]
+  ],
+  "status": 200,
+  "final": "https://eco-link.vn/webp/c835dcc6d008635f034e3711c520d5dd315785b1748fa35804a35bd4347d04a3.webp",
+  "robotsHeader": "",
+  "mime": "image/webp",
+  "range": "",
+  "size": 226576,
+  "sec": 0.64,
+  "decoded": "WEBP",
+  "dimensions": [
+   1086,
+   1448
+  ]
+ },
+ {
+  "url": "https://eco-link.vn/webp/d6f250a4b4df3da9938473306aa441656966c0226b2e4ea45b571394a2e3a6c2.webp",
+  "at": "2026-12-29T04:38:43.401237+00:00",
+  "chain": [
+   [
+    200,
+    "https://eco-link.vn/webp/d6f250a4b4df3da9938473306aa441656966c0226b2e4ea45b571394a2e3a6c2.webp"
+   ]
+  ],
+  "status": 200,
+  "final": "https://eco-link.vn/webp/d6f250a4b4df3da9938473306aa441656966c0226b2e4ea45b571394a2e3a6c2.webp",
+  "robotsHeader": "",
+  "mime": "image/webp",
+  "range": "",
+  "size": 249154,
+  "sec": 0.66,
+  "decoded": "WEBP",
+  "dimensions": [
+   1086,
+   1448
+  ]
+ },
+ {
+  "url": "https://eco-link.vn/webp/e405d103c0f8712845c60a17be8560268f1b113d6ced022c06e21bc2c8094007.webp",
+  "at": "2026-12-29T04:38:43.758317+00:00",
+  "chain": [
+   [
+    200,
+    "https://eco-link.vn/webp/e405d103c0f8712845c60a17be8560268f1b113d6ced022c06e21bc2c8094007.webp"
+   ]
+  ],
+  "status": 200,
+  "final": "https://eco-link.vn/webp/e405d103c0f8712845c60a17be8560268f1b113d6ced022c06e21bc2c8094007.webp",
+  "robotsHeader": "",
+  "mime": "image/webp",
+  "range": "",
+  "size": 239378,
+  "sec": 0.56,
+  "decoded": "WEBP",
+  "dimensions": [
+   1086,
+   1448
+  ]
+ },
+ {
+  "url": "https://eco-link.vn/webp/f5272bbd7906e26f9ee7dd647b5a61d0256824f849a95638ae8a6b1fd4726e26.gif",
+  "at": "2026-12-29T04:38:43.922579+00:00",
+  "chain": [
+   [
+    200,
+    "https://eco-link.vn/webp/f5272bbd7906e26f9ee7dd647b5a61d0256824f849a95638ae8a6b1fd4726e26.gif"
+   ]
+  ],
+  "status": 200,
+  "final": "https://eco-link.vn/webp/f5272bbd7906e26f9ee7dd647b5a61d0256824f849a95638ae8a6b1fd4726e26.gif",
+  "robotsHeader": "",
+  "mime": "image/gif",
+  "range": "",
+  "size": 859477,
+  "sec": 0.67,
+  "decoded": "GIF",
+  "dimensions": [
+   950,
+   634
+  ]
+ },
+ {
+  "url": "https://eco-link.vn/webp/f864262f9fa0f2011cec2dd0eb4ca4776daaef9f126d0b457019686879f2da06.webp",
+  "at": "2026-12-29T04:38:44.124701+00:00",
+  "chain": [
+   [
+    200,
+    "https://eco-link.vn/webp/f864262f9fa0f2011cec2dd0eb4ca4776daaef9f126d0b457019686879f2da06.webp"
+   ]
+  ],
+  "status": 200,
+  "final": "https://eco-link.vn/webp/f864262f9fa0f2011cec2dd0eb4ca4776daaef9f126d0b457019686879f2da06.webp",
+  "robotsHeader": "",
+  "mime": "image/webp",
+  "range": "",
+  "size": 174788,
+  "sec": 0.69,
+  "decoded": "WEBP",
+  "dimensions": [
+   1086,
+   1448
+  ]
+ }
+]

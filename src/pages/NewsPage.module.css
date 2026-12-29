@@ -1,6 +1,7 @@
 .page {
   width: 1920px;
-  min-height: 100vh;
+  /* Reserve one viewport even when the desktop stage is scaled down. */
+  min-height: calc(100vh / var(--figma-scale, 1));
   margin: 0 auto;
   background: #ffffff;
   color: #173f50;

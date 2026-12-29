@@ -1,8 +1,9 @@
+const phase61=process.argv.includes('--phase61')
 import fs from 'node:fs'
 import {pathToFileURL} from 'node:url'
 import assert from 'node:assert/strict'
 const {chromium}=await import(process.env.PLAYWRIGHT_MODULE?pathToFileURL(process.env.PLAYWRIGHT_MODULE).href:'playwright-core')
-const b=await chromium.launch({channel:'chrome',headless:true}),base='http://127.0.0.1:19662',dir='reports/phase6/'
+const b=await chromium.launch({channel:'chrome',headless:true}),base=(phase61?'http://127.0.0.1:19663':'http://127.0.0.1:19662'),dir=(phase61?'reports/phase61/seo/':'reports/phase6/')
 const report={chrome:b.version(),steps:[]}
 try{
  const p=await b.newPage({viewport:{width:390,height:844},reducedMotion:'reduce'})

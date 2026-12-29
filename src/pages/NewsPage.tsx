@@ -15,11 +15,11 @@ function normalizeSearch(value: string) {
   return value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/gi, 'd').toLocaleLowerCase('vi').trim()
 }
 
-function NewsCard({ article }: { article: NewsArticle }) {
+function NewsCard({ article, priority }: { priority:boolean; article: NewsArticle }) {
   const image = article.imageUrl || attachmentPreview(article)
   const body = <>
     <div className={styles.imageFrame}>
-      {image ? <FigmaImage className={styles.newsImage} src={image} alt={article.editorial?.imageAlt?.trim() || article.title} loading="lazy" /> :
+      {image ? <FigmaImage className={styles.newsImage} src={image} alt={article.editorial?.imageAlt?.trim() || article.title} priority={priority} /> :
         <div className={styles.imagePlaceholder} aria-hidden="true">ECOLINK</div>}
     </div>
     <div className={styles.newsBody}>
@@ -120,7 +120,7 @@ export default function NewsPage() {
           <p className={styles.state}>Không tìm thấy bài viết phù hợp. Hãy thử tên thiết bị hoặc chủ đề khác.</p> :
           <>
             <section className={styles.newsGrid} aria-label="Danh sách tin tức">
-              {pageItems.map((article) => <NewsCard article={article} key={article.id} />)}
+              {pageItems.map((article,i) => <NewsCard priority={i === 0} article={article} key={article.id} />)}
             </section>
             {totalPages > 1 && <nav className={styles.pagination} aria-label="Phân trang tin tức">
               {currentPage === 1 ? <span aria-disabled="true" aria-label="Trang trước">‹</span> : <Link to={pageHref(currentPage - 1)} onClick={() => window.scrollTo({ top: 0, behavior: 'auto' })} aria-label="Trang trước">‹</Link>}

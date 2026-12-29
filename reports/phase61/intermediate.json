@@ -1,0 +1,7934 @@
+[
+ {
+  "path": "/",
+  "device": "mobile",
+  "run": 1,
+  "time": "2026-12-29T04:46:04.049Z",
+  "version": "12.8.2",
+  "score": 72,
+  "lcp": 5078.6862,
+  "cls": 0,
+  "tbt": 296,
+  "ttfb": 53.139,
+  "main": 3349.1959999999945,
+  "jsTime": 947.504,
+  "requests": 40,
+  "bytes": 1513382,
+  "js": 146053,
+  "css": 14299,
+  "img": 1142125,
+  "font": 59332,
+  "api": [
+   [
+    "/api/brands",
+    1420
+   ],
+   [
+    "/api/products",
+    36888
+   ],
+   [
+    "/api/news",
+    39256
+   ]
+  ],
+  "el": [
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "node",
+      "valueType": "node",
+      "label": "Element"
+     }
+    ],
+    "items": [
+     {
+      "node": {
+       "type": "node",
+       "lhId": "page-0-SECTION",
+       "path": "1,HTML,1,BODY,0,DIV,1,DIV,0,DIV,1,DIV,0,MAIN,0,SECTION",
+       "selector": "div._stage_m8j4q_17 > div._page_1v5m4_1 > main > section._hero_1v5m4_21",
+       "boundingRect": {
+        "top": 156,
+        "bottom": 1001,
+        "left": 0,
+        "right": 412,
+        "width": 412,
+        "height": 845
+       },
+       "snippet": "<section class=\"_hero_1v5m4_21\" aria-label=\"Giải pháp công nghệ Ecolink\">",
+       "nodeLabel": "ECOLINK - ĐIỂM TỰA CỦA SỰ CHÍNH XÁC VÀ TIN CẬY\nECOLINK - GIẢI PHÁP CÔNG NGHỆ TI…"
+      }
+     }
+    ]
+   },
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "phase",
+      "valueType": "text",
+      "label": "Phase"
+     },
+     {
+      "key": "percent",
+      "valueType": "text",
+      "label": "% of LCP"
+     },
+     {
+      "key": "timing",
+      "valueType": "ms",
+      "label": "Timing"
+     }
+    ],
+    "items": [
+     {
+      "phase": "TTFB",
+      "timing": 505.67155,
+      "percent": "10%"
+     },
+     {
+      "phase": "Load Delay",
+      "timing": 3434.169006704138,
+      "percent": "68%"
+     },
+     {
+      "phase": "Load Time",
+      "timing": 340.15282318483423,
+      "percent": "7%"
+     },
+     {
+      "phase": "Render Delay",
+      "timing": 798.6928201110277,
+      "percent": "16%"
+     }
+    ]
+   }
+  ],
+  "blocking": [
+   [
+    "http://127.0.0.1:19663/assets/PublicDirectory-Bl4zbQBq.css",
+    356
+   ],
+   [
+    "http://127.0.0.1:19663/assets/HomePage-CEIhwS9z.css",
+    356
+   ],
+   [
+    "http://127.0.0.1:19663/assets/index-a3BpY68t.css",
+    206
+   ]
+  ]
+ },
+ {
+  "path": "/giai-phau-benh",
+  "device": "mobile",
+  "run": 1,
+  "time": "2026-12-29T04:46:16.013Z",
+  "version": "12.8.2",
+  "score": 77,
+  "lcp": 4519.723599999999,
+  "cls": 0.03888213851761847,
+  "tbt": 231.5,
+  "ttfb": 71.849,
+  "main": 2350.2439999999965,
+  "jsTime": 603.6880000000011,
+  "requests": 48,
+  "bytes": 1524242,
+  "js": 163646,
+  "css": 13090,
+  "img": 1171893,
+  "font": 59332,
+  "api": [
+   [
+    "/api/brands",
+    1420
+   ],
+   [
+    "/api/microscope-categories",
+    1078
+   ],
+   [
+    "/api/products",
+    36888
+   ],
+   [
+    "/api/categories",
+    1761
+   ]
+  ],
+  "el": [
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "node",
+      "valueType": "node",
+      "label": "Element"
+     }
+    ],
+    "items": [
+     {
+      "node": {
+       "type": "node",
+       "lhId": "page-0-IMG",
+       "path": "1,HTML,1,BODY,0,DIV,1,DIV,0,DIV,1,DIV,0,DIV,0,IMG",
+       "selector": "div._stage_m8j4q_17 > div._page_k3s47_1 > div._heroWrapper_k3s47_21 > img._hero_k3s47_21",
+       "boundingRect": {
+        "top": 156,
+        "bottom": 376,
+        "left": 0,
+        "right": 412,
+        "width": 412,
+        "height": 220
+       },
+       "snippet": "<img sizes=\"(max-width: 600px) 100vw, 1920px\" decoding=\"async\" class=\"_hero_k3s47_21\" alt=\"\" aria-hidden=\"true\" width=\"1920\" height=\"461\" loading=\"eager\" fetchpriority=\"high\" srcset=\"/assetsFull/dna-800.webp 800w, /assetsFull/dna-1920.webp 1920w\" src=\"http://127.0.0.1:19663/assetsFull/dna-800.webp\">",
+       "nodeLabel": "div._stage_m8j4q_17 > div._page_k3s47_1 > div._heroWrapper_k3s47_21 > img._hero_k3s47_21"
+      }
+     }
+    ]
+   },
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "phase",
+      "valueType": "text",
+      "label": "Phase"
+     },
+     {
+      "key": "percent",
+      "valueType": "text",
+      "label": "% of LCP"
+     },
+     {
+      "key": "timing",
+      "valueType": "ms",
+      "label": "Timing"
+     }
+    ],
+    "items": [
+     {
+      "phase": "TTFB",
+      "timing": 474.4309,
+      "percent": "10%"
+     },
+     {
+      "phase": "Load Delay",
+      "timing": 240.51322376569652,
+      "percent": "5%"
+     },
+     {
+      "phase": "Load Time",
+      "timing": 1142.2541662158726,
+      "percent": "25%"
+     },
+     {
+      "phase": "Render Delay",
+      "timing": 2662.52531001843,
+      "percent": "59%"
+     }
+    ]
+   }
+  ],
+  "blocking": [
+   [
+    "http://127.0.0.1:19663/assets/ProductCategorySidebar-C2mPkekg.css",
+    324
+   ],
+   [
+    "http://127.0.0.1:19663/assets/Breadcrumb-BGjweIjG.css",
+    324
+   ],
+   [
+    "http://127.0.0.1:19663/assets/ConsumablesPage-B0aMzVDG.css",
+    324
+   ],
+   [
+    "http://127.0.0.1:19663/assets/index-a3BpY68t.css",
+    324
+   ]
+  ]
+ },
+ {
+  "path": "/kinh-hien-vi",
+  "device": "mobile",
+  "run": 1,
+  "time": "2026-12-29T04:46:26.547Z",
+  "version": "12.8.2",
+  "score": 79,
+  "lcp": 4277.3368,
+  "cls": 0.03888213851761847,
+  "tbt": 202.99999999999955,
+  "ttfb": 48.94199999999999,
+  "main": 2412.7159999999894,
+  "jsTime": 643.275999999999,
+  "requests": 48,
+  "bytes": 584270,
+  "js": 163575,
+  "css": 13090,
+  "img": 254089,
+  "font": 59332,
+  "api": [
+   [
+    "/api/brands",
+    1420
+   ],
+   [
+    "/api/categories",
+    1761
+   ],
+   [
+    "/api/microscope-categories",
+    1078
+   ],
+   [
+    "/api/microscopes",
+    14844
+   ]
+  ],
+  "el": [
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "node",
+      "valueType": "node",
+      "label": "Element"
+     }
+    ],
+    "items": [
+     {
+      "node": {
+       "type": "node",
+       "lhId": "page-0-IMG",
+       "path": "1,HTML,1,BODY,0,DIV,1,DIV,0,DIV,1,DIV,0,DIV,0,IMG",
+       "selector": "div._stage_m8j4q_17 > div._page_k3s47_1 > div._heroWrapper_k3s47_21 > img._hero_k3s47_21",
+       "boundingRect": {
+        "top": 156,
+        "bottom": 376,
+        "left": 0,
+        "right": 412,
+        "width": 412,
+        "height": 220
+       },
+       "snippet": "<img sizes=\"(max-width: 600px) 100vw, 1920px\" decoding=\"async\" class=\"_hero_k3s47_21\" alt=\"\" aria-hidden=\"true\" width=\"1920\" height=\"461\" loading=\"eager\" fetchpriority=\"high\" srcset=\"/assetsFull/dna-800.webp 800w, /assetsFull/dna-1920.webp 1920w\" src=\"http://127.0.0.1:19663/assetsFull/dna-800.webp\">",
+       "nodeLabel": "div._stage_m8j4q_17 > div._page_k3s47_1 > div._heroWrapper_k3s47_21 > img._hero_k3s47_21"
+      }
+     }
+    ]
+   },
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "phase",
+      "valueType": "text",
+      "label": "Phase"
+     },
+     {
+      "key": "percent",
+      "valueType": "text",
+      "label": "% of LCP"
+     },
+     {
+      "key": "timing",
+      "valueType": "ms",
+      "label": "Timing"
+     }
+    ],
+    "items": [
+     {
+      "phase": "TTFB",
+      "timing": 467.8342,
+      "percent": "11%"
+     },
+     {
+      "phase": "Load Delay",
+      "timing": 171.37798342553106,
+      "percent": "4%"
+     },
+     {
+      "phase": "Load Time",
+      "timing": 649.2720558480764,
+      "percent": "15%"
+     },
+     {
+      "phase": "Render Delay",
+      "timing": 2988.8525607263928,
+      "percent": "70%"
+     }
+    ]
+   }
+  ],
+  "blocking": [
+   [
+    "http://127.0.0.1:19663/assets/ConsumablesPage-B0aMzVDG.css",
+    318
+   ],
+   [
+    "http://127.0.0.1:19663/assets/ProductCategorySidebar-C2mPkekg.css",
+    318
+   ],
+   [
+    "http://127.0.0.1:19663/assets/index-a3BpY68t.css",
+    318
+   ],
+   [
+    "http://127.0.0.1:19663/assets/Breadcrumb-BGjweIjG.css",
+    318
+   ]
+  ]
+ },
+ {
+  "path": "/san-pham/ban-phau-tich-benh-pham",
+  "device": "mobile",
+  "run": 1,
+  "time": "2026-12-29T04:46:36.062Z",
+  "version": "12.8.2",
+  "score": 76,
+  "lcp": 4024.1669999999995,
+  "cls": 0.03888213851761847,
+  "tbt": 314,
+  "ttfb": 77.08699999999999,
+  "main": 2519.0559999999996,
+  "jsTime": 622.7040000000003,
+  "requests": 33,
+  "bytes": 351291,
+  "js": 156371,
+  "css": 14050,
+  "img": 35003,
+  "font": 59332,
+  "api": [
+   [
+    "/api/brands",
+    1420
+   ]
+  ],
+  "el": [
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "node",
+      "valueType": "node",
+      "label": "Element"
+     }
+    ],
+    "items": [
+     {
+      "node": {
+       "type": "node",
+       "lhId": "page-2-IMG",
+       "path": "1,HTML,1,BODY,0,DIV,1,DIV,0,DIV,1,DIV,0,MAIN,1,DIV,0,DIV,0,SECTION,0,DIV,0,DIV,0,IMG",
+       "selector": "section._productHero_kvpkr_53 > div._gallery_kvpkr_71 > div._imageFrame_kvpkr_79 > img",
+       "boundingRect": {
+        "top": 373,
+        "bottom": 651,
+        "left": 17,
+        "right": 395,
+        "width": 378,
+        "height": 278
+       },
+       "snippet": "<img width=\"1670\" height=\"1402\" sizes=\"(max-width: 640px) 94vw, 540px\" alt=\"Bàn phẫu tích Trimming Tech 130 của Bio-Optica với khoang thao tác và tủ c…\" fetchpriority=\"high\" decoding=\"async\" srcset=\"/responsive/bfd574ee8624984359b69921dc33ba4abf429b6a6d9f72250c94ea6007ca67…\" src=\"http://127.0.0.1:19663/responsive/44030fe98a2457cd9cd4d937ba2f7da39c4f630a…\">",
+       "nodeLabel": "Bàn phẫu tích Trimming Tech 130 của Bio-Optica với khoang thao tác và tủ chứa c…"
+      }
+     }
+    ]
+   },
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "phase",
+      "valueType": "text",
+      "label": "Phase"
+     },
+     {
+      "key": "percent",
+      "valueType": "text",
+      "label": "% of LCP"
+     },
+     {
+      "key": "timing",
+      "valueType": "ms",
+      "label": "Timing"
+     }
+    ],
+    "items": [
+     {
+      "phase": "TTFB",
+      "timing": 486.54175,
+      "percent": "12%"
+     },
+     {
+      "phase": "Load Delay",
+      "timing": 179.1064983760474,
+      "percent": "4%"
+     },
+     {
+      "phase": "Load Time",
+      "timing": 1076.0566070853874,
+      "percent": "27%"
+     },
+     {
+      "phase": "Render Delay",
+      "timing": 2282.4621445385646,
+      "percent": "57%"
+     }
+    ]
+   }
+  ],
+  "blocking": [
+   [
+    "http://127.0.0.1:19663/assets/QuoteRequestModal-BbaDSVvu.css",
+    337
+   ],
+   [
+    "http://127.0.0.1:19663/assets/Breadcrumb-BGjweIjG.css",
+    337
+   ],
+   [
+    "http://127.0.0.1:19663/assets/ProductDetailPage-BWScDOpv.css",
+    337
+   ],
+   [
+    "http://127.0.0.1:19663/assets/index-a3BpY68t.css",
+    337
+   ]
+  ]
+ },
+ {
+  "path": "/san-pham/may-xu-ly-mo",
+  "device": "mobile",
+  "run": 1,
+  "time": "2026-12-29T04:46:45.610Z",
+  "version": "12.8.2",
+  "score": 82,
+  "lcp": 3934.9947999999995,
+  "cls": 0.03888213851761847,
+  "tbt": 191,
+  "ttfb": 64.493,
+  "main": 1660.844000000002,
+  "jsTime": 459.12800000000124,
+  "requests": 33,
+  "bytes": 347305,
+  "js": 156371,
+  "css": 14050,
+  "img": 31105,
+  "font": 59332,
+  "api": [
+   [
+    "/api/brands",
+    1420
+   ]
+  ],
+  "el": [
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "node",
+      "valueType": "node",
+      "label": "Element"
+     }
+    ],
+    "items": [
+     {
+      "node": {
+       "type": "node",
+       "lhId": "page-0-IMG",
+       "path": "1,HTML,1,BODY,0,DIV,1,DIV,0,DIV,1,DIV,0,MAIN,1,DIV,0,DIV,0,SECTION,0,DIV,0,DIV,0,IMG",
+       "selector": "section._productHero_kvpkr_53 > div._gallery_kvpkr_71 > div._imageFrame_kvpkr_79 > img",
+       "boundingRect": {
+        "top": 325,
+        "bottom": 603,
+        "left": 17,
+        "right": 395,
+        "width": 378,
+        "height": 278
+       },
+       "snippet": "<img width=\"1550\" height=\"1301\" sizes=\"(max-width: 640px) 94vw, 540px\" alt=\"Máy xử lý mô Bio-Optica B-PRO450 với màn hình cảm ứng và khoang đặt can th…\" fetchpriority=\"high\" decoding=\"async\" srcset=\"/responsive/a1c595183c73878b9f051488cd0f57e35a27bf37984529ea027c5d4601094a…\" src=\"http://127.0.0.1:19663/responsive/0f2f4c01d1867c12b843225f44b745cb497d07c2…\">",
+       "nodeLabel": "Máy xử lý mô Bio-Optica B-PRO450 với màn hình cảm ứng và khoang đặt can thuốc t…"
+      }
+     }
+    ]
+   },
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "phase",
+      "valueType": "text",
+      "label": "Phase"
+     },
+     {
+      "key": "percent",
+      "valueType": "text",
+      "label": "% of LCP"
+     },
+     {
+      "key": "timing",
+      "valueType": "ms",
+      "label": "Timing"
+     }
+    ],
+    "items": [
+     {
+      "phase": "TTFB",
+      "timing": 493.2487,
+      "percent": "13%"
+     },
+     {
+      "phase": "Load Delay",
+      "timing": 195.2533482997859,
+      "percent": "5%"
+     },
+     {
+      "phase": "Load Time",
+      "timing": 1297.645066799756,
+      "percent": "33%"
+     },
+     {
+      "phase": "Render Delay",
+      "timing": 1948.8476849004576,
+      "percent": "50%"
+     }
+    ]
+   }
+  ],
+  "blocking": [
+   [
+    "http://127.0.0.1:19663/assets/ProductDetailPage-BWScDOpv.css",
+    343
+   ],
+   [
+    "http://127.0.0.1:19663/assets/QuoteRequestModal-BbaDSVvu.css",
+    343
+   ],
+   [
+    "http://127.0.0.1:19663/assets/index-a3BpY68t.css",
+    343
+   ],
+   [
+    "http://127.0.0.1:19663/assets/Breadcrumb-BGjweIjG.css",
+    343
+   ]
+  ]
+ },
+ {
+  "path": "/tin-tuc/tram-nhuom-dan-lam-tu-dong-aus240-cvr909-plus",
+  "device": "mobile",
+  "run": 1,
+  "time": "2026-12-29T04:46:55.782Z",
+  "version": "12.8.2",
+  "score": 66,
+  "lcp": 6259.174599999999,
+  "cls": 0.03888213851761847,
+  "tbt": 301,
+  "ttfb": 50.562,
+  "main": 1804.3040000000008,
+  "jsTime": 594.0479999999999,
+  "requests": 28,
+  "bytes": 314889,
+  "js": 144182,
+  "css": 9271,
+  "img": 26313,
+  "font": 59332,
+  "api": [
+   [
+    "/api/brands",
+    1420
+   ]
+  ],
+  "el": [
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "node",
+      "valueType": "node",
+      "label": "Element"
+     }
+    ],
+    "items": [
+     {
+      "node": {
+       "type": "node",
+       "lhId": "page-0-IMG",
+       "path": "1,HTML,1,BODY,0,DIV,1,DIV,0,DIV,1,DIV,0,MAIN,1,ARTICLE,3,IMG",
+       "selector": "div._page_1qmrw_1 > main._content_1qmrw_3 > article._article_1qmrw_15 > img._hero_1qmrw_59",
+       "boundingRect": {
+        "top": 585,
+        "bottom": 866,
+        "left": 20,
+        "right": 392,
+        "width": 372,
+        "height": 281
+       },
+       "snippet": "<img class=\"_hero_1qmrw_59\" width=\"500\" height=\"281\" sizes=\"(max-width: 900px) 94vw, 860px\" alt=\"AUS240 Plus và CVR909 Plus: trạm nhuộm, dán lam tự động\" fetchpriority=\"high\" srcset=\"/responsive/63893b43e6eb86a2f3971659d613c2f91894ecc3500a2236369f2640e48914…\" src=\"/news-media/bio-optica-ea820736f3d1a22ce8.webp\">",
+       "nodeLabel": "AUS240 Plus và CVR909 Plus: trạm nhuộm, dán lam tự động"
+      }
+     }
+    ]
+   },
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "phase",
+      "valueType": "text",
+      "label": "Phase"
+     },
+     {
+      "key": "percent",
+      "valueType": "text",
+      "label": "% of LCP"
+     },
+     {
+      "key": "timing",
+      "valueType": "ms",
+      "label": "Timing"
+     }
+    ],
+    "items": [
+     {
+      "phase": "TTFB",
+      "timing": 985.0582,
+      "percent": "16%"
+     },
+     {
+      "phase": "Load Delay",
+      "timing": 0,
+      "percent": "0%"
+     },
+     {
+      "phase": "Load Time",
+      "timing": 4705.637358220463,
+      "percent": "75%"
+     },
+     {
+      "phase": "Render Delay",
+      "timing": 568.4790417795357,
+      "percent": "9%"
+     }
+    ]
+   }
+  ],
+  "blocking": [
+   [
+    "http://127.0.0.1:19663/assets/NewsDetailPage-HRcuxY0_.css",
+    835
+   ],
+   [
+    "http://127.0.0.1:19663/assets/index-a3BpY68t.css",
+    685
+   ]
+  ]
+ },
+ {
+  "path": "/san-pham/may-nhuom-hoa-mo-mien-dich-tu-dong-vitrostainer",
+  "device": "mobile",
+  "run": 1,
+  "time": "2026-12-29T04:47:06.611Z",
+  "version": "12.8.2",
+  "score": 65,
+  "lcp": 7776.175050000001,
+  "cls": 0.03888213851761847,
+  "tbt": 346.00000000000045,
+  "ttfb": 68.357,
+  "main": 2156.4200000000005,
+  "jsTime": 562.5720000000003,
+  "requests": 33,
+  "bytes": 1178160,
+  "js": 156371,
+  "css": 14050,
+  "img": 869057,
+  "font": 59332,
+  "api": [
+   [
+    "/api/brands",
+    1420
+   ]
+  ],
+  "el": [
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "node",
+      "valueType": "node",
+      "label": "Element"
+     }
+    ],
+    "items": [
+     {
+      "node": {
+       "type": "node",
+       "lhId": "page-0-IMG",
+       "path": "1,HTML,1,BODY,0,DIV,1,DIV,0,DIV,1,DIV,0,MAIN,1,DIV,0,DIV,0,SECTION,0,DIV,0,DIV,0,IMG",
+       "selector": "section._productHero_kvpkr_53 > div._gallery_kvpkr_71 > div._imageFrame_kvpkr_79 > img",
+       "boundingRect": {
+        "top": 348,
+        "bottom": 626,
+        "left": 17,
+        "right": 395,
+        "width": 378,
+        "height": 278
+       },
+       "snippet": "<img alt=\"Máy nhuộm hóa mô miễn dịch tự động VitroStainer\" fetchpriority=\"high\" decoding=\"async\" src=\"/webp/f5272bbd7906e26f9ee7dd647b5a61d0256824f849a95638ae8a6b1fd4726e26.gif\">",
+       "nodeLabel": "Máy nhuộm hóa mô miễn dịch tự động VitroStainer"
+      }
+     }
+    ]
+   },
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "phase",
+      "valueType": "text",
+      "label": "Phase"
+     },
+     {
+      "key": "percent",
+      "valueType": "text",
+      "label": "% of LCP"
+     },
+     {
+      "key": "timing",
+      "valueType": "ms",
+      "label": "Timing"
+     }
+    ],
+    "items": [
+     {
+      "phase": "TTFB",
+      "timing": 489.01945,
+      "percent": "6%"
+     },
+     {
+      "phase": "Load Delay",
+      "timing": 516.9720423339005,
+      "percent": "7%"
+     },
+     {
+      "phase": "Load Time",
+      "timing": 4523.7559981478935,
+      "percent": "58%"
+     },
+     {
+      "phase": "Render Delay",
+      "timing": 2246.427559518207,
+      "percent": "29%"
+     }
+    ]
+   }
+  ],
+  "blocking": [
+   [
+    "http://127.0.0.1:19663/assets/QuoteRequestModal-BbaDSVvu.css",
+    339
+   ],
+   [
+    "http://127.0.0.1:19663/assets/Breadcrumb-BGjweIjG.css",
+    339
+   ],
+   [
+    "http://127.0.0.1:19663/assets/ProductDetailPage-BWScDOpv.css",
+    339
+   ],
+   [
+    "http://127.0.0.1:19663/assets/index-a3BpY68t.css",
+    339
+   ]
+  ]
+ },
+ {
+  "path": "/san-pham/may-in-ma-vach-cassette-uc-160",
+  "device": "mobile",
+  "run": 1,
+  "time": "2026-12-29T04:47:15.716Z",
+  "version": "12.8.2",
+  "score": 79,
+  "lcp": 4272.8828,
+  "cls": 0,
+  "tbt": 211,
+  "ttfb": 115.223,
+  "main": 2097.3800000000015,
+  "jsTime": 453.4920000000011,
+  "requests": 33,
+  "bytes": 343451,
+  "js": 156371,
+  "css": 14050,
+  "img": 31237,
+  "font": 59332,
+  "api": [
+   [
+    "/api/brands",
+    1420
+   ]
+  ],
+  "el": [
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "node",
+      "valueType": "node",
+      "label": "Element"
+     }
+    ],
+    "items": [
+     {
+      "node": {
+       "type": "node",
+       "lhId": "page-0-IMG",
+       "path": "1,HTML,1,BODY,0,DIV,1,DIV,0,DIV,1,DIV,0,MAIN,1,DIV,0,DIV,0,SECTION,0,DIV,0,DIV,0,IMG",
+       "selector": "section._productHero_kvpkr_53 > div._gallery_kvpkr_71 > div._imageFrame_kvpkr_79 > img",
+       "boundingRect": {
+        "top": 325,
+        "bottom": 603,
+        "left": 17,
+        "right": 395,
+        "width": 378,
+        "height": 278
+       },
+       "snippet": "<img width=\"800\" height=\"800\" sizes=\"(max-width: 640px) 94vw, 540px\" alt=\"Máy in mã vạch cassette UC-160\" fetchpriority=\"high\" decoding=\"async\" srcset=\"/responsive/25c2335fe1ac2dc6217dd4e6fd2641d4519c45d06d13e5a776b05f5a16a820…\" src=\"http://127.0.0.1:19663/responsive/a1ff562869f1475450c263b5acb77f0449227ba8…\">",
+       "nodeLabel": "Máy in mã vạch cassette UC-160"
+      }
+     }
+    ]
+   },
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "phase",
+      "valueType": "text",
+      "label": "Phase"
+     },
+     {
+      "key": "percent",
+      "valueType": "text",
+      "label": "% of LCP"
+     },
+     {
+      "key": "timing",
+      "valueType": "ms",
+      "label": "Timing"
+     }
+    ],
+    "items": [
+     {
+      "phase": "TTFB",
+      "timing": 574.7207000000001,
+      "percent": "13%"
+     },
+     {
+      "phase": "Load Delay",
+      "timing": 0,
+      "percent": "0%"
+     },
+     {
+      "phase": "Load Time",
+      "timing": 3639.3668703881276,
+      "percent": "85%"
+     },
+     {
+      "phase": "Render Delay",
+      "timing": 58.795229611872855,
+      "percent": "1%"
+     }
+    ]
+   }
+  ],
+  "blocking": [
+   [
+    "http://127.0.0.1:19663/assets/QuoteRequestModal-BbaDSVvu.css",
+    425
+   ],
+   [
+    "http://127.0.0.1:19663/assets/Breadcrumb-BGjweIjG.css",
+    425
+   ],
+   [
+    "http://127.0.0.1:19663/assets/ProductDetailPage-BWScDOpv.css",
+    425
+   ],
+   [
+    "http://127.0.0.1:19663/assets/index-a3BpY68t.css",
+    425
+   ]
+  ]
+ },
+ {
+  "path": "/tin-tuc",
+  "device": "mobile",
+  "run": 1,
+  "time": "2026-12-29T04:47:29.536Z",
+  "version": "12.8.2",
+  "score": 73,
+  "lcp": 5479.743399999999,
+  "cls": 0,
+  "tbt": 203.5,
+  "ttfb": 19.913,
+  "main": 3028.2959999999957,
+  "jsTime": 827.3999999999966,
+  "requests": 33,
+  "bytes": 1393701,
+  "js": 143256,
+  "css": 9667,
+  "img": 1065562,
+  "font": 59332,
+  "api": [
+   [
+    "/api/brands",
+    1420
+   ],
+   [
+    "/api/news",
+    39256
+   ]
+  ],
+  "el": [
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "node",
+      "valueType": "node",
+      "label": "Element"
+     }
+    ],
+    "items": [
+     {
+      "node": {
+       "type": "node",
+       "lhId": "page-0-IMG",
+       "path": "1,HTML,1,BODY,0,DIV,1,DIV,0,DIV,1,DIV,0,MAIN,3,SECTION,0,A,0,DIV,0,IMG",
+       "selector": "section._newsGrid_vcuhp_215 > a._newsCard_vcuhp_229 > div._imageFrame_vcuhp_249 > img._newsImage_vcuhp_263",
+       "boundingRect": {
+        "top": 415,
+        "bottom": 644,
+        "left": 16,
+        "right": 396,
+        "width": 380,
+        "height": 229
+       },
+       "snippet": "<img sizes=\"(max-width: 600px) 92vw, 360px\" decoding=\"async\" class=\"_newsImage_vcuhp_263\" alt=\"Máy in cassette UC-160 bên phải đang mở bàn phím ảo, cạnh máy in lam kính …\" width=\"1638\" height=\"960\" loading=\"eager\" fetchpriority=\"high\" srcset=\"/responsive/3ee27e5d35ff3070d77c7337509ded2199a683baa73915067a98924ed746ab…\" src=\"http://127.0.0.1:19663/responsive/fe35c9cc0406a76f5ad23ab0d35c1cd704f29522…\">",
+       "nodeLabel": "Máy in cassette UC-160 bên phải đang mở bàn phím ảo, cạnh máy in lam kính US-10…"
+      }
+     }
+    ]
+   },
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "phase",
+      "valueType": "text",
+      "label": "Phase"
+     },
+     {
+      "key": "percent",
+      "valueType": "text",
+      "label": "% of LCP"
+     },
+     {
+      "key": "timing",
+      "valueType": "ms",
+      "label": "Timing"
+     }
+    ],
+    "items": [
+     {
+      "phase": "TTFB",
+      "timing": 639.1858500000001,
+      "percent": "12%"
+     },
+     {
+      "phase": "Load Delay",
+      "timing": 0,
+      "percent": "0%"
+     },
+     {
+      "phase": "Load Time",
+      "timing": 3416.154021065354,
+      "percent": "62%"
+     },
+     {
+      "phase": "Render Delay",
+      "timing": 1424.4035289346452,
+      "percent": "26%"
+     }
+    ]
+   }
+  ],
+  "blocking": [
+   [
+    "http://127.0.0.1:19663/assets/NewsPage-vVpySgBQ.css",
+    489
+   ],
+   [
+    "http://127.0.0.1:19663/assets/index-a3BpY68t.css",
+    339
+   ]
+  ]
+ },
+ {
+  "path": "/tin-tuc/lap-dat-may-in-cassette-citotest-uc-160",
+  "device": "mobile",
+  "run": 1,
+  "time": "2026-12-29T04:47:42.737Z",
+  "version": "12.8.2",
+  "score": 84,
+  "lcp": 3800.777399999999,
+  "cls": 0.03888213851761847,
+  "tbt": 150,
+  "ttfb": 51.708,
+  "main": 1904.8160000000003,
+  "jsTime": 517.5000000000007,
+  "requests": 30,
+  "bytes": 439616,
+  "js": 144182,
+  "css": 9271,
+  "img": 146363,
+  "font": 59332,
+  "api": [
+   [
+    "/api/brands",
+    1420
+   ]
+  ],
+  "el": [
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "node",
+      "valueType": "node",
+      "label": "Element"
+     }
+    ],
+    "items": [
+     {
+      "node": {
+       "type": "node",
+       "lhId": "page-2-P",
+       "path": "1,HTML,1,BODY,0,DIV,1,DIV,0,DIV,1,DIV,0,MAIN,1,ARTICLE,2,P",
+       "selector": "div._page_1qmrw_1 > main._content_1qmrw_3 > article._article_1qmrw_15 > p._lead_1qmrw_57",
+       "boundingRect": {
+        "top": 532,
+        "bottom": 710,
+        "left": 20,
+        "right": 392,
+        "width": 372,
+        "height": 178
+       },
+       "snippet": "<p class=\"_lead_1qmrw_57\">",
+       "nodeLabel": "Khi một hồ sơ có nhiều cassette, chỉ một ký tự ở cuối mã cũng đủ để phân biệt h…"
+      }
+     }
+    ]
+   },
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "phase",
+      "valueType": "text",
+      "label": "Phase"
+     },
+     {
+      "key": "percent",
+      "valueType": "text",
+      "label": "% of LCP"
+     },
+     {
+      "key": "timing",
+      "valueType": "ms",
+      "label": "Timing"
+     }
+    ],
+    "items": [
+     {
+      "phase": "TTFB",
+      "timing": 478.69435,
+      "percent": "13%"
+     },
+     {
+      "phase": "Load Delay",
+      "timing": 0,
+      "percent": "0%"
+     },
+     {
+      "phase": "Load Time",
+      "timing": 0,
+      "percent": "0%"
+     },
+     {
+      "phase": "Render Delay",
+      "timing": 3322.0830499999993,
+      "percent": "87%"
+     }
+    ]
+   }
+  ],
+  "blocking": [
+   [
+    "http://127.0.0.1:19663/assets/NewsDetailPage-HRcuxY0_.css",
+    329
+   ],
+   [
+    "http://127.0.0.1:19663/assets/index-a3BpY68t.css",
+    179
+   ]
+  ]
+ },
+ {
+  "path": "/giai-phau-benh/laminating-machine",
+  "device": "mobile",
+  "run": 1,
+  "time": "2026-12-29T04:47:52.830Z",
+  "version": "12.8.2",
+  "score": 64,
+  "lcp": 4564.344000000001,
+  "cls": 0.1567897902565226,
+  "tbt": 397.0430000000001,
+  "ttfb": 187.73399999999998,
+  "main": 2802.743999999998,
+  "jsTime": 844.4120000000008,
+  "requests": 43,
+  "bytes": 455997,
+  "js": 163646,
+  "css": 13090,
+  "img": 101905,
+  "font": 59332,
+  "api": [
+   [
+    "/api/brands",
+    1420
+   ],
+   [
+    "/api/microscope-categories",
+    1078
+   ],
+   [
+    "/api/products",
+    36888
+   ],
+   [
+    "/api/categories",
+    1761
+   ],
+   [
+    "/api/public/category-guide",
+    2455
+   ]
+  ],
+  "el": [
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "node",
+      "valueType": "node",
+      "label": "Element"
+     }
+    ],
+    "items": [
+     {
+      "node": {
+       "type": "node",
+       "lhId": "page-0-IMG",
+       "path": "1,HTML,1,BODY,0,DIV,1,DIV,0,DIV,1,DIV,0,DIV,0,IMG",
+       "selector": "div._stage_m8j4q_17 > div._page_k3s47_1 > div._heroWrapper_k3s47_21 > img._hero_k3s47_21",
+       "boundingRect": {
+        "top": 156,
+        "bottom": 376,
+        "left": 0,
+        "right": 412,
+        "width": 412,
+        "height": 220
+       },
+       "snippet": "<img sizes=\"(max-width: 600px) 100vw, 1920px\" decoding=\"async\" class=\"_hero_k3s47_21\" alt=\"\" aria-hidden=\"true\" width=\"1920\" height=\"461\" loading=\"eager\" fetchpriority=\"high\" srcset=\"/assetsFull/dna-800.webp 800w, /assetsFull/dna-1920.webp 1920w\" src=\"http://127.0.0.1:19663/assetsFull/dna-800.webp\">",
+       "nodeLabel": "div._stage_m8j4q_17 > div._page_k3s47_1 > div._heroWrapper_k3s47_21 > img._hero_k3s47_21"
+      }
+     }
+    ]
+   },
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "phase",
+      "valueType": "text",
+      "label": "Phase"
+     },
+     {
+      "key": "percent",
+      "valueType": "text",
+      "label": "% of LCP"
+     },
+     {
+      "key": "timing",
+      "valueType": "ms",
+      "label": "Timing"
+     }
+    ],
+    "items": [
+     {
+      "phase": "TTFB",
+      "timing": 475.086,
+      "percent": "10%"
+     },
+     {
+      "phase": "Load Delay",
+      "timing": 728.8877997069508,
+      "percent": "16%"
+     },
+     {
+      "phase": "Load Time",
+      "timing": 1167.2246263872123,
+      "percent": "26%"
+     },
+     {
+      "phase": "Render Delay",
+      "timing": 2193.145573905838,
+      "percent": "48%"
+     }
+    ]
+   }
+  ],
+  "blocking": [
+   [
+    "http://127.0.0.1:19663/assets/ConsumablesPage-B0aMzVDG.css",
+    325
+   ],
+   [
+    "http://127.0.0.1:19663/assets/ProductCategorySidebar-C2mPkekg.css",
+    325
+   ],
+   [
+    "http://127.0.0.1:19663/assets/index-a3BpY68t.css",
+    325
+   ],
+   [
+    "http://127.0.0.1:19663/assets/Breadcrumb-BGjweIjG.css",
+    325
+   ]
+  ]
+ },
+ {
+  "path": "/",
+  "device": "desktop",
+  "run": 1,
+  "time": "2026-12-29T04:48:01.753Z",
+  "version": "12.8.2",
+  "score": 97,
+  "lcp": 1178.4546,
+  "cls": 0.0237037037037037,
+  "tbt": 20,
+  "ttfb": 22.049,
+  "main": 620.4009999999994,
+  "jsTime": 156.71899999999968,
+  "requests": 54,
+  "bytes": 2455011,
+  "js": 146053,
+  "css": 14299,
+  "img": 2083754,
+  "font": 59332,
+  "api": [
+   [
+    "/api/brands",
+    1420
+   ],
+   [
+    "/api/products",
+    36888
+   ],
+   [
+    "/api/news",
+    39256
+   ]
+  ],
+  "el": [
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "node",
+      "valueType": "node",
+      "label": "Element"
+     }
+    ],
+    "items": [
+     {
+      "node": {
+       "type": "node",
+       "lhId": "page-5-SECTION",
+       "path": "1,HTML,1,BODY,0,DIV,1,DIV,0,DIV,1,DIV,0,MAIN,0,SECTION",
+       "selector": "div._stage_m8j4q_17 > div._page_1v5m4_1 > main > section._hero_1v5m4_21",
+       "boundingRect": {
+        "top": 136,
+        "bottom": 741,
+        "left": 0,
+        "right": 1350,
+        "width": 1350,
+        "height": 605
+       },
+       "snippet": "<section class=\"_hero_1v5m4_21\" aria-label=\"Giải pháp công nghệ Ecolink\">",
+       "nodeLabel": "ECOLINK - ĐIỂM TỰA CỦA SỰ CHÍNH XÁC VÀ TIN CẬY\nECOLINK - GIẢI PHÁP CÔNG NGHỆ TI…"
+      }
+     }
+    ]
+   },
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "phase",
+      "valueType": "text",
+      "label": "Phase"
+     },
+     {
+      "key": "percent",
+      "valueType": "text",
+      "label": "% of LCP"
+     },
+     {
+      "key": "timing",
+      "valueType": "ms",
+      "label": "Timing"
+     }
+    ],
+    "items": [
+     {
+      "phase": "TTFB",
+      "timing": 142.11365,
+      "percent": "12%"
+     },
+     {
+      "phase": "Load Delay",
+      "timing": 0,
+      "percent": "0%"
+     },
+     {
+      "phase": "Load Time",
+      "timing": 104.77692343621732,
+      "percent": "9%"
+     },
+     {
+      "phase": "Render Delay",
+      "timing": 931.5640265637827,
+      "percent": "79%"
+     }
+    ]
+   }
+  ],
+  "blocking": [
+   [
+    "http://127.0.0.1:19663/assets/PublicDirectory-Bl4zbQBq.css",
+    102
+   ],
+   [
+    "http://127.0.0.1:19663/assets/HomePage-CEIhwS9z.css",
+    102
+   ],
+   [
+    "http://127.0.0.1:19663/assets/index-a3BpY68t.css",
+    62
+   ]
+  ]
+ },
+ {
+  "path": "/giai-phau-benh",
+  "device": "desktop",
+  "run": 1,
+  "time": "2026-12-29T04:48:12.066Z",
+  "version": "12.8.2",
+  "score": 96,
+  "lcp": 1247.0542,
+  "cls": 0.023709005040057785,
+  "tbt": 39,
+  "ttfb": 61.612,
+  "main": 677.3479999999995,
+  "jsTime": 216.4149999999996,
+  "requests": 54,
+  "bytes": 1435027,
+  "js": 163646,
+  "css": 13090,
+  "img": 1082678,
+  "font": 59332,
+  "api": [
+   [
+    "/api/brands",
+    1420
+   ],
+   [
+    "/api/microscope-categories",
+    1078
+   ],
+   [
+    "/api/products",
+    36888
+   ],
+   [
+    "/api/categories",
+    1761
+   ]
+  ],
+  "el": [
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "node",
+      "valueType": "node",
+      "label": "Element"
+     }
+    ],
+    "items": [
+     {
+      "node": {
+       "type": "node",
+       "lhId": "page-0-IMG",
+       "path": "1,HTML,1,BODY,0,DIV,1,DIV,0,DIV,1,DIV,0,DIV,0,IMG",
+       "selector": "div._stage_m8j4q_17 > div._page_k3s47_1 > div._heroWrapper_k3s47_21 > img._hero_k3s47_21",
+       "boundingRect": {
+        "top": 136,
+        "bottom": 435,
+        "left": 0,
+        "right": 1350,
+        "width": 1350,
+        "height": 299
+       },
+       "snippet": "<img sizes=\"(max-width: 600px) 100vw, 1920px\" decoding=\"async\" class=\"_hero_k3s47_21\" alt=\"\" aria-hidden=\"true\" width=\"1920\" height=\"461\" loading=\"eager\" fetchpriority=\"high\" srcset=\"/assetsFull/dna-800.webp 800w, /assetsFull/dna-1920.webp 1920w\" src=\"/assetsFull/dna-1920.webp\">",
+       "nodeLabel": "div._stage_m8j4q_17 > div._page_k3s47_1 > div._heroWrapper_k3s47_21 > img._hero_k3s47_21"
+      }
+     }
+    ]
+   },
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "phase",
+      "valueType": "text",
+      "label": "Phase"
+     },
+     {
+      "key": "percent",
+      "valueType": "text",
+      "label": "% of LCP"
+     },
+     {
+      "key": "timing",
+      "valueType": "ms",
+      "label": "Timing"
+     }
+    ],
+    "items": [
+     {
+      "phase": "TTFB",
+      "timing": 169.51355,
+      "percent": "14%"
+     },
+     {
+      "phase": "Load Delay",
+      "timing": 0,
+      "percent": "0%"
+     },
+     {
+      "phase": "Load Time",
+      "timing": 504.0615832026989,
+      "percent": "40%"
+     },
+     {
+      "phase": "Render Delay",
+      "timing": 573.4790667973011,
+      "percent": "46%"
+     }
+    ]
+   }
+  ],
+  "blocking": [
+   [
+    "http://127.0.0.1:19663/assets/ProductCategorySidebar-C2mPkekg.css",
+    130
+   ],
+   [
+    "http://127.0.0.1:19663/assets/ConsumablesPage-B0aMzVDG.css",
+    130
+   ],
+   [
+    "http://127.0.0.1:19663/assets/Breadcrumb-BGjweIjG.css",
+    130
+   ],
+   [
+    "http://127.0.0.1:19663/assets/index-a3BpY68t.css",
+    90
+   ]
+  ]
+ },
+ {
+  "path": "/kinh-hien-vi",
+  "device": "desktop",
+  "run": 1,
+  "time": "2026-12-29T04:48:24.386Z",
+  "version": "12.8.2",
+  "score": 82,
+  "lcp": 1444.6864,
+  "cls": 0.0237037037037037,
+  "tbt": 267.46080000000006,
+  "ttfb": 60.766000000000005,
+  "main": 1591.3939999999961,
+  "jsTime": 397.9669999999991,
+  "requests": 54,
+  "bytes": 911251,
+  "js": 163575,
+  "css": 13090,
+  "img": 581070,
+  "font": 59332,
+  "api": [
+   [
+    "/api/brands",
+    1420
+   ],
+   [
+    "/api/categories",
+    1761
+   ],
+   [
+    "/api/microscope-categories",
+    1078
+   ],
+   [
+    "/api/microscopes",
+    14844
+   ]
+  ],
+  "el": [
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "node",
+      "valueType": "node",
+      "label": "Element"
+     }
+    ],
+    "items": [
+     {
+      "node": {
+       "type": "node",
+       "lhId": "page-0-IMG",
+       "path": "1,HTML,1,BODY,0,DIV,1,DIV,0,DIV,1,DIV,0,DIV,0,IMG",
+       "selector": "div._stage_m8j4q_17 > div._page_k3s47_1 > div._heroWrapper_k3s47_21 > img._hero_k3s47_21",
+       "boundingRect": {
+        "top": 136,
+        "bottom": 435,
+        "left": 0,
+        "right": 1350,
+        "width": 1350,
+        "height": 299
+       },
+       "snippet": "<img sizes=\"(max-width: 600px) 100vw, 1920px\" decoding=\"async\" class=\"_hero_k3s47_21\" alt=\"\" aria-hidden=\"true\" width=\"1920\" height=\"461\" loading=\"eager\" fetchpriority=\"high\" srcset=\"/assetsFull/dna-800.webp 800w, /assetsFull/dna-1920.webp 1920w\" src=\"/assetsFull/dna-1920.webp\">",
+       "nodeLabel": "div._stage_m8j4q_17 > div._page_k3s47_1 > div._heroWrapper_k3s47_21 > img._hero_k3s47_21"
+      }
+     }
+    ]
+   },
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "phase",
+      "valueType": "text",
+      "label": "Phase"
+     },
+     {
+      "key": "percent",
+      "valueType": "text",
+      "label": "% of LCP"
+     },
+     {
+      "key": "timing",
+      "valueType": "ms",
+      "label": "Timing"
+     }
+    ],
+    "items": [
+     {
+      "phase": "TTFB",
+      "timing": 170.9216,
+      "percent": "12%"
+     },
+     {
+      "phase": "Load Delay",
+      "timing": 0,
+      "percent": "0%"
+     },
+     {
+      "phase": "Load Time",
+      "timing": 657.0317058185545,
+      "percent": "45%"
+     },
+     {
+      "phase": "Render Delay",
+      "timing": 616.7330941814455,
+      "percent": "43%"
+     }
+    ]
+   }
+  ],
+  "blocking": [
+   [
+    "http://127.0.0.1:19663/assets/ProductCategorySidebar-C2mPkekg.css",
+    131
+   ],
+   [
+    "http://127.0.0.1:19663/assets/Breadcrumb-BGjweIjG.css",
+    131
+   ],
+   [
+    "http://127.0.0.1:19663/assets/ConsumablesPage-B0aMzVDG.css",
+    131
+   ],
+   [
+    "http://127.0.0.1:19663/assets/index-a3BpY68t.css",
+    91
+   ]
+  ]
+ },
+ {
+  "path": "/san-pham/ban-phau-tich-benh-pham",
+  "device": "desktop",
+  "run": 1,
+  "time": "2026-12-29T04:48:41.387Z",
+  "version": "12.8.2",
+  "score": 74,
+  "lcp": 3235.4153999999994,
+  "cls": 0.0237037037037037,
+  "tbt": 71.00000000000023,
+  "ttfb": 86.58,
+  "main": 1012.4099999999992,
+  "jsTime": 278.53300000000013,
+  "requests": 35,
+  "bytes": 366095,
+  "js": 156371,
+  "css": 14050,
+  "img": 49807,
+  "font": 59332,
+  "api": [
+   [
+    "/api/brands",
+    1420
+   ]
+  ],
+  "el": [
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "node",
+      "valueType": "node",
+      "label": "Element"
+     }
+    ],
+    "items": [
+     {
+      "node": {
+       "type": "node",
+       "lhId": "page-0-IMG",
+       "path": "1,HTML,1,BODY,0,DIV,1,DIV,0,DIV,1,DIV,0,MAIN,1,DIV,0,DIV,0,SECTION,0,DIV,0,DIV,0,IMG",
+       "selector": "section._productHero_kvpkr_53 > div._gallery_kvpkr_71 > div._imageFrame_kvpkr_79 > img",
+       "boundingRect": {
+        "top": 194,
+        "bottom": 557,
+        "left": 85,
+        "right": 491,
+        "width": 406,
+        "height": 364
+       },
+       "snippet": "<img width=\"1670\" height=\"1402\" sizes=\"(max-width: 640px) 94vw, 540px\" alt=\"Bàn phẫu tích Trimming Tech 130 của Bio-Optica với khoang thao tác và tủ c…\" fetchpriority=\"high\" decoding=\"async\" srcset=\"/responsive/bfd574ee8624984359b69921dc33ba4abf429b6a6d9f72250c94ea6007ca67…\" src=\"http://127.0.0.1:19663/responsive/44030fe98a2457cd9cd4d937ba2f7da39c4f630a…\">",
+       "nodeLabel": "Bàn phẫu tích Trimming Tech 130 của Bio-Optica với khoang thao tác và tủ chứa c…"
+      }
+     }
+    ]
+   },
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "phase",
+      "valueType": "text",
+      "label": "Phase"
+     },
+     {
+      "key": "percent",
+      "valueType": "text",
+      "label": "% of LCP"
+     },
+     {
+      "key": "timing",
+      "valueType": "ms",
+      "label": "Timing"
+     }
+    ],
+    "items": [
+     {
+      "phase": "TTFB",
+      "timing": 459.23589999999996,
+      "percent": "14%"
+     },
+     {
+      "phase": "Load Delay",
+      "timing": 0,
+      "percent": "0%"
+     },
+     {
+      "phase": "Load Time",
+      "timing": 2354.953365273526,
+      "percent": "73%"
+     },
+     {
+      "phase": "Render Delay",
+      "timing": 421.22613472647345,
+      "percent": "13%"
+     }
+    ]
+   }
+  ],
+  "blocking": [
+   [
+    "http://127.0.0.1:19663/assets/QuoteRequestModal-BbaDSVvu.css",
+    419
+   ],
+   [
+    "http://127.0.0.1:19663/assets/Breadcrumb-BGjweIjG.css",
+    419
+   ],
+   [
+    "http://127.0.0.1:19663/assets/ProductDetailPage-BWScDOpv.css",
+    419
+   ],
+   [
+    "http://127.0.0.1:19663/assets/index-a3BpY68t.css",
+    379
+   ]
+  ]
+ },
+ {
+  "path": "/san-pham/may-xu-ly-mo",
+  "device": "desktop",
+  "run": 1,
+  "time": "2026-12-29T04:48:57.849Z",
+  "version": "12.8.2",
+  "score": 63,
+  "lcp": 2603.611999999999,
+  "cls": 0.029270730863603933,
+  "tbt": 221.27760000000035,
+  "ttfb": 296.253,
+  "main": 2404.7069999999917,
+  "jsTime": 783.6669999999947,
+  "requests": 35,
+  "bytes": 363063,
+  "js": 156371,
+  "css": 14050,
+  "img": 46863,
+  "font": 59332,
+  "api": [
+   [
+    "/api/brands",
+    1420
+   ]
+  ],
+  "el": [
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "node",
+      "valueType": "node",
+      "label": "Element"
+     }
+    ],
+    "items": [
+     {
+      "node": {
+       "type": "node",
+       "lhId": "page-0-IMG",
+       "path": "1,HTML,1,BODY,0,DIV,1,DIV,0,DIV,1,DIV,0,MAIN,1,DIV,0,DIV,0,SECTION,0,DIV,0,DIV,0,IMG",
+       "selector": "section._productHero_kvpkr_53 > div._gallery_kvpkr_71 > div._imageFrame_kvpkr_79 > img",
+       "boundingRect": {
+        "top": 194,
+        "bottom": 557,
+        "left": 85,
+        "right": 491,
+        "width": 406,
+        "height": 364
+       },
+       "snippet": "<img width=\"1550\" height=\"1301\" sizes=\"(max-width: 640px) 94vw, 540px\" alt=\"Máy xử lý mô Bio-Optica B-PRO450 với màn hình cảm ứng và khoang đặt can th…\" fetchpriority=\"high\" decoding=\"async\" srcset=\"/responsive/a1c595183c73878b9f051488cd0f57e35a27bf37984529ea027c5d4601094a…\" src=\"http://127.0.0.1:19663/responsive/0f2f4c01d1867c12b843225f44b745cb497d07c2…\">",
+       "nodeLabel": "Máy xử lý mô Bio-Optica B-PRO450 với màn hình cảm ứng và khoang đặt can thuốc t…"
+      }
+     }
+    ]
+   },
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "phase",
+      "valueType": "text",
+      "label": "Phase"
+     },
+     {
+      "key": "percent",
+      "valueType": "text",
+      "label": "% of LCP"
+     },
+     {
+      "key": "timing",
+      "valueType": "ms",
+      "label": "Timing"
+     }
+    ],
+    "items": [
+     {
+      "phase": "TTFB",
+      "timing": 416.7223999999999,
+      "percent": "16%"
+     },
+     {
+      "phase": "Load Delay",
+      "timing": 0,
+      "percent": "0%"
+     },
+     {
+      "phase": "Load Time",
+      "timing": 1615.8128800297168,
+      "percent": "62%"
+     },
+     {
+      "phase": "Render Delay",
+      "timing": 571.0767199702825,
+      "percent": "22%"
+     }
+    ]
+   }
+  ],
+  "blocking": [
+   [
+    "http://127.0.0.1:19663/assets/ProductDetailPage-BWScDOpv.css",
+    377
+   ],
+   [
+    "http://127.0.0.1:19663/assets/index-a3BpY68t.css",
+    337
+   ],
+   [
+    "http://127.0.0.1:19663/assets/QuoteRequestModal-BbaDSVvu.css",
+    377
+   ],
+   [
+    "http://127.0.0.1:19663/assets/Breadcrumb-BGjweIjG.css",
+    377
+   ]
+  ]
+ },
+ {
+  "path": "/tin-tuc/tram-nhuom-dan-lam-tu-dong-aus240-cvr909-plus",
+  "device": "desktop",
+  "run": 1,
+  "time": "2026-12-29T04:49:15.888Z",
+  "version": "12.8.2",
+  "score": 98,
+  "lcp": 872.01945,
+  "cls": 0.0237037037037037,
+  "tbt": 66.66342499999996,
+  "ttfb": 36.5,
+  "main": 861.1259999999995,
+  "jsTime": 286.49200000000013,
+  "requests": 28,
+  "bytes": 314889,
+  "js": 144182,
+  "css": 9271,
+  "img": 26313,
+  "font": 59332,
+  "api": [
+   [
+    "/api/brands",
+    1420
+   ]
+  ],
+  "el": [
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "node",
+      "valueType": "node",
+      "label": "Element"
+     }
+    ],
+    "items": [
+     {
+      "node": {
+       "type": "node",
+       "lhId": "page-0-IMG",
+       "path": "1,HTML,1,BODY,0,DIV,1,DIV,0,DIV,1,DIV,0,MAIN,1,ARTICLE,3,IMG",
+       "selector": "div._page_1qmrw_1 > main._content_1qmrw_3 > article._article_1qmrw_15 > img._hero_1qmrw_59",
+       "boundingRect": {
+        "top": 398,
+        "bottom": 596,
+        "left": 232,
+        "right": 977,
+        "width": 745,
+        "height": 198
+       },
+       "snippet": "<img class=\"_hero_1qmrw_59\" width=\"500\" height=\"281\" sizes=\"(max-width: 900px) 94vw, 860px\" alt=\"AUS240 Plus và CVR909 Plus: trạm nhuộm, dán lam tự động\" fetchpriority=\"high\" srcset=\"/responsive/63893b43e6eb86a2f3971659d613c2f91894ecc3500a2236369f2640e48914…\" src=\"/news-media/bio-optica-ea820736f3d1a22ce8.webp\">",
+       "nodeLabel": "AUS240 Plus và CVR909 Plus: trạm nhuộm, dán lam tự động"
+      }
+     }
+    ]
+   },
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "phase",
+      "valueType": "text",
+      "label": "Phase"
+     },
+     {
+      "key": "percent",
+      "valueType": "text",
+      "label": "% of LCP"
+     },
+     {
+      "key": "timing",
+      "valueType": "ms",
+      "label": "Timing"
+     }
+    ],
+    "items": [
+     {
+      "phase": "TTFB",
+      "timing": 151.67315000000002,
+      "percent": "17%"
+     },
+     {
+      "phase": "Load Delay",
+      "timing": 0,
+      "percent": "0%"
+     },
+     {
+      "phase": "Load Time",
+      "timing": 98.09974420697918,
+      "percent": "11%"
+     },
+     {
+      "phase": "Render Delay",
+      "timing": 622.2465557930208,
+      "percent": "71%"
+     }
+    ]
+   }
+  ],
+  "blocking": [
+   [
+    "http://127.0.0.1:19663/assets/NewsDetailPage-HRcuxY0_.css",
+    112
+   ],
+   [
+    "http://127.0.0.1:19663/assets/index-a3BpY68t.css",
+    72
+   ]
+  ]
+ },
+ {
+  "path": "/san-pham/may-nhuom-hoa-mo-mien-dich-tu-dong-vitrostainer",
+  "device": "desktop",
+  "run": 1,
+  "time": "2026-12-29T04:49:26.276Z",
+  "version": "12.8.2",
+  "score": 90,
+  "lcp": 1647.1289499999998,
+  "cls": 0.10342199228213915,
+  "tbt": 58,
+  "ttfb": 92.119,
+  "main": 872.7900000000001,
+  "jsTime": 248.06500000000017,
+  "requests": 35,
+  "bytes": 1204031,
+  "js": 156371,
+  "css": 14050,
+  "img": 894928,
+  "font": 59332,
+  "api": [
+   [
+    "/api/brands",
+    1420
+   ]
+  ],
+  "el": [
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "node",
+      "valueType": "node",
+      "label": "Element"
+     }
+    ],
+    "items": [
+     {
+      "node": {
+       "type": "node",
+       "lhId": "page-0-IMG",
+       "path": "1,HTML,1,BODY,0,DIV,1,DIV,0,DIV,1,DIV,0,MAIN,1,DIV,0,DIV,0,SECTION,0,DIV,0,DIV,0,IMG",
+       "selector": "section._productHero_kvpkr_53 > div._gallery_kvpkr_71 > div._imageFrame_kvpkr_79 > img",
+       "boundingRect": {
+        "top": 194,
+        "bottom": 557,
+        "left": 85,
+        "right": 491,
+        "width": 406,
+        "height": 364
+       },
+       "snippet": "<img alt=\"Máy nhuộm hóa mô miễn dịch tự động VitroStainer\" fetchpriority=\"high\" decoding=\"async\" src=\"/webp/f5272bbd7906e26f9ee7dd647b5a61d0256824f849a95638ae8a6b1fd4726e26.gif\">",
+       "nodeLabel": "Máy nhuộm hóa mô miễn dịch tự động VitroStainer"
+      }
+     }
+    ]
+   },
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "phase",
+      "valueType": "text",
+      "label": "Phase"
+     },
+     {
+      "key": "percent",
+      "valueType": "text",
+      "label": "% of LCP"
+     },
+     {
+      "key": "timing",
+      "valueType": "ms",
+      "label": "Timing"
+     }
+    ],
+    "items": [
+     {
+      "phase": "TTFB",
+      "timing": 149.58984999999998,
+      "percent": "9%"
+     },
+     {
+      "phase": "Load Delay",
+      "timing": 73.26125563691753,
+      "percent": "4%"
+     },
+     {
+      "phase": "Load Time",
+      "timing": 313.5710507559455,
+      "percent": "19%"
+     },
+     {
+      "phase": "Render Delay",
+      "timing": 1110.7067936071367,
+      "percent": "67%"
+     }
+    ]
+   }
+  ],
+  "blocking": [
+   [
+    "http://127.0.0.1:19663/assets/QuoteRequestModal-BbaDSVvu.css",
+    110
+   ],
+   [
+    "http://127.0.0.1:19663/assets/Breadcrumb-BGjweIjG.css",
+    110
+   ],
+   [
+    "http://127.0.0.1:19663/assets/ProductDetailPage-BWScDOpv.css",
+    110
+   ],
+   [
+    "http://127.0.0.1:19663/assets/index-a3BpY68t.css",
+    70
+   ]
+  ]
+ },
+ {
+  "path": "/san-pham/may-in-ma-vach-cassette-uc-160",
+  "device": "desktop",
+  "run": 1,
+  "time": "2026-12-29T04:49:37.332Z",
+  "version": "12.8.2",
+  "score": 97,
+  "lcp": 946.62005,
+  "cls": 0.0237037037037037,
+  "tbt": 45,
+  "ttfb": 809.101,
+  "main": 1023.5599999999995,
+  "jsTime": 286.11799999999994,
+  "requests": 41,
+  "bytes": 476097,
+  "js": 156371,
+  "css": 14050,
+  "img": 163883,
+  "font": 59332,
+  "api": [
+   [
+    "/api/brands",
+    1420
+   ]
+  ],
+  "el": [
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "node",
+      "valueType": "node",
+      "label": "Element"
+     }
+    ],
+    "items": [
+     {
+      "node": {
+       "type": "node",
+       "lhId": "page-1-IMG",
+       "path": "1,HTML,1,BODY,0,DIV,1,DIV,0,DIV,1,DIV,0,MAIN,1,DIV,0,DIV,0,SECTION,0,DIV,0,DIV,0,IMG",
+       "selector": "section._productHero_kvpkr_53 > div._gallery_kvpkr_71 > div._imageFrame_kvpkr_79 > img",
+       "boundingRect": {
+        "top": 194,
+        "bottom": 557,
+        "left": 85,
+        "right": 491,
+        "width": 406,
+        "height": 364
+       },
+       "snippet": "<img width=\"800\" height=\"800\" sizes=\"(max-width: 640px) 94vw, 540px\" alt=\"Máy in mã vạch cassette UC-160\" fetchpriority=\"high\" decoding=\"async\" srcset=\"/responsive/25c2335fe1ac2dc6217dd4e6fd2641d4519c45d06d13e5a776b05f5a16a820…\" src=\"http://127.0.0.1:19663/responsive/a1ff562869f1475450c263b5acb77f0449227ba8…\">",
+       "nodeLabel": "Máy in mã vạch cassette UC-160"
+      }
+     }
+    ]
+   },
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "phase",
+      "valueType": "text",
+      "label": "Phase"
+     },
+     {
+      "key": "percent",
+      "valueType": "text",
+      "label": "% of LCP"
+     },
+     {
+      "key": "timing",
+      "valueType": "ms",
+      "label": "Timing"
+     }
+    ],
+    "items": [
+     {
+      "phase": "TTFB",
+      "timing": 824.021,
+      "percent": "87%"
+     },
+     {
+      "phase": "Load Delay",
+      "timing": 0,
+      "percent": "0%"
+     },
+     {
+      "phase": "Load Time",
+      "timing": 0,
+      "percent": "0%"
+     },
+     {
+      "phase": "Render Delay",
+      "timing": 122.59905000000003,
+      "percent": "13%"
+     }
+    ]
+   }
+  ],
+  "blocking": [
+   [
+    "http://127.0.0.1:19663/assets/QuoteRequestModal-BbaDSVvu.css",
+    106
+   ],
+   [
+    "http://127.0.0.1:19663/assets/Breadcrumb-BGjweIjG.css",
+    106
+   ],
+   [
+    "http://127.0.0.1:19663/assets/ProductDetailPage-BWScDOpv.css",
+    106
+   ],
+   [
+    "http://127.0.0.1:19663/assets/index-a3BpY68t.css",
+    66
+   ]
+  ]
+ },
+ {
+  "path": "/tin-tuc",
+  "device": "desktop",
+  "run": 1,
+  "time": "2026-12-29T04:49:53.115Z",
+  "version": "12.8.2",
+  "score": 86,
+  "lcp": 1322.2386000000001,
+  "cls": 0.1829909377462569,
+  "tbt": 72.50000000000011,
+  "ttfb": 24.794,
+  "main": 1520.3639999999984,
+  "jsTime": 457.02299999999855,
+  "requests": 33,
+  "bytes": 1208022,
+  "js": 143256,
+  "css": 9667,
+  "img": 879883,
+  "font": 59332,
+  "api": [
+   [
+    "/api/brands",
+    1420
+   ],
+   [
+    "/api/news",
+    39256
+   ]
+  ],
+  "el": [
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "node",
+      "valueType": "node",
+      "label": "Element"
+     }
+    ],
+    "items": [
+     {
+      "node": {
+       "type": "node",
+       "lhId": "page-0-IMG",
+       "path": "1,HTML,1,BODY,0,DIV,1,DIV,0,DIV,1,DIV,0,MAIN,3,SECTION,2,A,0,DIV,0,IMG",
+       "selector": "section._newsGrid_vcuhp_215 > a._newsCard_vcuhp_229 > div._imageFrame_vcuhp_249 > img._newsImage_vcuhp_263",
+       "boundingRect": {
+        "top": 307,
+        "bottom": 544,
+        "left": 900,
+        "right": 1294,
+        "width": 394,
+        "height": 237
+       },
+       "snippet": "<img sizes=\"(max-width: 600px) 92vw, 360px\" decoding=\"async\" class=\"_newsImage_vcuhp_263\" alt=\"Máy quét tiêu bản HURON TissueScope LE bên cạnh màn hình hiển thị ảnh mô v…\" width=\"1448\" height=\"1086\" loading=\"lazy\" srcset=\"/responsive/e9455fbb39d9432040e476acce3dcf053833685e303200a3798c045450d6ef…\" src=\"http://127.0.0.1:19663/responsive/e9455fbb39d9432040e476acce3dcf053833685e…\">",
+       "nodeLabel": "Máy quét tiêu bản HURON TissueScope LE bên cạnh màn hình hiển thị ảnh mô và máy…"
+      }
+     }
+    ]
+   },
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "phase",
+      "valueType": "text",
+      "label": "Phase"
+     },
+     {
+      "key": "percent",
+      "valueType": "text",
+      "label": "% of LCP"
+     },
+     {
+      "key": "timing",
+      "valueType": "ms",
+      "label": "Timing"
+     }
+    ],
+    "items": [
+     {
+      "phase": "TTFB",
+      "timing": 176.30965000000003,
+      "percent": "13%"
+     },
+     {
+      "phase": "Load Delay",
+      "timing": 83.14345855352389,
+      "percent": "6%"
+     },
+     {
+      "phase": "Load Time",
+      "timing": 63.64371682899679,
+      "percent": "5%"
+     },
+     {
+      "phase": "Render Delay",
+      "timing": 999.1417746174794,
+      "percent": "76%"
+     }
+    ]
+   }
+  ],
+  "blocking": [
+   [
+    "http://127.0.0.1:19663/assets/NewsPage-vVpySgBQ.css",
+    136
+   ],
+   [
+    "http://127.0.0.1:19663/assets/index-a3BpY68t.css",
+    96
+   ]
+  ]
+ },
+ {
+  "path": "/tin-tuc/lap-dat-may-in-cassette-citotest-uc-160",
+  "device": "desktop",
+  "run": 1,
+  "time": "2026-12-29T04:50:14.461Z",
+  "version": "12.8.2",
+  "score": 84,
+  "lcp": 1502.9673500000004,
+  "cls": 0.0237037037037037,
+  "tbt": 173,
+  "ttfb": 438.916,
+  "main": 2038.008999999998,
+  "jsTime": 431.0159999999996,
+  "requests": 38,
+  "bytes": 1551655,
+  "js": 144182,
+  "css": 9271,
+  "img": 1258402,
+  "font": 59332,
+  "api": [
+   [
+    "/api/brands",
+    1420
+   ]
+  ],
+  "el": [
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "node",
+      "valueType": "node",
+      "label": "Element"
+     }
+    ],
+    "items": [
+     {
+      "node": {
+       "type": "node",
+       "lhId": "page-0-IMG",
+       "path": "1,HTML,1,BODY,0,DIV,1,DIV,0,DIV,1,DIV,0,MAIN,1,ARTICLE,3,IMG",
+       "selector": "div._page_1qmrw_1 > main._content_1qmrw_3 > article._article_1qmrw_15 > img._hero_1qmrw_59",
+       "boundingRect": {
+        "top": 423,
+        "bottom": 858,
+        "left": 232,
+        "right": 977,
+        "width": 745,
+        "height": 436
+       },
+       "snippet": "<img class=\"_hero_1qmrw_59\" width=\"1638\" height=\"960\" sizes=\"(max-width: 900px) 94vw, 860px\" alt=\"Máy in cassette UC-160 bên phải đang mở bàn phím ảo, cạnh máy in lam kính …\" fetchpriority=\"high\" srcset=\"/responsive/3ee27e5d35ff3070d77c7337509ded2199a683baa73915067a98924ed746ab…\" src=\"http://127.0.0.1:19663/responsive/cb297e997b31d61770c1043450aa93dc65746106…\">",
+       "nodeLabel": "Máy in cassette UC-160 bên phải đang mở bàn phím ảo, cạnh máy in lam kính US-10…"
+      }
+     }
+    ]
+   },
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "phase",
+      "valueType": "text",
+      "label": "Phase"
+     },
+     {
+      "key": "percent",
+      "valueType": "text",
+      "label": "% of LCP"
+     },
+     {
+      "key": "timing",
+      "valueType": "ms",
+      "label": "Timing"
+     }
+    ],
+    "items": [
+     {
+      "phase": "TTFB",
+      "timing": 458.71,
+      "percent": "31%"
+     },
+     {
+      "phase": "Load Delay",
+      "timing": 88.70197656383726,
+      "percent": "6%"
+     },
+     {
+      "phase": "Load Time",
+      "timing": 309.02269159708646,
+      "percent": "21%"
+     },
+     {
+      "phase": "Render Delay",
+      "timing": 646.5326818390766,
+      "percent": "43%"
+     }
+    ]
+   }
+  ],
+  "blocking": [
+   [
+    "http://127.0.0.1:19663/assets/NewsDetailPage-HRcuxY0_.css",
+    163
+   ],
+   [
+    "http://127.0.0.1:19663/assets/index-a3BpY68t.css",
+    123
+   ]
+  ]
+ },
+ {
+  "path": "/giai-phau-benh/laminating-machine",
+  "device": "desktop",
+  "run": 1,
+  "time": "2026-12-29T04:50:41.027Z",
+  "version": "12.8.2",
+  "score": 96,
+  "lcp": 1191.2479999999996,
+  "cls": 0.03480018759303038,
+  "tbt": 84,
+  "ttfb": 123.78699999999999,
+  "main": 1065.497999999999,
+  "jsTime": 293.3149999999997,
+  "requests": 42,
+  "bytes": 423668,
+  "js": 163646,
+  "css": 13090,
+  "img": 69576,
+  "font": 59332,
+  "api": [
+   [
+    "/api/brands",
+    1420
+   ],
+   [
+    "/api/microscope-categories",
+    1078
+   ],
+   [
+    "/api/products",
+    36888
+   ],
+   [
+    "/api/categories",
+    1761
+   ],
+   [
+    "/api/public/category-guide",
+    2455
+   ]
+  ],
+  "el": [
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "node",
+      "valueType": "node",
+      "label": "Element"
+     }
+    ],
+    "items": [
+     {
+      "node": {
+       "type": "node",
+       "lhId": "page-0-IMG",
+       "path": "1,HTML,1,BODY,0,DIV,1,DIV,0,DIV,1,DIV,0,DIV,0,IMG",
+       "selector": "div._stage_m8j4q_17 > div._page_k3s47_1 > div._heroWrapper_k3s47_21 > img._hero_k3s47_21",
+       "boundingRect": {
+        "top": 136,
+        "bottom": 435,
+        "left": 0,
+        "right": 1350,
+        "width": 1350,
+        "height": 299
+       },
+       "snippet": "<img sizes=\"(max-width: 600px) 100vw, 1920px\" decoding=\"async\" class=\"_hero_k3s47_21\" alt=\"\" aria-hidden=\"true\" width=\"1920\" height=\"461\" loading=\"eager\" fetchpriority=\"high\" srcset=\"/assetsFull/dna-800.webp 800w, /assetsFull/dna-1920.webp 1920w\" src=\"/assetsFull/dna-1920.webp\">",
+       "nodeLabel": "div._stage_m8j4q_17 > div._page_k3s47_1 > div._heroWrapper_k3s47_21 > img._hero_k3s47_21"
+      }
+     }
+    ]
+   },
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "phase",
+      "valueType": "text",
+      "label": "Phase"
+     },
+     {
+      "key": "percent",
+      "valueType": "text",
+      "label": "% of LCP"
+     },
+     {
+      "key": "timing",
+      "valueType": "ms",
+      "label": "Timing"
+     }
+    ],
+    "items": [
+     {
+      "phase": "TTFB",
+      "timing": 157.812,
+      "percent": "13%"
+     },
+     {
+      "phase": "Load Delay",
+      "timing": 61.20162987093116,
+      "percent": "5%"
+     },
+     {
+      "phase": "Load Time",
+      "timing": 213.82579860088433,
+      "percent": "18%"
+     },
+     {
+      "phase": "Render Delay",
+      "timing": 758.4085715281841,
+      "percent": "64%"
+     }
+    ]
+   }
+  ],
+  "blocking": [
+   [
+    "http://127.0.0.1:19663/assets/ConsumablesPage-B0aMzVDG.css",
+    118
+   ],
+   [
+    "http://127.0.0.1:19663/assets/ProductCategorySidebar-C2mPkekg.css",
+    118
+   ],
+   [
+    "http://127.0.0.1:19663/assets/Breadcrumb-BGjweIjG.css",
+    118
+   ],
+   [
+    "http://127.0.0.1:19663/assets/index-a3BpY68t.css",
+    78
+   ]
+  ]
+ },
+ {
+  "path": "/",
+  "device": "mobile",
+  "run": 2,
+  "time": "2026-12-29T04:50:54.701Z",
+  "version": "12.8.2",
+  "score": 57,
+  "lcp": 5393.263799999999,
+  "cls": 0.03888213851761847,
+  "tbt": 764.3420249999986,
+  "ttfb": 69.47,
+  "main": 6241.551999999991,
+  "jsTime": 1608.5599999999988,
+  "requests": 40,
+  "bytes": 1513382,
+  "js": 146053,
+  "css": 14299,
+  "img": 1142125,
+  "font": 59332,
+  "api": [
+   [
+    "/api/brands",
+    1420
+   ],
+   [
+    "/api/products",
+    36888
+   ],
+   [
+    "/api/news",
+    39256
+   ]
+  ],
+  "el": [
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "node",
+      "valueType": "node",
+      "label": "Element"
+     }
+    ],
+    "items": [
+     {
+      "node": {
+       "type": "node",
+       "lhId": "page-0-SECTION",
+       "path": "1,HTML,1,BODY,0,DIV,1,DIV,0,DIV,1,DIV,0,MAIN,0,SECTION",
+       "selector": "div._stage_m8j4q_17 > div._page_1v5m4_1 > main > section._hero_1v5m4_21",
+       "boundingRect": {
+        "top": 156,
+        "bottom": 1001,
+        "left": 0,
+        "right": 412,
+        "width": 412,
+        "height": 845
+       },
+       "snippet": "<section class=\"_hero_1v5m4_21\" aria-label=\"Giải pháp công nghệ Ecolink\">",
+       "nodeLabel": "ECOLINK - ĐIỂM TỰA CỦA SỰ CHÍNH XÁC VÀ TIN CẬY\nECOLINK - GIẢI PHÁP CÔNG NGHỆ TI…"
+      }
+     }
+    ]
+   },
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "phase",
+      "valueType": "text",
+      "label": "Phase"
+     },
+     {
+      "key": "percent",
+      "valueType": "text",
+      "label": "% of LCP"
+     },
+     {
+      "key": "timing",
+      "valueType": "ms",
+      "label": "Timing"
+     }
+    ],
+    "items": [
+     {
+      "phase": "TTFB",
+      "timing": 477.31595,
+      "percent": "9%"
+     },
+     {
+      "phase": "Load Delay",
+      "timing": 2756.9994470368024,
+      "percent": "51%"
+     },
+     {
+      "phase": "Load Time",
+      "timing": 483.64928240521795,
+      "percent": "9%"
+     },
+     {
+      "phase": "Render Delay",
+      "timing": 1675.2991205579783,
+      "percent": "31%"
+     }
+    ]
+   }
+  ],
+  "blocking": [
+   [
+    "http://127.0.0.1:19663/assets/PublicDirectory-Bl4zbQBq.css",
+    327
+   ],
+   [
+    "http://127.0.0.1:19663/assets/HomePage-CEIhwS9z.css",
+    327
+   ],
+   [
+    "http://127.0.0.1:19663/assets/index-a3BpY68t.css",
+    177
+   ]
+  ]
+ },
+ {
+  "path": "/giai-phau-benh",
+  "device": "mobile",
+  "run": 2,
+  "time": "2026-12-29T04:51:12.468Z",
+  "version": "12.8.2",
+  "score": 78,
+  "lcp": 4707.7042,
+  "cls": 0.03888213851761847,
+  "tbt": 191.5,
+  "ttfb": 56.628,
+  "main": 2258.087999999999,
+  "jsTime": 628.2039999999996,
+  "requests": 48,
+  "bytes": 1524242,
+  "js": 163646,
+  "css": 13090,
+  "img": 1171893,
+  "font": 59332,
+  "api": [
+   [
+    "/api/brands",
+    1420
+   ],
+   [
+    "/api/microscope-categories",
+    1078
+   ],
+   [
+    "/api/products",
+    36888
+   ],
+   [
+    "/api/categories",
+    1761
+   ]
+  ],
+  "el": [
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "node",
+      "valueType": "node",
+      "label": "Element"
+     }
+    ],
+    "items": [
+     {
+      "node": {
+       "type": "node",
+       "lhId": "page-0-IMG",
+       "path": "1,HTML,1,BODY,0,DIV,1,DIV,0,DIV,1,DIV,0,DIV,0,IMG",
+       "selector": "div._stage_m8j4q_17 > div._page_k3s47_1 > div._heroWrapper_k3s47_21 > img._hero_k3s47_21",
+       "boundingRect": {
+        "top": 156,
+        "bottom": 376,
+        "left": 0,
+        "right": 412,
+        "width": 412,
+        "height": 220
+       },
+       "snippet": "<img sizes=\"(max-width: 600px) 100vw, 1920px\" decoding=\"async\" class=\"_hero_k3s47_21\" alt=\"\" aria-hidden=\"true\" width=\"1920\" height=\"461\" loading=\"eager\" fetchpriority=\"high\" srcset=\"/assetsFull/dna-800.webp 800w, /assetsFull/dna-1920.webp 1920w\" src=\"http://127.0.0.1:19663/assetsFull/dna-800.webp\">",
+       "nodeLabel": "div._stage_m8j4q_17 > div._page_k3s47_1 > div._heroWrapper_k3s47_21 > img._hero_k3s47_21"
+      }
+     }
+    ]
+   },
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "phase",
+      "valueType": "text",
+      "label": "Phase"
+     },
+     {
+      "key": "percent",
+      "valueType": "text",
+      "label": "% of LCP"
+     },
+     {
+      "key": "timing",
+      "valueType": "ms",
+      "label": "Timing"
+     }
+    ],
+    "items": [
+     {
+      "phase": "TTFB",
+      "timing": 496.42605,
+      "percent": "11%"
+     },
+     {
+      "phase": "Load Delay",
+      "timing": 27.37267330397225,
+      "percent": "1%"
+     },
+     {
+      "phase": "Load Time",
+      "timing": 1818.529114629272,
+      "percent": "39%"
+     },
+     {
+      "phase": "Render Delay",
+      "timing": 2365.376362066756,
+      "percent": "50%"
+     }
+    ]
+   }
+  ],
+  "blocking": [
+   [
+    "http://127.0.0.1:19663/assets/index-a3BpY68t.css",
+    346
+   ],
+   [
+    "http://127.0.0.1:19663/assets/ConsumablesPage-B0aMzVDG.css",
+    346
+   ],
+   [
+    "http://127.0.0.1:19663/assets/ProductCategorySidebar-C2mPkekg.css",
+    346
+   ],
+   [
+    "http://127.0.0.1:19663/assets/Breadcrumb-BGjweIjG.css",
+    346
+   ]
+  ]
+ },
+ {
+  "path": "/kinh-hien-vi",
+  "device": "mobile",
+  "run": 2,
+  "time": "2026-12-29T04:51:23.604Z",
+  "version": "12.8.2",
+  "score": 69,
+  "lcp": 4871.8438,
+  "cls": 0.03888213851761847,
+  "tbt": 435,
+  "ttfb": 63.38,
+  "main": 4332.591999999989,
+  "jsTime": 1266.0439999999996,
+  "requests": 48,
+  "bytes": 584270,
+  "js": 163575,
+  "css": 13090,
+  "img": 254089,
+  "font": 59332,
+  "api": [
+   [
+    "/api/brands",
+    1420
+   ],
+   [
+    "/api/categories",
+    1761
+   ],
+   [
+    "/api/microscope-categories",
+    1078
+   ],
+   [
+    "/api/microscopes",
+    14844
+   ]
+  ],
+  "el": [
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "node",
+      "valueType": "node",
+      "label": "Element"
+     }
+    ],
+    "items": [
+     {
+      "node": {
+       "type": "node",
+       "lhId": "page-0-IMG",
+       "path": "1,HTML,1,BODY,0,DIV,1,DIV,0,DIV,1,DIV,0,DIV,0,IMG",
+       "selector": "div._stage_m8j4q_17 > div._page_k3s47_1 > div._heroWrapper_k3s47_21 > img._hero_k3s47_21",
+       "boundingRect": {
+        "top": 156,
+        "bottom": 376,
+        "left": 0,
+        "right": 412,
+        "width": 412,
+        "height": 220
+       },
+       "snippet": "<img sizes=\"(max-width: 600px) 100vw, 1920px\" decoding=\"async\" class=\"_hero_k3s47_21\" alt=\"\" aria-hidden=\"true\" width=\"1920\" height=\"461\" loading=\"eager\" fetchpriority=\"high\" srcset=\"/assetsFull/dna-800.webp 800w, /assetsFull/dna-1920.webp 1920w\" src=\"http://127.0.0.1:19663/assetsFull/dna-800.webp\">",
+       "nodeLabel": "div._stage_m8j4q_17 > div._page_k3s47_1 > div._heroWrapper_k3s47_21 > img._hero_k3s47_21"
+      }
+     }
+    ]
+   },
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "phase",
+      "valueType": "text",
+      "label": "Phase"
+     },
+     {
+      "key": "percent",
+      "valueType": "text",
+      "label": "% of LCP"
+     },
+     {
+      "key": "timing",
+      "valueType": "ms",
+      "label": "Timing"
+     }
+    ],
+    "items": [
+     {
+      "phase": "TTFB",
+      "timing": 494.96095,
+      "percent": "10%"
+     },
+     {
+      "phase": "Load Delay",
+      "timing": 0,
+      "percent": "0%"
+     },
+     {
+      "phase": "Load Time",
+      "timing": 1490.4757836207245,
+      "percent": "31%"
+     },
+     {
+      "phase": "Render Delay",
+      "timing": 2886.4070663792754,
+      "percent": "59%"
+     }
+    ]
+   }
+  ],
+  "blocking": [
+   [
+    "http://127.0.0.1:19663/assets/index-a3BpY68t.css",
+    345
+   ],
+   [
+    "http://127.0.0.1:19663/assets/ProductCategorySidebar-C2mPkekg.css",
+    345
+   ],
+   [
+    "http://127.0.0.1:19663/assets/Breadcrumb-BGjweIjG.css",
+    345
+   ],
+   [
+    "http://127.0.0.1:19663/assets/ConsumablesPage-B0aMzVDG.css",
+    345
+   ]
+  ]
+ },
+ {
+  "path": "/san-pham/ban-phau-tich-benh-pham",
+  "device": "mobile",
+  "run": 2,
+  "time": "2026-12-29T04:51:37.192Z",
+  "version": "12.8.2",
+  "score": 44,
+  "lcp": 4819.055399999998,
+  "cls": 0,
+  "tbt": 2617.5,
+  "ttfb": 188.284,
+  "main": 10089.823999999993,
+  "jsTime": 2139.5839999999957,
+  "requests": 33,
+  "bytes": 351291,
+  "js": 156371,
+  "css": 14050,
+  "img": 35003,
+  "font": 59332,
+  "api": [
+   [
+    "/api/brands",
+    1420
+   ]
+  ],
+  "el": [
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "node",
+      "valueType": "node",
+      "label": "Element"
+     }
+    ],
+    "items": [
+     {
+      "node": {
+       "type": "node",
+       "lhId": "page-0-IMG",
+       "path": "1,HTML,1,BODY,0,DIV,1,DIV,0,DIV,1,DIV,0,MAIN,1,DIV,0,DIV,0,SECTION,0,DIV,0,DIV,0,IMG",
+       "selector": "section._productHero_kvpkr_53 > div._gallery_kvpkr_71 > div._imageFrame_kvpkr_79 > img",
+       "boundingRect": {
+        "top": 373,
+        "bottom": 651,
+        "left": 17,
+        "right": 395,
+        "width": 378,
+        "height": 278
+       },
+       "snippet": "<img width=\"1670\" height=\"1402\" sizes=\"(max-width: 640px) 94vw, 540px\" alt=\"Bàn phẫu tích Trimming Tech 130 của Bio-Optica với khoang thao tác và tủ c…\" fetchpriority=\"high\" decoding=\"async\" srcset=\"/responsive/bfd574ee8624984359b69921dc33ba4abf429b6a6d9f72250c94ea6007ca67…\" src=\"http://127.0.0.1:19663/responsive/44030fe98a2457cd9cd4d937ba2f7da39c4f630a…\">",
+       "nodeLabel": "Bàn phẫu tích Trimming Tech 130 của Bio-Optica với khoang thao tác và tủ chứa c…"
+      }
+     }
+    ]
+   },
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "phase",
+      "valueType": "text",
+      "label": "Phase"
+     },
+     {
+      "key": "percent",
+      "valueType": "text",
+      "label": "% of LCP"
+     },
+     {
+      "key": "timing",
+      "valueType": "ms",
+      "label": "Timing"
+     }
+    ],
+    "items": [
+     {
+      "phase": "TTFB",
+      "timing": 508.2638499999999,
+      "percent": "11%"
+     },
+     {
+      "phase": "Load Delay",
+      "timing": 0,
+      "percent": "0%"
+     },
+     {
+      "phase": "Load Time",
+      "timing": 2068.2270470366557,
+      "percent": "43%"
+     },
+     {
+      "phase": "Render Delay",
+      "timing": 2242.564502963343,
+      "percent": "47%"
+     }
+    ]
+   }
+  ],
+  "blocking": [
+   [
+    "http://127.0.0.1:19663/assets/ProductDetailPage-BWScDOpv.css",
+    358
+   ],
+   [
+    "http://127.0.0.1:19663/assets/QuoteRequestModal-BbaDSVvu.css",
+    358
+   ],
+   [
+    "http://127.0.0.1:19663/assets/Breadcrumb-BGjweIjG.css",
+    358
+   ],
+   [
+    "http://127.0.0.1:19663/assets/index-a3BpY68t.css",
+    358
+   ]
+  ]
+ },
+ {
+  "path": "/san-pham/may-xu-ly-mo",
+  "device": "mobile",
+  "run": 2,
+  "time": "2026-12-29T04:51:52.004Z",
+  "version": "12.8.2",
+  "score": 92,
+  "lcp": 2647.5675,
+  "cls": 0,
+  "tbt": 151,
+  "ttfb": 157.50199999999998,
+  "main": 2194.1559999999995,
+  "jsTime": 661.964,
+  "requests": 33,
+  "bytes": 347305,
+  "js": 156371,
+  "css": 14050,
+  "img": 31105,
+  "font": 59332,
+  "api": [
+   [
+    "/api/brands",
+    1420
+   ]
+  ],
+  "el": [
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "node",
+      "valueType": "node",
+      "label": "Element"
+     }
+    ],
+    "items": [
+     {
+      "node": {
+       "type": "node",
+       "lhId": "page-0-P",
+       "path": "1,ARTICLE,4,P",
+       "selector": "main.seo-initial-product > article > p",
+       "boundingRect": {
+        "top": 0,
+        "bottom": 0,
+        "left": 0,
+        "right": 0,
+        "width": 0,
+        "height": 0
+       },
+       "snippet": "<p>",
+       "nodeLabel": "Máy xử lý mô tự động B-PRO450 của Bio-Optica Milano là hệ thống kín dùng trong …"
+      }
+     }
+    ]
+   },
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "phase",
+      "valueType": "text",
+      "label": "Phase"
+     },
+     {
+      "key": "percent",
+      "valueType": "text",
+      "label": "% of LCP"
+     },
+     {
+      "key": "timing",
+      "valueType": "ms",
+      "label": "Timing"
+     }
+    ],
+    "items": [
+     {
+      "phase": "TTFB",
+      "timing": 482.5225,
+      "percent": "18%"
+     },
+     {
+      "phase": "Load Delay",
+      "timing": 0,
+      "percent": "0%"
+     },
+     {
+      "phase": "Load Time",
+      "timing": 0,
+      "percent": "0%"
+     },
+     {
+      "phase": "Render Delay",
+      "timing": 2165.045,
+      "percent": "82%"
+     }
+    ]
+   }
+  ],
+  "blocking": [
+   [
+    "http://127.0.0.1:19663/assets/ProductDetailPage-BWScDOpv.css",
+    333
+   ],
+   [
+    "http://127.0.0.1:19663/assets/QuoteRequestModal-BbaDSVvu.css",
+    333
+   ],
+   [
+    "http://127.0.0.1:19663/assets/Breadcrumb-BGjweIjG.css",
+    333
+   ],
+   [
+    "http://127.0.0.1:19663/assets/index-a3BpY68t.css",
+    333
+   ]
+  ]
+ },
+ {
+  "path": "/tin-tuc/tram-nhuom-dan-lam-tu-dong-aus240-cvr909-plus",
+  "device": "mobile",
+  "run": 2,
+  "time": "2026-12-29T04:52:01.552Z",
+  "version": "12.8.2",
+  "score": 88,
+  "lcp": 3385.9438,
+  "cls": 0.03888213851761847,
+  "tbt": 153,
+  "ttfb": 26.111,
+  "main": 1217.1880000000021,
+  "jsTime": 326.9640000000003,
+  "requests": 28,
+  "bytes": 314889,
+  "js": 144182,
+  "css": 9271,
+  "img": 26313,
+  "font": 59332,
+  "api": [
+   [
+    "/api/brands",
+    1420
+   ]
+  ],
+  "el": [
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "node",
+      "valueType": "node",
+      "label": "Element"
+     }
+    ],
+    "items": [
+     {
+      "node": {
+       "type": "node",
+       "lhId": "page-0-IMG",
+       "path": "1,HTML,1,BODY,0,DIV,1,DIV,0,DIV,1,DIV,0,MAIN,1,ARTICLE,3,IMG",
+       "selector": "div._page_1qmrw_1 > main._content_1qmrw_3 > article._article_1qmrw_15 > img._hero_1qmrw_59",
+       "boundingRect": {
+        "top": 585,
+        "bottom": 866,
+        "left": 20,
+        "right": 392,
+        "width": 372,
+        "height": 281
+       },
+       "snippet": "<img class=\"_hero_1qmrw_59\" width=\"500\" height=\"281\" sizes=\"(max-width: 900px) 94vw, 860px\" alt=\"AUS240 Plus và CVR909 Plus: trạm nhuộm, dán lam tự động\" fetchpriority=\"high\" srcset=\"/responsive/63893b43e6eb86a2f3971659d613c2f91894ecc3500a2236369f2640e48914…\" src=\"/news-media/bio-optica-ea820736f3d1a22ce8.webp\">",
+       "nodeLabel": "AUS240 Plus và CVR909 Plus: trạm nhuộm, dán lam tự động"
+      }
+     }
+    ]
+   },
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "phase",
+      "valueType": "text",
+      "label": "Phase"
+     },
+     {
+      "key": "percent",
+      "valueType": "text",
+      "label": "% of LCP"
+     },
+     {
+      "key": "timing",
+      "valueType": "ms",
+      "label": "Timing"
+     }
+    ],
+    "items": [
+     {
+      "phase": "TTFB",
+      "timing": 471.48595,
+      "percent": "14%"
+     },
+     {
+      "phase": "Load Delay",
+      "timing": 0,
+      "percent": "0%"
+     },
+     {
+      "phase": "Load Time",
+      "timing": 617.0053434349431,
+      "percent": "18%"
+     },
+     {
+      "phase": "Render Delay",
+      "timing": 2297.452506565057,
+      "percent": "68%"
+     }
+    ]
+   }
+  ],
+  "blocking": [
+   [
+    "http://127.0.0.1:19663/assets/index-a3BpY68t.css",
+    171
+   ],
+   [
+    "http://127.0.0.1:19663/assets/NewsDetailPage-HRcuxY0_.css",
+    321
+   ]
+  ]
+ },
+ {
+  "path": "/san-pham/may-nhuom-hoa-mo-mien-dich-tu-dong-vitrostainer",
+  "device": "mobile",
+  "run": 2,
+  "time": "2026-12-29T04:52:09.704Z",
+  "version": "12.8.2",
+  "score": 66,
+  "lcp": 7705.271699999999,
+  "cls": 0.03888213851761847,
+  "tbt": 265.99999999999955,
+  "ttfb": 56.436,
+  "main": 1876.4320000000014,
+  "jsTime": 505.6360000000007,
+  "requests": 33,
+  "bytes": 1178160,
+  "js": 156371,
+  "css": 14050,
+  "img": 869057,
+  "font": 59332,
+  "api": [
+   [
+    "/api/brands",
+    1420
+   ]
+  ],
+  "el": [
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "node",
+      "valueType": "node",
+      "label": "Element"
+     }
+    ],
+    "items": [
+     {
+      "node": {
+       "type": "node",
+       "lhId": "page-0-IMG",
+       "path": "1,HTML,1,BODY,0,DIV,1,DIV,0,DIV,1,DIV,0,MAIN,1,DIV,0,DIV,0,SECTION,0,DIV,0,DIV,0,IMG",
+       "selector": "section._productHero_kvpkr_53 > div._gallery_kvpkr_71 > div._imageFrame_kvpkr_79 > img",
+       "boundingRect": {
+        "top": 348,
+        "bottom": 626,
+        "left": 17,
+        "right": 395,
+        "width": 378,
+        "height": 278
+       },
+       "snippet": "<img alt=\"Máy nhuộm hóa mô miễn dịch tự động VitroStainer\" fetchpriority=\"high\" decoding=\"async\" src=\"/webp/f5272bbd7906e26f9ee7dd647b5a61d0256824f849a95638ae8a6b1fd4726e26.gif\">",
+       "nodeLabel": "Máy nhuộm hóa mô miễn dịch tự động VitroStainer"
+      }
+     }
+    ]
+   },
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "phase",
+      "valueType": "text",
+      "label": "Phase"
+     },
+     {
+      "key": "percent",
+      "valueType": "text",
+      "label": "% of LCP"
+     },
+     {
+      "key": "timing",
+      "valueType": "ms",
+      "label": "Timing"
+     }
+    ],
+    "items": [
+     {
+      "phase": "TTFB",
+      "timing": 481.1413,
+      "percent": "6%"
+     },
+     {
+      "phase": "Load Delay",
+      "timing": 605.7684163845079,
+      "percent": "8%"
+     },
+     {
+      "phase": "Load Time",
+      "timing": 1884.6568320963045,
+      "percent": "24%"
+     },
+     {
+      "phase": "Render Delay",
+      "timing": 4733.705151519187,
+      "percent": "61%"
+     }
+    ]
+   }
+  ],
+  "blocking": [
+   [
+    "http://127.0.0.1:19663/assets/QuoteRequestModal-BbaDSVvu.css",
+    331
+   ],
+   [
+    "http://127.0.0.1:19663/assets/Breadcrumb-BGjweIjG.css",
+    331
+   ],
+   [
+    "http://127.0.0.1:19663/assets/ProductDetailPage-BWScDOpv.css",
+    331
+   ],
+   [
+    "http://127.0.0.1:19663/assets/index-a3BpY68t.css",
+    331
+   ]
+  ]
+ },
+ {
+  "path": "/san-pham/may-in-ma-vach-cassette-uc-160",
+  "device": "mobile",
+  "run": 2,
+  "time": "2026-12-29T04:52:18.153Z",
+  "version": "12.8.2",
+  "score": 80,
+  "lcp": 3750.603000000001,
+  "cls": 0.03888213851761847,
+  "tbt": 258.45037500000035,
+  "ttfb": 67.503,
+  "main": 1942.2680000000012,
+  "jsTime": 590.3839999999998,
+  "requests": 33,
+  "bytes": 343451,
+  "js": 156371,
+  "css": 14050,
+  "img": 31237,
+  "font": 59332,
+  "api": [
+   [
+    "/api/brands",
+    1420
+   ]
+  ],
+  "el": [
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "node",
+      "valueType": "node",
+      "label": "Element"
+     }
+    ],
+    "items": [
+     {
+      "node": {
+       "type": "node",
+       "lhId": "page-0-IMG",
+       "path": "1,HTML,1,BODY,0,DIV,1,DIV,0,DIV,1,DIV,0,MAIN,1,DIV,0,DIV,0,SECTION,0,DIV,0,DIV,0,IMG",
+       "selector": "section._productHero_kvpkr_53 > div._gallery_kvpkr_71 > div._imageFrame_kvpkr_79 > img",
+       "boundingRect": {
+        "top": 325,
+        "bottom": 603,
+        "left": 17,
+        "right": 395,
+        "width": 378,
+        "height": 278
+       },
+       "snippet": "<img width=\"800\" height=\"800\" sizes=\"(max-width: 640px) 94vw, 540px\" alt=\"Máy in mã vạch cassette UC-160\" fetchpriority=\"high\" decoding=\"async\" srcset=\"/responsive/25c2335fe1ac2dc6217dd4e6fd2641d4519c45d06d13e5a776b05f5a16a820…\" src=\"http://127.0.0.1:19663/responsive/a1ff562869f1475450c263b5acb77f0449227ba8…\">",
+       "nodeLabel": "Máy in mã vạch cassette UC-160"
+      }
+     }
+    ]
+   },
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "phase",
+      "valueType": "text",
+      "label": "Phase"
+     },
+     {
+      "key": "percent",
+      "valueType": "text",
+      "label": "% of LCP"
+     },
+     {
+      "key": "timing",
+      "valueType": "ms",
+      "label": "Timing"
+     }
+    ],
+    "items": [
+     {
+      "phase": "TTFB",
+      "timing": 467.90075,
+      "percent": "12%"
+     },
+     {
+      "phase": "Load Delay",
+      "timing": 0,
+      "percent": "0%"
+     },
+     {
+      "phase": "Load Time",
+      "timing": 518.512216246667,
+      "percent": "14%"
+     },
+     {
+      "phase": "Render Delay",
+      "timing": 2764.190033753334,
+      "percent": "74%"
+     }
+    ]
+   }
+  ],
+  "blocking": [
+   [
+    "http://127.0.0.1:19663/assets/QuoteRequestModal-BbaDSVvu.css",
+    318
+   ],
+   [
+    "http://127.0.0.1:19663/assets/Breadcrumb-BGjweIjG.css",
+    318
+   ],
+   [
+    "http://127.0.0.1:19663/assets/ProductDetailPage-BWScDOpv.css",
+    318
+   ],
+   [
+    "http://127.0.0.1:19663/assets/index-a3BpY68t.css",
+    318
+   ]
+  ]
+ },
+ {
+  "path": "/tin-tuc",
+  "device": "mobile",
+  "run": 2,
+  "time": "2026-12-29T04:52:27.030Z",
+  "version": "12.8.2",
+  "score": 78,
+  "lcp": 4849.090400000001,
+  "cls": 0.03888213851761847,
+  "tbt": 140.5,
+  "ttfb": 20.416,
+  "main": 2163.451999999997,
+  "jsTime": 677.7360000000006,
+  "requests": 33,
+  "bytes": 1393701,
+  "js": 143256,
+  "css": 9667,
+  "img": 1065562,
+  "font": 59332,
+  "api": [
+   [
+    "/api/brands",
+    1420
+   ],
+   [
+    "/api/news",
+    39256
+   ]
+  ],
+  "el": [
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "node",
+      "valueType": "node",
+      "label": "Element"
+     }
+    ],
+    "items": [
+     {
+      "node": {
+       "type": "node",
+       "lhId": "page-0-IMG",
+       "path": "1,HTML,1,BODY,0,DIV,1,DIV,0,DIV,1,DIV,0,MAIN,3,SECTION,0,A,0,DIV,0,IMG",
+       "selector": "section._newsGrid_vcuhp_215 > a._newsCard_vcuhp_229 > div._imageFrame_vcuhp_249 > img._newsImage_vcuhp_263",
+       "boundingRect": {
+        "top": 415,
+        "bottom": 644,
+        "left": 16,
+        "right": 396,
+        "width": 380,
+        "height": 229
+       },
+       "snippet": "<img sizes=\"(max-width: 600px) 92vw, 360px\" decoding=\"async\" class=\"_newsImage_vcuhp_263\" alt=\"Máy in cassette UC-160 bên phải đang mở bàn phím ảo, cạnh máy in lam kính …\" width=\"1638\" height=\"960\" loading=\"eager\" fetchpriority=\"high\" srcset=\"/responsive/3ee27e5d35ff3070d77c7337509ded2199a683baa73915067a98924ed746ab…\" src=\"http://127.0.0.1:19663/responsive/fe35c9cc0406a76f5ad23ab0d35c1cd704f29522…\">",
+       "nodeLabel": "Máy in cassette UC-160 bên phải đang mở bàn phím ảo, cạnh máy in lam kính US-10…"
+      }
+     }
+    ]
+   },
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "phase",
+      "valueType": "text",
+      "label": "Phase"
+     },
+     {
+      "key": "percent",
+      "valueType": "text",
+      "label": "% of LCP"
+     },
+     {
+      "key": "timing",
+      "valueType": "ms",
+      "label": "Timing"
+     }
+    ],
+    "items": [
+     {
+      "phase": "TTFB",
+      "timing": 495.7726,
+      "percent": "10%"
+     },
+     {
+      "phase": "Load Delay",
+      "timing": 0,
+      "percent": "0%"
+     },
+     {
+      "phase": "Load Time",
+      "timing": 1103.5736817270601,
+      "percent": "23%"
+     },
+     {
+      "phase": "Render Delay",
+      "timing": 3249.744118272941,
+      "percent": "67%"
+     }
+    ]
+   }
+  ],
+  "blocking": [
+   [
+    "http://127.0.0.1:19663/assets/index-a3BpY68t.css",
+    196
+   ],
+   [
+    "http://127.0.0.1:19663/assets/NewsPage-vVpySgBQ.css",
+    346
+   ]
+  ]
+ },
+ {
+  "path": "/tin-tuc/lap-dat-may-in-cassette-citotest-uc-160",
+  "device": "mobile",
+  "run": 2,
+  "time": "2026-12-29T04:52:35.792Z",
+  "version": "12.8.2",
+  "score": 82,
+  "lcp": 4237.323199999999,
+  "cls": 0.03888213851761847,
+  "tbt": 129.00000000000023,
+  "ttfb": 32.863,
+  "main": 1626.2560000000014,
+  "jsTime": 422.2840000000004,
+  "requests": 30,
+  "bytes": 439616,
+  "js": 144182,
+  "css": 9271,
+  "img": 146363,
+  "font": 59332,
+  "api": [
+   [
+    "/api/brands",
+    1420
+   ]
+  ],
+  "el": [
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "node",
+      "valueType": "node",
+      "label": "Element"
+     }
+    ],
+    "items": [
+     {
+      "node": {
+       "type": "node",
+       "lhId": "page-2-P",
+       "path": "1,HTML,1,BODY,0,DIV,1,DIV,0,DIV,1,DIV,0,MAIN,1,ARTICLE,2,P",
+       "selector": "div._page_1qmrw_1 > main._content_1qmrw_3 > article._article_1qmrw_15 > p._lead_1qmrw_57",
+       "boundingRect": {
+        "top": 532,
+        "bottom": 710,
+        "left": 20,
+        "right": 392,
+        "width": 372,
+        "height": 178
+       },
+       "snippet": "<p class=\"_lead_1qmrw_57\">",
+       "nodeLabel": "Khi một hồ sơ có nhiều cassette, chỉ một ký tự ở cuối mã cũng đủ để phân biệt h…"
+      }
+     }
+    ]
+   },
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "phase",
+      "valueType": "text",
+      "label": "Phase"
+     },
+     {
+      "key": "percent",
+      "valueType": "text",
+      "label": "% of LCP"
+     },
+     {
+      "key": "timing",
+      "valueType": "ms",
+      "label": "Timing"
+     }
+    ],
+    "items": [
+     {
+      "phase": "TTFB",
+      "timing": 494.5808,
+      "percent": "12%"
+     },
+     {
+      "phase": "Load Delay",
+      "timing": 0,
+      "percent": "0%"
+     },
+     {
+      "phase": "Load Time",
+      "timing": 0,
+      "percent": "0%"
+     },
+     {
+      "phase": "Render Delay",
+      "timing": 3742.7423999999987,
+      "percent": "88%"
+     }
+    ]
+   }
+  ],
+  "blocking": [
+   [
+    "http://127.0.0.1:19663/assets/NewsDetailPage-HRcuxY0_.css",
+    345
+   ],
+   [
+    "http://127.0.0.1:19663/assets/index-a3BpY68t.css",
+    195
+   ]
+  ]
+ },
+ {
+  "path": "/giai-phau-benh/laminating-machine",
+  "device": "mobile",
+  "run": 2,
+  "time": "2026-12-29T04:52:45.071Z",
+  "version": "12.8.2",
+  "score": 62,
+  "lcp": 4673.3678,
+  "cls": 0.19567192877414108,
+  "tbt": 374,
+  "ttfb": 131.473,
+  "main": 2144.2519999999986,
+  "jsTime": 507.63600000000093,
+  "requests": 43,
+  "bytes": 455997,
+  "js": 163646,
+  "css": 13090,
+  "img": 101905,
+  "font": 59332,
+  "api": [
+   [
+    "/api/brands",
+    1420
+   ],
+   [
+    "/api/microscope-categories",
+    1078
+   ],
+   [
+    "/api/products",
+    36888
+   ],
+   [
+    "/api/categories",
+    1761
+   ],
+   [
+    "/api/public/category-guide",
+    2455
+   ]
+  ],
+  "el": [
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "node",
+      "valueType": "node",
+      "label": "Element"
+     }
+    ],
+    "items": [
+     {
+      "node": {
+       "type": "node",
+       "lhId": "page-0-IMG",
+       "path": "1,HTML,1,BODY,0,DIV,1,DIV,0,DIV,1,DIV,0,DIV,0,IMG",
+       "selector": "div._stage_m8j4q_17 > div._page_k3s47_1 > div._heroWrapper_k3s47_21 > img._hero_k3s47_21",
+       "boundingRect": {
+        "top": 156,
+        "bottom": 376,
+        "left": 0,
+        "right": 412,
+        "width": 412,
+        "height": 220
+       },
+       "snippet": "<img sizes=\"(max-width: 600px) 100vw, 1920px\" decoding=\"async\" class=\"_hero_k3s47_21\" alt=\"\" aria-hidden=\"true\" width=\"1920\" height=\"461\" loading=\"eager\" fetchpriority=\"high\" srcset=\"/assetsFull/dna-800.webp 800w, /assetsFull/dna-1920.webp 1920w\" src=\"http://127.0.0.1:19663/assetsFull/dna-800.webp\">",
+       "nodeLabel": "div._stage_m8j4q_17 > div._page_k3s47_1 > div._heroWrapper_k3s47_21 > img._hero_k3s47_21"
+      }
+     }
+    ]
+   },
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "phase",
+      "valueType": "text",
+      "label": "Phase"
+     },
+     {
+      "key": "percent",
+      "valueType": "text",
+      "label": "% of LCP"
+     },
+     {
+      "key": "timing",
+      "valueType": "ms",
+      "label": "Timing"
+     }
+    ],
+    "items": [
+     {
+      "phase": "TTFB",
+      "timing": 487.84195,
+      "percent": "10%"
+     },
+     {
+      "phase": "Load Delay",
+      "timing": 581.0177574954009,
+      "percent": "12%"
+     },
+     {
+      "phase": "Load Time",
+      "timing": 1075.0455479935167,
+      "percent": "23%"
+     },
+     {
+      "phase": "Render Delay",
+      "timing": 2529.4625445110823,
+      "percent": "54%"
+     }
+    ]
+   }
+  ],
+  "blocking": [
+   [
+    "http://127.0.0.1:19663/assets/ConsumablesPage-B0aMzVDG.css",
+    338
+   ],
+   [
+    "http://127.0.0.1:19663/assets/ProductCategorySidebar-C2mPkekg.css",
+    338
+   ],
+   [
+    "http://127.0.0.1:19663/assets/Breadcrumb-BGjweIjG.css",
+    338
+   ],
+   [
+    "http://127.0.0.1:19663/assets/index-a3BpY68t.css",
+    338
+   ]
+  ]
+ },
+ {
+  "path": "/",
+  "device": "desktop",
+  "run": 2,
+  "time": "2026-12-29T04:52:54.045Z",
+  "version": "12.8.2",
+  "score": 98,
+  "lcp": 1110.6464,
+  "cls": 0.0237037037037037,
+  "tbt": 7,
+  "ttfb": 23.041,
+  "main": 590.453999999998,
+  "jsTime": 150.73499999999984,
+  "requests": 54,
+  "bytes": 2455011,
+  "js": 146053,
+  "css": 14299,
+  "img": 2083754,
+  "font": 59332,
+  "api": [
+   [
+    "/api/brands",
+    1420
+   ],
+   [
+    "/api/products",
+    36888
+   ],
+   [
+    "/api/news",
+    39256
+   ]
+  ],
+  "el": [
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "node",
+      "valueType": "node",
+      "label": "Element"
+     }
+    ],
+    "items": [
+     {
+      "node": {
+       "type": "node",
+       "lhId": "page-5-SECTION",
+       "path": "1,HTML,1,BODY,0,DIV,1,DIV,0,DIV,1,DIV,0,MAIN,0,SECTION",
+       "selector": "div._stage_m8j4q_17 > div._page_1v5m4_1 > main > section._hero_1v5m4_21",
+       "boundingRect": {
+        "top": 136,
+        "bottom": 741,
+        "left": 0,
+        "right": 1350,
+        "width": 1350,
+        "height": 605
+       },
+       "snippet": "<section class=\"_hero_1v5m4_21\" aria-label=\"Giải pháp công nghệ Ecolink\">",
+       "nodeLabel": "ECOLINK - ĐIỂM TỰA CỦA SỰ CHÍNH XÁC VÀ TIN CẬY\nECOLINK - GIẢI PHÁP CÔNG NGHỆ TI…"
+      }
+     }
+    ]
+   },
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "phase",
+      "valueType": "text",
+      "label": "Phase"
+     },
+     {
+      "key": "percent",
+      "valueType": "text",
+      "label": "% of LCP"
+     },
+     {
+      "key": "timing",
+      "valueType": "ms",
+      "label": "Timing"
+     }
+    ],
+    "items": [
+     {
+      "phase": "TTFB",
+      "timing": 136.0366,
+      "percent": "12%"
+     },
+     {
+      "phase": "Load Delay",
+      "timing": 0,
+      "percent": "0%"
+     },
+     {
+      "phase": "Load Time",
+      "timing": 232.46787121541215,
+      "percent": "21%"
+     },
+     {
+      "phase": "Render Delay",
+      "timing": 742.1419287845879,
+      "percent": "67%"
+     }
+    ]
+   }
+  ],
+  "blocking": [
+   [
+    "http://127.0.0.1:19663/assets/PublicDirectory-Bl4zbQBq.css",
+    96
+   ],
+   [
+    "http://127.0.0.1:19663/assets/HomePage-CEIhwS9z.css",
+    96
+   ],
+   [
+    "http://127.0.0.1:19663/assets/index-a3BpY68t.css",
+    56
+   ]
+  ]
+ },
+ {
+  "path": "/giai-phau-benh",
+  "device": "desktop",
+  "run": 2,
+  "time": "2026-12-29T04:53:03.843Z",
+  "version": "12.8.2",
+  "score": 93,
+  "lcp": 1480.4153999999999,
+  "cls": 0.023709005040057785,
+  "tbt": 82,
+  "ttfb": 64.062,
+  "main": 759.0629999999983,
+  "jsTime": 200.51799999999986,
+  "requests": 54,
+  "bytes": 1435027,
+  "js": 163646,
+  "css": 13090,
+  "img": 1082678,
+  "font": 59332,
+  "api": [
+   [
+    "/api/brands",
+    1420
+   ],
+   [
+    "/api/microscope-categories",
+    1078
+   ],
+   [
+    "/api/products",
+    36888
+   ],
+   [
+    "/api/categories",
+    1761
+   ]
+  ],
+  "el": [
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "node",
+      "valueType": "node",
+      "label": "Element"
+     }
+    ],
+    "items": [
+     {
+      "node": {
+       "type": "node",
+       "lhId": "page-0-IMG",
+       "path": "1,HTML,1,BODY,0,DIV,1,DIV,0,DIV,1,DIV,0,DIV,0,IMG",
+       "selector": "div._stage_m8j4q_17 > div._page_k3s47_1 > div._heroWrapper_k3s47_21 > img._hero_k3s47_21",
+       "boundingRect": {
+        "top": 136,
+        "bottom": 435,
+        "left": 0,
+        "right": 1350,
+        "width": 1350,
+        "height": 299
+       },
+       "snippet": "<img sizes=\"(max-width: 600px) 100vw, 1920px\" decoding=\"async\" class=\"_hero_k3s47_21\" alt=\"\" aria-hidden=\"true\" width=\"1920\" height=\"461\" loading=\"eager\" fetchpriority=\"high\" srcset=\"/assetsFull/dna-800.webp 800w, /assetsFull/dna-1920.webp 1920w\" src=\"/assetsFull/dna-1920.webp\">",
+       "nodeLabel": "div._stage_m8j4q_17 > div._page_k3s47_1 > div._heroWrapper_k3s47_21 > img._hero_k3s47_21"
+      }
+     }
+    ]
+   },
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "phase",
+      "valueType": "text",
+      "label": "Phase"
+     },
+     {
+      "key": "percent",
+      "valueType": "text",
+      "label": "% of LCP"
+     },
+     {
+      "key": "timing",
+      "valueType": "ms",
+      "label": "Timing"
+     }
+    ],
+    "items": [
+     {
+      "phase": "TTFB",
+      "timing": 207.10385,
+      "percent": "14%"
+     },
+     {
+      "phase": "Load Delay",
+      "timing": 0,
+      "percent": "0%"
+     },
+     {
+      "phase": "Load Time",
+      "timing": 947.3151466610573,
+      "percent": "64%"
+     },
+     {
+      "phase": "Render Delay",
+      "timing": 325.9964033389426,
+      "percent": "22%"
+     }
+    ]
+   }
+  ],
+  "blocking": [
+   [
+    "http://127.0.0.1:19663/assets/ConsumablesPage-B0aMzVDG.css",
+    167
+   ],
+   [
+    "http://127.0.0.1:19663/assets/ProductCategorySidebar-C2mPkekg.css",
+    167
+   ],
+   [
+    "http://127.0.0.1:19663/assets/index-a3BpY68t.css",
+    127
+   ],
+   [
+    "http://127.0.0.1:19663/assets/Breadcrumb-BGjweIjG.css",
+    167
+   ]
+  ]
+ },
+ {
+  "path": "/kinh-hien-vi",
+  "device": "desktop",
+  "run": 2,
+  "time": "2026-12-29T04:53:15.536Z",
+  "version": "12.8.2",
+  "score": 98,
+  "lcp": 1000.4862000000003,
+  "cls": 0.023709736258865244,
+  "tbt": 7.5,
+  "ttfb": 41.855000000000004,
+  "main": 568.6579999999971,
+  "jsTime": 165.2689999999996,
+  "requests": 54,
+  "bytes": 911251,
+  "js": 163575,
+  "css": 13090,
+  "img": 581070,
+  "font": 59332,
+  "api": [
+   [
+    "/api/brands",
+    1420
+   ],
+   [
+    "/api/categories",
+    1761
+   ],
+   [
+    "/api/microscope-categories",
+    1078
+   ],
+   [
+    "/api/microscopes",
+    14844
+   ]
+  ],
+  "el": [
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "node",
+      "valueType": "node",
+      "label": "Element"
+     }
+    ],
+    "items": [
+     {
+      "node": {
+       "type": "node",
+       "lhId": "page-0-IMG",
+       "path": "1,HTML,1,BODY,0,DIV,1,DIV,0,DIV,1,DIV,0,DIV,0,IMG",
+       "selector": "div._stage_m8j4q_17 > div._page_k3s47_1 > div._heroWrapper_k3s47_21 > img._hero_k3s47_21",
+       "boundingRect": {
+        "top": 136,
+        "bottom": 435,
+        "left": 0,
+        "right": 1350,
+        "width": 1350,
+        "height": 299
+       },
+       "snippet": "<img sizes=\"(max-width: 600px) 100vw, 1920px\" decoding=\"async\" class=\"_hero_k3s47_21\" alt=\"\" aria-hidden=\"true\" width=\"1920\" height=\"461\" loading=\"eager\" fetchpriority=\"high\" srcset=\"/assetsFull/dna-800.webp 800w, /assetsFull/dna-1920.webp 1920w\" src=\"/assetsFull/dna-1920.webp\">",
+       "nodeLabel": "div._stage_m8j4q_17 > div._page_k3s47_1 > div._heroWrapper_k3s47_21 > img._hero_k3s47_21"
+      }
+     }
+    ]
+   },
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "phase",
+      "valueType": "text",
+      "label": "Phase"
+     },
+     {
+      "key": "percent",
+      "valueType": "text",
+      "label": "% of LCP"
+     },
+     {
+      "key": "timing",
+      "valueType": "ms",
+      "label": "Timing"
+     }
+    ],
+    "items": [
+     {
+      "phase": "TTFB",
+      "timing": 143.87155,
+      "percent": "14%"
+     },
+     {
+      "phase": "Load Delay",
+      "timing": 0,
+      "percent": "0%"
+     },
+     {
+      "phase": "Load Time",
+      "timing": 217.20073515504396,
+      "percent": "22%"
+     },
+     {
+      "phase": "Render Delay",
+      "timing": 639.4139148449563,
+      "percent": "64%"
+     }
+    ]
+   }
+  ],
+  "blocking": [
+   [
+    "http://127.0.0.1:19663/assets/ConsumablesPage-B0aMzVDG.css",
+    104
+   ],
+   [
+    "http://127.0.0.1:19663/assets/ProductCategorySidebar-C2mPkekg.css",
+    104
+   ],
+   [
+    "http://127.0.0.1:19663/assets/index-a3BpY68t.css",
+    64
+   ],
+   [
+    "http://127.0.0.1:19663/assets/Breadcrumb-BGjweIjG.css",
+    104
+   ]
+  ]
+ },
+ {
+  "path": "/san-pham/ban-phau-tich-benh-pham",
+  "device": "desktop",
+  "run": 2,
+  "time": "2026-12-29T04:53:24.701Z",
+  "version": "12.8.2",
+  "score": 98,
+  "lcp": 1029.7266,
+  "cls": 0.0237037037037037,
+  "tbt": 38,
+  "ttfb": 62.587,
+  "main": 597.1249999999998,
+  "jsTime": 149.5959999999999,
+  "requests": 35,
+  "bytes": 366095,
+  "js": 156371,
+  "css": 14050,
+  "img": 49807,
+  "font": 59332,
+  "api": [
+   [
+    "/api/brands",
+    1420
+   ]
+  ],
+  "el": [
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "node",
+      "valueType": "node",
+      "label": "Element"
+     }
+    ],
+    "items": [
+     {
+      "node": {
+       "type": "node",
+       "lhId": "page-0-IMG",
+       "path": "1,HTML,1,BODY,0,DIV,1,DIV,0,DIV,1,DIV,0,MAIN,1,DIV,0,DIV,0,SECTION,0,DIV,0,DIV,0,IMG",
+       "selector": "section._productHero_kvpkr_53 > div._gallery_kvpkr_71 > div._imageFrame_kvpkr_79 > img",
+       "boundingRect": {
+        "top": 194,
+        "bottom": 557,
+        "left": 85,
+        "right": 491,
+        "width": 406,
+        "height": 364
+       },
+       "snippet": "<img width=\"1670\" height=\"1402\" sizes=\"(max-width: 640px) 94vw, 540px\" alt=\"Bàn phẫu tích Trimming Tech 130 của Bio-Optica với khoang thao tác và tủ c…\" fetchpriority=\"high\" decoding=\"async\" srcset=\"/responsive/bfd574ee8624984359b69921dc33ba4abf429b6a6d9f72250c94ea6007ca67…\" src=\"http://127.0.0.1:19663/responsive/44030fe98a2457cd9cd4d937ba2f7da39c4f630a…\">",
+       "nodeLabel": "Bàn phẫu tích Trimming Tech 130 của Bio-Optica với khoang thao tác và tủ chứa c…"
+      }
+     }
+    ]
+   },
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "phase",
+      "valueType": "text",
+      "label": "Phase"
+     },
+     {
+      "key": "percent",
+      "valueType": "text",
+      "label": "% of LCP"
+     },
+     {
+      "key": "timing",
+      "valueType": "ms",
+      "label": "Timing"
+     }
+    ],
+    "items": [
+     {
+      "phase": "TTFB",
+      "timing": 145.43165,
+      "percent": "14%"
+     },
+     {
+      "phase": "Load Delay",
+      "timing": 0,
+      "percent": "0%"
+     },
+     {
+      "phase": "Load Time",
+      "timing": 166.01426907426378,
+      "percent": "16%"
+     },
+     {
+      "phase": "Render Delay",
+      "timing": 718.2806809257362,
+      "percent": "70%"
+     }
+    ]
+   }
+  ],
+  "blocking": [
+   [
+    "http://127.0.0.1:19663/assets/QuoteRequestModal-BbaDSVvu.css",
+    105
+   ],
+   [
+    "http://127.0.0.1:19663/assets/ProductDetailPage-BWScDOpv.css",
+    105
+   ],
+   [
+    "http://127.0.0.1:19663/assets/Breadcrumb-BGjweIjG.css",
+    105
+   ],
+   [
+    "http://127.0.0.1:19663/assets/index-a3BpY68t.css",
+    65
+   ]
+  ]
+ },
+ {
+  "path": "/san-pham/may-xu-ly-mo",
+  "device": "desktop",
+  "run": 2,
+  "time": "2026-12-29T04:53:34.234Z",
+  "version": "12.8.2",
+  "score": 71,
+  "lcp": 3903.912349999999,
+  "cls": 0.0237037037037037,
+  "tbt": 30,
+  "ttfb": 89.012,
+  "main": 807.3490000000002,
+  "jsTime": 165.17499999999998,
+  "requests": 35,
+  "bytes": 363063,
+  "js": 156371,
+  "css": 14050,
+  "img": 46863,
+  "font": 59332,
+  "api": [
+   [
+    "/api/brands",
+    1420
+   ]
+  ],
+  "el": [
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "node",
+      "valueType": "node",
+      "label": "Element"
+     }
+    ],
+    "items": [
+     {
+      "node": {
+       "type": "node",
+       "lhId": "page-0-IMG",
+       "path": "1,HTML,1,BODY,0,DIV,1,DIV,0,DIV,1,DIV,0,MAIN,1,DIV,0,DIV,0,SECTION,0,DIV,0,DIV,0,IMG",
+       "selector": "section._productHero_kvpkr_53 > div._gallery_kvpkr_71 > div._imageFrame_kvpkr_79 > img",
+       "boundingRect": {
+        "top": 194,
+        "bottom": 557,
+        "left": 85,
+        "right": 491,
+        "width": 406,
+        "height": 364
+       },
+       "snippet": "<img width=\"1550\" height=\"1301\" sizes=\"(max-width: 640px) 94vw, 540px\" alt=\"Máy xử lý mô Bio-Optica B-PRO450 với màn hình cảm ứng và khoang đặt can th…\" fetchpriority=\"high\" decoding=\"async\" srcset=\"/responsive/a1c595183c73878b9f051488cd0f57e35a27bf37984529ea027c5d4601094a…\" src=\"http://127.0.0.1:19663/responsive/0f2f4c01d1867c12b843225f44b745cb497d07c2…\">",
+       "nodeLabel": "Máy xử lý mô Bio-Optica B-PRO450 với màn hình cảm ứng và khoang đặt can thuốc t…"
+      }
+     }
+    ]
+   },
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "phase",
+      "valueType": "text",
+      "label": "Phase"
+     },
+     {
+      "key": "percent",
+      "valueType": "text",
+      "label": "% of LCP"
+     },
+     {
+      "key": "timing",
+      "valueType": "ms",
+      "label": "Timing"
+     }
+    ],
+    "items": [
+     {
+      "phase": "TTFB",
+      "timing": 603.4160499999999,
+      "percent": "15%"
+     },
+     {
+      "phase": "Load Delay",
+      "timing": 0,
+      "percent": "0%"
+     },
+     {
+      "phase": "Load Time",
+      "timing": 3238.7425572600264,
+      "percent": "83%"
+     },
+     {
+      "phase": "Render Delay",
+      "timing": 61.75374273997295,
+      "percent": "2%"
+     }
+    ]
+   }
+  ],
+  "blocking": [
+   [
+    "http://127.0.0.1:19663/assets/QuoteRequestModal-BbaDSVvu.css",
+    563
+   ],
+   [
+    "http://127.0.0.1:19663/assets/Breadcrumb-BGjweIjG.css",
+    563
+   ],
+   [
+    "http://127.0.0.1:19663/assets/ProductDetailPage-BWScDOpv.css",
+    563
+   ],
+   [
+    "http://127.0.0.1:19663/assets/index-a3BpY68t.css",
+    523
+   ]
+  ]
+ },
+ {
+  "path": "/tin-tuc/tram-nhuom-dan-lam-tu-dong-aus240-cvr909-plus",
+  "device": "desktop",
+  "run": 2,
+  "time": "2026-12-29T04:53:48.168Z",
+  "version": "12.8.2",
+  "score": 99,
+  "lcp": 824.9181999999998,
+  "cls": 0.0237037037037037,
+  "tbt": 11,
+  "ttfb": 28.584,
+  "main": 388.6080000000003,
+  "jsTime": 112.77500000000018,
+  "requests": 28,
+  "bytes": 314889,
+  "js": 144182,
+  "css": 9271,
+  "img": 26313,
+  "font": 59332,
+  "api": [
+   [
+    "/api/brands",
+    1420
+   ]
+  ],
+  "el": [
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "node",
+      "valueType": "node",
+      "label": "Element"
+     }
+    ],
+    "items": [
+     {
+      "node": {
+       "type": "node",
+       "lhId": "page-0-IMG",
+       "path": "1,HTML,1,BODY,0,DIV,1,DIV,0,DIV,1,DIV,0,MAIN,1,ARTICLE,3,IMG",
+       "selector": "div._page_1qmrw_1 > main._content_1qmrw_3 > article._article_1qmrw_15 > img._hero_1qmrw_59",
+       "boundingRect": {
+        "top": 398,
+        "bottom": 596,
+        "left": 232,
+        "right": 977,
+        "width": 745,
+        "height": 198
+       },
+       "snippet": "<img class=\"_hero_1qmrw_59\" width=\"500\" height=\"281\" sizes=\"(max-width: 900px) 94vw, 860px\" alt=\"AUS240 Plus và CVR909 Plus: trạm nhuộm, dán lam tự động\" fetchpriority=\"high\" srcset=\"/responsive/63893b43e6eb86a2f3971659d613c2f91894ecc3500a2236369f2640e48914…\" src=\"/news-media/bio-optica-ea820736f3d1a22ce8.webp\">",
+       "nodeLabel": "AUS240 Plus và CVR909 Plus: trạm nhuộm, dán lam tự động"
+      }
+     }
+    ]
+   },
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "phase",
+      "valueType": "text",
+      "label": "Phase"
+     },
+     {
+      "key": "percent",
+      "valueType": "text",
+      "label": "% of LCP"
+     },
+     {
+      "key": "timing",
+      "valueType": "ms",
+      "label": "Timing"
+     }
+    ],
+    "items": [
+     {
+      "phase": "TTFB",
+      "timing": 130.97955,
+      "percent": "16%"
+     },
+     {
+      "phase": "Load Delay",
+      "timing": 0,
+      "percent": "0%"
+     },
+     {
+      "phase": "Load Time",
+      "timing": 44.31321529695745,
+      "percent": "5%"
+     },
+     {
+      "phase": "Render Delay",
+      "timing": 649.6254347030424,
+      "percent": "79%"
+     }
+    ]
+   }
+  ],
+  "blocking": [
+   [
+    "http://127.0.0.1:19663/assets/NewsDetailPage-HRcuxY0_.css",
+    91
+   ],
+   [
+    "http://127.0.0.1:19663/assets/index-a3BpY68t.css",
+    51
+   ]
+  ]
+ },
+ {
+  "path": "/san-pham/may-nhuom-hoa-mo-mien-dich-tu-dong-vitrostainer",
+  "device": "desktop",
+  "run": 2,
+  "time": "2026-12-29T04:53:56.287Z",
+  "version": "12.8.2",
+  "score": 94,
+  "lcp": 1594.3692,
+  "cls": 0.0237037037037037,
+  "tbt": 0,
+  "ttfb": 56.952,
+  "main": 476.55900000000025,
+  "jsTime": 136.43500000000031,
+  "requests": 35,
+  "bytes": 1204031,
+  "js": 156371,
+  "css": 14050,
+  "img": 894928,
+  "font": 59332,
+  "api": [
+   [
+    "/api/brands",
+    1420
+   ]
+  ],
+  "el": [
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "node",
+      "valueType": "node",
+      "label": "Element"
+     }
+    ],
+    "items": [
+     {
+      "node": {
+       "type": "node",
+       "lhId": "page-0-IMG",
+       "path": "1,HTML,1,BODY,0,DIV,1,DIV,0,DIV,1,DIV,0,MAIN,1,DIV,0,DIV,0,SECTION,0,DIV,0,DIV,0,IMG",
+       "selector": "section._productHero_kvpkr_53 > div._gallery_kvpkr_71 > div._imageFrame_kvpkr_79 > img",
+       "boundingRect": {
+        "top": 194,
+        "bottom": 557,
+        "left": 85,
+        "right": 491,
+        "width": 406,
+        "height": 364
+       },
+       "snippet": "<img alt=\"Máy nhuộm hóa mô miễn dịch tự động VitroStainer\" fetchpriority=\"high\" decoding=\"async\" src=\"/webp/f5272bbd7906e26f9ee7dd647b5a61d0256824f849a95638ae8a6b1fd4726e26.gif\">",
+       "nodeLabel": "Máy nhuộm hóa mô miễn dịch tự động VitroStainer"
+      }
+     }
+    ]
+   },
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "phase",
+      "valueType": "text",
+      "label": "Phase"
+     },
+     {
+      "key": "percent",
+      "valueType": "text",
+      "label": "% of LCP"
+     },
+     {
+      "key": "timing",
+      "valueType": "ms",
+      "label": "Timing"
+     }
+    ],
+    "items": [
+     {
+      "phase": "TTFB",
+      "timing": 143.5923,
+      "percent": "9%"
+     },
+     {
+      "phase": "Load Delay",
+      "timing": 33.66949858177611,
+      "percent": "2%"
+     },
+     {
+      "phase": "Load Time",
+      "timing": 390.71518255984085,
+      "percent": "25%"
+     },
+     {
+      "phase": "Render Delay",
+      "timing": 1026.392218858383,
+      "percent": "64%"
+     }
+    ]
+   }
+  ],
+  "blocking": [
+   [
+    "http://127.0.0.1:19663/assets/QuoteRequestModal-BbaDSVvu.css",
+    104
+   ],
+   [
+    "http://127.0.0.1:19663/assets/Breadcrumb-BGjweIjG.css",
+    104
+   ],
+   [
+    "http://127.0.0.1:19663/assets/ProductDetailPage-BWScDOpv.css",
+    104
+   ],
+   [
+    "http://127.0.0.1:19663/assets/index-a3BpY68t.css",
+    64
+   ]
+  ]
+ },
+ {
+  "path": "/san-pham/may-in-ma-vach-cassette-uc-160",
+  "device": "desktop",
+  "run": 2,
+  "time": "2026-12-29T04:54:04.966Z",
+  "version": "12.8.2",
+  "score": 98,
+  "lcp": 1086.1148000000003,
+  "cls": 0.0237037037037037,
+  "tbt": 17.5,
+  "ttfb": 73.328,
+  "main": 598.948,
+  "jsTime": 150.85000000000005,
+  "requests": 41,
+  "bytes": 476097,
+  "js": 156371,
+  "css": 14050,
+  "img": 163883,
+  "font": 59332,
+  "api": [
+   [
+    "/api/brands",
+    1420
+   ]
+  ],
+  "el": [
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "node",
+      "valueType": "node",
+      "label": "Element"
+     }
+    ],
+    "items": [
+     {
+      "node": {
+       "type": "node",
+       "lhId": "page-1-IMG",
+       "path": "1,HTML,1,BODY,0,DIV,1,DIV,0,DIV,1,DIV,0,MAIN,1,DIV,0,DIV,0,SECTION,0,DIV,0,DIV,0,IMG",
+       "selector": "section._productHero_kvpkr_53 > div._gallery_kvpkr_71 > div._imageFrame_kvpkr_79 > img",
+       "boundingRect": {
+        "top": 194,
+        "bottom": 557,
+        "left": 85,
+        "right": 491,
+        "width": 406,
+        "height": 364
+       },
+       "snippet": "<img width=\"800\" height=\"800\" sizes=\"(max-width: 640px) 94vw, 540px\" alt=\"Máy in mã vạch cassette UC-160\" fetchpriority=\"high\" decoding=\"async\" srcset=\"/responsive/25c2335fe1ac2dc6217dd4e6fd2641d4519c45d06d13e5a776b05f5a16a820…\" src=\"http://127.0.0.1:19663/responsive/a1ff562869f1475450c263b5acb77f0449227ba8…\">",
+       "nodeLabel": "Máy in mã vạch cassette UC-160"
+      }
+     }
+    ]
+   },
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "phase",
+      "valueType": "text",
+      "label": "Phase"
+     },
+     {
+      "key": "percent",
+      "valueType": "text",
+      "label": "% of LCP"
+     },
+     {
+      "key": "timing",
+      "valueType": "ms",
+      "label": "Timing"
+     }
+    ],
+    "items": [
+     {
+      "phase": "TTFB",
+      "timing": 140.27870000000001,
+      "percent": "13%"
+     },
+     {
+      "phase": "Load Delay",
+      "timing": 0,
+      "percent": "0%"
+     },
+     {
+      "phase": "Load Time",
+      "timing": 150.58454341861187,
+      "percent": "14%"
+     },
+     {
+      "phase": "Render Delay",
+      "timing": 795.2515565813884,
+      "percent": "73%"
+     }
+    ]
+   }
+  ],
+  "blocking": [
+   [
+    "http://127.0.0.1:19663/assets/QuoteRequestModal-BbaDSVvu.css",
+    100
+   ],
+   [
+    "http://127.0.0.1:19663/assets/ProductDetailPage-BWScDOpv.css",
+    100
+   ],
+   [
+    "http://127.0.0.1:19663/assets/Breadcrumb-BGjweIjG.css",
+    100
+   ],
+   [
+    "http://127.0.0.1:19663/assets/index-a3BpY68t.css",
+    60
+   ]
+  ]
+ },
+ {
+  "path": "/tin-tuc",
+  "device": "desktop",
+  "run": 2,
+  "time": "2026-12-29T04:54:14.140Z",
+  "version": "12.8.2",
+  "score": 90,
+  "lcp": 974.741,
+  "cls": 0.1829909377462569,
+  "tbt": 1.5,
+  "ttfb": 12.584,
+  "main": 497.9600000000004,
+  "jsTime": 123.49000000000008,
+  "requests": 33,
+  "bytes": 1208022,
+  "js": 143256,
+  "css": 9667,
+  "img": 879883,
+  "font": 59332,
+  "api": [
+   [
+    "/api/brands",
+    1420
+   ],
+   [
+    "/api/news",
+    39256
+   ]
+  ],
+  "el": [
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "node",
+      "valueType": "node",
+      "label": "Element"
+     }
+    ],
+    "items": [
+     {
+      "node": {
+       "type": "node",
+       "lhId": "page-0-IMG",
+       "path": "1,HTML,1,BODY,0,DIV,1,DIV,0,DIV,1,DIV,0,MAIN,3,SECTION,2,A,0,DIV,0,IMG",
+       "selector": "section._newsGrid_vcuhp_215 > a._newsCard_vcuhp_229 > div._imageFrame_vcuhp_249 > img._newsImage_vcuhp_263",
+       "boundingRect": {
+        "top": 307,
+        "bottom": 544,
+        "left": 900,
+        "right": 1294,
+        "width": 394,
+        "height": 237
+       },
+       "snippet": "<img sizes=\"(max-width: 600px) 92vw, 360px\" decoding=\"async\" class=\"_newsImage_vcuhp_263\" alt=\"Máy quét tiêu bản HURON TissueScope LE bên cạnh màn hình hiển thị ảnh mô v…\" width=\"1448\" height=\"1086\" loading=\"lazy\" srcset=\"/responsive/e9455fbb39d9432040e476acce3dcf053833685e303200a3798c045450d6ef…\" src=\"http://127.0.0.1:19663/responsive/e9455fbb39d9432040e476acce3dcf053833685e…\">",
+       "nodeLabel": "Máy quét tiêu bản HURON TissueScope LE bên cạnh màn hình hiển thị ảnh mô và máy…"
+      }
+     }
+    ]
+   },
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "phase",
+      "valueType": "text",
+      "label": "Phase"
+     },
+     {
+      "key": "percent",
+      "valueType": "text",
+      "label": "% of LCP"
+     },
+     {
+      "key": "timing",
+      "valueType": "ms",
+      "label": "Timing"
+     }
+    ],
+    "items": [
+     {
+      "phase": "TTFB",
+      "timing": 139.68525,
+      "percent": "14%"
+     },
+     {
+      "phase": "Load Delay",
+      "timing": 80.60367630314605,
+      "percent": "8%"
+     },
+     {
+      "phase": "Load Time",
+      "timing": 45.02429985766267,
+      "percent": "5%"
+     },
+     {
+      "phase": "Render Delay",
+      "timing": 709.4277738391913,
+      "percent": "73%"
+     }
+    ]
+   }
+  ],
+  "blocking": [
+   [
+    "http://127.0.0.1:19663/assets/NewsPage-vVpySgBQ.css",
+    100
+   ],
+   [
+    "http://127.0.0.1:19663/assets/index-a3BpY68t.css",
+    60
+   ]
+  ]
+ },
+ {
+  "path": "/tin-tuc/lap-dat-may-in-cassette-citotest-uc-160",
+  "device": "desktop",
+  "run": 2,
+  "time": "2026-12-29T04:54:22.595Z",
+  "version": "12.8.2",
+  "score": 98,
+  "lcp": 1069.6896250000004,
+  "cls": 0.0237037037037037,
+  "tbt": 7.5,
+  "ttfb": 30.783,
+  "main": 524.0899999999992,
+  "jsTime": 131.55000000000004,
+  "requests": 38,
+  "bytes": 1551655,
+  "js": 144182,
+  "css": 9271,
+  "img": 1258402,
+  "font": 59332,
+  "api": [
+   [
+    "/api/brands",
+    1420
+   ]
+  ],
+  "el": [
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "node",
+      "valueType": "node",
+      "label": "Element"
+     }
+    ],
+    "items": [
+     {
+      "node": {
+       "type": "node",
+       "lhId": "page-0-IMG",
+       "path": "1,HTML,1,BODY,0,DIV,1,DIV,0,DIV,1,DIV,0,MAIN,1,ARTICLE,3,IMG",
+       "selector": "div._page_1qmrw_1 > main._content_1qmrw_3 > article._article_1qmrw_15 > img._hero_1qmrw_59",
+       "boundingRect": {
+        "top": 423,
+        "bottom": 858,
+        "left": 232,
+        "right": 977,
+        "width": 745,
+        "height": 436
+       },
+       "snippet": "<img class=\"_hero_1qmrw_59\" width=\"1638\" height=\"960\" sizes=\"(max-width: 900px) 94vw, 860px\" alt=\"Máy in cassette UC-160 bên phải đang mở bàn phím ảo, cạnh máy in lam kính …\" fetchpriority=\"high\" srcset=\"/responsive/3ee27e5d35ff3070d77c7337509ded2199a683baa73915067a98924ed746ab…\" src=\"http://127.0.0.1:19663/responsive/cb297e997b31d61770c1043450aa93dc65746106…\">",
+       "nodeLabel": "Máy in cassette UC-160 bên phải đang mở bàn phím ảo, cạnh máy in lam kính US-10…"
+      }
+     }
+    ]
+   },
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "phase",
+      "valueType": "text",
+      "label": "Phase"
+     },
+     {
+      "key": "percent",
+      "valueType": "text",
+      "label": "% of LCP"
+     },
+     {
+      "key": "timing",
+      "valueType": "ms",
+      "label": "Timing"
+     }
+    ],
+    "items": [
+     {
+      "phase": "TTFB",
+      "timing": 137.15325,
+      "percent": "13%"
+     },
+     {
+      "phase": "Load Delay",
+      "timing": 2.960480759150954,
+      "percent": "0%"
+     },
+     {
+      "phase": "Load Time",
+      "timing": 153.21413628803887,
+      "percent": "14%"
+     },
+     {
+      "phase": "Render Delay",
+      "timing": 776.3617579528106,
+      "percent": "73%"
+     }
+    ]
+   }
+  ],
+  "blocking": [
+   [
+    "http://127.0.0.1:19663/assets/NewsDetailPage-HRcuxY0_.css",
+    97
+   ],
+   [
+    "http://127.0.0.1:19663/assets/index-a3BpY68t.css",
+    57
+   ]
+  ]
+ },
+ {
+  "path": "/giai-phau-benh/laminating-machine",
+  "device": "desktop",
+  "run": 2,
+  "time": "2026-12-29T04:54:31.677Z",
+  "version": "12.8.2",
+  "score": 97,
+  "lcp": 1085.4458,
+  "cls": 0.03480018759303038,
+  "tbt": 66.00000000000011,
+  "ttfb": 163.144,
+  "main": 822.2419999999995,
+  "jsTime": 271.9960000000005,
+  "requests": 42,
+  "bytes": 423668,
+  "js": 163646,
+  "css": 13090,
+  "img": 69576,
+  "font": 59332,
+  "api": [
+   [
+    "/api/brands",
+    1420
+   ],
+   [
+    "/api/microscope-categories",
+    1078
+   ],
+   [
+    "/api/products",
+    36888
+   ],
+   [
+    "/api/categories",
+    1761
+   ],
+   [
+    "/api/public/category-guide",
+    2455
+   ]
+  ],
+  "el": [
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "node",
+      "valueType": "node",
+      "label": "Element"
+     }
+    ],
+    "items": [
+     {
+      "node": {
+       "type": "node",
+       "lhId": "page-0-IMG",
+       "path": "1,HTML,1,BODY,0,DIV,1,DIV,0,DIV,1,DIV,0,DIV,0,IMG",
+       "selector": "div._stage_m8j4q_17 > div._page_k3s47_1 > div._heroWrapper_k3s47_21 > img._hero_k3s47_21",
+       "boundingRect": {
+        "top": 136,
+        "bottom": 435,
+        "left": 0,
+        "right": 1350,
+        "width": 1350,
+        "height": 299
+       },
+       "snippet": "<img sizes=\"(max-width: 600px) 100vw, 1920px\" decoding=\"async\" class=\"_hero_k3s47_21\" alt=\"\" aria-hidden=\"true\" width=\"1920\" height=\"461\" loading=\"eager\" fetchpriority=\"high\" srcset=\"/assetsFull/dna-800.webp 800w, /assetsFull/dna-1920.webp 1920w\" src=\"/assetsFull/dna-1920.webp\">",
+       "nodeLabel": "div._stage_m8j4q_17 > div._page_k3s47_1 > div._heroWrapper_k3s47_21 > img._hero_k3s47_21"
+      }
+     }
+    ]
+   },
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "phase",
+      "valueType": "text",
+      "label": "Phase"
+     },
+     {
+      "key": "percent",
+      "valueType": "text",
+      "label": "% of LCP"
+     },
+     {
+      "key": "timing",
+      "valueType": "ms",
+      "label": "Timing"
+     }
+    ],
+    "items": [
+     {
+      "phase": "TTFB",
+      "timing": 166.512,
+      "percent": "15%"
+     },
+     {
+      "phase": "Load Delay",
+      "timing": 45.253163588092406,
+      "percent": "4%"
+     },
+     {
+      "phase": "Load Time",
+      "timing": 288.51031041924375,
+      "percent": "27%"
+     },
+     {
+      "phase": "Render Delay",
+      "timing": 585.1703259926638,
+      "percent": "54%"
+     }
+    ]
+   }
+  ],
+  "blocking": [
+   [
+    "http://127.0.0.1:19663/assets/ProductCategorySidebar-C2mPkekg.css",
+    108
+   ],
+   [
+    "http://127.0.0.1:19663/assets/index-a3BpY68t.css",
+    68
+   ],
+   [
+    "http://127.0.0.1:19663/assets/Breadcrumb-BGjweIjG.css",
+    108
+   ],
+   [
+    "http://127.0.0.1:19663/assets/ConsumablesPage-B0aMzVDG.css",
+    108
+   ]
+  ]
+ },
+ {
+  "path": "/",
+  "device": "mobile",
+  "run": 3,
+  "time": "2026-12-29T04:54:41.992Z",
+  "version": "12.8.2",
+  "score": 72,
+  "lcp": 5036.58,
+  "cls": 0.03888213851761847,
+  "tbt": 320,
+  "ttfb": 39.608000000000004,
+  "main": 3145.3519999999944,
+  "jsTime": 836.5879999999983,
+  "requests": 40,
+  "bytes": 1513382,
+  "js": 146053,
+  "css": 14299,
+  "img": 1142125,
+  "font": 59332,
+  "api": [
+   [
+    "/api/brands",
+    1420
+   ],
+   [
+    "/api/products",
+    36888
+   ],
+   [
+    "/api/news",
+    39256
+   ]
+  ],
+  "el": [
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "node",
+      "valueType": "node",
+      "label": "Element"
+     }
+    ],
+    "items": [
+     {
+      "node": {
+       "type": "node",
+       "lhId": "page-0-SECTION",
+       "path": "1,HTML,1,BODY,0,DIV,1,DIV,0,DIV,1,DIV,0,MAIN,0,SECTION",
+       "selector": "div._stage_m8j4q_17 > div._page_1v5m4_1 > main > section._hero_1v5m4_21",
+       "boundingRect": {
+        "top": 156,
+        "bottom": 1001,
+        "left": 0,
+        "right": 412,
+        "width": 412,
+        "height": 845
+       },
+       "snippet": "<section class=\"_hero_1v5m4_21\" aria-label=\"Giải pháp công nghệ Ecolink\">",
+       "nodeLabel": "ECOLINK - ĐIỂM TỰA CỦA SỰ CHÍNH XÁC VÀ TIN CẬY\nECOLINK - GIẢI PHÁP CÔNG NGHỆ TI…"
+      }
+     }
+    ]
+   },
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "phase",
+      "valueType": "text",
+      "label": "Phase"
+     },
+     {
+      "key": "percent",
+      "valueType": "text",
+      "label": "% of LCP"
+     },
+     {
+      "key": "timing",
+      "valueType": "ms",
+      "label": "Timing"
+     }
+    ],
+    "items": [
+     {
+      "phase": "TTFB",
+      "timing": 473.645,
+      "percent": "9%"
+     },
+     {
+      "phase": "Load Delay",
+      "timing": 2825.4578391477316,
+      "percent": "56%"
+     },
+     {
+      "phase": "Load Time",
+      "timing": 689.9759608091422,
+      "percent": "14%"
+     },
+     {
+      "phase": "Render Delay",
+      "timing": 1047.5012000431261,
+      "percent": "21%"
+     }
+    ]
+   }
+  ],
+  "blocking": [
+   [
+    "http://127.0.0.1:19663/assets/index-a3BpY68t.css",
+    174
+   ],
+   [
+    "http://127.0.0.1:19663/assets/PublicDirectory-Bl4zbQBq.css",
+    324
+   ],
+   [
+    "http://127.0.0.1:19663/assets/HomePage-CEIhwS9z.css",
+    324
+   ]
+  ]
+ },
+ {
+  "path": "/giai-phau-benh",
+  "device": "mobile",
+  "run": 3,
+  "time": "2026-12-29T04:54:52.216Z",
+  "version": "12.8.2",
+  "score": 63,
+  "lcp": 5152.0804,
+  "cls": 0.03888213851761847,
+  "tbt": 602.6350499999994,
+  "ttfb": 64.997,
+  "main": 3811.623999999998,
+  "jsTime": 663.9400000000004,
+  "requests": 48,
+  "bytes": 1524242,
+  "js": 163646,
+  "css": 13090,
+  "img": 1171893,
+  "font": 59332,
+  "api": [
+   [
+    "/api/brands",
+    1420
+   ],
+   [
+    "/api/microscope-categories",
+    1078
+   ],
+   [
+    "/api/products",
+    36888
+   ],
+   [
+    "/api/categories",
+    1761
+   ]
+  ],
+  "el": [
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "node",
+      "valueType": "node",
+      "label": "Element"
+     }
+    ],
+    "items": [
+     {
+      "node": {
+       "type": "node",
+       "lhId": "page-0-IMG",
+       "path": "1,HTML,1,BODY,0,DIV,1,DIV,0,DIV,1,DIV,0,DIV,0,IMG",
+       "selector": "div._stage_m8j4q_17 > div._page_k3s47_1 > div._heroWrapper_k3s47_21 > img._hero_k3s47_21",
+       "boundingRect": {
+        "top": 156,
+        "bottom": 376,
+        "left": 0,
+        "right": 412,
+        "width": 412,
+        "height": 220
+       },
+       "snippet": "<img sizes=\"(max-width: 600px) 100vw, 1920px\" decoding=\"async\" class=\"_hero_k3s47_21\" alt=\"\" aria-hidden=\"true\" width=\"1920\" height=\"461\" loading=\"eager\" fetchpriority=\"high\" srcset=\"/assetsFull/dna-800.webp 800w, /assetsFull/dna-1920.webp 1920w\" src=\"http://127.0.0.1:19663/assetsFull/dna-800.webp\">",
+       "nodeLabel": "div._stage_m8j4q_17 > div._page_k3s47_1 > div._heroWrapper_k3s47_21 > img._hero_k3s47_21"
+      }
+     }
+    ]
+   },
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "phase",
+      "valueType": "text",
+      "label": "Phase"
+     },
+     {
+      "key": "percent",
+      "valueType": "text",
+      "label": "% of LCP"
+     },
+     {
+      "key": "timing",
+      "valueType": "ms",
+      "label": "Timing"
+     }
+    ],
+    "items": [
+     {
+      "phase": "TTFB",
+      "timing": 472.2701,
+      "percent": "9%"
+     },
+     {
+      "phase": "Load Delay",
+      "timing": 70.70332621655945,
+      "percent": "1%"
+     },
+     {
+      "phase": "Load Time",
+      "timing": 799.0753335714202,
+      "percent": "16%"
+     },
+     {
+      "phase": "Render Delay",
+      "timing": 3810.03164021202,
+      "percent": "74%"
+     }
+    ]
+   }
+  ],
+  "blocking": [
+   [
+    "http://127.0.0.1:19663/assets/index-a3BpY68t.css",
+    322
+   ],
+   [
+    "http://127.0.0.1:19663/assets/ProductCategorySidebar-C2mPkekg.css",
+    322
+   ],
+   [
+    "http://127.0.0.1:19663/assets/Breadcrumb-BGjweIjG.css",
+    322
+   ],
+   [
+    "http://127.0.0.1:19663/assets/ConsumablesPage-B0aMzVDG.css",
+    322
+   ]
+  ]
+ },
+ {
+  "path": "/kinh-hien-vi",
+  "device": "mobile",
+  "run": 3,
+  "time": "2026-12-29T04:55:03.057Z",
+  "version": "12.8.2",
+  "score": 80,
+  "lcp": 4244.8026,
+  "cls": 0.03888213851761847,
+  "tbt": 185.5,
+  "ttfb": 42.096999999999994,
+  "main": 2201.495999999992,
+  "jsTime": 688.9599999999992,
+  "requests": 48,
+  "bytes": 584270,
+  "js": 163575,
+  "css": 13090,
+  "img": 254089,
+  "font": 59332,
+  "api": [
+   [
+    "/api/brands",
+    1420
+   ],
+   [
+    "/api/categories",
+    1761
+   ],
+   [
+    "/api/microscope-categories",
+    1078
+   ],
+   [
+    "/api/microscopes",
+    14844
+   ]
+  ],
+  "el": [
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "node",
+      "valueType": "node",
+      "label": "Element"
+     }
+    ],
+    "items": [
+     {
+      "node": {
+       "type": "node",
+       "lhId": "page-0-IMG",
+       "path": "1,HTML,1,BODY,0,DIV,1,DIV,0,DIV,1,DIV,0,DIV,0,IMG",
+       "selector": "div._stage_m8j4q_17 > div._page_k3s47_1 > div._heroWrapper_k3s47_21 > img._hero_k3s47_21",
+       "boundingRect": {
+        "top": 156,
+        "bottom": 376,
+        "left": 0,
+        "right": 412,
+        "width": 412,
+        "height": 220
+       },
+       "snippet": "<img sizes=\"(max-width: 600px) 100vw, 1920px\" decoding=\"async\" class=\"_hero_k3s47_21\" alt=\"\" aria-hidden=\"true\" width=\"1920\" height=\"461\" loading=\"eager\" fetchpriority=\"high\" srcset=\"/assetsFull/dna-800.webp 800w, /assetsFull/dna-1920.webp 1920w\" src=\"http://127.0.0.1:19663/assetsFull/dna-800.webp\">",
+       "nodeLabel": "div._stage_m8j4q_17 > div._page_k3s47_1 > div._heroWrapper_k3s47_21 > img._hero_k3s47_21"
+      }
+     }
+    ]
+   },
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "phase",
+      "valueType": "text",
+      "label": "Phase"
+     },
+     {
+      "key": "percent",
+      "valueType": "text",
+      "label": "% of LCP"
+     },
+     {
+      "key": "timing",
+      "valueType": "ms",
+      "label": "Timing"
+     }
+    ],
+    "items": [
+     {
+      "phase": "TTFB",
+      "timing": 478.95065,
+      "percent": "11%"
+     },
+     {
+      "phase": "Load Delay",
+      "timing": 86.48636113377631,
+      "percent": "2%"
+     },
+     {
+      "phase": "Load Time",
+      "timing": 1233.7954777395785,
+      "percent": "29%"
+     },
+     {
+      "phase": "Render Delay",
+      "timing": 2445.5701111266453,
+      "percent": "58%"
+     }
+    ]
+   }
+  ],
+  "blocking": [
+   [
+    "http://127.0.0.1:19663/assets/ProductCategorySidebar-C2mPkekg.css",
+    329
+   ],
+   [
+    "http://127.0.0.1:19663/assets/ConsumablesPage-B0aMzVDG.css",
+    329
+   ],
+   [
+    "http://127.0.0.1:19663/assets/Breadcrumb-BGjweIjG.css",
+    329
+   ],
+   [
+    "http://127.0.0.1:19663/assets/index-a3BpY68t.css",
+    329
+   ]
+  ]
+ },
+ {
+  "path": "/san-pham/ban-phau-tich-benh-pham",
+  "device": "mobile",
+  "run": 3,
+  "time": "2026-12-29T04:55:11.945Z",
+  "version": "12.8.2",
+  "score": 80,
+  "lcp": 3768.4298,
+  "cls": 0.03888213851761847,
+  "tbt": 252,
+  "ttfb": 63.01200000000001,
+  "main": 2285.852,
+  "jsTime": 506.9240000000007,
+  "requests": 33,
+  "bytes": 351291,
+  "js": 156371,
+  "css": 14050,
+  "img": 35003,
+  "font": 59332,
+  "api": [
+   [
+    "/api/brands",
+    1420
+   ]
+  ],
+  "el": [
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "node",
+      "valueType": "node",
+      "label": "Element"
+     }
+    ],
+    "items": [
+     {
+      "node": {
+       "type": "node",
+       "lhId": "page-2-IMG",
+       "path": "1,HTML,1,BODY,0,DIV,1,DIV,0,DIV,1,DIV,0,MAIN,1,DIV,0,DIV,0,SECTION,0,DIV,0,DIV,0,IMG",
+       "selector": "section._productHero_kvpkr_53 > div._gallery_kvpkr_71 > div._imageFrame_kvpkr_79 > img",
+       "boundingRect": {
+        "top": 373,
+        "bottom": 651,
+        "left": 17,
+        "right": 395,
+        "width": 378,
+        "height": 278
+       },
+       "snippet": "<img width=\"1670\" height=\"1402\" sizes=\"(max-width: 640px) 94vw, 540px\" alt=\"Bàn phẫu tích Trimming Tech 130 của Bio-Optica với khoang thao tác và tủ c…\" fetchpriority=\"high\" decoding=\"async\" srcset=\"/responsive/bfd574ee8624984359b69921dc33ba4abf429b6a6d9f72250c94ea6007ca67…\" src=\"http://127.0.0.1:19663/responsive/44030fe98a2457cd9cd4d937ba2f7da39c4f630a…\">",
+       "nodeLabel": "Bàn phẫu tích Trimming Tech 130 của Bio-Optica với khoang thao tác và tủ chứa c…"
+      }
+     }
+    ]
+   },
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "phase",
+      "valueType": "text",
+      "label": "Phase"
+     },
+     {
+      "key": "percent",
+      "valueType": "text",
+      "label": "% of LCP"
+     },
+     {
+      "key": "timing",
+      "valueType": "ms",
+      "label": "Timing"
+     }
+    ],
+    "items": [
+     {
+      "phase": "TTFB",
+      "timing": 473.85745,
+      "percent": "13%"
+     },
+     {
+      "phase": "Load Delay",
+      "timing": 155.4997569600598,
+      "percent": "4%"
+     },
+     {
+      "phase": "Load Time",
+      "timing": 740.7253895909284,
+      "percent": "20%"
+     },
+     {
+      "phase": "Render Delay",
+      "timing": 2398.3472034490114,
+      "percent": "64%"
+     }
+    ]
+   }
+  ],
+  "blocking": [
+   [
+    "http://127.0.0.1:19663/assets/QuoteRequestModal-BbaDSVvu.css",
+    324
+   ],
+   [
+    "http://127.0.0.1:19663/assets/Breadcrumb-BGjweIjG.css",
+    324
+   ],
+   [
+    "http://127.0.0.1:19663/assets/ProductDetailPage-BWScDOpv.css",
+    324
+   ],
+   [
+    "http://127.0.0.1:19663/assets/index-a3BpY68t.css",
+    324
+   ]
+  ]
+ },
+ {
+  "path": "/san-pham/may-xu-ly-mo",
+  "device": "mobile",
+  "run": 3,
+  "time": "2026-12-29T04:55:22.675Z",
+  "version": "12.8.2",
+  "score": 73,
+  "lcp": 4039.1404000000007,
+  "cls": 0.03888213851761847,
+  "tbt": 401.64255000000026,
+  "ttfb": 93.06,
+  "main": 2704.551999999999,
+  "jsTime": 759.3920000000004,
+  "requests": 33,
+  "bytes": 347305,
+  "js": 156371,
+  "css": 14050,
+  "img": 31105,
+  "font": 59332,
+  "api": [
+   [
+    "/api/brands",
+    1420
+   ]
+  ],
+  "el": [
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "node",
+      "valueType": "node",
+      "label": "Element"
+     }
+    ],
+    "items": [
+     {
+      "node": {
+       "type": "node",
+       "lhId": "page-2-IMG",
+       "path": "1,HTML,1,BODY,0,DIV,1,DIV,0,DIV,1,DIV,0,MAIN,1,DIV,0,DIV,0,SECTION,0,DIV,0,DIV,0,IMG",
+       "selector": "section._productHero_kvpkr_53 > div._gallery_kvpkr_71 > div._imageFrame_kvpkr_79 > img",
+       "boundingRect": {
+        "top": 325,
+        "bottom": 603,
+        "left": 17,
+        "right": 395,
+        "width": 378,
+        "height": 278
+       },
+       "snippet": "<img width=\"1550\" height=\"1301\" sizes=\"(max-width: 640px) 94vw, 540px\" alt=\"Máy xử lý mô Bio-Optica B-PRO450 với màn hình cảm ứng và khoang đặt can th…\" fetchpriority=\"high\" decoding=\"async\" srcset=\"/responsive/a1c595183c73878b9f051488cd0f57e35a27bf37984529ea027c5d4601094a…\" src=\"http://127.0.0.1:19663/responsive/0f2f4c01d1867c12b843225f44b745cb497d07c2…\">",
+       "nodeLabel": "Máy xử lý mô Bio-Optica B-PRO450 với màn hình cảm ứng và khoang đặt can thuốc t…"
+      }
+     }
+    ]
+   },
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "phase",
+      "valueType": "text",
+      "label": "Phase"
+     },
+     {
+      "key": "percent",
+      "valueType": "text",
+      "label": "% of LCP"
+     },
+     {
+      "key": "timing",
+      "valueType": "ms",
+      "label": "Timing"
+     }
+    ],
+    "items": [
+     {
+      "phase": "TTFB",
+      "timing": 478.2851,
+      "percent": "12%"
+     },
+     {
+      "phase": "Load Delay",
+      "timing": 369.32470484357447,
+      "percent": "9%"
+     },
+     {
+      "phase": "Load Time",
+      "timing": 692.7505761201137,
+      "percent": "17%"
+     },
+     {
+      "phase": "Render Delay",
+      "timing": 2498.7800190363123,
+      "percent": "62%"
+     }
+    ]
+   }
+  ],
+  "blocking": [
+   [
+    "http://127.0.0.1:19663/assets/QuoteRequestModal-BbaDSVvu.css",
+    328
+   ],
+   [
+    "http://127.0.0.1:19663/assets/Breadcrumb-BGjweIjG.css",
+    328
+   ],
+   [
+    "http://127.0.0.1:19663/assets/ProductDetailPage-BWScDOpv.css",
+    328
+   ],
+   [
+    "http://127.0.0.1:19663/assets/index-a3BpY68t.css",
+    328
+   ]
+  ]
+ },
+ {
+  "path": "/tin-tuc/tram-nhuom-dan-lam-tu-dong-aus240-cvr909-plus",
+  "device": "mobile",
+  "run": 3,
+  "time": "2026-12-29T04:55:32.676Z",
+  "version": "12.8.2",
+  "score": 84,
+  "lcp": 3425.0036,
+  "cls": 0.03888213851761847,
+  "tbt": 247.87455,
+  "ttfb": 32.426,
+  "main": 1847.687999999998,
+  "jsTime": 595.0359999999997,
+  "requests": 28,
+  "bytes": 314889,
+  "js": 144182,
+  "css": 9271,
+  "img": 26313,
+  "font": 59332,
+  "api": [
+   [
+    "/api/brands",
+    1420
+   ]
+  ],
+  "el": [
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "node",
+      "valueType": "node",
+      "label": "Element"
+     }
+    ],
+    "items": [
+     {
+      "node": {
+       "type": "node",
+       "lhId": "page-0-IMG",
+       "path": "1,HTML,1,BODY,0,DIV,1,DIV,0,DIV,1,DIV,0,MAIN,1,ARTICLE,3,IMG",
+       "selector": "div._page_1qmrw_1 > main._content_1qmrw_3 > article._article_1qmrw_15 > img._hero_1qmrw_59",
+       "boundingRect": {
+        "top": 585,
+        "bottom": 866,
+        "left": 20,
+        "right": 392,
+        "width": 372,
+        "height": 281
+       },
+       "snippet": "<img class=\"_hero_1qmrw_59\" width=\"500\" height=\"281\" sizes=\"(max-width: 900px) 94vw, 860px\" alt=\"AUS240 Plus và CVR909 Plus: trạm nhuộm, dán lam tự động\" fetchpriority=\"high\" srcset=\"/responsive/63893b43e6eb86a2f3971659d613c2f91894ecc3500a2236369f2640e48914…\" src=\"/news-media/bio-optica-ea820736f3d1a22ce8.webp\">",
+       "nodeLabel": "AUS240 Plus và CVR909 Plus: trạm nhuộm, dán lam tự động"
+      }
+     }
+    ]
+   },
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "phase",
+      "valueType": "text",
+      "label": "Phase"
+     },
+     {
+      "key": "percent",
+      "valueType": "text",
+      "label": "% of LCP"
+     },
+     {
+      "key": "timing",
+      "valueType": "ms",
+      "label": "Timing"
+     }
+    ],
+    "items": [
+     {
+      "phase": "TTFB",
+      "timing": 472.2509,
+      "percent": "14%"
+     },
+     {
+      "phase": "Load Delay",
+      "timing": 0,
+      "percent": "0%"
+     },
+     {
+      "phase": "Load Time",
+      "timing": 559.054565415333,
+      "percent": "16%"
+     },
+     {
+      "phase": "Render Delay",
+      "timing": 2393.698134584667,
+      "percent": "70%"
+     }
+    ]
+   }
+  ],
+  "blocking": [
+   [
+    "http://127.0.0.1:19663/assets/NewsDetailPage-HRcuxY0_.css",
+    322
+   ],
+   [
+    "http://127.0.0.1:19663/assets/index-a3BpY68t.css",
+    172
+   ]
+  ]
+ },
+ {
+  "path": "/san-pham/may-nhuom-hoa-mo-mien-dich-tu-dong-vitrostainer",
+  "device": "mobile",
+  "run": 3,
+  "time": "2026-12-29T04:55:40.701Z",
+  "version": "12.8.2",
+  "score": 59,
+  "lcp": 7709.55555,
+  "cls": 0.17546654235962567,
+  "tbt": 235,
+  "ttfb": 57.017,
+  "main": 1935.2400000000002,
+  "jsTime": 478.9600000000001,
+  "requests": 33,
+  "bytes": 1178160,
+  "js": 156371,
+  "css": 14050,
+  "img": 869057,
+  "font": 59332,
+  "api": [
+   [
+    "/api/brands",
+    1420
+   ]
+  ],
+  "el": [
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "node",
+      "valueType": "node",
+      "label": "Element"
+     }
+    ],
+    "items": [
+     {
+      "node": {
+       "type": "node",
+       "lhId": "page-0-IMG",
+       "path": "1,HTML,1,BODY,0,DIV,1,DIV,0,DIV,1,DIV,0,MAIN,1,DIV,0,DIV,0,SECTION,0,DIV,0,DIV,0,IMG",
+       "selector": "section._productHero_kvpkr_53 > div._gallery_kvpkr_71 > div._imageFrame_kvpkr_79 > img",
+       "boundingRect": {
+        "top": 348,
+        "bottom": 626,
+        "left": 17,
+        "right": 395,
+        "width": 378,
+        "height": 278
+       },
+       "snippet": "<img alt=\"Máy nhuộm hóa mô miễn dịch tự động VitroStainer\" fetchpriority=\"high\" decoding=\"async\" src=\"/webp/f5272bbd7906e26f9ee7dd647b5a61d0256824f849a95638ae8a6b1fd4726e26.gif\">",
+       "nodeLabel": "Máy nhuộm hóa mô miễn dịch tự động VitroStainer"
+      }
+     }
+    ]
+   },
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "phase",
+      "valueType": "text",
+      "label": "Phase"
+     },
+     {
+      "key": "percent",
+      "valueType": "text",
+      "label": "% of LCP"
+     },
+     {
+      "key": "timing",
+      "valueType": "ms",
+      "label": "Timing"
+     }
+    ],
+    "items": [
+     {
+      "phase": "TTFB",
+      "timing": 473.28395,
+      "percent": "6%"
+     },
+     {
+      "phase": "Load Delay",
+      "timing": 749.3047140681417,
+      "percent": "10%"
+     },
+     {
+      "phase": "Load Time",
+      "timing": 1396.289071053652,
+      "percent": "18%"
+     },
+     {
+      "phase": "Render Delay",
+      "timing": 5090.677814878207,
+      "percent": "66%"
+     }
+    ]
+   }
+  ],
+  "blocking": [
+   [
+    "http://127.0.0.1:19663/assets/QuoteRequestModal-BbaDSVvu.css",
+    323
+   ],
+   [
+    "http://127.0.0.1:19663/assets/ProductDetailPage-BWScDOpv.css",
+    323
+   ],
+   [
+    "http://127.0.0.1:19663/assets/Breadcrumb-BGjweIjG.css",
+    323
+   ],
+   [
+    "http://127.0.0.1:19663/assets/index-a3BpY68t.css",
+    323
+   ]
+  ]
+ },
+ {
+  "path": "/san-pham/may-in-ma-vach-cassette-uc-160",
+  "device": "mobile",
+  "run": 3,
+  "time": "2026-12-29T04:55:49.105Z",
+  "version": "12.8.2",
+  "score": 79,
+  "lcp": 3800.194,
+  "cls": 0.03888213851761847,
+  "tbt": 294.1492500000004,
+  "ttfb": 100.047,
+  "main": 2244.9119999999984,
+  "jsTime": 622.6319999999993,
+  "requests": 33,
+  "bytes": 343451,
+  "js": 156371,
+  "css": 14050,
+  "img": 31237,
+  "font": 59332,
+  "api": [
+   [
+    "/api/brands",
+    1420
+   ]
+  ],
+  "el": [
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "node",
+      "valueType": "node",
+      "label": "Element"
+     }
+    ],
+    "items": [
+     {
+      "node": {
+       "type": "node",
+       "lhId": "page-0-IMG",
+       "path": "1,HTML,1,BODY,0,DIV,1,DIV,0,DIV,1,DIV,0,MAIN,1,DIV,0,DIV,0,SECTION,0,DIV,0,DIV,0,IMG",
+       "selector": "section._productHero_kvpkr_53 > div._gallery_kvpkr_71 > div._imageFrame_kvpkr_79 > img",
+       "boundingRect": {
+        "top": 325,
+        "bottom": 603,
+        "left": 17,
+        "right": 395,
+        "width": 378,
+        "height": 278
+       },
+       "snippet": "<img width=\"800\" height=\"800\" sizes=\"(max-width: 640px) 94vw, 540px\" alt=\"Máy in mã vạch cassette UC-160\" fetchpriority=\"high\" decoding=\"async\" srcset=\"/responsive/25c2335fe1ac2dc6217dd4e6fd2641d4519c45d06d13e5a776b05f5a16a820…\" src=\"http://127.0.0.1:19663/responsive/a1ff562869f1475450c263b5acb77f0449227ba8…\">",
+       "nodeLabel": "Máy in mã vạch cassette UC-160"
+      }
+     }
+    ]
+   },
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "phase",
+      "valueType": "text",
+      "label": "Phase"
+     },
+     {
+      "key": "percent",
+      "valueType": "text",
+      "label": "% of LCP"
+     },
+     {
+      "key": "timing",
+      "valueType": "ms",
+      "label": "Timing"
+     }
+    ],
+    "items": [
+     {
+      "phase": "TTFB",
+      "timing": 471.2985,
+      "percent": "12%"
+     },
+     {
+      "phase": "Load Delay",
+      "timing": 337.0201440121051,
+      "percent": "9%"
+     },
+     {
+      "phase": "Load Time",
+      "timing": 594.5872826338837,
+      "percent": "16%"
+     },
+     {
+      "phase": "Render Delay",
+      "timing": 2397.2880733540114,
+      "percent": "63%"
+     }
+    ]
+   }
+  ],
+  "blocking": [
+   [
+    "http://127.0.0.1:19663/assets/QuoteRequestModal-BbaDSVvu.css",
+    321
+   ],
+   [
+    "http://127.0.0.1:19663/assets/Breadcrumb-BGjweIjG.css",
+    321
+   ],
+   [
+    "http://127.0.0.1:19663/assets/ProductDetailPage-BWScDOpv.css",
+    321
+   ],
+   [
+    "http://127.0.0.1:19663/assets/index-a3BpY68t.css",
+    321
+   ]
+  ]
+ },
+ {
+  "path": "/tin-tuc",
+  "device": "mobile",
+  "run": 3,
+  "time": "2026-12-29T04:55:58.403Z",
+  "version": "12.8.2",
+  "score": 81,
+  "lcp": 4620.0566,
+  "cls": 0.03888213851761847,
+  "tbt": 97.5,
+  "ttfb": 12.139,
+  "main": 1898.0719999999997,
+  "jsTime": 485.4160000000002,
+  "requests": 33,
+  "bytes": 1393701,
+  "js": 143256,
+  "css": 9667,
+  "img": 1065562,
+  "font": 59332,
+  "api": [
+   [
+    "/api/brands",
+    1420
+   ],
+   [
+    "/api/news",
+    39256
+   ]
+  ],
+  "el": [
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "node",
+      "valueType": "node",
+      "label": "Element"
+     }
+    ],
+    "items": [
+     {
+      "node": {
+       "type": "node",
+       "lhId": "page-0-IMG",
+       "path": "1,HTML,1,BODY,0,DIV,1,DIV,0,DIV,1,DIV,0,MAIN,3,SECTION,0,A,0,DIV,0,IMG",
+       "selector": "section._newsGrid_vcuhp_215 > a._newsCard_vcuhp_229 > div._imageFrame_vcuhp_249 > img._newsImage_vcuhp_263",
+       "boundingRect": {
+        "top": 415,
+        "bottom": 644,
+        "left": 16,
+        "right": 396,
+        "width": 380,
+        "height": 229
+       },
+       "snippet": "<img sizes=\"(max-width: 600px) 92vw, 360px\" decoding=\"async\" class=\"_newsImage_vcuhp_263\" alt=\"Máy in cassette UC-160 bên phải đang mở bàn phím ảo, cạnh máy in lam kính …\" width=\"1638\" height=\"960\" loading=\"eager\" fetchpriority=\"high\" srcset=\"/responsive/3ee27e5d35ff3070d77c7337509ded2199a683baa73915067a98924ed746ab…\" src=\"http://127.0.0.1:19663/responsive/fe35c9cc0406a76f5ad23ab0d35c1cd704f29522…\">",
+       "nodeLabel": "Máy in cassette UC-160 bên phải đang mở bàn phím ảo, cạnh máy in lam kính US-10…"
+      }
+     }
+    ]
+   },
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "phase",
+      "valueType": "text",
+      "label": "Phase"
+     },
+     {
+      "key": "percent",
+      "valueType": "text",
+      "label": "% of LCP"
+     },
+     {
+      "key": "timing",
+      "valueType": "ms",
+      "label": "Timing"
+     }
+    ],
+    "items": [
+     {
+      "phase": "TTFB",
+      "timing": 463.01415000000003,
+      "percent": "10%"
+     },
+     {
+      "phase": "Load Delay",
+      "timing": 17.551589184672537,
+      "percent": "0%"
+     },
+     {
+      "phase": "Load Time",
+      "timing": 833.70956406457,
+      "percent": "18%"
+     },
+     {
+      "phase": "Render Delay",
+      "timing": 3305.781296750757,
+      "percent": "72%"
+     }
+    ]
+   }
+  ],
+  "blocking": [
+   [
+    "http://127.0.0.1:19663/assets/NewsPage-vVpySgBQ.css",
+    313
+   ],
+   [
+    "http://127.0.0.1:19663/assets/index-a3BpY68t.css",
+    163
+   ]
+  ]
+ },
+ {
+  "path": "/tin-tuc/lap-dat-may-in-cassette-citotest-uc-160",
+  "device": "mobile",
+  "run": 3,
+  "time": "2026-12-29T04:56:07.116Z",
+  "version": "12.8.2",
+  "score": 83,
+  "lcp": 3810.8978,
+  "cls": 0,
+  "tbt": 168.99999999999977,
+  "ttfb": 90.993,
+  "main": 2038.591999999999,
+  "jsTime": 567.3319999999998,
+  "requests": 30,
+  "bytes": 439616,
+  "js": 144182,
+  "css": 9271,
+  "img": 146363,
+  "font": 59332,
+  "api": [
+   [
+    "/api/brands",
+    1420
+   ]
+  ],
+  "el": [
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "node",
+      "valueType": "node",
+      "label": "Element"
+     }
+    ],
+    "items": [
+     {
+      "node": {
+       "type": "node",
+       "lhId": "page-2-P",
+       "path": "1,HTML,1,BODY,0,DIV,1,DIV,0,DIV,1,DIV,0,MAIN,1,ARTICLE,2,P",
+       "selector": "div._page_1qmrw_1 > main._content_1qmrw_3 > article._article_1qmrw_15 > p._lead_1qmrw_57",
+       "boundingRect": {
+        "top": 532,
+        "bottom": 710,
+        "left": 20,
+        "right": 392,
+        "width": 372,
+        "height": 178
+       },
+       "snippet": "<p class=\"_lead_1qmrw_57\">",
+       "nodeLabel": "Khi một hồ sơ có nhiều cassette, chỉ một ký tự ở cuối mã cũng đủ để phân biệt h…"
+      }
+     }
+    ]
+   },
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "phase",
+      "valueType": "text",
+      "label": "Phase"
+     },
+     {
+      "key": "percent",
+      "valueType": "text",
+      "label": "% of LCP"
+     },
+     {
+      "key": "timing",
+      "valueType": "ms",
+      "label": "Timing"
+     }
+    ],
+    "items": [
+     {
+      "phase": "TTFB",
+      "timing": 470.22445,
+      "percent": "12%"
+     },
+     {
+      "phase": "Load Delay",
+      "timing": 0,
+      "percent": "0%"
+     },
+     {
+      "phase": "Load Time",
+      "timing": 0,
+      "percent": "0%"
+     },
+     {
+      "phase": "Render Delay",
+      "timing": 3340.67335,
+      "percent": "88%"
+     }
+    ]
+   }
+  ],
+  "blocking": [
+   [
+    "http://127.0.0.1:19663/assets/NewsDetailPage-HRcuxY0_.css",
+    320
+   ],
+   [
+    "http://127.0.0.1:19663/assets/index-a3BpY68t.css",
+    170
+   ]
+  ]
+ },
+ {
+  "path": "/giai-phau-benh/laminating-machine",
+  "device": "mobile",
+  "run": 3,
+  "time": "2026-12-29T04:56:17.289Z",
+  "version": "12.8.2",
+  "score": 62,
+  "lcp": 4529.985000000001,
+  "cls": 0.1567897902565226,
+  "tbt": 462,
+  "ttfb": 222.34099999999998,
+  "main": 2810.491999999998,
+  "jsTime": 688.3280000000018,
+  "requests": 43,
+  "bytes": 455997,
+  "js": 163646,
+  "css": 13090,
+  "img": 101905,
+  "font": 59332,
+  "api": [
+   [
+    "/api/brands",
+    1420
+   ],
+   [
+    "/api/microscope-categories",
+    1078
+   ],
+   [
+    "/api/products",
+    36888
+   ],
+   [
+    "/api/categories",
+    1761
+   ],
+   [
+    "/api/public/category-guide",
+    2455
+   ]
+  ],
+  "el": [
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "node",
+      "valueType": "node",
+      "label": "Element"
+     }
+    ],
+    "items": [
+     {
+      "node": {
+       "type": "node",
+       "lhId": "page-0-IMG",
+       "path": "1,HTML,1,BODY,0,DIV,1,DIV,0,DIV,1,DIV,0,DIV,0,IMG",
+       "selector": "div._stage_m8j4q_17 > div._page_k3s47_1 > div._heroWrapper_k3s47_21 > img._hero_k3s47_21",
+       "boundingRect": {
+        "top": 156,
+        "bottom": 376,
+        "left": 0,
+        "right": 412,
+        "width": 412,
+        "height": 220
+       },
+       "snippet": "<img sizes=\"(max-width: 600px) 100vw, 1920px\" decoding=\"async\" class=\"_hero_k3s47_21\" alt=\"\" aria-hidden=\"true\" width=\"1920\" height=\"461\" loading=\"eager\" fetchpriority=\"high\" srcset=\"/assetsFull/dna-800.webp 800w, /assetsFull/dna-1920.webp 1920w\" src=\"http://127.0.0.1:19663/assetsFull/dna-800.webp\">",
+       "nodeLabel": "div._stage_m8j4q_17 > div._page_k3s47_1 > div._heroWrapper_k3s47_21 > img._hero_k3s47_21"
+      }
+     }
+    ]
+   },
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "phase",
+      "valueType": "text",
+      "label": "Phase"
+     },
+     {
+      "key": "percent",
+      "valueType": "text",
+      "label": "% of LCP"
+     },
+     {
+      "key": "timing",
+      "valueType": "ms",
+      "label": "Timing"
+     }
+    ],
+    "items": [
+     {
+      "phase": "TTFB",
+      "timing": 471.99625000000003,
+      "percent": "10%"
+     },
+     {
+      "phase": "Load Delay",
+      "timing": 898.3442052046661,
+      "percent": "20%"
+     },
+     {
+      "phase": "Load Time",
+      "timing": 561.6728860795008,
+      "percent": "12%"
+     },
+     {
+      "phase": "Render Delay",
+      "timing": 2597.9716587158337,
+      "percent": "57%"
+     }
+    ]
+   }
+  ],
+  "blocking": [
+   [
+    "http://127.0.0.1:19663/assets/index-a3BpY68t.css",
+    322
+   ],
+   [
+    "http://127.0.0.1:19663/assets/ProductCategorySidebar-C2mPkekg.css",
+    322
+   ],
+   [
+    "http://127.0.0.1:19663/assets/Breadcrumb-BGjweIjG.css",
+    322
+   ],
+   [
+    "http://127.0.0.1:19663/assets/ConsumablesPage-B0aMzVDG.css",
+    322
+   ]
+  ]
+ },
+ {
+  "path": "/",
+  "device": "desktop",
+  "run": 3,
+  "time": "2026-12-29T04:56:27.675Z",
+  "version": "12.8.2",
+  "score": 98,
+  "lcp": 1054.735,
+  "cls": 0.0237037037037037,
+  "tbt": 9.500000000000057,
+  "ttfb": 25.813000000000002,
+  "main": 687.5709999999982,
+  "jsTime": 165.56100000000004,
+  "requests": 54,
+  "bytes": 2455011,
+  "js": 146053,
+  "css": 14299,
+  "img": 2083754,
+  "font": 59332,
+  "api": [
+   [
+    "/api/brands",
+    1420
+   ],
+   [
+    "/api/products",
+    36888
+   ],
+   [
+    "/api/news",
+    39256
+   ]
+  ],
+  "el": [
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "node",
+      "valueType": "node",
+      "label": "Element"
+     }
+    ],
+    "items": [
+     {
+      "node": {
+       "type": "node",
+       "lhId": "page-0-SECTION",
+       "path": "1,HTML,1,BODY,0,DIV,1,DIV,0,DIV,1,DIV,0,MAIN,0,SECTION",
+       "selector": "div._stage_m8j4q_17 > div._page_1v5m4_1 > main > section._hero_1v5m4_21",
+       "boundingRect": {
+        "top": 136,
+        "bottom": 741,
+        "left": 0,
+        "right": 1350,
+        "width": 1350,
+        "height": 605
+       },
+       "snippet": "<section class=\"_hero_1v5m4_21\" aria-label=\"Giải pháp công nghệ Ecolink\">",
+       "nodeLabel": "ECOLINK - ĐIỂM TỰA CỦA SỰ CHÍNH XÁC VÀ TIN CẬY\nECOLINK - GIẢI PHÁP CÔNG NGHỆ TI…"
+      }
+     }
+    ]
+   },
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "phase",
+      "valueType": "text",
+      "label": "Phase"
+     },
+     {
+      "key": "percent",
+      "valueType": "text",
+      "label": "% of LCP"
+     },
+     {
+      "key": "timing",
+      "valueType": "ms",
+      "label": "Timing"
+     }
+    ],
+    "items": [
+     {
+      "phase": "TTFB",
+      "timing": 136.43375,
+      "percent": "13%"
+     },
+     {
+      "phase": "Load Delay",
+      "timing": 0,
+      "percent": "0%"
+     },
+     {
+      "phase": "Load Time",
+      "timing": 119.48596513450835,
+      "percent": "11%"
+     },
+     {
+      "phase": "Render Delay",
+      "timing": 798.8152848654915,
+      "percent": "76%"
+     }
+    ]
+   }
+  ],
+  "blocking": [
+   [
+    "http://127.0.0.1:19663/assets/PublicDirectory-Bl4zbQBq.css",
+    96
+   ],
+   [
+    "http://127.0.0.1:19663/assets/HomePage-CEIhwS9z.css",
+    96
+   ],
+   [
+    "http://127.0.0.1:19663/assets/index-a3BpY68t.css",
+    56
+   ]
+  ]
+ },
+ {
+  "path": "/giai-phau-benh",
+  "device": "desktop",
+  "run": 3,
+  "time": "2026-12-29T04:56:37.251Z",
+  "version": "12.8.2",
+  "score": 98,
+  "lcp": 1030.356,
+  "cls": 0.023709005040057785,
+  "tbt": 11,
+  "ttfb": 49.565,
+  "main": 543.6969999999998,
+  "jsTime": 163.09999999999997,
+  "requests": 54,
+  "bytes": 1435027,
+  "js": 163646,
+  "css": 13090,
+  "img": 1082678,
+  "font": 59332,
+  "api": [
+   [
+    "/api/brands",
+    1420
+   ],
+   [
+    "/api/microscope-categories",
+    1078
+   ],
+   [
+    "/api/products",
+    36888
+   ],
+   [
+    "/api/categories",
+    1761
+   ]
+  ],
+  "el": [
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "node",
+      "valueType": "node",
+      "label": "Element"
+     }
+    ],
+    "items": [
+     {
+      "node": {
+       "type": "node",
+       "lhId": "page-0-IMG",
+       "path": "1,HTML,1,BODY,0,DIV,1,DIV,0,DIV,1,DIV,0,DIV,0,IMG",
+       "selector": "div._stage_m8j4q_17 > div._page_k3s47_1 > div._heroWrapper_k3s47_21 > img._hero_k3s47_21",
+       "boundingRect": {
+        "top": 136,
+        "bottom": 435,
+        "left": 0,
+        "right": 1350,
+        "width": 1350,
+        "height": 299
+       },
+       "snippet": "<img sizes=\"(max-width: 600px) 100vw, 1920px\" decoding=\"async\" class=\"_hero_k3s47_21\" alt=\"\" aria-hidden=\"true\" width=\"1920\" height=\"461\" loading=\"eager\" fetchpriority=\"high\" srcset=\"/assetsFull/dna-800.webp 800w, /assetsFull/dna-1920.webp 1920w\" src=\"/assetsFull/dna-1920.webp\">",
+       "nodeLabel": "div._stage_m8j4q_17 > div._page_k3s47_1 > div._heroWrapper_k3s47_21 > img._hero_k3s47_21"
+      }
+     }
+    ]
+   },
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "phase",
+      "valueType": "text",
+      "label": "Phase"
+     },
+     {
+      "key": "percent",
+      "valueType": "text",
+      "label": "% of LCP"
+     },
+     {
+      "key": "timing",
+      "valueType": "ms",
+      "label": "Timing"
+     }
+    ],
+    "items": [
+     {
+      "phase": "TTFB",
+      "timing": 138.964,
+      "percent": "13%"
+     },
+     {
+      "phase": "Load Delay",
+      "timing": 0,
+      "percent": "0%"
+     },
+     {
+      "phase": "Load Time",
+      "timing": 163.56694935167206,
+      "percent": "16%"
+     },
+     {
+      "phase": "Render Delay",
+      "timing": 727.825050648328,
+      "percent": "71%"
+     }
+    ]
+   }
+  ],
+  "blocking": [
+   [
+    "http://127.0.0.1:19663/assets/ConsumablesPage-B0aMzVDG.css",
+    99
+   ],
+   [
+    "http://127.0.0.1:19663/assets/ProductCategorySidebar-C2mPkekg.css",
+    99
+   ],
+   [
+    "http://127.0.0.1:19663/assets/Breadcrumb-BGjweIjG.css",
+    99
+   ],
+   [
+    "http://127.0.0.1:19663/assets/index-a3BpY68t.css",
+    59
+   ]
+  ]
+ },
+ {
+  "path": "/kinh-hien-vi",
+  "device": "desktop",
+  "run": 3,
+  "time": "2026-12-29T04:56:45.754Z",
+  "version": "12.8.2",
+  "score": 99,
+  "lcp": 965.1786000000001,
+  "cls": 0.023709736258865244,
+  "tbt": 3,
+  "ttfb": 36.792,
+  "main": 507.0729999999981,
+  "jsTime": 156.20400000000012,
+  "requests": 54,
+  "bytes": 911251,
+  "js": 163575,
+  "css": 13090,
+  "img": 581070,
+  "font": 59332,
+  "api": [
+   [
+    "/api/brands",
+    1420
+   ],
+   [
+    "/api/categories",
+    1761
+   ],
+   [
+    "/api/microscope-categories",
+    1078
+   ],
+   [
+    "/api/microscopes",
+    14844
+   ]
+  ],
+  "el": [
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "node",
+      "valueType": "node",
+      "label": "Element"
+     }
+    ],
+    "items": [
+     {
+      "node": {
+       "type": "node",
+       "lhId": "page-0-IMG",
+       "path": "1,HTML,1,BODY,0,DIV,1,DIV,0,DIV,1,DIV,0,DIV,0,IMG",
+       "selector": "div._stage_m8j4q_17 > div._page_k3s47_1 > div._heroWrapper_k3s47_21 > img._hero_k3s47_21",
+       "boundingRect": {
+        "top": 136,
+        "bottom": 435,
+        "left": 0,
+        "right": 1350,
+        "width": 1350,
+        "height": 299
+       },
+       "snippet": "<img sizes=\"(max-width: 600px) 100vw, 1920px\" decoding=\"async\" class=\"_hero_k3s47_21\" alt=\"\" aria-hidden=\"true\" width=\"1920\" height=\"461\" loading=\"eager\" fetchpriority=\"high\" srcset=\"/assetsFull/dna-800.webp 800w, /assetsFull/dna-1920.webp 1920w\" src=\"/assetsFull/dna-1920.webp\">",
+       "nodeLabel": "div._stage_m8j4q_17 > div._page_k3s47_1 > div._heroWrapper_k3s47_21 > img._hero_k3s47_21"
+      }
+     }
+    ]
+   },
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "phase",
+      "valueType": "text",
+      "label": "Phase"
+     },
+     {
+      "key": "percent",
+      "valueType": "text",
+      "label": "% of LCP"
+     },
+     {
+      "key": "timing",
+      "valueType": "ms",
+      "label": "Timing"
+     }
+    ],
+    "items": [
+     {
+      "phase": "TTFB",
+      "timing": 137.29465,
+      "percent": "14%"
+     },
+     {
+      "phase": "Load Delay",
+      "timing": 0,
+      "percent": "0%"
+     },
+     {
+      "phase": "Load Time",
+      "timing": 145.21421196582014,
+      "percent": "15%"
+     },
+     {
+      "phase": "Render Delay",
+      "timing": 682.66973803418,
+      "percent": "71%"
+     }
+    ]
+   }
+  ],
+  "blocking": [
+   [
+    "http://127.0.0.1:19663/assets/ConsumablesPage-B0aMzVDG.css",
+    97
+   ],
+   [
+    "http://127.0.0.1:19663/assets/ProductCategorySidebar-C2mPkekg.css",
+    97
+   ],
+   [
+    "http://127.0.0.1:19663/assets/Breadcrumb-BGjweIjG.css",
+    97
+   ],
+   [
+    "http://127.0.0.1:19663/assets/index-a3BpY68t.css",
+    57
+   ]
+  ]
+ },
+ {
+  "path": "/san-pham/ban-phau-tich-benh-pham",
+  "device": "desktop",
+  "run": 3,
+  "time": "2026-12-29T04:56:54.787Z",
+  "version": "12.8.2",
+  "score": 98,
+  "lcp": 1006.0209999999997,
+  "cls": 0.0237037037037037,
+  "tbt": 12.5,
+  "ttfb": 65.13399999999999,
+  "main": 650.4799999999998,
+  "jsTime": 167.7469999999999,
+  "requests": 35,
+  "bytes": 366095,
+  "js": 156371,
+  "css": 14050,
+  "img": 49807,
+  "font": 59332,
+  "api": [
+   [
+    "/api/brands",
+    1420
+   ]
+  ],
+  "el": [
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "node",
+      "valueType": "node",
+      "label": "Element"
+     }
+    ],
+    "items": [
+     {
+      "node": {
+       "type": "node",
+       "lhId": "page-0-IMG",
+       "path": "1,HTML,1,BODY,0,DIV,1,DIV,0,DIV,1,DIV,0,MAIN,1,DIV,0,DIV,0,SECTION,0,DIV,0,DIV,0,IMG",
+       "selector": "section._productHero_kvpkr_53 > div._gallery_kvpkr_71 > div._imageFrame_kvpkr_79 > img",
+       "boundingRect": {
+        "top": 194,
+        "bottom": 557,
+        "left": 85,
+        "right": 491,
+        "width": 406,
+        "height": 364
+       },
+       "snippet": "<img width=\"1670\" height=\"1402\" sizes=\"(max-width: 640px) 94vw, 540px\" alt=\"Bàn phẫu tích Trimming Tech 130 của Bio-Optica với khoang thao tác và tủ c…\" fetchpriority=\"high\" decoding=\"async\" srcset=\"/responsive/bfd574ee8624984359b69921dc33ba4abf429b6a6d9f72250c94ea6007ca67…\" src=\"http://127.0.0.1:19663/responsive/44030fe98a2457cd9cd4d937ba2f7da39c4f630a…\">",
+       "nodeLabel": "Bàn phẫu tích Trimming Tech 130 của Bio-Optica với khoang thao tác và tủ chứa c…"
+      }
+     }
+    ]
+   },
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "phase",
+      "valueType": "text",
+      "label": "Phase"
+     },
+     {
+      "key": "percent",
+      "valueType": "text",
+      "label": "% of LCP"
+     },
+     {
+      "key": "timing",
+      "valueType": "ms",
+      "label": "Timing"
+     }
+    ],
+    "items": [
+     {
+      "phase": "TTFB",
+      "timing": 147.75525,
+      "percent": "15%"
+     },
+     {
+      "phase": "Load Delay",
+      "timing": 5.844692877440508,
+      "percent": "1%"
+     },
+     {
+      "phase": "Load Time",
+      "timing": 184.90128257702477,
+      "percent": "18%"
+     },
+     {
+      "phase": "Render Delay",
+      "timing": 667.5197745455345,
+      "percent": "66%"
+     }
+    ]
+   }
+  ],
+  "blocking": [
+   [
+    "http://127.0.0.1:19663/assets/QuoteRequestModal-BbaDSVvu.css",
+    108
+   ],
+   [
+    "http://127.0.0.1:19663/assets/Breadcrumb-BGjweIjG.css",
+    108
+   ],
+   [
+    "http://127.0.0.1:19663/assets/ProductDetailPage-BWScDOpv.css",
+    108
+   ],
+   [
+    "http://127.0.0.1:19663/assets/index-a3BpY68t.css",
+    68
+   ]
+  ]
+ },
+ {
+  "path": "/san-pham/may-xu-ly-mo",
+  "device": "desktop",
+  "run": 3,
+  "time": "2026-12-29T04:57:04.450Z",
+  "version": "12.8.2",
+  "score": 98,
+  "lcp": 1007.5203999999999,
+  "cls": 0.0237037037037037,
+  "tbt": 14.377549999999985,
+  "ttfb": 67.098,
+  "main": 559.7940000000003,
+  "jsTime": 143.57799999999997,
+  "requests": 35,
+  "bytes": 363063,
+  "js": 156371,
+  "css": 14050,
+  "img": 46863,
+  "font": 59332,
+  "api": [
+   [
+    "/api/brands",
+    1420
+   ]
+  ],
+  "el": [
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "node",
+      "valueType": "node",
+      "label": "Element"
+     }
+    ],
+    "items": [
+     {
+      "node": {
+       "type": "node",
+       "lhId": "page-0-IMG",
+       "path": "1,HTML,1,BODY,0,DIV,1,DIV,0,DIV,1,DIV,0,MAIN,1,DIV,0,DIV,0,SECTION,0,DIV,0,DIV,0,IMG",
+       "selector": "section._productHero_kvpkr_53 > div._gallery_kvpkr_71 > div._imageFrame_kvpkr_79 > img",
+       "boundingRect": {
+        "top": 194,
+        "bottom": 557,
+        "left": 85,
+        "right": 491,
+        "width": 406,
+        "height": 364
+       },
+       "snippet": "<img width=\"1550\" height=\"1301\" sizes=\"(max-width: 640px) 94vw, 540px\" alt=\"Máy xử lý mô Bio-Optica B-PRO450 với màn hình cảm ứng và khoang đặt can th…\" fetchpriority=\"high\" decoding=\"async\" srcset=\"/responsive/a1c595183c73878b9f051488cd0f57e35a27bf37984529ea027c5d4601094a…\" src=\"http://127.0.0.1:19663/responsive/0f2f4c01d1867c12b843225f44b745cb497d07c2…\">",
+       "nodeLabel": "Máy xử lý mô Bio-Optica B-PRO450 với màn hình cảm ứng và khoang đặt can thuốc t…"
+      }
+     }
+    ]
+   },
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "phase",
+      "valueType": "text",
+      "label": "Phase"
+     },
+     {
+      "key": "percent",
+      "valueType": "text",
+      "label": "% of LCP"
+     },
+     {
+      "key": "timing",
+      "valueType": "ms",
+      "label": "Timing"
+     }
+    ],
+    "items": [
+     {
+      "phase": "TTFB",
+      "timing": 146.7551,
+      "percent": "15%"
+     },
+     {
+      "phase": "Load Delay",
+      "timing": 0,
+      "percent": "0%"
+     },
+     {
+      "phase": "Load Time",
+      "timing": 198.48229331593373,
+      "percent": "20%"
+     },
+     {
+      "phase": "Render Delay",
+      "timing": 662.2830066840661,
+      "percent": "66%"
+     }
+    ]
+   }
+  ],
+  "blocking": [
+   [
+    "http://127.0.0.1:19663/assets/QuoteRequestModal-BbaDSVvu.css",
+    107
+   ],
+   [
+    "http://127.0.0.1:19663/assets/Breadcrumb-BGjweIjG.css",
+    107
+   ],
+   [
+    "http://127.0.0.1:19663/assets/ProductDetailPage-BWScDOpv.css",
+    107
+   ],
+   [
+    "http://127.0.0.1:19663/assets/index-a3BpY68t.css",
+    67
+   ]
+  ]
+ },
+ {
+  "path": "/tin-tuc/tram-nhuom-dan-lam-tu-dong-aus240-cvr909-plus",
+  "device": "desktop",
+  "run": 3,
+  "time": "2026-12-29T04:57:13.839Z",
+  "version": "12.8.2",
+  "score": 99,
+  "lcp": 438.6832999999999,
+  "cls": 0.0237037037037037,
+  "tbt": 6,
+  "ttfb": 37.498000000000005,
+  "main": 531.1629999999998,
+  "jsTime": 161.30599999999984,
+  "requests": 28,
+  "bytes": 314889,
+  "js": 144182,
+  "css": 9271,
+  "img": 26313,
+  "font": 59332,
+  "api": [
+   [
+    "/api/brands",
+    1420
+   ]
+  ],
+  "el": [
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "node",
+      "valueType": "node",
+      "label": "Element"
+     }
+    ],
+    "items": [
+     {
+      "node": {
+       "type": "node",
+       "lhId": "page-0-H1",
+       "path": "1,ARTICLE,0,H1",
+       "selector": "main.seo-initial-article > article > h1",
+       "boundingRect": {
+        "top": 0,
+        "bottom": 0,
+        "left": 0,
+        "right": 0,
+        "width": 0,
+        "height": 0
+       },
+       "snippet": "<h1>",
+       "nodeLabel": "AUS240 Plus và CVR909 Plus: trạm nhuộm, dán lam tự động"
+      }
+     }
+    ]
+   },
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "phase",
+      "valueType": "text",
+      "label": "Phase"
+     },
+     {
+      "key": "percent",
+      "valueType": "text",
+      "label": "% of LCP"
+     },
+     {
+      "key": "timing",
+      "valueType": "ms",
+      "label": "Timing"
+     }
+    ],
+    "items": [
+     {
+      "phase": "TTFB",
+      "timing": 159.34164999999996,
+      "percent": "36%"
+     },
+     {
+      "phase": "Load Delay",
+      "timing": 0,
+      "percent": "0%"
+     },
+     {
+      "phase": "Load Time",
+      "timing": 0,
+      "percent": "0%"
+     },
+     {
+      "phase": "Render Delay",
+      "timing": 279.34164999999996,
+      "percent": "64%"
+     }
+    ]
+   }
+  ],
+  "blocking": [
+   [
+    "http://127.0.0.1:19663/assets/NewsDetailPage-HRcuxY0_.css",
+    119
+   ],
+   [
+    "http://127.0.0.1:19663/assets/index-a3BpY68t.css",
+    79
+   ]
+  ]
+ },
+ {
+  "path": "/san-pham/may-nhuom-hoa-mo-mien-dich-tu-dong-vitrostainer",
+  "device": "desktop",
+  "run": 3,
+  "time": "2026-12-29T04:57:23.394Z",
+  "version": "12.8.2",
+  "score": 94,
+  "lcp": 1578.5339999999999,
+  "cls": 0.0237037037037037,
+  "tbt": 9,
+  "ttfb": 67.57499999999999,
+  "main": 461.8020000000001,
+  "jsTime": 117.986,
+  "requests": 35,
+  "bytes": 1204031,
+  "js": 156371,
+  "css": 14050,
+  "img": 894928,
+  "font": 59332,
+  "api": [
+   [
+    "/api/brands",
+    1420
+   ]
+  ],
+  "el": [
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "node",
+      "valueType": "node",
+      "label": "Element"
+     }
+    ],
+    "items": [
+     {
+      "node": {
+       "type": "node",
+       "lhId": "page-0-IMG",
+       "path": "1,HTML,1,BODY,0,DIV,1,DIV,0,DIV,1,DIV,0,MAIN,1,DIV,0,DIV,0,SECTION,0,DIV,0,DIV,0,IMG",
+       "selector": "section._productHero_kvpkr_53 > div._gallery_kvpkr_71 > div._imageFrame_kvpkr_79 > img",
+       "boundingRect": {
+        "top": 194,
+        "bottom": 557,
+        "left": 85,
+        "right": 491,
+        "width": 406,
+        "height": 364
+       },
+       "snippet": "<img alt=\"Máy nhuộm hóa mô miễn dịch tự động VitroStainer\" fetchpriority=\"high\" decoding=\"async\" src=\"/webp/f5272bbd7906e26f9ee7dd647b5a61d0256824f849a95638ae8a6b1fd4726e26.gif\">",
+       "nodeLabel": "Máy nhuộm hóa mô miễn dịch tự động VitroStainer"
+      }
+     }
+    ]
+   },
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "phase",
+      "valueType": "text",
+      "label": "Phase"
+     },
+     {
+      "key": "percent",
+      "valueType": "text",
+      "label": "% of LCP"
+     },
+     {
+      "key": "timing",
+      "valueType": "ms",
+      "label": "Timing"
+     }
+    ],
+    "items": [
+     {
+      "phase": "TTFB",
+      "timing": 139.81675,
+      "percent": "9%"
+     },
+     {
+      "phase": "Load Delay",
+      "timing": 74.32401062479556,
+      "percent": "5%"
+     },
+     {
+      "phase": "Load Time",
+      "timing": 296.4235283166098,
+      "percent": "19%"
+     },
+     {
+      "phase": "Render Delay",
+      "timing": 1067.9697110585944,
+      "percent": "68%"
+     }
+    ]
+   }
+  ],
+  "blocking": [
+   [
+    "http://127.0.0.1:19663/assets/QuoteRequestModal-BbaDSVvu.css",
+    100
+   ],
+   [
+    "http://127.0.0.1:19663/assets/Breadcrumb-BGjweIjG.css",
+    100
+   ],
+   [
+    "http://127.0.0.1:19663/assets/ProductDetailPage-BWScDOpv.css",
+    100
+   ],
+   [
+    "http://127.0.0.1:19663/assets/index-a3BpY68t.css",
+    60
+   ]
+  ]
+ },
+ {
+  "path": "/san-pham/may-in-ma-vach-cassette-uc-160",
+  "device": "desktop",
+  "run": 3,
+  "time": "2026-12-29T04:57:31.685Z",
+  "version": "12.8.2",
+  "score": 98,
+  "lcp": 1115.8942000000002,
+  "cls": 0.0237037037037037,
+  "tbt": 9.5,
+  "ttfb": 41.14,
+  "main": 539.7489999999999,
+  "jsTime": 161.44999999999976,
+  "requests": 41,
+  "bytes": 476097,
+  "js": 156371,
+  "css": 14050,
+  "img": 163883,
+  "font": 59332,
+  "api": [
+   [
+    "/api/brands",
+    1420
+   ]
+  ],
+  "el": [
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "node",
+      "valueType": "node",
+      "label": "Element"
+     }
+    ],
+    "items": [
+     {
+      "node": {
+       "type": "node",
+       "lhId": "page-1-IMG",
+       "path": "1,HTML,1,BODY,0,DIV,1,DIV,0,DIV,1,DIV,0,MAIN,1,DIV,0,DIV,0,SECTION,0,DIV,0,DIV,0,IMG",
+       "selector": "section._productHero_kvpkr_53 > div._gallery_kvpkr_71 > div._imageFrame_kvpkr_79 > img",
+       "boundingRect": {
+        "top": 194,
+        "bottom": 557,
+        "left": 85,
+        "right": 491,
+        "width": 406,
+        "height": 364
+       },
+       "snippet": "<img width=\"800\" height=\"800\" sizes=\"(max-width: 640px) 94vw, 540px\" alt=\"Máy in mã vạch cassette UC-160\" fetchpriority=\"high\" decoding=\"async\" srcset=\"/responsive/25c2335fe1ac2dc6217dd4e6fd2641d4519c45d06d13e5a776b05f5a16a820…\" src=\"http://127.0.0.1:19663/responsive/a1ff562869f1475450c263b5acb77f0449227ba8…\">",
+       "nodeLabel": "Máy in mã vạch cassette UC-160"
+      }
+     }
+    ]
+   },
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "phase",
+      "valueType": "text",
+      "label": "Phase"
+     },
+     {
+      "key": "percent",
+      "valueType": "text",
+      "label": "% of LCP"
+     },
+     {
+      "key": "timing",
+      "valueType": "ms",
+      "label": "Timing"
+     }
+    ],
+    "items": [
+     {
+      "phase": "TTFB",
+      "timing": 146.72355,
+      "percent": "13%"
+     },
+     {
+      "phase": "Load Delay",
+      "timing": 0,
+      "percent": "0%"
+     },
+     {
+      "phase": "Load Time",
+      "timing": 177.31766416589522,
+      "percent": "16%"
+     },
+     {
+      "phase": "Render Delay",
+      "timing": 791.852985834105,
+      "percent": "71%"
+     }
+    ]
+   }
+  ],
+  "blocking": [
+   [
+    "http://127.0.0.1:19663/assets/QuoteRequestModal-BbaDSVvu.css",
+    107
+   ],
+   [
+    "http://127.0.0.1:19663/assets/Breadcrumb-BGjweIjG.css",
+    107
+   ],
+   [
+    "http://127.0.0.1:19663/assets/ProductDetailPage-BWScDOpv.css",
+    107
+   ],
+   [
+    "http://127.0.0.1:19663/assets/index-a3BpY68t.css",
+    67
+   ]
+  ]
+ },
+ {
+  "path": "/tin-tuc",
+  "device": "desktop",
+  "run": 3,
+  "time": "2026-12-29T04:57:39.932Z",
+  "version": "12.8.2",
+  "score": 90,
+  "lcp": 992.4857999999999,
+  "cls": 0.1829909377462569,
+  "tbt": 5,
+  "ttfb": 7.404,
+  "main": 511.63,
+  "jsTime": 123.318,
+  "requests": 33,
+  "bytes": 1208022,
+  "js": 143256,
+  "css": 9667,
+  "img": 879883,
+  "font": 59332,
+  "api": [
+   [
+    "/api/brands",
+    1420
+   ],
+   [
+    "/api/news",
+    39256
+   ]
+  ],
+  "el": [
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "node",
+      "valueType": "node",
+      "label": "Element"
+     }
+    ],
+    "items": [
+     {
+      "node": {
+       "type": "node",
+       "lhId": "page-0-IMG",
+       "path": "1,HTML,1,BODY,0,DIV,1,DIV,0,DIV,1,DIV,0,MAIN,3,SECTION,2,A,0,DIV,0,IMG",
+       "selector": "section._newsGrid_vcuhp_215 > a._newsCard_vcuhp_229 > div._imageFrame_vcuhp_249 > img._newsImage_vcuhp_263",
+       "boundingRect": {
+        "top": 307,
+        "bottom": 544,
+        "left": 900,
+        "right": 1294,
+        "width": 394,
+        "height": 237
+       },
+       "snippet": "<img sizes=\"(max-width: 600px) 92vw, 360px\" decoding=\"async\" class=\"_newsImage_vcuhp_263\" alt=\"Máy quét tiêu bản HURON TissueScope LE bên cạnh màn hình hiển thị ảnh mô v…\" width=\"1448\" height=\"1086\" loading=\"lazy\" srcset=\"/responsive/e9455fbb39d9432040e476acce3dcf053833685e303200a3798c045450d6ef…\" src=\"http://127.0.0.1:19663/responsive/e9455fbb39d9432040e476acce3dcf053833685e…\">",
+       "nodeLabel": "Máy quét tiêu bản HURON TissueScope LE bên cạnh màn hình hiển thị ảnh mô và máy…"
+      }
+     }
+    ]
+   },
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "phase",
+      "valueType": "text",
+      "label": "Phase"
+     },
+     {
+      "key": "percent",
+      "valueType": "text",
+      "label": "% of LCP"
+     },
+     {
+      "key": "timing",
+      "valueType": "ms",
+      "label": "Timing"
+     }
+    ],
+    "items": [
+     {
+      "phase": "TTFB",
+      "timing": 138.12144999999998,
+      "percent": "14%"
+     },
+     {
+      "phase": "Load Delay",
+      "timing": 0,
+      "percent": "0%"
+     },
+     {
+      "phase": "Load Time",
+      "timing": 64.23526299395513,
+      "percent": "6%"
+     },
+     {
+      "phase": "Render Delay",
+      "timing": 790.1290870060448,
+      "percent": "80%"
+     }
+    ]
+   }
+  ],
+  "blocking": [
+   [
+    "http://127.0.0.1:19663/assets/NewsPage-vVpySgBQ.css",
+    98
+   ],
+   [
+    "http://127.0.0.1:19663/assets/index-a3BpY68t.css",
+    58
+   ]
+  ]
+ },
+ {
+  "path": "/tin-tuc/lap-dat-may-in-cassette-citotest-uc-160",
+  "device": "desktop",
+  "run": 3,
+  "time": "2026-12-29T04:57:47.954Z",
+  "version": "12.8.2",
+  "score": 98,
+  "lcp": 1069.57705,
+  "cls": 0.0237037037037037,
+  "tbt": 4.5,
+  "ttfb": 26.689999999999998,
+  "main": 517.7599999999992,
+  "jsTime": 139.75299999999973,
+  "requests": 38,
+  "bytes": 1551655,
+  "js": 144182,
+  "css": 9271,
+  "img": 1258402,
+  "font": 59332,
+  "api": [
+   [
+    "/api/brands",
+    1420
+   ]
+  ],
+  "el": [
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "node",
+      "valueType": "node",
+      "label": "Element"
+     }
+    ],
+    "items": [
+     {
+      "node": {
+       "type": "node",
+       "lhId": "page-0-IMG",
+       "path": "1,HTML,1,BODY,0,DIV,1,DIV,0,DIV,1,DIV,0,MAIN,1,ARTICLE,3,IMG",
+       "selector": "div._page_1qmrw_1 > main._content_1qmrw_3 > article._article_1qmrw_15 > img._hero_1qmrw_59",
+       "boundingRect": {
+        "top": 423,
+        "bottom": 858,
+        "left": 232,
+        "right": 977,
+        "width": 745,
+        "height": 436
+       },
+       "snippet": "<img class=\"_hero_1qmrw_59\" width=\"1638\" height=\"960\" sizes=\"(max-width: 900px) 94vw, 860px\" alt=\"Máy in cassette UC-160 bên phải đang mở bàn phím ảo, cạnh máy in lam kính …\" fetchpriority=\"high\" srcset=\"/responsive/3ee27e5d35ff3070d77c7337509ded2199a683baa73915067a98924ed746ab…\" src=\"http://127.0.0.1:19663/responsive/cb297e997b31d61770c1043450aa93dc65746106…\">",
+       "nodeLabel": "Máy in cassette UC-160 bên phải đang mở bàn phím ảo, cạnh máy in lam kính US-10…"
+      }
+     }
+    ]
+   },
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "phase",
+      "valueType": "text",
+      "label": "Phase"
+     },
+     {
+      "key": "percent",
+      "valueType": "text",
+      "label": "% of LCP"
+     },
+     {
+      "key": "timing",
+      "valueType": "ms",
+      "label": "Timing"
+     }
+    ],
+    "items": [
+     {
+      "phase": "TTFB",
+      "timing": 137.79489999999998,
+      "percent": "13%"
+     },
+     {
+      "phase": "Load Delay",
+      "timing": 0,
+      "percent": "0%"
+     },
+     {
+      "phase": "Load Time",
+      "timing": 149.6317059541018,
+      "percent": "14%"
+     },
+     {
+      "phase": "Render Delay",
+      "timing": 782.1504440458983,
+      "percent": "73%"
+     }
+    ]
+   }
+  ],
+  "blocking": [
+   [
+    "http://127.0.0.1:19663/assets/NewsDetailPage-HRcuxY0_.css",
+    98
+   ],
+   [
+    "http://127.0.0.1:19663/assets/index-a3BpY68t.css",
+    58
+   ]
+  ]
+ },
+ {
+  "path": "/giai-phau-benh/laminating-machine",
+  "device": "desktop",
+  "run": 3,
+  "time": "2026-12-29T04:57:56.926Z",
+  "version": "12.8.2",
+  "score": 98,
+  "lcp": 1017.6064000000001,
+  "cls": 0.03480018759303038,
+  "tbt": 25,
+  "ttfb": 72.65,
+  "main": 572.7310000000001,
+  "jsTime": 150.95800000000014,
+  "requests": 42,
+  "bytes": 423668,
+  "js": 163646,
+  "css": 13090,
+  "img": 69576,
+  "font": 59332,
+  "api": [
+   [
+    "/api/brands",
+    1420
+   ],
+   [
+    "/api/microscope-categories",
+    1078
+   ],
+   [
+    "/api/products",
+    36888
+   ],
+   [
+    "/api/categories",
+    1761
+   ],
+   [
+    "/api/public/category-guide",
+    2455
+   ]
+  ],
+  "el": [
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "node",
+      "valueType": "node",
+      "label": "Element"
+     }
+    ],
+    "items": [
+     {
+      "node": {
+       "type": "node",
+       "lhId": "page-0-IMG",
+       "path": "1,HTML,1,BODY,0,DIV,1,DIV,0,DIV,1,DIV,0,DIV,0,IMG",
+       "selector": "div._stage_m8j4q_17 > div._page_k3s47_1 > div._heroWrapper_k3s47_21 > img._hero_k3s47_21",
+       "boundingRect": {
+        "top": 136,
+        "bottom": 435,
+        "left": 0,
+        "right": 1350,
+        "width": 1350,
+        "height": 299
+       },
+       "snippet": "<img sizes=\"(max-width: 600px) 100vw, 1920px\" decoding=\"async\" class=\"_hero_k3s47_21\" alt=\"\" aria-hidden=\"true\" width=\"1920\" height=\"461\" loading=\"eager\" fetchpriority=\"high\" srcset=\"/assetsFull/dna-800.webp 800w, /assetsFull/dna-1920.webp 1920w\" src=\"/assetsFull/dna-1920.webp\">",
+       "nodeLabel": "div._stage_m8j4q_17 > div._page_k3s47_1 > div._heroWrapper_k3s47_21 > img._hero_k3s47_21"
+      }
+     }
+    ]
+   },
+   {
+    "type": "table",
+    "headings": [
+     {
+      "key": "phase",
+      "valueType": "text",
+      "label": "Phase"
+     },
+     {
+      "key": "percent",
+      "valueType": "text",
+      "label": "% of LCP"
+     },
+     {
+      "key": "timing",
+      "valueType": "ms",
+      "label": "Timing"
+     }
+    ],
+    "items": [
+     {
+      "phase": "TTFB",
+      "timing": 135.6516,
+      "percent": "13%"
+     },
+     {
+      "phase": "Load Delay",
+      "timing": 7.3115122972278925,
+      "percent": "1%"
+     },
+     {
+      "phase": "Load Time",
+      "timing": 176.37090288330108,
+      "percent": "17%"
+     },
+     {
+      "phase": "Render Delay",
+      "timing": 698.2723848194712,
+      "percent": "69%"
+     }
+    ]
+   }
+  ],
+  "blocking": [
+   [
+    "http://127.0.0.1:19663/assets/ConsumablesPage-B0aMzVDG.css",
+    96
+   ],
+   [
+    "http://127.0.0.1:19663/assets/ProductCategorySidebar-C2mPkekg.css",
+    96
+   ],
+   [
+    "http://127.0.0.1:19663/assets/Breadcrumb-BGjweIjG.css",
+    96
+   ],
+   [
+    "http://127.0.0.1:19663/assets/index-a3BpY68t.css",
+    56
+   ]
+  ]
+ }
+]

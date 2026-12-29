@@ -1,3 +1,4 @@
+import { responsive } from '../lib/responsive'
 import { GuideHeading, ProductGuide } from '../lib/ProductGuide.js'
 import { documentLabel } from '../lib/catalogDisplay.js'
 import { initialDetail } from '../lib/initialDetail'
@@ -290,7 +291,7 @@ export function ProductDetailPage() {
                 <section className={styles.productHero} data-guide={product.guide ? "true" : undefined}>
                   <div className={styles.gallery}>
                     <div className={styles.imageFrame}>
-                      {mainImage ? <img width={product.imageSizes?.[mainImage]?.[0]} height={product.imageSizes?.[mainImage]?.[1]} src={mainImage} alt={(mainImage === product.imageUrl && product.editorial?.imageAlt) || product.title} fetchPriority="high" decoding="async" /> : <div className={styles.imagePlaceholder} />}
+                      {mainImage ? <img width={product.imageSizes?.[mainImage]?.[0]} height={product.imageSizes?.[mainImage]?.[1]} {...responsive(mainImage, '(max-width: 640px) 94vw, 540px')} src={mainImage} alt={(mainImage === product.imageUrl && product.editorial?.imageAlt) || product.title} fetchPriority="high" decoding="async" /> : <div className={styles.imagePlaceholder} />}
                     </div>
                     {images.length > (product.guide ? 1 : 0) ? (
                       <div className={styles.thumbs}>
@@ -301,7 +302,7 @@ export function ProductDetailPage() {
                             type="button"
                             onClick={() => setSelectedImage({ productId: product.id, url: src })}
                           >
-                            <img width={product.imageSizes?.[src]?.[0]} height={product.imageSizes?.[src]?.[1]} src={src} alt="" loading="lazy" decoding="async" />
+                            <img width={product.imageSizes?.[src]?.[0]} height={product.imageSizes?.[src]?.[1]} {...responsive(src, "90px")} src={src} alt="" loading="lazy" decoding="async" />
                           </button>
                         ))}
                       </div>
@@ -369,7 +370,7 @@ export function ProductDetailPage() {
                   <div className={`${styles.installationGrid} ${installationPhotos.length >= 4 ? styles.installationGridFeatured : installationPhotos.length === 3 ? styles.installationGridTriplet : installationPhotos.length === 2 ? styles.installationGridPair : styles.installationGridSingle}`}>
                     {installationPhotos.slice(0, 4).map((photo, index) => <figure className={styles.installationCard} key={`${photo.url}-${index}`}>
                       <button type="button" onClick={() => setInstallationPreview({ productId: product.id, index })} aria-label={`Xem ảnh lắp đặt ${index + 1}`}>
-                        <img width={product.imageSizes?.[photo.url]?.[0]} height={product.imageSizes?.[photo.url]?.[1]} src={photo.url} alt={photo.caption || `Hình ảnh lắp đặt thực tế ${index + 1}`} loading="lazy" decoding="async" />
+                        <img width={product.imageSizes?.[photo.url]?.[0]} height={product.imageSizes?.[photo.url]?.[1]} {...responsive(photo.url)} src={photo.url} alt={photo.caption || `Hình ảnh lắp đặt thực tế ${index + 1}`} loading="lazy" decoding="async" />
                         <span className={styles.zoomIcon}><FiZoomIn aria-hidden="true" /></span>
                         {photo.caption ? <span className={styles.photoCaption}>{photo.caption}</span> : null}
                       </button>
@@ -402,7 +403,7 @@ export function ProductDetailPage() {
                           key={item.id}
                           to={item.href}
                         >
-                          {src ? <img src={src} alt={item.name} loading="lazy" /> : <div className={styles.relatedPlaceholder} />}
+                          {src ? <img {...responsive(src)} src={src} alt={item.name} loading="lazy" /> : <div className={styles.relatedPlaceholder} />}
                           <span>{item.name}</span>
                         </Link>
                       )

@@ -199,6 +199,9 @@ node "$S/scripts/phase5-baseline.mjs" "$LOOPBACK" "$B/old.json" "$site"
   npm run build > "$B/build.log"
   npm ci --prefix scripts/media --include=optional --ignore-scripts --no-audit --no-fund --prefer-offline --offline=false
   node scripts/media/build.mjs > "$B/media.log"
+  node scripts/media/variants.mjs > "$B/variants.json"
+  test -s dist/.variants.json
+  test -s dist/.vite/manifest.json
   export NODE_ENV=production SITE_URL="$site"
   node server/index.js --preview > "$B/preview.json"
   token=$(node -p 'require(process.argv[1]).token' "$B/preview.json")
@@ -226,6 +229,7 @@ cp -an dist/assets/. "$S/dist/assets/"
     sleep 1
   done
   test "$ready" = 1
+  node scripts/phase61-headers.mjs --stage "$stage_url"
   node scripts/audit_public_seo.mjs "$stage_url" --json "$backup/staging-seo.json"
   node scripts/verify-seo-release.mjs "$backup/staging-seo.json"
   node scripts/verify-mobile-news.mjs "$backup/staging-seo.json"
@@ -283,6 +287,7 @@ pm2 restart webclonefigma >/dev/null
 umask 077
 curl -fsS --retry 6 --retry-connrefused --max-time 25 "$LOOPBACK/sitemap.xml" > "$B/live.xml"
 curl -fsS --retry 6 --retry-connrefused --max-time 25 "$site/" -o "$B/home.html"
+node scripts/phase61-headers.mjs --stage "$LOOPBACK"
 printf 'PHASE6_CHECK_PUBLIC %s\n' "$(git rev-parse HEAD)"
 for i in 1 2; do
   curl -fsS --max-time 30 "$site/sitemap.xml" -o "$B/site$i.xml"

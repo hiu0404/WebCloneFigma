@@ -1,0 +1,64 @@
+{
+  "chrome": "159.0.8154.113",
+  "steps": [
+    {
+      "canonical": "http://127.0.0.1:19663/tin-tuc?page=8",
+      "h1": 1,
+      "ids": [
+        "",
+        ""
+      ],
+      "url": "http://127.0.0.1:19663/tin-tuc?page=8"
+    },
+    {
+      "canonical": "http://127.0.0.1:19663/tin-tuc/aus240-plus-giao-dien-theo-doi-khay-thuoc-thu",
+      "h1": 1,
+      "ids": [
+        "",
+        "",
+        ""
+      ],
+      "url": "http://127.0.0.1:19663/tin-tuc/aus240-plus-giao-dien-theo-doi-khay-thuoc-thu"
+    },
+    {
+      "canonical": "http://127.0.0.1:19663/tin-tuc?page=8",
+      "h1": 1,
+      "ids": [
+        "",
+        ""
+      ],
+      "url": "http://127.0.0.1:19663/tin-tuc?page=8"
+    }
+  ],
+  "tables": [
+    {
+      "inside": true,
+      "width": 358,
+      "available": 358,
+      "scroll": "visible"
+    },
+    {
+      "inside": true,
+      "width": 358,
+      "available": 358,
+      "scroll": "visible"
+    },
+    {
+      "inside": true,
+      "width": 358,
+      "available": 358,
+      "scroll": "visible"
+    },
+    {
+      "inside": true,
+      "width": 358,
+      "available": 358,
+      "scroll": "visible"
+    }
+  ],
+  "preview": {
+    "failures": [],
+    "cards": 168,
+    "unique": 102
+  }
+}

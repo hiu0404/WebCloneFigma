@@ -1,7 +1,6 @@
 import { productGroups as productMenu } from '../../data/productGroups'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { NavLink, useLocation, useNavigate } from 'react-router-dom'
-import { useForm, useWatch } from 'react-hook-form'
 import {
   FaChevronDown,
   FaEnvelope,
@@ -25,7 +24,6 @@ import { matchesVitroAntibodySearch, vitroAntibodySearchItems } from '../../lib/
 import { addSearchHistory, clearSearchHistory, removeSearchHistory, useSearchHistory } from '../../lib/searchHistory'
 import { selectSearchRecommendations } from '../../lib/searchRecommendations'
 
-type SearchForm = { query: string }
 
 type SearchItem = {
   id: string
@@ -45,12 +43,11 @@ export function Header() {
   const { language, setLanguage } = useLanguage()
   const navigate = useNavigate()
   const location = useLocation()
-  const { register, handleSubmit, control, reset, setFocus, setValue } = useForm<SearchForm>({
-    defaultValues: { query: '' },
-  })
-  const query = useWatch({ control, name: 'query' }) ?? ''
+  const [query,setQuery] = useState('')
+  const searchInput = useRef<HTMLInputElement>(null)
   const searchHistory = useSearchHistory()
   const [allProducts, setAllProducts] = useState<SearchItem[]>([])
+  const [requested, requestSearch] = useState(false)
   const [searchLoading, setSearchLoading] = useState(true)
   const searchWrapRef = useRef<HTMLDivElement>(null)
   const [brands, setBrands] = useState<Brand[]>([])
@@ -83,6 +80,7 @@ export function Header() {
   }, [open])
 
   useEffect(() => {
+    if (!requested) return
     let alive = true
     Promise.allSettled([apiGetProducts(), apiGetMicroscopes(), apiGetForensicProducts(), apiGetPiccProducts()])
       .then(([productsResult, microscopesResult, forensicResult, piccResult]) => {
@@ -155,7 +153,7 @@ export function Header() {
     return () => {
       alive = false
     }
-  }, [])
+  }, [requested])
 
   useEffect(() => {
     let alive = true
@@ -187,10 +185,10 @@ export function Header() {
     navigate(target)
     setOpenForRoute(null)
     setMenuOpenForRoute(null)
-    reset({ query: '' })
+    setQuery('')
   }
 
-  const onSearch = ({ query: submittedQuery }: SearchForm) => {
+  const onSearch = (submittedQuery: string) => {
     const term = submittedQuery.trim()
     if (!term) return
     addSearchHistory(term)
@@ -203,34 +201,35 @@ export function Header() {
     addSearchHistory(term)
     navigate(`/tim-kiem?q=${encodeURIComponent(term)}`)
     setOpenForRoute(null)
-    reset({ query: term })
+    setQuery(term)
   }
 
   const viewAllResults = () => {
     navigate('/san-pham')
     setOpenForRoute(null)
     setMenuOpenForRoute(null)
-    reset({ query: '' })
+    setQuery('')
   }
 
   const clearSearch = () => {
-    setValue('query', '')
+    setQuery('')
     setOpenForRoute(routeKey)
-    setFocus('query')
+    searchInput.current?.focus()
   }
 
   return (
     <header className={styles.header}>
       <div className={styles.top}>
         <NavLink to="/" className={styles.logo}>
-          <FigmaImage src="/assetsFull/logo-trang 3.png" alt="Ecolink" />
+          <FigmaImage src="/assetsFull/logo-trang 3.png" alt="Ecolink" loading="eager" />
         </NavLink>
 
         <div className={styles.searchWrap} ref={searchWrapRef}>
-          <form className={styles.search} onSubmit={handleSubmit(onSearch)} role="search">
+          <form className={styles.search} onSubmit={event => { event.preventDefault(); onSearch(query) }} role="search">
             <input
-              {...register('query', { onChange: () => setOpenForRoute(routeKey) })}
-              onFocus={() => setOpenForRoute(routeKey)}
+              ref={searchInput} name="query" value={query}
+              onChange={event => { setQuery(event.target.value); requestSearch(true); setOpenForRoute(routeKey) }}
+              onFocus={() => { requestSearch(true); setOpenForRoute(routeKey) }}
               type="search"
               enterKeyHint="search"
               autoComplete="off"
