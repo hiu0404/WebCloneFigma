@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { legacyPublicRedirect } from './public-route-redirects.js'
+import { legacyPublicRedirect, retiredPublicRoute } from './public-route-redirects.js'
 import { cmsCategoryPath, publicCategoryPath } from '../src/lib/publicCategoryPaths.js'
 import { publicLink } from '../src/lib/publicLinks.js'
 
@@ -20,6 +20,26 @@ test('old public category links keep their matching destination', () => {
     legacyPublicRedirect('/san-pham/may-dan-lamen-tu-dong-product-qz22b9zwuw5h'),
     '/san-pham/may-dan-lamen-tung-lam-ipi-pathoslide',
   )
+})
+
+test('legacy URLs reported by Search Console use the matching replacements', () => {
+  assert.equal(legacyPublicRedirect('/PICC5FR2N'), '/hoi-suc-tich-cuc/picc-5fr-2n')
+  assert.equal(legacyPublicRedirect('/san-pham/ihc-if-cish-fish-product-kvns9yu4lmqy'), '/san-pham/may-nhuom-hoa-mo-mien-dich-tu-dong-vitrostainer')
+  assert.equal(legacyPublicRedirect('/san-pham/may-dan-lamen-tu-dong-product-beuvhzwx91j1'), '/san-pham/may-dan-lamen-tu-dong-ipi-pathomat')
+  assert.equal(legacyPublicRedirect('/product-category/giam-dinh-khoa-hoc-ktqs/thiet-bi-giam-dinh-tai-lieu-chu-viet-tien-tem/'), '/giam-dinh-hinh-su/giam-dinh-tai-lieu-chu-viet-tien-tem')
+  assert.equal(legacyPublicRedirect('/product-category/giai-phau-benh-vi-the-phap-y/thiet-bi-phan-tich-benh-pham/'), '/giam-dinh-vi-the-phap-y')
+})
+
+test('retired WordPress endpoints stay out of the index and preserve real search queries', () => {
+  const route = (path, query = '') => retiredPublicRoute(path, new URLSearchParams(query))
+  assert.deepEqual(route('/', 'wc-ajax=%%endpoint%%&elementor_page_id=65'), { status: 410 })
+  assert.deepEqual(route('/', 's=%7Bsearch_term_string%7D'), { status: 410 })
+  assert.deepEqual(route('/comments/feed/'), { status: 410 })
+  assert.deepEqual(route('/thiet-bi-da-trien-khai/'), { status: 301, target: '/tin-tuc?chu-de=lap-dat' })
+  assert.deepEqual(route('/thiet-bi-da-trien-khai/unknown-installation'), { status: 410 })
+  assert.deepEqual(route('/', 's=lap+dat'), { status: 301, target: '/tim-kiem?q=lap+dat' })
+  assert.equal(route('/', 'utm_source=test'), null)
+  assert.equal(route('/tim-kiem', 'q=leica'), null)
 })
 
 test('catalog paths are reversible without changing product slugs or external links', () => {

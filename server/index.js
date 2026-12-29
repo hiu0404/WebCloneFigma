@@ -22,7 +22,8 @@ import { fileURLToPath } from 'node:url'
 import multer from 'multer'
 import { createContactMessageStore, validateContactMessage } from './contact-messages.js'
 import { createNewsStore, NewsError } from './news.js'
-import { legacyPublicRedirect } from './public-route-redirects.js'
+import { legacyPublicRedirect, retiredPublicRoute } from './public-route-redirects.js'
+import { filterNewsListing, installationNewsDescription, installationNewsHeading, newsListingHref } from '../src/lib/newsListing.js'
 import { productProfile } from './product-profile.js'
 import { featuredLinks, renderCategoryInitialHtml, renderNewsIndexInitialHtml, renderNewsInitialHtml, renderProductInitialHtml, renderStaticInitialHtml, resolvePublicCategorySeo } from './public-seo.js'
 import { withVerifiedProductContent } from './verified-product-content.js'
@@ -1834,6 +1835,9 @@ app.use((req, res, next) => {
     return res.set('X-Robots-Tag', 'noindex').sendStatus(404)
   }
   const query = req.originalUrl.includes('?') ? req.originalUrl.slice(req.originalUrl.indexOf('?')) : ''
+  const retired = retiredPublicRoute(req.path, new URLSearchParams(query))
+  if (retired?.target) return res.redirect(retired.status, retired.target)
+  if (retired) return res.set('X-Robots-Tag', 'noindex').sendStatus(retired.status)
   if (/^\/(?!\/)/.test(req.path) && !/^\/(?:api|uploads|admin)(?:\/|$)/.test(req.path)) {
     const clean = req.path.replace(/\/+$/, '') || '/'
     let target = legacyPublicRedirect(req.path + query)
@@ -2636,7 +2640,6 @@ app.post('/api/upload', requireAdminApi, (req, res, next) => {
 })
 
 const isProd = process.env.NODE_ENV === 'production'
-app.get(/^\/thiet-bi-da-trien-khai(?:\/.*)?$/, (_req, res) => res.sendStatus(410))
 const staticSeo = {
   '/': ['Ecolink | Thiết bị khoa học, y tế và an ninh', 'Ecolink cung cấp thiết bị và giải pháp cho khoa học, y tế và an ninh. Xem danh mục sản phẩm và liên hệ tư vấn.'],
   '/san-pham': ['Sản phẩm | Ecolink', 'Sản phẩm Ecolink theo nhóm: giải phẫu bệnh, giám định vi thể và pháp y, giám định hình sự, kính hiển vi, vật tư, hóa chất, kháng thể và tiếp cận mạch máu.'],
@@ -2712,7 +2715,10 @@ function renderPublicPage(req, res, next) {
       return missingPage(res)
     }
     let html = fs.readFileSync(path.join(isProd ? distDir : root, 'index.html'), 'utf-8')
-    if ((product || article)?.editorial?.noindex || (req.path === '/tin-tuc' && (req.query.q || req.query.category))) {
+    const isNews = req.path === '/tin-tuc'
+    const installationNews = isNews && req.query['chu-de'] === 'lap-dat'
+    const filteredNews = isNews && Boolean(req.query.q || req.query.category || installationNews)
+    if ((product || article)?.editorial?.noindex || filteredNews) {
       res.set('X-Robots-Tag','noindex, follow')
       html = html.replace('</head>', '<meta name="robots" content="noindex,follow"></head>')
     }
@@ -2759,21 +2765,30 @@ function renderPublicPage(req, res, next) {
       if (searchPage) res.set('X-Robots-Tag', 'noindex, follow')
       const requestedNewsPage = Number(req.query.page)
       const totalNewsPages = Math.max(1, Math.ceil(newsStore.published().length / 6))
-      if (req.path === '/tin-tuc' && !req.query.q && !req.query.category && req.query.page !== undefined) {
+      if (isNews && !filteredNews && req.query.page !== undefined) {
         if (!Number.isInteger(requestedNewsPage) || requestedNewsPage < 1 || requestedNewsPage > totalNewsPages)
           return res.set('X-Robots-Tag','noindex').sendStatus(404)
         if (requestedNewsPage === 1) return res.redirect(301, '/tin-tuc')
       }
-      const newsPage = req.path === '/tin-tuc' && !req.query.q && !req.query.category && Number.isInteger(requestedNewsPage) && requestedNewsPage > 1
+      const newsPage = isNews && !filteredNews && Number.isInteger(requestedNewsPage) && requestedNewsPage > 1
         ? Math.min(requestedNewsPage, totalNewsPages) : 1
-      const title = newsPage > 1 ? `Tin tức và cập nhật - Trang ${newsPage} | Ecolink` : baseTitle
-      const description = newsPage > 1 ? `Trang ${newsPage} của mục tin tức Ecolink: thông tin về thiết bị, sản phẩm và giải pháp khoa học, y tế.` : baseDescription
+      const title = installationNews ? installationNewsHeading + ' | Ecolink' : newsPage > 1 ? `Tin tức và cập nhật - Trang ${newsPage} | Ecolink` : baseTitle
+      const description = installationNews ? installationNewsDescription : newsPage > 1 ? `Trang ${newsPage} của mục tin tức Ecolink: thông tin về thiết bị, sản phẩm và giải pháp khoa học, y tế.` : baseDescription
       const canonical = `${SITE_URL}${req.path}${newsPage > 1 ? `?page=${newsPage}` : ''}`
       const head = `<meta name="description" content="${escapeHtml(description)}">${searchPage ? '<meta name="robots" content="noindex,follow">' : ''}<link rel="canonical" href="${escapeHtml(canonical)}"><meta property="og:title" content="${escapeHtml(title)}"><meta property="og:description" content="${escapeHtml(description)}"><meta property="og:url" content="${escapeHtml(canonical)}">`
       html = html.replace('<title>Ecolink</title>', () => `<title>${escapeHtml(title)}</title>`)
       html = html.replace('</head>', () => `${head}</head>`)
-      if (req.path === '/tin-tuc') {
-        html = html.replace('<div id="root"></div>', () => `<div id="root">${renderNewsIndexInitialHtml(newsStore.published().map(item=>publicImages(item)), newsPage)}</div>`)
+      if (isNews) {
+        const articles = newsStore.published()
+        const params = new URLSearchParams(req.originalUrl.split('?').slice(1).join('?'))
+        const options = filteredNews ? {
+          heading: installationNews ? installationNewsHeading : undefined,
+          intro: installationNews ? installationNewsDescription : undefined,
+          pageHref: (page) => newsListingHref(page, params),
+        } : undefined
+        const results = filteredNews ? filterNewsListing(articles, params) : articles
+        const page = filteredNews && Number.isInteger(requestedNewsPage) ? requestedNewsPage : newsPage
+        html = html.replace('<div id="root"></div>', () => `<div id="root">${renderNewsIndexInitialHtml(results.map(item=>publicImages(item)), page, 6, options)}</div>`)
       } else if (req.path === histologyPath) {
         const groups = publicCategoryLinksForPath(histologyPath)
         const filter = groups.find(group => group.slug === cmsEquipmentSlug(req.query.nhom))

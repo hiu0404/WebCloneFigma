@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
+import { filterNewsListing, installationNewsHeading, newsListingHref } from '../src/lib/newsListing.js'
 import { renderCategoryInitialHtml, renderNewsIndexInitialHtml, renderNewsInitialHtml, renderProductInitialHtml, renderStaticInitialHtml, resolvePublicCategorySeo } from './public-seo.js'
 import { verifiedProductContent, withVerifiedProductContent } from './verified-product-content.js'
 
@@ -109,6 +110,26 @@ test('news pagination exposes different article links and crawlable navigation',
   assert.match(second, /href="\/tin-tuc\?page=3"/)
   assert.match(third, /href="\/tin-tuc\/bai-13"/)
   assert.doesNotMatch(third, /href="\/tin-tuc\?page=4"/)
+})
+
+test('the installation listing exposes the same filtered articles and pagination without JavaScript', () => {
+  const articles = [
+    { status:'published', slug:'ban-giao-leica', title:'Ecolink bàn giao kính hiển vi Leica', category:'Tin tức' },
+    { status:'published', slug:'trimming-tech', title:'Cách chọn bàn phẫu tích Trimming Tech', category:'Thiết bị' },
+    { status:'published', slug:'lap-dat-b-pro450', title:'Lắp đặt máy xử lý mô B-PRO450', category:'Tin Ecolink' },
+  ]
+  const params = new URLSearchParams('chu-de=lap-dat')
+  const results = filterNewsListing(articles, params)
+  assert.deepEqual(results.map(article => article.slug), ['ban-giao-leica', 'lap-dat-b-pro450'])
+  assert.equal(newsListingHref(1, params), '/tin-tuc?chu-de=lap-dat')
+  const html = renderNewsIndexInitialHtml(results, 2, 1, {
+    heading: installationNewsHeading,
+    pageHref: page => newsListingHref(page, params),
+  })
+  assert.match(html, /Hình ảnh lắp đặt và bàn giao thiết bị - Trang 2/)
+  assert.match(html, /href="\/tin-tuc\?chu-de=lap-dat&amp;page=2"/)
+  assert.match(html, /href="\/tin-tuc\/lap-dat-b-pro450"/)
+  assert.doesNotMatch(html, /ban-giao-leica|trimming-tech/)
 })
 
 test('notice HTML exposes the original PDF link safely', () => {

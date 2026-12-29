@@ -1,5 +1,6 @@
 import { attachmentPreview } from '../lib/articleSeoSchema'
 import { newsPages } from '../lib/catalogDisplay.js'
+import { filterNewsListing, installationNewsDescription, installationNewsHeading, newsListingHref } from '../lib/newsListing.js'
 import { useEffect, useState } from 'react'
 import { FiChevronDown, FiSearch } from 'react-icons/fi'
 import { Link, useSearchParams } from 'react-router-dom'
@@ -10,10 +11,6 @@ import { apiGetNews } from '../services/newsService'
 import styles from './NewsPage.module.css'
 
 const ARTICLES_PER_PAGE = 6
-
-function normalizeSearch(value: string) {
-  return value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/gi, 'd').toLocaleLowerCase('vi').trim()
-}
 
 function NewsCard({ article, priority }: { priority:boolean; article: NewsArticle }) {
   const image = article.imageUrl || attachmentPreview(article)
@@ -55,9 +52,9 @@ export default function NewsPage() {
   const categoryParam = searchParams.get('category')
   const selectedCategory = categoryParam && categories.includes(categoryParam) ? categoryParam : 'Tất cả'
   const query = searchParams.get('q') || ''
-  const normalizedQuery = normalizeSearch(query)
-  const categoryItems = selectedCategory === 'Tất cả' ? items : items.filter((item) => item.category === selectedCategory)
-  const visible = normalizedQuery ? categoryItems.filter((item) => normalizeSearch(`${item.title} ${item.category} ${item.excerpt}`).includes(normalizedQuery)) : categoryItems
+  const installationNews = searchParams.get('chu-de') === 'lap-dat'
+  const filtered = Boolean(query || categoryParam || installationNews)
+  const visible = filterNewsListing(items, searchParams)
   const totalPages = Math.max(1, Math.ceil(visible.length / ARTICLES_PER_PAGE))
   const pageParam = Number(searchParams.get('page'))
   const currentPage = Math.min(Number.isInteger(pageParam) && pageParam > 0 ? pageParam : 1, totalPages)
@@ -75,11 +72,7 @@ export default function NewsPage() {
   }
 
   function pageHref(page: number) {
-    const next = new URLSearchParams(searchParams)
-    if (page === 1) next.delete('page')
-    else next.set('page', String(page))
-    const queryString = next.toString()
-    return `/tin-tuc${queryString ? `?${queryString}` : ''}`
+    return newsListingHref(page, searchParams)
   }
 
   function changeQuery(value: string) {
@@ -92,13 +85,19 @@ export default function NewsPage() {
     }, { replace: true })
   }
 
+  const canonicalPage = filtered ? 1 : seoPage
+  const title = installationNews ? installationNewsHeading + ' | Ecolink' : canonicalPage > 1 ? `Tin tức và cập nhật - Trang ${canonicalPage} | Ecolink` : 'Tin tức và cập nhật | Ecolink'
+  const description = installationNews ? installationNewsDescription : canonicalPage > 1 ? `Trang ${canonicalPage} của mục tin tức Ecolink: thông tin về thiết bị, sản phẩm và giải pháp khoa học, y tế.` : 'Tin tức về sản phẩm, thiết bị và giải pháp được Ecolink giới thiệu trong lĩnh vực khoa học và y tế.'
   return <div className={styles.page}>
-    <SeoHead robots={normalizedQuery || selectedCategory !== 'Tất cả' ? 'noindex,follow' : undefined} title={seoPage > 1 ? `Tin tức và cập nhật - Trang ${seoPage} | Ecolink` : 'Tin tức và cập nhật | Ecolink'} description={seoPage > 1 ? `Trang ${seoPage} của mục tin tức Ecolink: thông tin về thiết bị, sản phẩm và giải pháp khoa học, y tế.` : 'Tin tức về sản phẩm, thiết bị và giải pháp được Ecolink giới thiệu trong lĩnh vực khoa học và y tế.'} canonical={normalizedQuery || selectedCategory !== 'Tất cả' || seoPage === 1 ? '/tin-tuc' : pageHref(seoPage)} />
+    <SeoHead robots={filtered ? 'noindex,follow' : undefined} title={title} description={description} canonical={canonicalPage === 1 ? '/tin-tuc' : `/tin-tuc?page=${canonicalPage}`} />
     <main className={styles.content}>
       <nav className={styles.breadcrumb} aria-label="Đường dẫn trang">
-        <Link to="/">Trang chủ</Link><span aria-hidden="true">›</span><span aria-current="page">Tin tức</span>
+        <Link to="/">Trang chủ</Link><span aria-hidden="true">›</span>
+        {installationNews ? <><Link to="/tin-tuc">Tin tức</Link><span aria-hidden="true">›</span><span aria-current="page">Hình ảnh lắp đặt</span></> : <span aria-current="page">Tin tức</span>}
       </nav>
-      <h1 className={styles.visuallyHidden}>Tin tức và cập nhật từ Ecolink{seoPage > 1 ? ' - Trang ' + seoPage : ''}</h1>
+      <h1 className={installationNews ? styles.installationHeading : styles.visuallyHidden}>
+        {installationNews ? installationNewsHeading : 'Tin tức và cập nhật từ Ecolink'}{seoPage > 1 ? ' - Trang ' + seoPage : ''}
+      </h1>
       <div className={styles.filterBar}>
         <div className={styles.filterGroup}>
           <label htmlFor="news-category">Lọc theo danh mục:</label>

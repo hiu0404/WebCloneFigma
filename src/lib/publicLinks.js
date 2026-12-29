@@ -19,15 +19,18 @@ const legacyCategoryPages = {
   giamdinhtailieuchuviettientem: '/giam-dinh-hinh-su/giam-dinh-tai-lieu-chu-viet-tien-tem',
   laserslide: '/giai-phau-benh/may-in-lam-kinh',
   giamdinhsinhhoc: '/giam-dinh-hinh-su/giam-dinh-sinh-hoc', giamdinhadn: '/giam-dinh-hinh-su/giam-dinh-adn',
+  picc5fr2n: '/hoi-suc-tich-cuc/picc-5fr-2n',
 }
 
-// Google still shows this former product URL. Its indexed description names
-// IPI Pathoslide, which now has a dedicated canonical product page.
-const legacyProductPages = {
+const legacyExactPaths = {
   '/san-pham/eosin-y-alcoholic-solution-0-5': '/san-pham/dung-dich-eosin-y-trong-con-0-5',
   '/san-pham/benh-truyen-nhiem': '/khang-the/khang-the-vitro/benh-truyen-nhiem',
   '/san-pham/benh-ly-phoi-va-mang-phoi': '/khang-the/khang-the-vitro/benh-ly-phoi-mang-phoi',
   '/san-pham/may-dan-lamen-tu-dong-product-qz22b9zwuw5h': '/san-pham/may-dan-lamen-tung-lam-ipi-pathoslide',
+  '/san-pham/may-dan-lamen-tu-dong-product-beuvhzwx91j1': '/san-pham/may-dan-lamen-tu-dong-ipi-pathomat',
+  '/san-pham/ihc-if-cish-fish-product-kvns9yu4lmqy': '/san-pham/may-nhuom-hoa-mo-mien-dich-tu-dong-vitrostainer',
+  '/product-category/giam-dinh-khoa-hoc-ktqs/thiet-bi-giam-dinh-tai-lieu-chu-viet-tien-tem': '/giam-dinh-hinh-su/giam-dinh-tai-lieu-chu-viet-tien-tem',
+  '/product-category/giai-phau-benh-vi-the-phap-y/thiet-bi-phan-tich-benh-pham': '/giam-dinh-vi-the-phap-y',
 }
 
 export function publicProductSlug(slug) {
@@ -36,8 +39,8 @@ export function publicProductSlug(slug) {
 }
 
 function legacyPublicPath(pathname) {
-  const legacyProduct = legacyProductPages[pathname.toLowerCase()]
-  if (legacyProduct) return legacyProduct
+  const exact = legacyExactPaths[pathname.toLowerCase()]
+  if (exact) return exact
   const segments = pathname.split('/').filter(Boolean)
   const base = Object.hasOwn(legacyPublicBases, segments[0]?.toLowerCase()) ? legacyPublicBases[segments[0].toLowerCase()] : null
   if (base) return `${base}${segments.length > 1 ? `/${segments.slice(1).join('/')}` : ''}`

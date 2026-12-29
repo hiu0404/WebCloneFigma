@@ -1,12 +1,36 @@
 #!/usr/bin/env bash
-# Phase 6.1 and approved Vietnamese URLs. Use only after explicit production approval.
+# Phase 6.1, approved Vietnamese URLs and Search Console follow-up.
 set -Eeuo pipefail
 umask 077
 RELEASE=${1:?missing pinned release}
-BASE=7d4f9118aacb1431cfa6320bf8dcf56ae493d6c2
+release_mode=${ECOLINK_RELEASE_MODE:-url-vi}
+lastmod_options=()
+case "$release_mode" in
+  url-vi)
+    BASE=7d4f9118aacb1431cfa6320bf8dcf56ae493d6c2
+    lastmod_options+=(--url-vi)
+    ;;
+  search-coverage)
+    BASE=32fd07e48ef621bad1f8c309231dad59d10c4a06
+    ;;
+  *)
+    echo "PHASE6_STOP unknown release mode"
+    exit 1
+    ;;
+esac
 LOOPBACK=http://127.0.0.1:5175
 trap 'echo "PHASE6_STOP line=$LINENO"' ERR
 cd /root/WebCloneFigma || exit 1
+
+verify_public_urls() {
+  local base_url=$1 audit_file=$2
+  if [ "$release_mode" = search-coverage ]; then
+    node scripts/verify-url-vi-release.mjs "$B/old.json" "$audit_file"
+    node scripts/verify-search-coverage.mjs "$base_url"
+  else
+    node scripts/verify-url-vi-release.mjs "$B/old.json" "$audit_file" "$B/preview.json"
+  fi
+}
 # Keep edits made during smoke tests. Only reverse our activation if its journal
 # belongs to this release. Never restore an old CMS database over new edits.
 rollback() {
@@ -212,7 +236,7 @@ node "$S/scripts/phase5-baseline.mjs" "$LOOPBACK" "$B/old.json" "$site"
   token=$(node -p 'require(process.argv[1]).token' "$B/preview.json")
   node server/index.js --activate "$token" > "$B/trial.json"
   cmp "$B/preview.json" "$B/trial.json"
-  node scripts/check-lastmod.mjs "$B/old.json" "$B/preview.json" server/data/public-revisions.json --ledger --url-vi
+  node scripts/check-lastmod.mjs "$B/old.json" "$B/preview.json" server/data/public-revisions.json --ledger "${lastmod_options[@]}"
 )
 tail -n 8 "$B/test.log"
 node -e 'const a=JSON.parse(require("fs").readFileSync(process.argv[1]));if(a.length!==21||!a.some(i=>i.pages===8&&i.file.endsWith(".gif")))process.exit(1);console.log("MEDIA_OK",a.length)' "$B/media.log"
@@ -245,7 +269,7 @@ cp -an dist/assets/. "$S/dist/assets/"
   node scripts/verify-faq-images.mjs "$backup/staging-seo.json"
   curl -fsS --max-time 15 "$stage_url/sitemap.xml" > "$backup/stage.xml"
   python3 scripts/phase6_release.py "$backup/staging-seo.json" "$backup/stage.xml"
-  node scripts/verify-url-vi-release.mjs "$B/old.json" "$B/staging-seo.json" "$B/preview.json"
+  verify_public_urls "$stage_url" "$B/staging-seo.json"
 )
 for f in categories microscope-categories; do
   cmp "$B/verify/server/data/$f.json" "$S/server/data/$f.json"
@@ -311,7 +335,7 @@ node scripts/verify-tt130.mjs "$site"
 node scripts/verify-bio4.mjs "$site"
 node scripts/verify-bpro450.mjs "$site"
 node scripts/verify-catalog-guides.mjs "$site"
-node scripts/verify-url-vi-release.mjs "$B/old.json" "$B/public.json" "$B/preview.json"
+verify_public_urls "$site" "$B/public.json"
 cmp server/data/products.json "$S/server/data/products.json"
 sha256sum --quiet -c "$B/stable.sha256"
 f=server/data/admin-auth.log
@@ -320,13 +344,13 @@ sha256sum --quiet -c "$B/locked.sha256"
 test "$(git rev-parse HEAD)" = "$RELEASE"
 
 node scripts/phase5-baseline.mjs "$LOOPBACK" "$B/new.json" "$site"
-node scripts/check-lastmod.mjs "$B/old.json" "$B/preview.json" "$B/new.json" --url-vi
+node scripts/check-lastmod.mjs "$B/old.json" "$B/preview.json" "$B/new.json" "${lastmod_options[@]}"
 nginx -t
 node -e '
 const list=JSON.parse(require("child_process").execFileSync("pm2",["jlist"],{encoding:"utf8"})).filter(x=>x.name==="webclonefigma")
 if(!list.length||list.some(p=>p.pm2_env.status!=="online"||p.pm2_env.pm_cwd!==process.cwd())) process.exit(1)
 console.log("PM2 workers",list.length)'
-if ! python3 scripts/normalize-url-vi-edge.py activate "$B"; then
+if [ "$release_mode" = url-vi ] && ! python3 scripts/normalize-url-vi-edge.py activate "$B"; then
   echo "URL_VI_EDGE_PENDING inspect Nginx redirect separately"
 fi
 trap - EXIT HUP INT TERM
