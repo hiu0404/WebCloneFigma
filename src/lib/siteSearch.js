@@ -7,7 +7,16 @@ export function normalizeSiteSearch(value) {
     .trim()
 }
 
+// The original stable slug retains earlier names without shipping the review table.
+export function microscopeTerms(item) {
+  return [item.name,item.model,item.brand,item.slug,item.seoName,item.seoTitle,
+    ['LMD6','LMD7'].includes(item.model) ? 'vi phẫu cắt laser' : '',
+    item.id==='hafusi3x0lmj' ? 'kim tương' : '',
+    item.id==='7yje5e70ep7d' ? 'FSC FSM' : ''].filter(Boolean).join(' ')
+}
+
 const terminology = [
+  [/\b(?:soi nguoc|dao nguoc|inverted)\b/g,'dao nguoc'],
   [/\b(?:ban phau tich(?: benh pham)?|ban cat dai the|grossing (?:station|table)|trimming station)\b/g, 'ban phau tich'],
   [/\b(?:may xu ly mo(?: benh pham)?|may chuyen mo|tissue processor|tissue processing machine)\b/g, 'may xu ly mo'],
   [/\b(?:may duc (?:mo|benh pham)(?: benh pham)?|tram duc mo|tissue embedding (?:station|center|centre)|embedding station)\b/g, 'may duc mo'],
@@ -51,6 +60,9 @@ export function siteSearchRank(query, title, identifiers = []) {
 
 export function matchesSiteSearch(query, ...fields) {
   const normalizedQuery = normalizeSiteSearch(query)
+  if (/^dm ?il(?:m| ?led)$/.test(normalizedQuery)) {
+    return fields.some(field=>field && normalizeSiteSearch(field).replace(/ /g,'').includes(normalizedQuery.replace(/ /g,'')))
+  }
   if (!normalizedQuery) return true
   const input = fields.filter(Boolean).join(' ')
   return containsSearchTerms(normalizedQuery, normalizeSiteSearch(input))

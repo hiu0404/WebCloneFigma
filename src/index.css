@@ -190,3 +190,35 @@ th {
   .guide-mobile-contact[data-inline-contact] { display: flex; flex-wrap: wrap; gap: 1.5em; margin: 1em 0; }
   .guide-mobile-contact[data-inline-contact] a { color: #075f88; font-weight: 600; }
 }
+
+.microscope-apps {
+  margin: 28px auto 38px;
+  color: #103f60;
+  overflow-wrap: anywhere;
+}
+.microscope-apps h2 { font-size: 30px; margin: 0 0 20px; }
+.microscope-apps > div { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 18px; }
+.microscope-apps section {
+  scroll-margin-top: 160px;
+  border: 1px solid #d2e6f0;
+  background: #f3f9fc;
+  border-radius: 12px;
+  padding: 22px;
+}
+.microscope-apps h3 { margin: 0 0 8px; font-size: 22px; line-height: 1.4; }
+.microscope-apps ul { margin: 0; padding-left: 1.1em; color: #137599; }
+.microscope-apps a { text-wrap: balance; scroll-margin-block: 105px; display: block; padding: 6px 0; font-size: 20px; line-height: 1.45; color: #075e85; text-decoration: none; }
+.microscope-apps a:hover { color: #0080ac; text-decoration: underline; }
+.microscope-apps a:focus-visible { outline: 3px solid #107ca3; outline-offset: 2px; }
+.seo-initial-category .microscope-apps > div { grid-template-columns: repeat(2,minmax(0,1fr)); }
+@media (max-width: 1024px) {
+  .microscope-apps > div { grid-template-columns: repeat(2,minmax(0,1fr)); gap: calc(12px / var(--figma-scale,1)); }
+  .microscope-apps h2 { font-size: calc(21px / var(--figma-scale,1)); }
+  .microscope-apps h3 { font-size: calc(17px / var(--figma-scale,1)); }
+  .microscope-apps section { padding: calc(14px / var(--figma-scale,1)); }
+  .microscope-apps a { font-size: calc(16px / var(--figma-scale,1)); padding: calc(7px / var(--figma-scale,1)) 0; }
+  .seo-initial-category .microscope-apps { --figma-scale: 1; }
+}
+@media (max-width: 600px) {
+  .microscope-apps > div, .seo-initial-category .microscope-apps > div { grid-template-columns: minmax(0,1fr); }
+}

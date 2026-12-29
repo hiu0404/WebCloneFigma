@@ -191,9 +191,9 @@ export function ProductDetailPage() {
 
   const product = useMemo(
     () => slug
-      ? (catalog.find((item) => item.slug === slug || item.id === slug || productUrl(item).endsWith(`/${slug}`)) ?? catalog[0])
+      ? (catalog.find((item) => item.slug === slug || item.id === slug || productUrl(item).endsWith(`/${slug}`)) ?? (loading ? undefined : catalog[0]))
       : (id ? catalog.find((item) => item.id === id) ?? homepageProducts.find((item) => item.id === id) : undefined),
-    [catalog, id, slug],
+    [catalog, id, slug, loading],
   )
   const images = useMemo(() => galleryImages(product), [product])
   const mainImage = (selectedImage?.productId === product?.id ? selectedImage?.url : '') || images[0] || productMainImageUrl(product) || ''

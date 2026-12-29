@@ -13,6 +13,9 @@ case "$release_mode" in
   search-coverage)
     BASE=32fd07e48ef621bad1f8c309231dad59d10c4a06
     ;;
+  leica)
+    BASE=948e0a701e9940d102910bd8be696f9c7d91d257
+    ;;
   *)
     echo "PHASE6_STOP unknown release mode"
     exit 1
@@ -24,9 +27,12 @@ cd /root/WebCloneFigma || exit 1
 
 verify_public_urls() {
   local base_url=$1 audit_file=$2
-  if [ "$release_mode" = search-coverage ]; then
+  if [ "$release_mode" != url-vi ]; then
     node scripts/verify-url-vi-release.mjs "$B/old.json" "$audit_file"
     node scripts/verify-search-coverage.mjs "$base_url"
+    if [ "$release_mode" = leica ]; then
+      node scripts/verify-leica.mjs "$base_url" "$audit_file.leica.json" "$B/leica-before.json"
+    fi
   else
     node scripts/verify-url-vi-release.mjs "$B/old.json" "$audit_file" "$B/preview.json"
   fi
@@ -63,6 +69,9 @@ rollback() {
       NODE_ENV=production SITE_URL=https://eco-link.vn node server/index.js --rollback
       cp -p "$B/verify/$j" "$R/old-journal"
       mv "$R/old-journal" "$j"
+    fi
+    if test -f "$B/leica/ready"; then
+      node scripts/leica-update.mjs --restore "$B/leica"
     fi
     git switch --no-overwrite-ignore "$branch"
   fi
@@ -222,6 +231,21 @@ node "$S/scripts/phase5-baseline.mjs" "$LOOPBACK" "$B/old.json" "$site"
 (
   cd "$S"
   umask 022
+  if [ "$release_mode" = leica ]; then
+    node scripts/verify-leica.mjs "$site" "$B/leica-before.json"
+    mkdir -m 700 "$B/leica-trial" "$B/leica"
+    node scripts/leica-update.mjs --preview > "$B/leica-trial/plan.json"
+    cp "$B/leica-trial/plan.json" "$B/leica/plan.json"
+    node -e 'const p=require(process.argv[1]);for(const c of [...p.changes,...p.conflicts])console.log(c.id,c.key||c.reason)' "$B/leica/plan.json"
+    node scripts/leica-update.mjs --apply "$B/leica-trial"
+    node scripts/leica-update.mjs --preview > "$B/leica-repeat.json"
+    node -e 'const x=require(process.argv[1]);if(x.changes.length||x.conflicts.length)process.exit(1)' "$B/leica-repeat.json"
+    # Verify exactly the staged bytes after activation instead of excluding these files.
+    grep -vE '  server/data/(microscopes|forensic-products)\.json$' "$B/preserved.sha256" > "$B/leica-preserved"
+    sha256sum server/data/{microscopes,forensic-products}.json >> "$B/leica-preserved"
+    mv "$B/leica-preserved" "$B/preserved.sha256"
+    grep -v '  server/data/admin-auth\.log$' "$B/preserved.sha256" > "$B/stable.sha256"
+  fi
   ./node_modules/.bin/tsc -b > "$B/typecheck.log"
   npm run lint > "$B/lint.log"
   node --test server/*.test.js src/lib/*.test.js > "$B/test.log"
@@ -299,6 +323,11 @@ cmp "$B/state.sha256" "$B/stopped"
 umask 022
 git switch --no-overwrite-ignore -c "release/phase6-${RELEASE:0:10}-${B##*.}" "$RELEASE"
 cmp server/data/products.json "$S/server/data/products.json"
+if [ "$release_mode" = leica ]; then
+  node scripts/leica-update.mjs --apply "$B/leica"
+  cmp server/data/microscopes.json "$S/server/data/microscopes.json"
+  cmp server/data/forensic-products.json "$S/server/data/forensic-products.json"
+fi
 mv dist "$B/previous-dist"
 mv "$S/dist" dist
 export SITE_URL="$site" NODE_ENV=production

@@ -12,6 +12,7 @@ import { withDocumentDefaults } from './catalog-document-defaults.js'
 import { resolveBuyingGuide, buyingGuides } from '../src/data/category-buying-guides.js'
 import { correctPublicCatalog } from './phase4-catalog.js'
 import { createPublicImages, withCatalogAdditions } from './catalog-additions.js'
+import { applicationGroups, comparisonScope, reviewedScope } from './leica.js'
 import { editorialFields, articleRelations, productRelations, collectionSchema } from './editorial.js'
 import cors from 'cors'
 import crypto from 'node:crypto'
@@ -1051,7 +1052,7 @@ function seoDescription(item) {
 }
 
 function fallbackSeoSlug(type, item) {
-  return `${makeSeoSlug(item.title || item.name) || 'san-pham'}-${type}-${makeSeoSlug(item.id) || 'item'}`
+  return `${makeSeoSlug(reviewedScope(item)?.previousCard || item.title || item.name) || 'san-pham'}-${type}-${makeSeoSlug(item.id) || 'item'}`
 }
 
 function publicCatalogRecord(record) {
@@ -1124,7 +1125,7 @@ function findSeoProductBySlug(slug, products = allSeoProducts()) {
   if (fallbackMatches.length === 1) return fallbackMatches[0]
   // Earlier releases generated a title-only slug for unsaved legacy products.
   // Redirect it only when it identifies exactly one product.
-  const legacyMatches = products.filter((item) => makeSeoSlug(item.name) === slug)
+  const legacyMatches = products.filter((item) => makeSeoSlug(reviewedScope(item)?.previousCard || item.name) === slug)
   return legacyMatches.length === 1 ? legacyMatches[0] : null
 }
 
@@ -1547,7 +1548,7 @@ function publicProductLinksForPath(pathName, filter) {
   function matchesGroup(product) {
     if (parts[0] === 'san-pham') return true
     if (parts[0] === 'kinh-hien-vi') {
-      if (product.type !== 'microscope') return false
+      if (product.type !== 'microscope') return parts.length===1 && product.type==='forensic' && comparisonScope(product)
       return parts.length === 1 || product.categorySlug === parts.at(-1) ||
         (parts.length === 2 && product.categoryParentSlug === parts[1])
     }
@@ -1726,7 +1727,8 @@ function categoryHtml(path, title, description, products, categories, guide = ca
   const schema = collectionSchema(SITE_URL, path, title, products)
   const json = JSON.stringify(schema).replace(/</g, '\\u003c')
   const dossier = path === vitroPath ? '<p><a href="' + vitroDossier + '">Tài liệu tổng hợp kháng thể Vitro (PDF)</a></p>' : ''
-  return renderCategoryInitialHtml(title, description, products, categories, guide, dossier) +
+  return renderCategoryInitialHtml(title, description, products, categories, guide, dossier,
+    path === '/kinh-hien-vi' ? applicationGroups(allSeoProducts({ activeOnly:true })) : []) +
     trailHtml(path, categoryTrail(path, title)) +
     '<script type="application/ld+json" id="ecolink-collection">' + json + '</script>'
 }
@@ -1750,7 +1752,7 @@ function productSeoBreadcrumbs(product) {
       ? [{name:product.categoryLabel, path:publicCategoryPath(parentPath + '/' +
         (product.type === 'microscope' && product.categoryParentSlug ? encodeURIComponent(product.categoryParentSlug) + '/' : '') +
         encodeURIComponent(product.categorySlug))}] : []),
-    { name: buildProductHeading(product.name, product.model || product.sku, product.brand, product.seoName), path: product.canonicalPath },
+    { name: reviewedScope(product) ? product.name : buildProductHeading(product.name, product.model || product.sku, product.brand, product.seoName), path: product.canonicalPath },
   ]
 }
 
@@ -2331,6 +2333,17 @@ app.delete('/api/microscope-categories/:id', requireAdminApi, (req, res) => {
 })
 
 app.get('/api/microscopes', (req, res) => {
+  if (req.query.view === 'catalog') {
+    const scopes = readMicroscopes().filter(p=>p.status==='active').map(publicCatalogItem)
+    const comparison = readForensicProducts().filter(p=>p.status==='active' && comparisonScope(p)).map(publicCatalogItem)
+    const items = [...scopes,...comparison]
+    const categories = readMicroscopeCategories()
+    const active = slug => categories.some(c=>c.slug===slug && c.status==='active' && (!c.parentSlug ||
+      categories.some(parent=>parent.slug===c.parentSlug && parent.status==='active')))
+    return res.set('Cache-Control','private, no-store').json({
+      items: scopes, comparison, groups: applicationGroups(items.filter(p=>comparisonScope(p)||active(p.categorySlug))),
+    })
+  }
   catalogResponse(req, res, readMicroscopes())
 })
 
@@ -2363,7 +2376,8 @@ app.post('/api/microscopes', requireAdminApi, (req, res) => {
   const index = list.findIndex((item) => item.id === id)
   const previous = index >= 0 ? list[index] : null
   const requestedSlug = String(req.body?.slug || '').trim()
-  const slug = requestedSlug === previous?.slug ? requestedSlug : (makeSeoSlug(requestedSlug) || previous?.slug || makeSeoSlug(name) || id)
+  const slug = previous && reviewedScope(previous) ? previous.slug
+    : requestedSlug === previous?.slug ? requestedSlug : (makeSeoSlug(requestedSlug) || previous?.slug || makeSeoSlug(name) || id)
   const slugConflict = allSeoProducts().some((item) =>
     !(item.type === 'microscope' && item.id === id) && (item.slug === slug || item.legacySlugs?.includes(slug)),
   )
@@ -2391,9 +2405,9 @@ app.post('/api/microscopes', requireAdminApi, (req, res) => {
     youtubeUrl: req.body?.youtubeUrl === undefined ? previous?.youtubeUrl : youtubeUrl,
     slug,
     legacySlugs,
-    seoTitle: String(req.body?.seoTitle || '').trim() || undefined,
+    seoTitle: req.body?.seoTitle === undefined ? previous?.seoTitle : String(req.body.seoTitle || '').trim() || undefined,
     seoName: req.body?.seoName === undefined ? previous?.seoName : String(req.body.seoName || '').trim() || undefined,
-    seoDescription: String(req.body?.seoDescription || '').trim() || undefined,
+    seoDescription: req.body?.seoDescription === undefined ? previous?.seoDescription : String(req.body.seoDescription || '').trim() || undefined,
     status,
     sortOrder,
     updatedAt: now,
@@ -2444,7 +2458,8 @@ app.post('/api/forensic-products', requireAdminApi, (req, res) => {
   const index = list.findIndex((item) => item.id === id)
   const previous = list[index]
   const requestedSlug = String(req.body?.slug || previous?.slug || makeSeoSlug(name) || id).trim()
-  const slug = requestedSlug === previous?.slug ? requestedSlug : (makeSeoSlug(requestedSlug) || previous?.slug || makeSeoSlug(name) || id)
+  const slug = previous && reviewedScope(previous) ? previous.slug
+    : requestedSlug === previous?.slug ? requestedSlug : (makeSeoSlug(requestedSlug) || previous?.slug || makeSeoSlug(name) || id)
   if (allSeoProducts().some((item) => !(item.type === 'forensic' && item.id === id)
     && (item.slug === slug || item.legacySlugs?.includes(slug)))) {
     return res.status(409).json({ error: 'Slug sản phẩm đã được sử dụng' })
@@ -2470,9 +2485,9 @@ app.post('/api/forensic-products', requireAdminApi, (req, res) => {
     pdfUrl: req.body?.pdfUrl === undefined ? previous?.pdfUrl : normalizeUploadRef(String(req.body.pdfUrl || '').trim()) || undefined,
     slug,
     legacySlugs,
-    seoTitle: String(req.body?.seoTitle || '').trim() || undefined,
+    seoTitle: req.body?.seoTitle === undefined ? previous?.seoTitle : String(req.body.seoTitle || '').trim() || undefined,
     seoName: req.body?.seoName === undefined ? list[index]?.seoName : String(req.body.seoName || '').trim() || undefined,
-    seoDescription: String(req.body?.seoDescription || '').trim() || undefined,
+    seoDescription: req.body?.seoDescription === undefined ? previous?.seoDescription : String(req.body.seoDescription || '').trim() || undefined,
     specs,
     status,
     sortOrder,

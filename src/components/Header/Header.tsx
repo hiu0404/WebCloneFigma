@@ -19,7 +19,7 @@ import type { Brand } from '../../data/brands'
 import { productMainImageUrl } from '../../lib/productImages'
 import styles from './Header.module.css'
 import { useLanguage } from '../../i18n/language'
-import { matchesSiteSearch, siteSearchRank } from '../../lib/siteSearch'
+import { microscopeTerms, matchesSiteSearch, siteSearchRank } from '../../lib/siteSearch'
 import { matchesVitroAntibodySearch, vitroAntibodySearchItems } from '../../lib/vitroAntibodySearch'
 import { addSearchHistory, clearSearchHistory, removeSearchHistory, useSearchHistory } from '../../lib/searchHistory'
 import { selectSearchRecommendations } from '../../lib/searchRecommendations'
@@ -107,7 +107,7 @@ export function Header() {
             .map((item) => ({
               id: `microscope:${item.id}`,
               title: item.name,
-              searchText: [item.name, item.model, item.brand].filter(Boolean).join(' ').toLowerCase(),
+              searchText: microscopeTerms(item),
               subtitle: [item.model, item.brand].filter(Boolean).join(' · '),
               identifiers: [item.model],
               imageUrl: item.imageUrl,
@@ -119,7 +119,7 @@ export function Header() {
             .map((item) => ({
               id: `forensic:${item.id}`,
               title: item.name,
-              searchText: [item.name, item.model, item.shortDescription].filter(Boolean).join(' '),
+              searchText: [microscopeTerms(item), item.shortDescription].filter(Boolean).join(' '),
               subtitle: item.model,
               identifiers: [item.model],
               imageUrl: item.imageUrl,

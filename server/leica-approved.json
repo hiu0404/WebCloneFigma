@@ -1,0 +1,320 @@
+{
+  "origin": "https://eco-link.vn",
+  "catalogPath": "/kinh-hien-vi",
+  "applications": [
+    {
+      "anchor": "ung-dung-giai-phau-benh",
+      "label": "Kính hiển vi giải phẫu bệnh",
+      "items": [
+        {
+          "ref": "K02"
+        },
+        {
+          "ref": "K03"
+        }
+      ]
+    },
+    {
+      "anchor": "ung-dung-sinh-hoc",
+      "label": "Kính hiển vi sinh học",
+      "items": [
+        {
+          "ref": "K10"
+        },
+        {
+          "ref": "K11"
+        },
+        {
+          "ref": "K02"
+        }
+      ]
+    },
+    {
+      "anchor": "ung-dung-nuoi-cay-te-bao",
+      "label": "Kính hiển vi nuôi cấy tế bào",
+      "items": [
+        {
+          "ref": "K07"
+        },
+        {
+          "ref": "K08"
+        },
+        {
+          "ref": "K06",
+          "scope": "Mateo TL và Mateo FL"
+        }
+      ]
+    },
+    {
+      "anchor": "ung-dung-huynh-quang",
+      "label": "Kính hiển vi huỳnh quang",
+      "items": [
+        {
+          "ref": "K06",
+          "scope": "Chỉ Mateo FL"
+        },
+        {
+          "ref": "K09",
+          "scope": "THUNDER Imager Cell"
+        }
+      ]
+    },
+    {
+      "anchor": "ung-dung-kim-tuong",
+      "label": "Kính hiển vi kim tương",
+      "items": [
+        {
+          "ref": "K05"
+        },
+        {
+          "ref": "K04",
+          "scope": "DMi8 M/C/A dùng cho vật liệu"
+        }
+      ]
+    },
+    {
+      "anchor": "ung-dung-kiem-tra-linh-kien",
+      "label": "Kính hiển vi kiểm tra linh kiện",
+      "items": [
+        {
+          "ref": "K12"
+        },
+        {
+          "ref": "K13"
+        }
+      ]
+    },
+    {
+      "anchor": "ung-dung-giam-dinh-hinh-su",
+      "label": "Kính hiển vi giám định hình sự",
+      "items": [
+        {
+          "ref": "K01",
+          "scope": "FS C và FS M"
+        }
+      ]
+    },
+    {
+      "anchor": "ung-dung-vi-phau-laser",
+      "label": "Hệ thống vi phẫu laser",
+      "items": [
+        {
+          "ref": "K14"
+        },
+        {
+          "ref": "K15"
+        }
+      ]
+    }
+  ],
+  "products": [
+    {
+      "ref": "K01",
+      "path": "/san-pham/kinh-hien-vi-so-sanh-fs-c-fs-m",
+      "modelLabel": "FS C và FS M",
+      "previousCard": "Kính hiển vi so sánh FS C & FS M",
+      "previousH1": "Kính hiển vi so sánh Leica FS C và FS M",
+      "previousTitle": "Kính hiển vi so sánh Leica FS C và FS M | Ecolink",
+      "cardName": "Kính hiển vi so sánh súng đạn Leica FS C và FS M",
+      "h1": "Kính hiển vi so sánh Leica FS C và FS M dùng trong giám định súng đạn",
+      "seoTitle": "Kính hiển vi so sánh súng đạn Leica FS C và FS M",
+      "metaDescription": "So sánh dấu vết trên đầu đạn, vỏ đạn và dấu công cụ với Leica FS C và FS M. Tìm hiểu khác biệt giữa bản điều khiển bằng động cơ và bản thủ công.",
+      "variantHeadings": [
+        "Leica FS C – Kính hiển vi so sánh dùng động cơ cho giám định súng đạn",
+        "Leica FS M – Kính hiển vi so sánh vận hành thủ công cho giám định súng đạn"
+      ]
+    },
+    {
+      "ref": "K02",
+      "path": "/san-pham/kinh-hien-vi-thang-dung-visoria-b",
+      "modelLabel": "Visoria B",
+      "previousCard": "Kính hiển vi thẳng đứng Visoria B",
+      "previousH1": "Kính hiển vi thẳng đứng Visoria B – Leica Microsystems",
+      "previousTitle": "Kính hiển vi phòng xét nghiệm Leica Visoria B | Ecolink",
+      "cardName": "Kính hiển vi giải phẫu bệnh Leica Visoria B",
+      "h1": "Kính hiển vi Leica Visoria B dùng để đọc tiêu bản mô bệnh học",
+      "seoTitle": "Kính hiển vi giải phẫu bệnh Leica Visoria B",
+      "metaDescription": "Leica Visoria B dùng để đọc tiêu bản mô bệnh học và tế bào học. Xem các lựa chọn vật kính, trường nhìn và camera cho phòng giải phẫu bệnh.",
+      "variantHeadings": []
+    },
+    {
+      "ref": "K03",
+      "path": "/san-pham/kinh-hien-vi-thang-dung-dm4-b-dm6-b",
+      "modelLabel": "DM4 B và DM6 B",
+      "previousCard": "Kính hiển vi thẳng đứng DM4 B & DM6 B",
+      "previousH1": "Kính hiển vi thẳng đứng DM4 B & DM6 B – Leica Microsystems",
+      "previousTitle": "Kính hiển vi Leica DM4 B và DM6 B | Ecolink",
+      "cardName": "Kính hiển vi sinh học Leica DM4 B và DM6 B",
+      "h1": "Kính hiển vi sinh học Leica DM4 B và DM6 B cho nghiên cứu mô bệnh học",
+      "seoTitle": "Kính hiển vi nghiên cứu mô bệnh học Leica DM4 B và DM6 B",
+      "metaDescription": "So sánh Leica DM4 B và DM6 B cho nghiên cứu mô và tế bào. Xem khác biệt về điều khiển, tự động hóa và phương pháp tương phản theo cấu hình.",
+      "variantHeadings": [
+        "Leica DM4 B – Kính hiển vi sinh học có mã hóa vị trí",
+        "Leica DM6 B – Kính hiển vi sinh học hỗ trợ tự động hóa"
+      ]
+    },
+    {
+      "ref": "K04",
+      "path": "/san-pham/kinh-hien-vi-dao-nguoc-dmi8-m-c-a",
+      "modelLabel": "DMi8 M/C/A",
+      "previousCard": "Kính hiển vi đảo ngược DMi8 M/C/A",
+      "previousH1": "Kính hiển vi đảo ngược DMi8 M/C/A – Leica Microsystems",
+      "previousTitle": "Kính hiển vi vật liệu Leica DMi8 M/C/A | Ecolink",
+      "cardName": "Kính hiển vi vật liệu Leica DMi8 M/C/A",
+      "h1": "Kính hiển vi đảo ngược Leica DMi8 M/C/A dùng để kiểm tra vật liệu",
+      "seoTitle": "Kính hiển vi vật liệu đảo ngược Leica DMi8 M/C/A",
+      "metaDescription": "Leica DMi8 M/C/A dùng để kiểm tra bề mặt vật liệu, mẫu kim tương và linh kiện. So sánh ba phiên bản theo mức độ tự động hóa.",
+      "variantHeadings": [
+        "Leica DMi8 M – Điều khiển thủ công",
+        "Leica DMi8 C – Cấu hình có mã hóa",
+        "Leica DMi8 A – Cấu hình tự động hóa"
+      ]
+    },
+    {
+      "ref": "K05",
+      "path": "/san-pham/kinh-hien-vi-dao-nguoc-dm-ilm",
+      "modelLabel": "DM ILM",
+      "previousCard": "Kính hiển vi đảo ngược DM ILM",
+      "previousH1": "Kính hiển vi đảo ngược DM ILM – Leica Microsystems",
+      "previousTitle": "Kính hiển vi kim tương Leica DM ILM | Ecolink",
+      "cardName": "Kính hiển vi kim tương Leica DM ILM",
+      "h1": "Kính hiển vi kim tương đảo ngược Leica DM ILM",
+      "seoTitle": "Kính hiển vi kim tương đảo ngược Leica DM ILM",
+      "metaDescription": "Leica DM ILM dùng để quan sát cấu trúc bề mặt kim loại bằng ánh sáng phản xạ. Tìm hiểu cấu hình kính kim tương đảo ngược cho mẫu công nghiệp.",
+      "variantHeadings": []
+    },
+    {
+      "ref": "K06",
+      "path": "/san-pham/kinh-hien-vi-dao-nguoc-mateo",
+      "modelLabel": "Mateo TL và Mateo FL",
+      "previousCard": "Kính hiển vi đảo ngược Mateo",
+      "previousH1": "Kính hiển vi đảo ngược Leica Mateo TL và Mateo FL",
+      "previousTitle": "Kính hiển vi đảo ngược Leica Mateo TL và Mateo FL | Ecolink",
+      "cardName": "Kính hiển vi nuôi cấy tế bào Leica Mateo TL và FL",
+      "h1": "Kính hiển vi đảo ngược kỹ thuật số Leica Mateo TL và Mateo FL cho nuôi cấy tế bào",
+      "seoTitle": "Kính hiển vi nuôi cấy tế bào Leica Mateo TL và Mateo FL",
+      "metaDescription": "So sánh Leica Mateo TL và Mateo FL để theo dõi tế bào nuôi cấy. Mateo TL dùng ánh sáng truyền qua, còn Mateo FL hỗ trợ thêm huỳnh quang.",
+      "variantHeadings": [
+        "Leica Mateo TL – Kính hiển vi đảo ngược dùng ánh sáng truyền qua",
+        "Leica Mateo FL – Kính hiển vi huỳnh quang đảo ngược cho nuôi cấy tế bào"
+      ]
+    },
+    {
+      "ref": "K07",
+      "path": "/san-pham/kinh-hien-vi-dao-nguoc-dmi1",
+      "modelLabel": "DMi1",
+      "previousCard": "Kính hiển vi đảo ngược DMi1",
+      "previousH1": "Kính hiển vi đảo ngược DMi1 – Leica Microsystems",
+      "previousTitle": "Kính hiển vi nuôi cấy tế bào Leica DMi1 | Ecolink",
+      "cardName": "Kính hiển vi nuôi cấy tế bào Leica DMi1",
+      "h1": "Kính hiển vi đảo ngược Leica DMi1 cho nuôi cấy tế bào",
+      "seoTitle": "Kính hiển vi đảo ngược nuôi cấy tế bào Leica DMi1",
+      "metaDescription": "Leica DMi1 giúp theo dõi tế bào nuôi cấy trong bình và đĩa. Tìm hiểu cấu hình trường sáng và tương phản pha cho kiểm tra thường quy.",
+      "variantHeadings": []
+    },
+    {
+      "ref": "K08",
+      "path": "/san-pham/kinh-hien-vi-dao-nguoc-dm-il-led",
+      "modelLabel": "DM IL LED",
+      "previousCard": "Kính hiển vi đảo ngược DM IL LED",
+      "previousH1": "Kính hiển vi đảo ngược DM IL LED – Leica Microsystems",
+      "previousTitle": "Kính hiển vi đảo ngược Leica DM IL LED | Ecolink",
+      "cardName": "Kính hiển vi soi tế bào sống Leica DM IL LED",
+      "h1": "Kính hiển vi đảo ngược Leica DM IL LED dùng để quan sát tế bào sống",
+      "seoTitle": "Kính hiển vi soi ngược tế bào sống Leica DM IL LED",
+      "metaDescription": "Quan sát tế bào sống trong bình nuôi cấy với Leica DM IL LED. Xem khoảng làm việc, vật kính và tùy chọn tương phản pha phù hợp với mẫu.",
+      "variantHeadings": []
+    },
+    {
+      "ref": "K09",
+      "path": "/san-pham/kinh-hien-vi-dao-nguoc-thunder",
+      "modelLabel": "THUNDER Imager Cell",
+      "previousCard": "Kính hiển vi đảo ngược THUNDER",
+      "previousH1": "Kính hiển vi huỳnh quang Leica THUNDER Imager Cell",
+      "previousTitle": "Kính hiển vi huỳnh quang Leica THUNDER Imager Cell | Ecolink",
+      "cardName": "Kính hiển vi huỳnh quang Leica THUNDER Imager Cell",
+      "h1": "Kính hiển vi huỳnh quang Leica THUNDER Imager Cell",
+      "seoTitle": "Kính hiển vi huỳnh quang Leica THUNDER Imager Cell",
+      "metaDescription": "Leica THUNDER Imager Cell hỗ trợ ghi ảnh huỳnh quang tế bào và mẫu 3D. Tìm hiểu cách Computational Clearing giảm ảnh hưởng của ánh sáng ngoài tiêu điểm.",
+      "variantHeadings": []
+    },
+    {
+      "ref": "K10",
+      "path": "/san-pham/kinh-hien-vi-thang-dung-dm500",
+      "modelLabel": "DM500",
+      "previousCard": "Kính hiển vi thẳng đứng DM500",
+      "previousH1": "Kính hiển vi thẳng đứng DM500 – Leica Microsystems",
+      "previousTitle": "Kính hiển vi giáo dục Leica DM500 | Ecolink",
+      "cardName": "Kính hiển vi sinh học Leica DM500",
+      "h1": "Kính hiển vi sinh học Leica DM500 dùng trong giảng dạy",
+      "seoTitle": "Kính hiển vi sinh học Leica DM500 cho giảng dạy",
+      "metaDescription": "Leica DM500 phù hợp với lớp thực hành sinh học cơ bản. Xem cấu hình vật kính, chiếu sáng LED và tùy chọn quan sát tiêu bản trong phòng học.",
+      "variantHeadings": []
+    },
+    {
+      "ref": "K11",
+      "path": "/san-pham/kinh-hien-vi-thang-dung-dm750",
+      "modelLabel": "DM750",
+      "previousCard": "Kính hiển vi thẳng đứng DM750",
+      "previousH1": "Kính hiển vi thẳng đứng DM750 – Leica Microsystems",
+      "previousTitle": "Kính hiển vi giáo dục Leica DM750 | Ecolink",
+      "cardName": "Kính hiển vi sinh học Leica DM750",
+      "h1": "Kính hiển vi sinh học Leica DM750 cho thực hành y sinh",
+      "seoTitle": "Kính hiển vi sinh học Leica DM750 cho thực hành y sinh",
+      "metaDescription": "Leica DM750 dùng cho thực hành mô học, tế bào học và vi sinh. Xem cấu hình vật kính và tùy chọn kết nối camera phục vụ đào tạo y sinh.",
+      "variantHeadings": []
+    },
+    {
+      "ref": "K12",
+      "path": "/san-pham/kinh-hien-vi-ky-thuat-so-dvm6-a",
+      "modelLabel": "DVM6 A",
+      "previousCard": "Kính hiển vi kỹ thuật số DVM6 A",
+      "previousH1": "Kính hiển vi kỹ thuật số DVM6 A – Leica Microsystems",
+      "previousTitle": "Kính hiển vi kỹ thuật số Leica DVM6 A | Ecolink",
+      "cardName": "Kính hiển vi kỹ thuật số 3D Leica DVM6 A",
+      "h1": "Kính hiển vi kỹ thuật số 3D Leica DVM6 A dùng để kiểm tra bề mặt",
+      "seoTitle": "Kính hiển vi kỹ thuật số 3D Leica DVM6 A",
+      "metaDescription": "Leica DVM6 A hỗ trợ quan sát bề mặt linh kiện, ghép ảnh đa tiêu cự và dựng ảnh 3D. Xem cấu hình quang học và phần mềm cho nhu cầu đo kiểm.",
+      "variantHeadings": []
+    },
+    {
+      "ref": "K13",
+      "path": "/san-pham/kinh-hien-vi-soi-noi-leica-ivesta-3",
+      "modelLabel": "Ivesta 3",
+      "previousCard": "Kính hiển vi soi nổi Leica Ivesta 3",
+      "previousH1": "Kính hiển vi soi nổi Leica Ivesta 3",
+      "previousTitle": "Kính hiển vi soi nổi Leica Ivesta 3 | Zoom 9:1 | Ecolink",
+      "cardName": "Kính hiển vi soi nổi Leica Ivesta 3",
+      "h1": "Kính hiển vi soi nổi Leica Ivesta 3",
+      "seoTitle": "Kính hiển vi soi nổi Leica Ivesta 3 kiểm tra linh kiện",
+      "metaDescription": "Leica Ivesta 3 dùng để quan sát, kiểm tra và lắp ráp linh kiện dưới kính soi nổi. Xem dải zoom, khoảng làm việc và tùy chọn camera.",
+      "variantHeadings": []
+    },
+    {
+      "ref": "K14",
+      "path": "/san-pham/kinh-hien-vi-vi-phau-laser-leica-lmd6",
+      "modelLabel": "LMD6",
+      "previousCard": "Kính hiển vi vi phẫu cắt laser Leica LMD6",
+      "previousH1": "Kính hiển vi vi phẫu cắt laser Leica LMD6",
+      "previousTitle": "Leica LMD6 - Kính hiển vi vi phẫu cắt laser | Ecolink",
+      "cardName": "Hệ thống vi phẫu laser Leica LMD6",
+      "h1": "Hệ thống vi phẫu laser Leica LMD6 dùng để tách tế bào và vùng mô",
+      "seoTitle": "Hệ thống vi phẫu laser Leica LMD6 cho mô mềm",
+      "metaDescription": "Leica LMD6 hỗ trợ cắt tách tế bào và vùng mô mềm đã chọn dưới kính hiển vi. Tìm hiểu nguyên lý thu mẫu bằng trọng lực và ứng dụng nghiên cứu.",
+      "variantHeadings": []
+    },
+    {
+      "ref": "K15",
+      "path": "/san-pham/kinh-hien-vi-vi-phau-laser-leica-lmd7",
+      "modelLabel": "LMD7",
+      "previousCard": "Kính hiển vi vi phẫu cắt laser Leica LMD7",
+      "previousH1": "Kính hiển vi vi phẫu cắt laser Leica LMD7",
+      "previousTitle": "Leica LMD7 - Kính hiển vi vi phẫu cắt laser | Ecolink",
+      "cardName": "Hệ thống vi phẫu laser Leica LMD7",
+      "h1": "Hệ thống vi phẫu laser Leica LMD7 cho mẫu mô dày và cứng",
+      "seoTitle": "Hệ thống vi phẫu laser Leica LMD7 cho mô dày và cứng",
+      "metaDescription": "Leica LMD7 có công suất laser cao hơn LMD6 và nhiều tùy chỉnh hơn khi cắt tách mô. Khả năng xử lý phụ thuộc vào loại mẫu và độ dày.",
+      "variantHeadings": []
+    }
+  ]
+}

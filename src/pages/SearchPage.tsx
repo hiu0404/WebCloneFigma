@@ -4,7 +4,7 @@ import { FiArrowRight, FiClock, FiSearch, FiX } from 'react-icons/fi'
 import { SeoHead } from '../components/SeoHead'
 import { productMainImageUrl } from '../lib/productImages'
 import { productUrl } from '../lib/seo'
-import { matchesSiteSearch, normalizeSiteSearch, siteSearchRank } from '../lib/siteSearch'
+import { microscopeTerms, matchesSiteSearch, normalizeSiteSearch, siteSearchRank } from '../lib/siteSearch'
 import { matchesVitroAntibodySearch, vitroAntibodySearchItems } from '../lib/vitroAntibodySearch'
 import { addSearchHistory, clearSearchHistory, removeSearchHistory, useSearchHistory } from '../lib/searchHistory'
 import { selectSearchRecommendations } from '../lib/searchRecommendations'
@@ -63,13 +63,13 @@ function toResults(products: Product[], microscopes: Microscope[], forensic: For
       id: `microscope:${item.id}`, group: 'equipment' as const, title: item.name,
       description: item.shortDescription || '', imageUrl: item.imageUrl, href: productUrl(item, 'microscope'),
       identifiers: [item.model], brand: item.brand || '',
-      searchFields: [item.name, item.model, item.brand || '', item.shortDescription || ''],
+      searchFields: [microscopeTerms(item), item.shortDescription || ''],
     })),
     ...forensic.filter((item) => item.status === 'active').map((item) => ({
       id: `forensic:${item.id}`, group: 'equipment' as const, title: item.name,
       description: item.shortDescription || '', imageUrl: item.imageUrl, href: productUrl(item, 'forensic'),
       identifiers: [item.model],
-      searchFields: [item.name, item.model, item.shortDescription || ''],
+      searchFields: [microscopeTerms(item), item.shortDescription || ''],
     })),
     ...picc.filter((item) => item.status === 'active').map((item) => ({
       id: `picc:${item.id}`, group: 'equipment' as const, title: item.name,

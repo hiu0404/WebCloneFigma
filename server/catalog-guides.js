@@ -1,3 +1,4 @@
+import { reviewedScope, variantBlocks } from './leica.js'
 import { detailedPathology } from './bio-optica-four.js'
 import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
@@ -41,7 +42,7 @@ function alternatives(item, edition, catalog) {
   if (item.editorial?.disableSuggestions) return []
   return edition.related.flatMap(slug => {
     const other = catalog.find(p => p.canonicalPath === '/san-pham/'+publicProductSlug(slug) && p.status === 'active' && !p.editorial?.noindex)
-    return other ? [[other.canonicalPath, other.seoName || (!other.editorial?.seoTitle && editions[slug]?.headline) || other.seoTitle?.split(' | ')[0] || other.name]] : []
+    return other ? [[other.canonicalPath, reviewedScope(other) ? other.name : other.seoName || (!other.editorial?.seoTitle && editions[slug]?.headline) || other.seoTitle?.split(' | ')[0] || other.name]] : []
   })
 }
 
@@ -83,7 +84,9 @@ function pathologyProfile(item, catalog) {
 export function catalogProfile(item, catalog) {
   if (!Object.hasOwn(publicEditions, item.slug)) return pathologyProfile(item, catalog)
   const e = publicEditions[item.slug]
-  if (['id','name','brand','model','sku'].some(k => (item[k] || '') !== e[k])) return
+  const scope = reviewedScope(item)
+  if (item.name !== e.name && item.name !== scope?.cardName) return
+  if (['id','brand','model','sku'].some(k => (item[k] || '') !== e[k])) return
   const source = [item.description,item.specs,item.pdfUrl,item.manufacturerUrl].join('\n').replaceAll('\r\n','\n')
   if (createHash('sha256').update(source).digest('hex') !== e.review) return
 
@@ -102,7 +105,7 @@ export function catalogProfile(item, catalog) {
   const extra = paragraphs.splice(2)
   const sections = [
     {id:'tong-quan',title:'Tổng quan về '+e.label,blocks:paragraphs},
-    {id:'lua-chon',title:e.heading,blocks:[{text:e.example}]},
+    {id:'lua-chon',title:e.heading,blocks:[{text:e.example},...variantBlocks(item)]},
     {id:'thong-so',title:(goods?'Đặc điểm và quy cách ':'Thông số kỹ thuật ')+e.label,blocks:[{table:'specs'}]},
     {id:'doi-chieu',title:goods?'Cách đối chiếu khi đặt hàng':'Các điểm cần kiểm tra khi chọn cấu hình',blocks:[
       {heading:'Đối chiếu '+e.label+' với nhu cầu của đơn vị',columns:['Hạng mục','Nội dung cần đối chiếu'],rows:e.criteria},

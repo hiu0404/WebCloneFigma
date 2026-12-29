@@ -127,3 +127,15 @@ body:has([data-hotline-visible]) .hotline { display: none; }
 }
 
 body:has([data-inline-contact]) .hotline { display: none; }
+
+/* Leave the text links clear of the consultation pill on wide catalogues. */
+@media (min-width: 601px) {
+  body:has(:global(.microscope-apps)) .hotline {
+    width: 52px;
+    height: 52px;
+    padding: 0;
+    justify-content: center;
+    left: 8px;
+  }
+  body:has(:global(.microscope-apps)) .label { display: none; }
+}

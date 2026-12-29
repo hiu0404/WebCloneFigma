@@ -1,3 +1,4 @@
+import { reviewedScope } from './leica.js'
 import { questions } from './trimming-tech-130.js'
 import fs from 'node:fs'
 import path from 'node:path'
@@ -24,7 +25,9 @@ export function withCatalogAdditions(item, { publicView = false } = {}) {
   const entry = additions[item.id]
   // Accept the corrected editorial spellings when an administrator saves the record.
   const identity = value => String(value || '').toLocaleLowerCase('vi').replace(/^casette có nắp$/, 'cassette có nắp')
-  if (!entry || identity(entry.name) !== identity(item.title || item.name) || identity(entry.brand) !== identity(item.brand)) return item
+  if (!entry || identity(entry.brand) !== identity(item.brand)) return item
+  if (identity(entry.name) !== identity(item.title || item.name) &&
+      !(item.name && item.name === reviewedScope(item)?.cardName)) return item
   const identifier = item.model || item.sku
   if (identity(entry.model) !== identity(identifier) && (entry.model || !matchesReviewedIdentifier(item, identifier))) return item
   // Preserve editorial overrides. Only resolve the previously published Leica redirect.

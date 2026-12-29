@@ -13,7 +13,9 @@ import {
   type MicroscopeCategory,
 } from '../data/microscopes'
 import { apiGetMicroscopeCategories } from '../services/microscopeCategoryService'
-import { apiGetMicroscopes } from '../services/microscopeService'
+import { MicroscopeApplications, type ApplicationGroup } from '../lib/MicroscopeApplications.js'
+import { Link } from 'react-router-dom'
+import { apiGetMicroscopeCatalog } from '../services/microscopeService'
 import { compareByDisplayOrder } from '../lib/adminStore'
 import { CategorySeo } from '../components/CategorySeo'
 import { CategoryLandingIntro } from '../components/CategoryLandingIntro'
@@ -25,12 +27,14 @@ const MicroscopePage = () => {
   const [, , categorySlug, subcategorySlug] = cmsCategoryPath('/kinh-hien-vi/' + (params.categorySlug || '') + (params.subcategorySlug ? '/' + params.subcategorySlug : '')).split('/')
   const [categories, setCategories] = useState<MicroscopeCategory[]>([])
   const [microscopes, setMicroscopes] = useState<Microscope[]>([])
+  const [comparison, setComparison] = useState<Microscope[]>([])
+  const [groups, setGroups] = useState<ApplicationGroup[]>([])
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
     let alive = true
-    Promise.all([apiGetMicroscopeCategories(), apiGetMicroscopes()])
-      .then(([categoryList, microscopeList]) => {
+    Promise.all([apiGetMicroscopeCategories(), apiGetMicroscopeCatalog()])
+      .then(([categoryList, {items:microscopeList,comparison,groups}]) => {
         if (!alive) return
         const activeCategories = categoryList.filter((category) =>
           isActiveMicroscopeCategory(category) &&
@@ -38,6 +42,8 @@ const MicroscopePage = () => {
         )
         const activeSlugs = new Set(activeCategories.map((item) => item.slug))
         setCategories(activeCategories)
+        setComparison(comparison)
+        setGroups(groups)
         setMicroscopes(
           microscopeList.filter(
             (item) => (item.status ?? 'active') === 'active' && activeSlugs.has(item.categorySlug),
@@ -85,7 +91,7 @@ const MicroscopePage = () => {
 
   const childSlugs = categories.filter((category) => category.parentSlug === selectedSlug).map((category) => category.slug)
   const shownMicroscopes = [...(selectedSlug === 'all'
-    ? microscopes
+    ? [...microscopes,...comparison]
     : microscopes.filter((item) => item.categorySlug === selectedSlug || childSlugs.includes(item.categorySlug)))].sort(compareByDisplayOrder)
 
   const selectedTitle =
@@ -129,7 +135,9 @@ const MicroscopePage = () => {
                     </div>
                 </section>
         <h1 className={styles.title}>{selectedTitle}</h1>
-        <CategoryLandingIntro canonical={canonical} deferGuide />
+        <CategoryLandingIntro canonical={canonical} deferGuide names={new Map(microscopes.map(p=>[`/san-pham/${p.slug}`,p.name]))} />
+
+        {!categorySlug && <MicroscopeApplications groups={groups} link={Link} />}
 
         <div className={styles.categorypage}>
           <ProductCategorySidebar

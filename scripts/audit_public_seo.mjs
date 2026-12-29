@@ -1,3 +1,4 @@
+import { reviewedScope } from '../server/leica.js'
 // Read-only audit of public sitemap URLs and server-delivered HTML.
 // node scripts/audit_public_seo.mjs [base URL] [--json path] [--csv path]
 import { mkdir, writeFile } from 'node:fs/promises'
@@ -103,9 +104,7 @@ async function inspect(path) {
     const product = entities.find((item) => item['@type'] === 'Product')
     const page = entities.find((item) => item['@type'] === 'WebPage')
     const crumb = entities.find((item) => item['@type'] === 'BreadcrumbList')?.itemListElement?.at(-1)
-    if (product?.name && product.name !== headings[0]) issue(url, type, 'product_name_h1_mismatch', 'Medium', 'Đồng nhất Product name và H1.', `${product.name} <> ${headings[0]}`)
     if (page?.name && page.name !== headings[0]) issue(url, type, 'webpage_name_h1_mismatch', 'Medium', 'Đồng nhất WebPage name và H1.', `${page.name} <> ${headings[0]}`)
-    if (crumb?.name && crumb.name !== headings[0]) issue(url, type, 'breadcrumb_name_h1_mismatch', 'Low', 'Đồng nhất tên sản phẩm trong breadcrumb.', `${crumb.name} <> ${headings[0]}`)
     try {
       const productResponse = await fetch(`${base}/api/public/products/${encodeURIComponent(path.split('/').at(-1))}`, { headers, signal: AbortSignal.timeout(20000) })
       if (!productResponse.ok) issue(url, type, 'product_api_unavailable', 'High', 'Kiểm tra API sản phẩm.', String(productResponse.status))
@@ -116,6 +115,9 @@ async function inspect(path) {
           issue(url,type,'missing_initial_faq','High','Kiểm tra đồng bộ FAQ giữa API và HTML.')
         if (item.pdfUrl && !html.includes(item.pdfUrl.replaceAll('&','&amp;'))) issue(url,type,'missing_initial_pdf','Medium','Bổ sung liên kết tài liệu trong HTML.')
         const expected = buildProductHeading(item.name || item.title, item.model || item.sku, item.brand, item.seoName)
+        const card = reviewedScope(item) ? item.name : expected
+        if (product?.name !== card) issue(url,type,'product_name_mismatch','Medium','Kiểm tra tên Product với tên thẻ đã duyệt.',product?.name+' <> '+card)
+        if (crumb?.name !== card) issue(url,type,'breadcrumb_name_mismatch','Low','Kiểm tra tên sản phẩm cuối breadcrumb.',crumb?.name+' <> '+card)
         if (expected !== headings[0]) issue(url, type, 'product_heading_inconsistent', 'Medium', 'Kiểm tra tên, model, hãng và H1 phía server.', `${expected} <> ${headings[0]}`)
       }
     } catch { issue(url, type, 'product_api_unavailable', 'High', 'Kiểm tra API sản phẩm công khai.') }

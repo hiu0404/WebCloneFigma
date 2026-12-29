@@ -119,7 +119,7 @@ export function buildProductSeoSchema(product, siteUrl, breadcrumbs = []) {
   const productEntity = {
     '@type': 'Product',
     '@id': `${canonical}#product`,
-    name: heading,
+    name: breadcrumbs.at(-1)?.name === product.name ? product.name : heading,
     description: product.seoDescription,
     url: canonical,
     mainEntityOfPage: { '@id': canonical },
