@@ -78,8 +78,8 @@ def manifest(path):
     return result
 
 
-def strict_tree(folder, stage_links=None):
-    # Do not traverse symlinks, bind mounts, special files or multi-link files.
+def strict_tree(folder, stage_links=None, *, historical=False):
+    # Never follow symlinks or cross mounts. Record linked files only in known trees.
     # The one project-created node_modules link is only unlinked, never followed.
     require(folder.parent == ROOT and PATTERN.fullmatch(folder.name)
             and folder.resolve(strict=True) == folder and folder.is_dir(), 'path')
@@ -112,7 +112,11 @@ def strict_tree(folder, stage_links=None):
         else:
             require(stat.S_ISREG(st.st_mode), 'special-file')
             if st.st_nlink != 1:
-                require(stage_links is not None and name.startswith('stage/'), 'hardlink-outside-stage')
+                # Inventory only. Never pass these expanded trees to recursive removal.
+                mirror = historical and not folder.name.startswith('ecolink-phase6.') and (
+                    name.startswith(('previous-dist/', 'verify/dist/', 'verify/public/uploads/', 'verify/server/data/')))
+                require(stage_links is not None and (name.startswith('stage/') or mirror),
+                        'hardlink-outside-stage')
                 key = (st.st_dev, st.st_ino)
                 entry = stage_links.setdefault(key, dict(dev=st.st_dev, inode=st.st_ino,
                     count=st.st_nlink, allocated=getattr(st,'st_blocks',0)*512, paths=[]))
@@ -487,6 +491,14 @@ def legacy_files(row, kind):
         ref,branch,release,old,runner = provenance(b)
     row.update(ref=ref,branch=branch,release=release,old=old,runner=runner)
     git('merge-base','--is-ancestor',release,'HEAD')
+    if 'retired-dist/restore.json' in files and not (b/'previous-dist').exists():
+        receipt=json.loads((b/'retired-dist/restore.json').read_bytes())
+        require(receipt['release']==release and receipt['old']==old and
+                receipt['runtime']==tar.name and receipt['sha256']==digest(tar),'retired-checksum')
+        partial=any(n.startswith('retired-dist/tree/') for n in files)
+        row.update(status='archive-only',reason='interrupted-keep-for-review' if partial
+                   else 'retired-dist-preserved-in-runtime')
+        return
     require('previous-dist/index.html' in files and 'pm2.json' in files and
             not any(f.startswith(('failed-dist/','revert.')) for f in files),'no-activation-or-reverted')
     if large:
@@ -517,7 +529,7 @@ def legacy_files(row, kind):
             row['retain_archive']=str(exc) if isinstance(exc,Unsafe) else type(exc).__name__
 
 
-def inspect(b, used):
+def inspect(b, used, *, historical=False):
     row = dict(path=b, bytes=size(b), status='unknown', reason='unmanaged', action='keep',
                active=str(b) in used, integrity=False, rollback=False)
     try:
@@ -525,7 +537,7 @@ def inspect(b, used):
             return row
         kind=PATTERN.fullmatch(b.name).group(1)
         links={}
-        stamp, files = strict_tree(b,links)
+        stamp, files = strict_tree(b,links,historical=historical)
         row.update(kind=kind,files=files,stamp=stamp,links=list(links.values()),hardlink_groups=len(links))
         if (b/'release').is_file():
             row['created_utc']=datetime.datetime.fromtimestamp((b/'release').stat().st_mtime,datetime.timezone.utc).isoformat()
@@ -598,7 +610,7 @@ def plan(chain, keep):
                 continue
             r['reason'] = 'unique-or-unverified'
         # The rollback chain never uses stage. Verify the runner before pruning.
-        if r['stage_safe'] and '/stage' not in r['runner'].partition('rollback()')[2].partition('\n}')[0]:
+        if r['rank'] > keep and r['stage_safe'] and '/stage' not in r['runner'].partition('rollback()')[2].partition('\n}')[0]:
             r['action'] = 'stage'
         if r['rank'] > keep and (b/'verify/dist').is_dir() and 'verify/dist' not in r['runner'].partition('rollback()')[2].partition('\n}')[0]:
             if all(digest(b/n) == r['archive'].get(n[7:]) for n in r['files'] if n.startswith('verify/dist/')):
@@ -731,6 +743,337 @@ def history_plan(rows,chain,keep,live):
             row.update(action='keep',reason='history-review-'+type(exc).__name__)
 
 
+# Explicit inventory of the successful/possibly successful pre-Phase 6 runs
+# reviewed for this maintenance window. Membership alone never proves safety.
+HISTORY = frozenset("""
+bpro450.O0G3Rbnm bpro450.WPKw6R1G catalog-guides.7Hj3U5NA catalog.leuutjn0
+lastmod.LmmUDZQA mobile-news.FDo8EH5E pathology-five.0YMRVXRU
+pathology-scope.Ro3fvaWo phase5.q9b8qfxC phase5.wnSGc1hT
+bio4.v2iYo8R3 catalog-docs.nx4IDiJ7 faq-images.J1I7hDqU phase3.OikwkcZC
+phase4.B49qrEpp phase51.4hLr35O9 product-display.ykFbo8r7 seo-parity.pQxBXbAq
+tt130.8r5wsR26
+""".split())
+PINS = ('phase6.5LTtdU7B','phase6.xdxmbpOo')
+MIRRORS = ('stage/public/', 'stage/reports/', 'stage/src/', 'stage/scripts/media/node_modules/',
+           'verify/public/uploads/', 'verify/dist/', 'previous-dist/')
+
+
+def pinned(chain):
+    require(len(chain)>=2 and all(r['path']==ROOT/('ecolink-'+name) and r['rollback']
+            and r['integrity'] and not r['active'] and r['status']=='success'
+            for r,name in zip(chain,PINS)), 'expected-two-verified-rollbacks')
+    return {r['path'] for r in chain[:2]}
+
+
+def historical_path(b):
+    return b.parent==ROOT and b.name.startswith('ecolink-') and b.name[8:] in HISTORY
+
+
+def identity(st):
+    return (st.st_dev,st.st_ino,st.st_nlink,st.st_size,st.st_mode,st.st_ctime_ns)
+
+
+def compact_files(row, deps):
+    b, archive = row['path'], row['archive']
+    tracked = git_files(row['release'])
+    runtime = 'runtime.tar.gz' if row['kind'] in EARLY else 'runtime.tgz'
+    require(runtime in row['files'], 'no-runtime')
+    row['runtime_hash'] = digest(b/runtime)
+    row['runtime_file'] = runtime
+    row['source_hash'] = digest(b/('source.tar.gz' if row['kind'] in EARLY else 'source.tgz'))
+    files = {}
+    for name in row['files']:
+        if not name.startswith(MIRRORS):
+            continue
+        path = b/name
+        st = path.lstat()
+        require(stat.S_ISREG(st.st_mode), 'file-changed')
+        key = name.split('/',1)[1]
+        proof = None
+        h = digest(path)
+        if name.startswith('previous-dist/'):
+            key = 'dist/'+key
+        if name.startswith('stage/scripts/media/node_modules/'):
+            if name not in deps or h!=deps[name] or '/semver/bin/' in name:
+                continue
+            proof = 'both-protected-dependency-copies'
+        elif archive.get(key)==h:
+            proof = runtime+':'+key
+        elif name.startswith('stage/') and not key.startswith('public/uploads/') and (
+                key in tracked and blob_matches(path,tracked[key])):
+            proof = row['release']+':'+key
+        if proof:
+            files[path] = dict(id=identity(st),sha256=h,proof=proof,
+                               allocated=getattr(st,'st_blocks',0)*512)
+    return files
+
+
+def closed_plan(files, rows, inventory):
+    # A shared inode is eligible only as one closed group, even across releases.
+    # Retire a previous-dist tree as a complete unit or leave it at its old path.
+    known = {(g['dev'],g['inode']):g for g in inventory}
+    groups = {}
+    for path,item in files.items():
+        groups.setdefault(item['id'][:2],[]).append(path)
+    blocked = set()
+    for key,paths in groups.items():
+        count = files[paths[0]]['id'][2]
+        if count==1 and len(paths)==1:
+            continue
+        g = known.get(key)
+        if not (g and g['complete'] and g['scan_exit']==0 and g['count']==count==len(paths)<=64
+                and set(g['names'])==set(map(str,paths))
+                and all(files[p]['id']==files[paths[0]]['id'] for p in paths)):
+            blocked.update(paths)
+    units = [set(paths) for paths in groups.values() if len(paths)>1]
+    for r in rows:
+        b = r['path']
+        actual = {b/n for n in r['files'] if n.startswith('previous-dist/')}
+        saved = {b/'previous-dist'/n[5:] for n in r['archive'] if n.startswith('dist/')}
+        if actual!=saved or not actual.issubset(files) or os.path.lexists(b/'retired-dist'):
+            blocked.update(actual)
+        units.append(actual)
+    while True:
+        old = len(blocked)
+        for unit in units:
+            if not blocked.isdisjoint(unit):
+                blocked.update(unit)
+        if len(blocked)==old:
+            break
+    return [paths for paths in groups.values() if paths[0] not in blocked]
+
+
+def compact_plan(rows, chain, inventory, live):
+    protected = pinned(chain)
+    retained = {}
+    for r in chain[:2]:
+        for n,h in r['archive'].items():
+            retained.setdefault(n,set()).add(h)
+    deps = {}
+    for n in chain[0]['files'].keys() & chain[1]['files'].keys():
+        if n.startswith('stage/scripts/media/node_modules/'):
+            h = digest(chain[0]['path']/n)
+            if h==digest(chain[1]['path']/n):
+                deps[n] = h
+    files, eligible = {}, []
+    for r in rows:
+        b = r['path']
+        r.update(action='keep',planned_bytes=0)
+        if b in protected or not historical_path(b) or r['status']!='historical' or not r['integrity']:
+            continue
+        if r['active']:
+            r['reason']='busy'
+            continue
+        try:
+            git('merge-base','--is-ancestor',r['release'],chain[1]['old'])
+            r['comparison'] = compare_runtime(r,retained,live)
+            files.update(compact_files(r,deps))
+            eligible.append(r)
+        except (OSError,Unsafe,subprocess.SubprocessError,ValueError) as exc:
+            r['reason']='history-review-'+type(exc).__name__
+    groups = closed_plan(files,eligible,inventory)
+    selected = {p for group in groups for p in group}
+    counted = {g[0] for g in groups}
+    for r in eligible:
+        b = r['path']
+        chosen = [b/n for n in r['files'] if b/n in selected]
+        r.update(planned_bytes=sum(files[p]['allocated'] for p in chosen if p in counted),
+                 compact_files=len(chosen), compact_links=sum(files[p]['id'][2]>1 for p in chosen),
+                 withheld=sum(b/n in files and b/n not in selected for n in r['files']),
+                 retire_dist=b/'previous-dist/index.html' in selected,
+                 reason='compact-mirrors-keep-archives' if chosen else 'no-closed-duplicates')
+    return files,groups,[r for r in eligible if r['compact_files']]
+
+
+def compact_location(path, retired):
+    rel = path.relative_to(ROOT)
+    b = ROOT/rel.parts[0]
+    name = path.relative_to(b).as_posix()
+    require(historical_path(b) and '..' not in rel.parts and name.startswith(MIRRORS),'compact-scope')
+    if name.startswith('previous-dist/'):
+        require(b in retired, 'unretired-dist')
+        return b/'retired-dist/tree'/name.split('/',1)[1]
+    return path
+
+
+def compact_unlink(group, files, retired):
+    # Open every parent without following links. Hold the inode open throughout
+    # the operation and verify its decreasing link count on each unlinkat.
+    with contextlib.ExitStack() as stack:
+        require(len(group)<=64,'compact-group-too-large')
+        names = []
+        def directory(name, parent=None):
+            fd = os.open(name,os.O_RDONLY|os.O_DIRECTORY|os.O_NOFOLLOW,dir_fd=parent)
+            stack.callback(os.close,fd)
+            return fd
+        root = directory(ROOT)
+        for p in group:
+            dest = compact_location(p,retired)
+            parent = root
+            for part in dest.relative_to(ROOT).parts[:-1]:
+                parent = directory(part,parent)
+            st = os.stat(dest.name,dir_fd=parent,follow_symlinks=False)
+            require(identity(st)==files[p]['id'] and stat.S_ISREG(st.st_mode)
+                    and st.st_nlink==len(group) and files[p]['id']==files[group[0]]['id'],
+                    'compact-inode-changed')
+            names.append((parent,dest.name))
+        parent,name = names[0]
+        fd = os.open(name,os.O_RDONLY|os.O_NOFOLLOW|os.O_NONBLOCK,dir_fd=parent)
+        stream = stack.enter_context(os.fdopen(fd,'rb'))
+        expected = files[group[0]]['id']
+        require(identity(os.fstat(fd))==expected and sha(stream)==files[group[0]]['sha256'],
+                'compact-content-changed')
+        for i,(parent,name) in enumerate(names):
+            require(identity(os.fstat(fd))==expected and expected[2]==len(group)-i and
+                    identity(os.stat(name,dir_fd=parent,follow_symlinks=False))==expected,
+                    'compact-link-changed')
+            os.unlink(name,dir_fd=parent)
+            expected = identity(os.fstat(fd))
+            require(expected[2]==len(group)-i-1,'compact-link-count')
+
+
+def compact_check(rows,chain,baseline):
+    protected = pinned(chain)
+    used,_ = references()
+    require(snapshot()==baseline and not (APP/'server/data/public-revisions.json.lock').exists(),
+            'production-changing')
+    for r in [*chain[:2],*rows]:
+        b = r['path']
+        require(str(b) not in used and strict_tree(b,{},historical=b not in protected)[0]==r['stamp'],
+                'compact-busy-or-changed')
+    for r in rows:
+        b = r['path']
+        require(historical_path(b) and b not in protected and r['status']=='historical' and
+                r['integrity'] and not r['active'] and digest(b/r['runtime_file'])==r['runtime_hash'],
+                'compact-unverified')
+
+
+def bundle_sources(rows,report_rows,baseline,chain):
+    """Only after retiring historical builds. Never move runtime or protected sources."""
+    candidates = {}
+    for r in rows:
+        b = r['path']
+        if not (historical_path(b) and r['retire_dist'] and r['integrity'] and r['status']=='historical'
+                and (b/'retired-dist/restore.json').is_file() and not (b/'previous-dist').exists()):
+            continue
+        src = b/('source.tar.gz' if r['kind'] in EARLY else 'source.tgz')
+        st = src.lstat()
+        if not stat.S_ISREG(st.st_mode) or st.st_nlink!=1 or not SHA.fullmatch(r['old']):
+            continue
+        ref = 'refs/heads/'+r['branch']
+        if rev(ref)!=r['old'] or not re.fullmatch(r'refs/heads/[a-zA-Z0-9_.\-/]+',ref):
+            continue
+        require(digest(src)==r['source_hash'],'source-changed')
+        candidates[src] = dict(old=r['old'],ref=ref,sha256=r['source_hash'],id=identity(st))
+    if len(candidates)<2:
+        write_report('COMPACT_SOURCE_SKIP',reason='not-enough-independent-archives')
+        return
+    # Store the self-contained pack outside both the checkout and old releases.
+    # Import into an empty, separate object database with no borrowing from APP.
+    require(not any(os.environ.get(n) for n in ('GIT_DIR','GIT_WORK_TREE','GIT_OBJECT_DIRECTORY',
+                'GIT_ALTERNATE_OBJECT_DIRECTORIES','GIT_COMMON_DIR','GIT_INDEX_FILE')), 'git-environment')
+    with tempfile.TemporaryDirectory(dir=ROOT,prefix='.source-check.') as tmp:
+        scratch = Path(tmp)
+        package = scratch/'package'
+        package.mkdir(mode=0o700)
+        bundle = package/'source.bundle'
+        git('bundle','create',str(bundle),*sorted({v['ref'] for v in candidates.values()}))
+        bare = scratch/'verify.git'
+        run('git','init','-q','--bare','--template=',str(bare))
+        run('git','bundle','verify',str(bundle),cwd=bare)
+        run('git','bundle','unbundle',str(bundle),cwd=bare)
+        require(not (bare/'objects/info/alternates').exists(),'bundle-external-objects')
+        run('git','fsck','--full','--no-reflogs',*sorted({x['old'] for x in candidates.values()}),cwd=bare)
+        restored = {}
+        for path,meta in candidates.items():
+            rebuilt = run('git','archive','--format=tar.gz',meta['old'],cwd=bare)
+            if hashlib.sha256(rebuilt).hexdigest()==meta['sha256']:
+                restored[path]=meta
+        if sum(v['id'][3] for v in restored.values()) <= bundle.stat().st_size+MIB:
+            write_report('COMPACT_SOURCE_SKIP',reason='insufficient-byte-identical-savings',
+                         matched=len(restored),total=len(candidates))
+            return
+        checksum=digest(bundle)
+        with (package/'manifest.json').open('x') as out:
+            json.dump(dict(bundle_sha256=checksum,git=git('--version').decode().strip(),
+                           sources={str(p):m for p,m in restored.items()}),out,indent=2)
+            out.flush()
+            os.fsync(out.fileno())
+        with bundle.open('r+b') as stream:
+            os.fsync(stream.fileno())
+        dest=ROOT/('ecolink-source-bundle.'+str(time.time_ns()))
+        require(not os.path.lexists(dest),'bundle-exists')
+        package.rename(dest)
+        report_rows.append(dict(path=dest,action='keep'))
+        if sys.platform=='linux':
+            for parent in (dest,ROOT):
+                fd=os.open(parent,os.O_RDONLY|os.O_DIRECTORY|os.O_NOFOLLOW)
+                try:
+                    os.fsync(fd)
+                finally:
+                    os.close(fd)
+    require(digest(dest/'source.bundle')==checksum and snapshot()==baseline and
+            json.loads((dest/'manifest.json').read_bytes())['bundle_sha256']==checksum,'bundle-recheck')
+    used,_=references()
+    protected=pinned(chain)
+    require(all(strict_tree(r['path'],{})[0]==r['stamp'] for r in chain[:2]),'protected-changed')
+    write_report('COMPACT_SOURCE_BUNDLE',path=dest,verified=len(restored),total=len(candidates),sha256=checksum)
+    for path,meta in restored.items():
+        b=path.parent
+        require(historical_path(b) and b not in protected and str(b) not in used
+                and (b/'retired-dist').resolve(strict=True)==b/'retired-dist'
+                and not (APP/'server/data/public-revisions.json.lock').exists()
+                and path.resolve(strict=True)==path and identity(path.lstat())==meta['id']
+                and digest(path)==meta['sha256'] and rev('HEAD')==baseline['head'],'source-drift')
+        with (b/'retired-dist/source.json').open('x') as out:
+            json.dump(dict(bundle=str(dest/'source.bundle'),bundle_sha256=checksum,**meta),out)
+            out.flush()
+            os.fsync(out.fileno())
+        require(identity(path.lstat())==meta['id'],'source-changed')
+        path.unlink()
+        write_report('COMPACT_SOURCE_PACKED',path=path,commit=meta['old'])
+
+
+def compact_apply(plan_data,chain,baseline):
+    files,groups,rows = plan_data
+    compact_check(rows,chain,baseline)
+    if not groups:
+        return
+    # An obsolete release must never present a partly pruned previous-dist to
+    # its old rollback runner. Keep both tar archives and the exact restore map.
+    retired = set()
+    journal = REPORTS/('compact-'+str(time.time_ns())+'.json')
+    with journal.open('x') as f:
+        json.dump(dict(files={str(p):files[p] for g in groups for p in g},
+                       archives={str(r['path']/r['runtime_file']):r['runtime_hash'] for r in rows}),f)
+        f.flush()
+        os.fsync(f.fileno())
+    write_report('COMPACT_START',journal=journal,groups=len(groups))
+    for r in rows:
+        if not r['retire_dist']:
+            continue
+        b = r['path']
+        folder = b/'retired-dist'
+        folder.mkdir(mode=0o700)
+        with (folder/'restore.json').open('x') as out:
+            json.dump(dict(runtime=r['runtime_file'],sha256=r['runtime_hash'],member='dist/',
+                           old=r['old'],release=r['release'],journal=str(journal)),out)
+            out.flush()
+            os.fsync(out.fileno())
+        (b/'previous-dist').rename(folder/'tree')
+        retired.add(b)
+        write_report('COMPACT_ARCHIVED_DIST',path=b,archive=r['runtime_file'])
+    for i,group in enumerate(groups):
+        if i%512==0:
+            require(rev('HEAD')==baseline['head'] and not (APP/'server/data/public-revisions.json.lock').exists(),
+                    'production-changing')
+        compact_unlink(group,files,retired)
+    for r in rows:
+        require(digest(r['path']/r['runtime_file'])==r['runtime_hash'],'compact-archive-changed')
+        write_report('COMPACT_DONE',path=r['path'],files=r['compact_files'],linked=r['compact_links'],
+                     retired_dist=r['retire_dist'],allocated_once=r['planned_bytes'])
+
+
 def targets(row):
     if row['action']=='prune':
         return row['parts']
@@ -741,7 +1084,7 @@ def targets(row):
 
 def remove(row, protected, target, record):
     b = row['path']
-    require(target in targets(row) and (target == 'stage' or b not in protected), 'protected')
+    require(target in targets(row) and b not in protected, 'protected')
     require(target in ('.','stage','stage/public','stage/public/uploads','stage/reports',
                        'stage/src','verify/public/uploads','verify/dist','build') or
             target in {'verify/dist/'+s for s in ('assets','assetsFull','images','webp','uploads')},
@@ -1114,7 +1457,8 @@ def audit(args):
     write_report('NGINX_LIVE',links=[dict(name=str(p),target=os.readlink(p))
                  for p in Path('/etc/nginx').rglob('*') if p.is_symlink()])
     used, deleted = references()
-    rows = [inspect(b,used) for b in sorted(ROOT.glob('ecolink-*')) if b.is_dir() and not b.is_symlink()]
+    rows = [inspect(b,used,historical=args.compact_history and historical_path(b))
+            for b in sorted(ROOT.glob('ecolink-*')) if b.is_dir() and not b.is_symlink()]
     chain = lineage(rows,git('branch','--show-current').decode().strip(),rev('HEAD'),success_logs())
     journal_root = APP
     clean = not git('diff','--cached','--name-only') and not git(
@@ -1151,9 +1495,17 @@ def audit(args):
     baseline=snapshot()
     live={str(Path(k).relative_to(APP)):v for k,v in baseline['files'].items()
           if Path(k).is_relative_to(APP)}
-    history_plan(rows,chain,args.keep,live)
-    for row in rows:
-        row['planned_bytes']=sum(size(row['path']/p) for p in targets(row))
+    if args.compact_history:
+        compact = compact_plan(rows,chain,link_details,live)
+        estimate = sum(r['planned_bytes'] for r in rows)
+        write_report('COMPACT_PLAN',folders=len(compact[2]),closed_groups=sum(len(g)>1 for g in compact[1]),
+                     withheld=sum(r.get('withheld',0) for r in rows),
+                     estimated_free_GiB=round((before['free']+estimate)/1024**3,3),
+                     selected_names=sum(len(g) for g in compact[1]),allocated_once=estimate)
+    else:
+        history_plan(rows,chain,args.keep,live)
+        for row in rows:
+            row['planned_bytes']=sum(size(row['path']/p) for p in targets(row))
     write_report('HARDLINK_AUDIT',groups=len(link_details),
                  incomplete=sum(not i['complete'] for i in link_details),
                  planned_bytes=sum(r['planned_bytes'] for r in rows))
@@ -1179,12 +1531,21 @@ def audit(args):
     write_report('DATA_BEFORE',records=baseline['records'],count=len(baseline['files']))
     if not args.apply:
         write_report('RETENTION_DRY_RUN_ONLY',verified=mode['verified'],keep=args.keep,
-                     eligible=sum(len(targets(r)) for r in rows))
+                     eligible=len(compact[1]) if args.compact_history else sum(len(targets(r)) for r in rows))
         return
     protected = {r['path'] for r in chain[:args.keep]}
     warnings = 0
     try:
-        if not any(targets(r) for r in rows):
+        if args.compact_history:
+            require(mode['verified']==2 and not any(targets(r) for r in rows),'standalone-only')
+            if before['free'] < 8*1024**3:
+                compact_apply(compact,chain,baseline)
+                free=capacity()['free']
+                if 1024**3 < free < 8*1024**3:
+                    bundle_sources(compact[2],rows,baseline,chain)
+            else:
+                write_report('COMPACT_SKIP',reason='already-at-least-8-GiB')
+        elif not any(targets(r) for r in rows):
             write_report('NO_ELIGIBLE_TARGETS',verified=sum(bool(r['rollback']) for r in chain))
         else:
             require(mode['verified']==args.keep and snapshot()==baseline,'recheck-before-cleanup')
@@ -1205,6 +1566,9 @@ def audit(args):
         left = total_allocated(rows)
         write_report('BACKUP_AFTER', bytes=left, reclaimed=initial_size-left,
                      free_delta=after['free']-before['free'])
+        if args.compact_history:
+            write_report('COMPACT_SPACE',free_GiB=round(after['free']/1024**3,3),
+                         short_8GiB=max(0,8*1024**3-after['free']),target_8GiB=after['free']>=8*1024**3)
         current = snapshot()
         save('after',current)
         different = sum(baseline['files'].get(k)!=current['files'].get(k)
@@ -1245,7 +1609,10 @@ def options(argv):
     parser.add_argument('--preflight',action='store_true')
     parser.add_argument('--deployed')
     parser.add_argument('--measure')
+    parser.add_argument('--compact-history',action='store_true')
     args = parser.parse_args(argv)
+    require(not args.compact_history or (args.keep==2 and not args.locked and not args.deployed
+            and not args.preflight), 'compact-standalone-only')
     require(args.keep >= 2 and (not args.preflight or args.dry_run)
             and (args.deployed is None or (args.locked and args.apply and args.deployed)), 'options')
     return args

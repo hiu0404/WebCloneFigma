@@ -25,7 +25,7 @@ git archive "$rev" scripts/{backup_retention.py,test_backup_retention.py,cleanup
 for f in "$t"/scripts/*.sh; do bash -n "$f"; done
 python3 -I -B "$t/scripts/test_backup_retention.py" 2>&1 | tee "$t/tests.log" | tail -8
 grep -qx OK "$t/tests.log"
-grep -q '^Ran 40 tests in ' "$t/tests.log"
+grep -q '^Ran 50 tests in ' "$t/tests.log"
 entry="$ops/deploy"
 if [[ -e "$entry" || -L "$entry" ]]; then
   test ! -L "$entry"
@@ -37,9 +37,9 @@ else
 fi
 bash "$entry" --check "$before" "$rev"
 echo "DEPLOY_ENTRY_READY $entry"
-bash "$t/scripts/cleanup-deploy-backups.sh" --apply --keep 2 --measure "$rev" |
+bash "$t/scripts/cleanup-deploy-backups.sh" --compact-history --apply --keep 2 --measure "$rev" |
   tee "$t/check.log" |
-  grep -E '^(NGINX_|SPACE_|BACKUP_|HARDLINK_|RETENTION_|ROLLBACK_STEP|REMOVED |SKIP |NO_ELIGIBLE_TARGETS|DATA_AFTER|HEALTH_AFTER|DEPLOY_SPACE|DRY_RUN .*ecolink-phase6\.)'
+  grep -E '^(SPACE_|COMPACT_|BACKUP_|HARDLINK_|RETENTION_|ROLLBACK_STEP|REMOVED |SKIP |NO_ELIGIBLE_TARGETS|DATA_AFTER|HEALTH_AFTER|DEPLOY_SPACE|DRY_RUN .*ecolink-phase6\.)'
 test "$(git rev-parse HEAD)" = "$before"
 python3 -I -B - "$t/check.log" <<'PY'
 import json,sys

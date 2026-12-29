@@ -273,7 +273,9 @@ class Isolated(unittest.TestCase):
             self.assertTrue(row['stage_safe'])
             row.update(action='stage')
             with patch.object(shutil.rmtree,'avoids_symlink_attacks',True):
-                br.remove(row,{self.b},'stage',lambda *a,**kw:None)
+                with self.assertRaises(br.Unsafe):
+                    br.remove(row,{self.b},'stage',lambda *a,**kw:None)
+                br.remove(row,set(),'stage',lambda *a,**kw:None)
             again=self.inspect()
             self.assertTrue(again['integrity'])
             self.assertFalse(again['stage_safe'])
@@ -481,6 +483,202 @@ class Isolated(unittest.TestCase):
         dest.symlink_to(self.app/'other')
         with self.assertRaises((br.Unsafe,FileNotFoundError)):
             br.validate_nginx(archive,base)
+
+    def compact_fixture(self):
+        chain=[]
+        for key in br.PINS:
+            b=self.root/('ecolink-'+key)
+            shutil.copytree(self.b,b)
+            stamp,files=br.strict_tree(b,{})
+            chain.append(dict(path=b,stamp=stamp,files=files,status='success',rollback=True,
+                              active=False,integrity=True,archive={},old=self.old))
+        return chain
+
+    def legacy_row(self,key='catalog.leuutjn0'):
+        b=self.root/('ecolink-'+key)
+        if not b.exists():
+            shutil.copytree(self.b,b)
+            hashes(b/'archive.sha256',{str(b/k):(b/k).read_bytes() for k in ['source.tgz','runtime.tgz']})
+        with patch.object(br,'provenance',return_value=self.meta),patch.object(br,'git',return_value=b''),\
+                patch.object(br,'run',return_value=b''):
+            return br.inspect(b,set(),historical=True)
+
+    def compact_plan(self,rows,chain,inventory=()):
+        with patch.object(br,'git_files',return_value={}),patch.object(br,'git',return_value=b''):
+            return br.compact_plan(rows,chain,inventory,{})
+
+    def link_info(self,*paths):
+        st=paths[0].stat()
+        return dict(dev=st.st_dev,inode=st.st_ino,count=st.st_nlink,scan_exit=0,
+                    names=list(map(str,paths)),complete=True)
+
+    def test_compact_requires_pins(self):
+        chain=self.compact_fixture()
+        for bad in [chain[:1],chain[::-1],[chain[0],dict(chain[1],active=True)],
+                    [chain[0],dict(chain[1],rollback=False)]]:
+            with self.assertRaises(br.Unsafe):
+                self.compact_plan([],bad)
+        for opt in [['--locked'],['--keep','3'],['--locked','--deployed','backup']]:
+            with self.assertRaises(br.Unsafe):
+                br.options(['--apply','--compact-history',*opt])
+
+    def test_compact_excludes_manual_and_unconfirmed(self):
+        chain=self.compact_fixture()
+        r=self.legacy_row()
+        for bad in [dict(r,path=self.root/'ecolink-backups'),dict(r,path=self.b),
+                    dict(r,path=self.root/'ecolink-catalog.00000000'),dict(r,active=True),
+                    dict(r,integrity=False),dict(r,status='unconfirmed')]:
+            self.assertFalse(self.compact_plan([bad],chain)[1])
+        for path in [self.app/'stage/public/a',chain[0]['path']/'verify/dist/index.html',
+                     r['path']/'runtime.tgz',r['path']/'verify/server/data/products.json',
+                     r['path']/'stage/public/../../runtime.tgz']:
+            with self.assertRaises(br.Unsafe):
+                br.compact_location(path,set())
+
+    def test_compact_shared_inode_between_releases(self):
+        chain=self.compact_fixture()
+        a=self.legacy_row()['path']/'verify/public/uploads/pic.jpg'
+        b=self.legacy_row('lastmod.LmmUDZQA')['path']/'verify/public/uploads/pic.jpg'
+        b.unlink()
+        os.link(a,b)
+        rows=[self.legacy_row(),self.legacy_row('lastmod.LmmUDZQA')]
+        files,groups,selected=self.compact_plan(rows,chain,[self.link_info(a,b)])
+        self.assertEqual(len(selected),2)
+        self.assertIn({a,b},[set(g) for g in groups])
+        self.assertEqual(sum(r['planned_bytes'] for r in rows),sum(files[g[0]]['allocated'] for g in groups))
+        self.assertEqual(sum(r['compact_links'] for r in rows),2)
+        with self.assertRaises(br.Unsafe):
+            br.strict_tree(rows[0]['path'],{})
+
+    def test_compact_rejects_partial_or_changed_inventory(self):
+        chain=self.compact_fixture()
+        a=self.legacy_row()['path']/'verify/public/uploads/pic.jpg'
+        b=a.parents[3]/'stage/public/uploads/pic.jpg'
+        b.parent.mkdir(parents=True)
+        os.link(a,b)
+        row=self.legacy_row()
+        info=self.link_info(a,b)
+        for inventory in [[],[dict(info,complete=False)],[dict(info,scan_exit=1)],
+                          [dict(info,names=[str(a),str(self.app)])],[dict(info,count=3)]]:
+            groups=self.compact_plan([row],chain,inventory)[1]
+            self.assertTrue(groups)
+            self.assertFalse({a,b}.intersection(p for g in groups for p in g))
+
+    def test_compact_live_link_keeps_dist_and_sibling(self):
+        chain=self.compact_fixture()
+        base=self.legacy_row()['path']
+        a=base/'previous-dist/index.html'
+        live=self.app/'live'
+        os.link(a,live)
+        row=self.legacy_row()
+        groups=self.compact_plan([row],chain,[self.link_info(a,live)])[1]
+        self.assertFalse(row['retire_dist'])
+        self.assertTrue(groups)
+        self.assertFalse(any('previous-dist' in p.parts for g in groups for p in g))
+        self.assertEqual(live.read_bytes(),b'<html>')
+
+    def test_compact_no_unique_or_partial_dist(self):
+        chain=self.compact_fixture()
+        b=self.legacy_row()['path']
+        write(b/'previous-dist/private.txt',b'custom')
+        write(b/'stage/public/uploads/pic.jpg',b'custom')
+        write(b/'stage/src/edit.ts',b'changed')
+        row=self.legacy_row()
+        groups=self.compact_plan([row],chain)[1]
+        self.assertTrue(groups)
+        self.assertTrue(all(p.is_relative_to(b/'verify') for g in groups for p in g))
+        self.assertFalse(row['retire_dist'])
+        write(b/'runtime.tgz',b'corrupted')
+        self.assertFalse(self.compact_plan([self.legacy_row()],chain)[1])
+
+    def test_compact_recheck_detects_drift(self):
+        chain=self.compact_fixture()
+        _,_,rows=self.compact_plan([self.legacy_row()],chain)
+        with patch.object(br,'snapshot',return_value={'head':'old'}):
+            br.compact_check(rows,chain,{'head':'old'})
+            with self.assertRaises(br.Unsafe):
+                br.compact_check(rows,chain,{'head':'different'})
+            with patch.object(br,'references',return_value=({str(rows[0]['path'])},0)):
+                with self.assertRaises(br.Unsafe):
+                    br.compact_check(rows,chain,{'head':'old'})
+            write(rows[0]['path']/'stage/new',b'surprise')
+            with self.assertRaises(br.Unsafe):
+                br.compact_check(rows,chain,{'head':'old'})
+
+    @unittest.skipUnless(sys.platform=='linux','requires Linux openat/unlinkat')
+    def test_compact_linux_roundtrip(self):
+        chain=self.compact_fixture()
+        b=self.legacy_row()['path']
+        a=b/'previous-dist/assets/app.js'
+        second=b/'verify/dist/assets/app.js'
+        second.unlink()
+        os.link(a,second)
+        write(b/'stage/public/unique',b'custom')
+        row=self.legacy_row()
+        plan=self.compact_plan([row],chain,[self.link_info(a,second)])
+        self.assertTrue(row['retire_dist'])
+        baseline={'head':self.rel}
+        with patch.object(br,'snapshot',return_value=baseline),patch.object(br,'rev',return_value=self.rel),\
+                patch.object(br,'write_report'):
+            br.compact_apply(plan,chain,baseline)
+        self.assertFalse((b/'previous-dist').exists())
+        self.assertFalse(second.exists())
+        self.assertFalse(any(p.is_file() for p in (b/'retired-dist/tree').rglob('*')))
+        self.assertEqual((b/'stage/public/unique').read_bytes(),b'custom')
+        self.assertEqual(br.read_runtime(b/'runtime.tgz'),row['archive'])
+        self.assertEqual(br.digest(b/'runtime.tgz'),json.loads((b/'retired-dist/restore.json').read_text())['sha256'])
+        self.assertFalse(self.compact_plan([self.legacy_row()],chain)[1])
+        for r in chain:
+            self.assertEqual(br.strict_tree(r['path'],{})[0],r['stamp'])
+
+    @unittest.skipUnless(sys.platform=='linux','requires Linux openat/unlinkat')
+    def test_compact_linux_new_link_stops_unlink(self):
+        chain=self.compact_fixture()
+        row=self.legacy_row()
+        files,groups,_=self.compact_plan([row],chain)
+        path=row['path']/'verify/public/uploads/pic.jpg'
+        os.link(path,self.app/'new')
+        with self.assertRaises(br.Unsafe):
+            br.compact_unlink([path],files,set())
+        self.assertTrue(path.is_file())
+
+    def test_compact_source_bundle_roundtrip(self):
+        chain=self.compact_fixture()
+        def git(*args):
+            return br.run('git','-c','user.name=Fixture','-c','user.email=test@example.invalid',
+                          '-c','commit.gpgSign=false','-c','core.autocrlf=false',
+                          '-c','core.hooksPath=disabled',*args,cwd=self.app)
+        git('init','-q','-b','base')
+        write(self.app/'assets.bin',os.urandom(2*br.MIB))
+        git('add','assets.bin')
+        git('commit','-qm','old')
+        original=git('archive','--format=tar.gz','HEAD')
+        head=br.rev('HEAD')
+        baseline=dict(head=head)
+        rows=[]
+        for i,key in enumerate(['catalog.leuutjn0','lastmod.LmmUDZQA','bpro450.O0G3Rbnm']):
+            row=self.legacy_row(key)
+            b=row['path']
+            (b/'previous-dist').rename(b/'retired-dist')
+            write(b/'retired-dist/restore.json')
+            write(b/'source.tgz',original if i!=2 else b'unmatched')
+            row.update(retire_dist=True,branch='base',old=head,source_hash=br.digest(b/'source.tgz'))
+            rows.append(row)
+        reports=[]
+        with patch.object(br,'snapshot',return_value=baseline),patch.object(br,'write_report'):
+            br.bundle_sources(rows,reports,baseline,chain)
+        self.assertEqual(len(reports),1)
+        dest=reports[0]['path']
+        receipt=json.loads((dest/'manifest.json').read_text())
+        self.assertEqual(receipt['bundle_sha256'],br.digest(dest/'source.bundle'))
+        self.assertEqual(len(receipt['sources']),2)
+        git('init','-q','--bare',str(self.root/'separate.git'))
+        br.run('git','bundle','unbundle',str(dest/'source.bundle'),cwd=self.root/'separate.git')
+        self.assertEqual(br.run('git','archive','--format=tar.gz',head,cwd=self.root/'separate.git'),original)
+        for row in rows[:2]:
+            self.assertFalse((row['path']/'source.tgz').exists())
+        self.assertEqual((rows[2]['path']/'source.tgz').read_bytes(),b'unmatched')
+        self.assertTrue(all((row['path']/'runtime.tgz').is_file() for row in rows))
 
     def test_hardlink(self):
         other=self.root/'other'
