@@ -82,7 +82,7 @@ export function AntibodiesPage() {
 
   const antibodyDestination = (product: Product) => {
     const name = normalizeSiteSearch(product.title)
-    const slug = product.slug === 'benh-ly-lympho' ? 'benh-ly-mo-lympho' : product.slug
+    const slug = product.slug === 'benh-ly-lympho' ? 'benh-ly-mo-lympho' : product.slug === 'benh-ly-phoi-va-mang-phoi' ? 'benh-ly-phoi-mang-phoi' : product.slug
     const panel = VITRO_ANTIBODY_PANELS.find((item) =>
       slug === item.slug || name.includes(normalizeSiteSearch(item.title)) || name.includes(normalizeSiteSearch(item.original)),
     )

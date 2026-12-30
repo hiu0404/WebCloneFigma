@@ -67,6 +67,7 @@ const ForensicProductManagePage = lazy(() => import('./pages/admin/ForensicProdu
 const PiccCategoryManagePage = lazy(() => import('./pages/admin/PiccCategoryManagePage').then((module) => ({ default: module.PiccCategoryManagePage })))
 const PiccProductManagePage = lazy(() => import('./pages/admin/PiccProductManagePage').then((module) => ({ default: module.PiccProductManagePage })))
 const MicroscopeCategoryManagePage = lazy(() => import('./pages/admin/MicroscopeCategoryManagePage').then((module) => ({ default: module.MicroscopeCategoryManagePage })))
+const ProductContentPage = lazy(() => import('./pages/admin/ProductContentPage'))
 const PlacementManager = lazy(() => import('./pages/admin/PlacementManager'))
 const MicroscopeManagePage = lazy(() => import('./pages/admin/MicroscopeManagePage').then((module) => ({ default: module.MicroscopeManagePage })))
 const EquipmentCategoryManagePage = lazy(() => import('./pages/admin/EquipmentCategoryManagePage').then((module) => ({ default: module.EquipmentCategoryManagePage })))
@@ -154,6 +155,7 @@ export default function App() {
             <Route path="picc-categories" element={<PiccCategoryManagePage />} />
             <Route path="picc-products" element={<PiccProductManagePage />} />
             <Route path="microscope-categories" element={<MicroscopeCategoryManagePage />} />
+            <Route path="product-content" element={<ProductContentPage />} />
             <Route path="placements" element={<PlacementManager />} />
             <Route path="microscopes" element={<MicroscopeManagePage />} />
             <Route path="news" element={<AdminNewsPage />} />

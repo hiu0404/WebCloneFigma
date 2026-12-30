@@ -56,9 +56,10 @@ for(const {path,type} of pages){
       assert.equal(detail.model,node.model)
       assert.ok(text.includes('BEC150')&&text.includes('BCP170'))
     }
+    if(!detail.guide && process.env.ECOLINK_CMS_ESTABLISHED){n++;continue}
     assert.equal(detail.guide.mpn,undefined)
     assert.equal(node.model,detail.model)
-    assert.deepEqual(node.additionalProperty.map(p=>[p.name,p.value]),detail.guide.specs.slice(2))
+    assert.deepEqual((node.additionalProperty||[]).map(p=>[p.name,p.value]),detail.guide.specs.slice(2))
     n++
   }
 }

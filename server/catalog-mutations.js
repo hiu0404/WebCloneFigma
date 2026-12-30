@@ -7,14 +7,15 @@ import { syncPlacements } from './placements.js'
 const productTypes = {
   products:'product', microscopes:'microscope', 'forensic-products':'forensic', 'picc-products':'picc',
 }
-const route = /^\/api\/(products|categories|microscopes|microscope-categories|forensic-products|picc-products|brands|admin\/(?:news|guides|placements))(?:\/|$)/i
+const route = /^\/api\/(products|categories|microscopes|microscope-categories|forensic-products|picc-products|brands|admin\/(?:news|guides|placements|product-content))(?:\/|$)/i
 
 // Admin requests read and write a collection under the same lock. Each route
 // must return synchronously with res.json, before the lock can be released.
-export function catalogMutations({store,dir,revisions,requireAdminApi,versions,placements,invalidate}) {
+export function catalogMutations({store,dir,revisions,requireAdminApi,versions,placements,invalidate,content}) {
   const file = name=>path.join(dir,name+'.json')
   const token = name=>{
     const input=[store.read(file(name))]
+    if(productTypes[name] && content)input.push(content.load())
     if (productTypes[name]) input.push(store.read(file(name==='microscopes'?'microscope-categories':'categories')))
     return createHash('sha256').update(JSON.stringify(input)).digest('hex')
   }
@@ -22,7 +23,7 @@ export function catalogMutations({store,dir,revisions,requireAdminApi,versions,p
     const match=route.exec(req.path)
     if (!match || /^\/api\/products\/upload-image\/?$/i.test(req.path)) return next()
     const name=match[1].toLowerCase().replace('admin/','')
-    const versioned=!['guides','placements'].includes(name)
+    const versioned=!['guides','placements','product-content'].includes(name)
     if (req.method==='GET') {
       if (!versioned || req.get('X-Catalog-Version')!=='read') return next()
       return requireAdminApi(req,res,()=>revisions.exclusive(()=>{
@@ -43,6 +44,7 @@ export function catalogMutations({store,dir,revisions,requireAdminApi,versions,p
         const ledger=revisions.read()
         const before=ledger===null ? revise(null,versions()) : checkData('public-revisions',ledger)
         const type=productTypes[name]
+        const original=type && content ? store.read(file(name)) : []
         const old=type ? placements() : null
         if (old && req.method==='POST') {
           const key=type+':'+String(req.body?.id || '').trim()
@@ -56,6 +58,11 @@ export function catalogMutations({store,dir,revisions,requireAdminApi,versions,p
             invalidate()
             if (old) {
               const key=type+':'+(req.method==='DELETE'?decodeURIComponent(req.path.split('/').filter(Boolean).at(-1)):String(req.body.id).trim())
+              if(content){
+                const find=items=>items.find(i=>type+':'+i.id===key)
+                content.synchronize(key,find(original),find(store.read(file(name))))
+                invalidate()
+              }
               const saved=syncPlacements(old,placements(),key,req.method==='DELETE')
               if (saved) {
                 store.write(file('product-placements'),saved)

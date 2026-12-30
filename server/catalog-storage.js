@@ -6,13 +6,15 @@ const hash = text => createHash('sha256').update(text).digest('hex')
 const isObject = x => !!x && typeof x==='object' && !Array.isArray(x)
 const text = s => typeof s==='string' && !!s.trim()
 const lists = new Set(['products','microscopes','forensic-products','picc-products','categories','microscope-categories','brands','news'])
-const objects = new Set(['public-revisions','category-guides','product-placements','category-redirects'])
+const objects = new Set(['product-content','public-revisions','category-guides','product-placements','category-redirects'])
 const nameOf = file => path.basename(file,'.json')
 
 export function checkData(name, data) {
   const invalid = () => { throw Error('Invalid catalog data: '+name) }
   if (objects.has(name)) {
     if (!isObject(data)) invalid()
+    if(name==='product-content' && (data.version!==1 || !isObject(data.rows) ||
+        !Array.isArray(data.solutions) || !Array.isArray(data.panels) || !Array.isArray(data.slides) || !data.slides.length || Object.values(data.rows).some(row=>!isObject(row)))) invalid()
     if (name==='category-redirects' && Object.entries(data).some(([from,to])=>
       ![from,to].every(p=>typeof p==='string' && /^\/[a-z0-9-]+(?:\/[a-z0-9-]+)+$/.test(p)))) invalid()
     if (name==='category-guides' && Object.values(data).some(g=>!isObject(g))) invalid()
@@ -79,6 +81,7 @@ export function catalogStorage(dir) {
   }
   function read(file, fallback) {
     const name=nameOf(file)
+    if(name==='product-content' && pending?.has(file))return pending.get(file).data
     const raw=pending?.get(file)?.value ?? bytes(file)
     if (raw===null && !lists.has(name)) return fallback
     if (raw===null) throw Error('Missing catalog file: '+name)
@@ -92,7 +95,7 @@ export function catalogStorage(dir) {
     const before=bytes(file)
     if (before===null && lists.has(name)) throw Error('Missing catalog file: '+name)
     if (before!==null) checkData(name,JSON.parse(before))
-    if (value!==before) pending.set(file,{name,before,value})
+    if (value!==before) pending.set(file,{name,before,value,data})
     else pending.delete(file)
   }
   function begin() {

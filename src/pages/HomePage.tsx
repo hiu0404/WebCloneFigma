@@ -1,3 +1,4 @@
+import { apiUrl } from '../lib/apiClient'
 import { PublicDirectory } from '../components/PublicDirectory'
 import { histologyPath } from '../data/forensicHistology'
 import { ModelRow } from '../components/ModelRow'
@@ -82,18 +83,16 @@ const partners = [
   { image: '/assetsFull/Plan1Health.png', name: 'Plan1Health', url: 'https://www.p1h.it/en/homepage-new-english/' },
 ]
 
-const heroSlides = [
-  {
-    label: 'Huron VX504 Digital Slide Scanner',
-    image: '/assetsFull/VX504.webp',
-  },
-  {
-    label: 'Huron HT540',
-    image: '/assetsFull/HT540.webp',
-  },
-]
-
+type Slide = {label:string; image:string}
 export function HomePage() {
+  const [heroSlides,setSlides]=useState<Slide[]>(()=>JSON.parse(document.getElementById('product-slides')?.textContent||'[]'))
+  useEffect(()=>{
+    if(heroSlides.length)return
+    const controller=new AbortController()
+    fetch(apiUrl('/api/public/product-slides'),{signal:controller.signal})
+      .then(r=>r.json()).then(rows=>{if(Array.isArray(rows))setSlides(rows)}).catch(()=>{})
+    return ()=>controller.abort()
+  },[heroSlides.length])
   const [activeHero, setActiveHero] = useState(0)
   const [featuredOffset, setFeaturedOffset] = useState(0)
   const [homepagePartners, setHomepagePartners] = useState(partners)
@@ -101,11 +100,12 @@ export function HomePage() {
   const [homepageNews, setHomepageNews] = useState<NewsArticle[]>([])
 
   useEffect(() => {
+    if(heroSlides.length<2)return
     const timer = window.setInterval(() => {
       setActiveHero((current) => (current + 1) % heroSlides.length)
     }, 5200)
     return () => window.clearInterval(timer)
-  }, [])
+  }, [heroSlides.length])
 
   useEffect(() => {
     let alive = true

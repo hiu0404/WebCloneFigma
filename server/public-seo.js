@@ -275,7 +275,7 @@ export function renderStaticInitialHtml(pathName, title, description, options = 
   }
   const sections = [
     panel ? `<p>${escapeSeoHtml(panel.description)}</p>${pdf}` : '',
-    business[pathName] || '',
+    panel && antibodyNames ? '' : business[pathName] || '',
     pathName === '/' && categories ? `<section><h2>Danh mục sản phẩm</h2><ul>${categories}</ul></section>` : '',
     pathName === '/' && coreLinks ? `<section><h2>Thông tin Ecolink</h2><ul>${coreLinks}</ul></section>` : '',
     pathName === '/' && products ? `<section><h2>Sản phẩm tại Ecolink</h2><ul>${products}</ul></section>` : '',

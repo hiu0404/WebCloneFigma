@@ -1,4 +1,4 @@
-import antibodyNames from '../data/vitroAntibodyNames.json'
+import { antibodyNames } from '../data/vitroAntibodyPanels'
 import { VITRO_ANTIBODY_PANELS, vitroPanelUrl } from '../data/vitroAntibodyPanels'
 import { parseVitroAntibody } from '../data/vitroAntibodies'
 import { normalizeSiteSearch } from './siteSearch'

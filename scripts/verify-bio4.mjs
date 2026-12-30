@@ -30,7 +30,7 @@ for(const [id,p] of Object.entries(profiles)){
   const r=await get(p.image)
   assert.match(r.headers.get('content-type'),/^image\/webp/)
   const data=Buffer.from(await r.arrayBuffer())
-  assert.ok(data.equals(readFileSync('public'+p.image)) && data.length<80000)
+  assert.ok(data.equals(readFileSync('dist'+p.image)) && data.length<80000)
   images.add(p.image)
   console.log(p.model,api.guide.sections.length,api.guide.specs.length,data.length)
 }

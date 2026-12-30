@@ -1,0 +1,18 @@
+.page{max-width:1020px;min-width:0;margin:auto;color:#173851;overflow-wrap:anywhere;line-height:1.55}
+.page h1{font-size:1.45rem}
+.page h3{font-size:1rem;margin:1rem 0 .4rem}
+.page fieldset{min-width:0;padding:0;border:0;margin:0}
+.page details,.row,.photo{margin:12px 0;padding:14px;border:1px solid #cddfe9;border-radius:10px;background:white;min-width:0}
+.page summary{font-weight:650;cursor:pointer;color:#095678}
+.page label{display:block;font-size:.91rem;margin:8px 0;font-weight:500}
+.page :is(input:not([type=checkbox]),textarea,select){font:inherit;color:inherit;display:block;width:100%;min-width:0;max-width:100%;border:1px solid #aec8d6;padding:9px;border-radius:6px;background:white;box-sizing:border-box;margin:4px 0;resize:vertical}
+.page button{font:inherit;font-size:.88rem;color:#075e80;background:#e8f4fa;border:0;border-radius:6px;cursor:pointer;padding:9px 12px;margin:3px}
+.page button:disabled{opacity:.5;cursor:default}
+.page button:hover:enabled{background:#cce9f2;color:#153549}
+.page .save{background:#006e90;color:white}
+.page img{width:140px;height:125px;object-fit:contain}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:10px}
+.tools,.footer{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.tools b,.footer span{margin-right:auto}
+.footer{position:sticky;bottom:0;background:white;padding:10px;border-top:2px solid #cddfe9}
+@media(max-width:600px){.page details,.row,.photo{padding:7px}.page button{padding:9px;margin:1px}.footer span{flex-basis:100%}.page :is(input,textarea,select){font-size:16px}}

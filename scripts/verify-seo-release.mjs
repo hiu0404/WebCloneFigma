@@ -55,10 +55,12 @@ for (const route of ['/', '/san-pham']) {
 assert.ok((await (await get(vitroPath)).text()).includes(vitroDossier))
 const panels = pages.filter(p => p.path.startsWith(vitroPath + '/'))
 for (const panel of panels) assert.ok(page('/khang-the').links.includes(panel.url), panel.path)
-const fsC = await (await get('/san-pham/kinh-hien-vi-so-sanh-fs-c-fs-m')).text()
-assert.ok(fsC.includes('https://www.leica-microsystems.com/en/products/microscopes/family/leica-fs-c'))
-assert.ok(!fsC.includes('www.leica-microsystems.com/products/light-microscopes/p/leica-fs-c/'))
-const pci = await (await get('/san-pham/lam-kinh-tich-dien-duong-pci')).text()
-assert.match(pci, /href="https:\/\/www\.vitomedical\.no\/wp-content\/uploads\/2023\/01\/Citotest-Histopathology-catalogue\.pdf#page=11"/)
+if(!process.env.ECOLINK_CMS_ESTABLISHED){
+  const fsC = await (await get('/san-pham/kinh-hien-vi-so-sanh-fs-c-fs-m')).text()
+  assert.ok(fsC.includes('https://www.leica-microsystems.com/en/products/microscopes/family/leica-fs-c'))
+  assert.ok(!fsC.includes('www.leica-microsystems.com/products/light-microscopes/p/leica-fs-c/'))
+  const pci = await (await get('/san-pham/lam-kinh-tich-dien-duong-pci')).text()
+  assert.match(pci, /href="https:\/\/www\.vitomedical\.no\/wp-content\/uploads\/2023\/01\/Citotest-Histopathology-catalogue\.pdf#page=11"/)
+}
 console.log('SEO_SURFACES_OK', pages.length, 'BREADCRUMBS', pages.filter(p=>p.schema.includes('BreadcrumbList')).length,
   'OG', pages.filter(p=>p.ogImage).length, 'ARTICLE_IMAGES', pages.filter(p=>p.articleImage).length, 'VITRO', panels.length)

@@ -5,7 +5,7 @@ import { Breadcrumb } from '../components/Breadcrumb'
 import { QuoteRequestModal } from '../components/QuoteRequestModal'
 import { SeoHead } from '../components/SeoHead'
 import { VITRO_ANTIBODY_PANELS, VITRO_ANTIBODY_SOURCE, vitroPanelUrl } from '../data/vitroAntibodyPanels'
-import antibodyNames from '../data/vitroAntibodyNames.json'
+import { antibodyNames } from '../data/vitroAntibodyPanels'
 import { parseVitroAntibody } from '../data/vitroAntibodies'
 import styles from './VitroAntibodyPanelPage.module.css'
 

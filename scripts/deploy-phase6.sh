@@ -4,6 +4,7 @@ set -Eeuo pipefail
 umask 077
 RELEASE=${1:?missing pinned release}
 release_mode=${ECOLINK_RELEASE_MODE:-standard}
+unset ECOLINK_CMS_ESTABLISHED
 lastmod_options=()
 case "$release_mode" in
   standard)
@@ -41,7 +42,7 @@ verify_public_urls() {
     if [[ "${ECOLINK_INDUSTRY_ROLLOUT:-0}" == 1 ]]; then
       node scripts/verify-industry.mjs "$base_url"
     fi
-    if [[ "$release_mode" = leica || "$release_mode" = h1-search || "$release_mode" = standard ]]; then
+    if [[ ! -f "$B/cms-existing" && ( "$release_mode" = leica || "$release_mode" = h1-search || "$release_mode" = standard ) ]]; then
       node scripts/verify-leica.mjs "$base_url" "$audit_file.leica.json" "$B/leica-before.json"
       if [[ "${ECOLINK_MICROSCOPE_PHASE1:-0}" == 1 ]]; then
         node scripts/microscope-check.mjs "$base_url" "$audit_file.scopes.json" "$B/scopes-before.json"
@@ -86,6 +87,11 @@ rollback() {
     fi
     if test -f "$B/leica/ready"; then
       node scripts/leica-update.mjs --restore "$B/leica"
+    fi
+    # Preserve subsequent Admin edits in place. Set aside only the original,
+    # untouched bootstrap when reverting to a predecessor without this store.
+    if test -s "$B/cms-bootstrap.sha256" && sha256sum --quiet -c "$B/cms-bootstrap.sha256"; then
+      mv server/data/product-content.json "$R/product-content.json"
     fi
     git switch --no-overwrite-ignore "$branch"
   fi
@@ -262,12 +268,19 @@ cp -p "$B/verify/server/data/public-revisions.json" "$S/server/data/"
 if test -f "$B/verify/server/data/category-guides.json"; then cp -p "$B/verify/server/data/category-guides.json" "$S/server/data/"; fi
 if test -f "$B/verify/server/data/product-placements.json"; then cp -p "$B/verify/server/data/product-placements.json" "$S/server/data/"; fi
 if test -f "$B/verify/server/data/category-redirects.json"; then cp -p "$B/verify/server/data/category-redirects.json" "$S/server/data/"; fi
+if test -f "$B/verify/server/data/product-content.json"; then
+  cp -p "$B/verify/server/data/product-content.json" "$S/server/data/"
+  touch "$B/cms-existing"
+  export ECOLINK_CMS_ESTABLISHED=1
+fi
+node "$S/scripts/verify-managed-products.mjs" "$LOOPBACK" "$B/product-baseline.json"
+(cd "$S" && node scripts/media/covers.mjs import /root/WebCloneFigma)
 site=https://eco-link.vn
 node "$S/scripts/phase5-baseline.mjs" "$LOOPBACK" "$B/old.json" "$site"
 (
   cd "$S"
   umask 022
-  if [[ "$release_mode" = h1-search || "$release_mode" = standard ]]; then
+  if [[ ! -f "$B/cms-existing" && ( "$release_mode" = h1-search || "$release_mode" = standard ) ]]; then
     node scripts/verify-leica.mjs "$site" "$B/leica-before.json"
     if [[ "${ECOLINK_MICROSCOPE_PHASE1:-0}" == 1 ]]; then
       node scripts/microscope-check.mjs "$site" "$B/scopes-before.json" before
@@ -293,11 +306,14 @@ node "$S/scripts/phase5-baseline.mjs" "$LOOPBACK" "$B/old.json" "$site"
   node --test server/*.test.js src/lib/*.test.js > "$B/test.log"
   npm run build > "$B/build.log"
   npm ci --prefix scripts/media --include=optional --ignore-scripts --no-audit --no-fund --prefer-offline --offline=false
+  node scripts/media/covers.mjs build
   node scripts/media/build.mjs > "$B/media.log"
   node scripts/media/variants.mjs > "$B/variants.json"
   test -s dist/.variants.json
   test -s dist/.vite/manifest.json
   export NODE_ENV=production SITE_URL="$site"
+  node server/index.js --migrate-content
+  test -s server/data/product-content.json
   node server/index.js --preview > "$B/preview.json"
   if [[ "${ECOLINK_UNCHANGED_SEO:-0}" == 1 ]]; then
     node -e 'const p=require(process.argv[1]); if(p.changed.length || p.removed.length) throw Error("Unexpected public SEO changes")' "$B/preview.json"
@@ -327,15 +343,18 @@ cp -an dist/assets/. "$S/dist/assets/"
   node scripts/phase61-headers.mjs --stage "$stage_url"
   node scripts/audit_public_seo.mjs "$stage_url" --json "$backup/staging-seo.json"
   node scripts/verify-seo-release.mjs "$backup/staging-seo.json"
+  node scripts/verify-managed-products.mjs "$stage_url" "$B/product-baseline.json" "$backup/staging-seo.json"
   node scripts/verify-mobile-news.mjs "$backup/staging-seo.json"
   node scripts/verify-public-display.mjs "$backup/staging-seo.json"
-  node scripts/check-catalog-document-release.mjs "$stage_url"
+  if ! test -f "$B/cms-existing"; then node scripts/check-catalog-document-release.mjs "$stage_url"; fi
   node scripts/check-histology.mjs "$stage_url"
-  node scripts/verify-tt130.mjs "$stage_url"
-  node scripts/verify-bio4.mjs "$stage_url"
-  node scripts/verify-bpro450.mjs "$stage_url"
-  node scripts/verify-catalog-guides.mjs "$stage_url"
-  node scripts/verify-faq-images.mjs "$backup/staging-seo.json"
+  if ! test -f "$B/cms-existing"; then
+    node scripts/verify-tt130.mjs "$stage_url"
+    node scripts/verify-bio4.mjs "$stage_url"
+    node scripts/verify-bpro450.mjs "$stage_url"
+    node scripts/verify-catalog-guides.mjs "$stage_url"
+    node scripts/verify-faq-images.mjs "$backup/staging-seo.json"
+  fi
   curl -fsS --max-time 15 "$stage_url/sitemap.xml" > "$backup/stage.xml"
   python3 scripts/phase6_release.py "$backup/staging-seo.json" "$backup/stage.xml"
   verify_public_urls "$stage_url" "$B/staging-seo.json"
@@ -368,6 +387,17 @@ cmp "$B/state.sha256" "$B/stopped"
 umask 022
 git switch --no-overwrite-ignore -c "release/phase6-${RELEASE:0:10}-${B##*.}" "$RELEASE"
 cmp server/data/products.json "$S/server/data/products.json"
+node scripts/media/covers.mjs activate "$S"
+if ! test -f "$B/cms-existing"; then
+  test ! -e server/data/product-content.json
+  temp=$(mktemp server/data/.product-content.XXXXXXXX)
+  install -m 600 "$S/server/data/product-content.json" "$temp"
+  cmp "$temp" "$S/server/data/product-content.json"
+  mv -n "$temp" server/data/product-content.json
+  test ! -e "$temp"
+  sha256sum server/data/product-content.json > "$B/cms-bootstrap.sha256"
+fi
+cmp server/data/product-content.json "$S/server/data/product-content.json"
 if [ "$release_mode" = leica ]; then
   node scripts/leica-update.mjs --apply "$B/leica"
   cmp server/data/microscopes.json "$S/server/data/microscopes.json"
@@ -401,14 +431,17 @@ cmp "dist$asset" "$B/live.js"
 node scripts/audit_public_seo.mjs "$site" --json "$B/public.json"
 python3 scripts/phase6_release.py "$B/public.json" "$B/site2.xml"
 node scripts/verify-seo-release.mjs "$B/public.json"
+node scripts/verify-managed-products.mjs "$site" "$B/product-baseline.json" "$B/public.json"
 node scripts/verify-mobile-news.mjs "$B/public.json"
 node scripts/verify-public-display.mjs "$B/public.json"
-node scripts/check-catalog-document-release.mjs "$site"
+if ! test -f "$B/cms-existing"; then node scripts/check-catalog-document-release.mjs "$site"; fi
 node scripts/check-histology.mjs "$site"
-node scripts/verify-tt130.mjs "$site"
-node scripts/verify-bio4.mjs "$site"
-node scripts/verify-bpro450.mjs "$site"
-node scripts/verify-catalog-guides.mjs "$site"
+if ! test -f "$B/cms-existing"; then
+  node scripts/verify-tt130.mjs "$site"
+  node scripts/verify-bio4.mjs "$site"
+  node scripts/verify-bpro450.mjs "$site"
+  node scripts/verify-catalog-guides.mjs "$site"
+fi
 verify_public_urls "$site" "$B/public.json"
 cmp server/data/products.json "$S/server/data/products.json"
 sha256sum --quiet -c "$B/stable.sha256"

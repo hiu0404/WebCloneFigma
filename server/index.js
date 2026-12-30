@@ -1,3 +1,5 @@
+import { editorRoutes, initialSlides, initialSolutions } from './content-editor.js'
+import { contentStore } from './product-content.js'
 import { categoryRoutes } from './category-routes.js'
 import { catalogStorage, atomicText } from './catalog-storage.js'
 import { catalogMutations, catalogError } from './catalog-mutations.js'
@@ -55,6 +57,7 @@ const root = path.join(__dirname, '..')
 const publicImages = createPublicImages(root)
 const dataDir = path.join(root, 'server', 'data')
 const store = catalogStorage(dataDir)
+const content = contentStore(store,dataDir)
 const dataExampleDir = path.join(root, 'server', 'data-example')
 const uploadsDir = path.join(root, 'public', 'uploads')
 const productUploadsDir = path.join(uploadsDir, 'products')
@@ -486,7 +489,7 @@ function logAdminAuthStartup() {
 }
 
 function readProducts() {
-  return store.read(productsFile).map(withVerifiedProductContent)
+  return store.read(productsFile).map(item=>content.source('product',item,withVerifiedProductContent))
 }
 
 function writeProducts(list) {
@@ -560,7 +563,7 @@ function readMicroscopes() {
     .filter((item) => item && typeof item === 'object')
     .map(normalizeMicroscope)
     .filter((item) => item.id && item.name)
-    .map(withVerifiedProductContent)
+    .map(item=>content.source('microscope',item,withVerifiedProductContent))
     .sort(compareDisplayOrder)
 }
 
@@ -606,7 +609,7 @@ function readForensicProducts() {
     .filter((item) => item && typeof item === 'object')
     .map(normalizeForensicProduct)
     .filter((item) => item.id && item.name)
-    .map(withVerifiedProductContent)
+    .map(item=>content.source('forensic',item,withVerifiedProductContent))
     .sort(compareDisplayOrder)
 }
 
@@ -650,7 +653,7 @@ function readPiccProducts() {
     .filter((item) => item && typeof item === 'object')
     .map(normalizePiccProduct)
     .filter((item) => item.id && item.name)
-    .map(withVerifiedProductContent)
+    .map(item=>content.source('picc',item,withVerifiedProductContent))
     .sort(compareDisplayOrder)
 }
 
@@ -988,8 +991,9 @@ function fallbackSeoSlug(type, item) {
 }
 
 function publicCatalogRecord(record) {
-  return correctPublicCatalog(publicImages(withDocumentDefaults(withCatalogAdditions(record, { publicView: true }))),
-    url => fs.existsSync(path.join(root, 'public', url)))
+  return content.project('card',publicImages(record),()=>correctPublicCatalog(
+    publicImages(withDocumentDefaults(withCatalogAdditions(record, { publicView: true }))),
+    url => fs.existsSync(path.join(root,'public',url))))
 }
 
 function seoProduct(type, record, categories = [], microscopeCategories = []) {
@@ -1046,7 +1050,7 @@ function antibodyPanelPath(product) {
     'benh-ly-lympho': 'benh-ly-mo-lympho',
     'benh-ly-phoi-va-mang-phoi': 'benh-ly-phoi-mang-phoi',
   }[product.slug] || product.slug
-  return Object.hasOwn(vitroPanelNames, panelSlug) ? `/khang-the/khang-the-vitro/${panelSlug}` : ''
+  return Object.hasOwn(panelNames(), panelSlug) ? `/khang-the/khang-the-vitro/${panelSlug}` : ''
 }
 
 function findSeoProductBySlug(slug, products = allSeoProducts()) {
@@ -1097,13 +1101,27 @@ function publicNewsArticle(article) {
 }
 
 function detailProfile(product, products) {
-  return productProfile(publicCatalogItem(product), products)
+  const item=publicCatalogItem(product)
+  const result=content.project('detail',item,p=>productProfile(p,products))
+  if(!content.load() || !result.guide)return result
+  const active=new Set(products.map(p=>p.canonicalPath))
+  const sections=result.guide.sections.map(s=>({...s,blocks:s.blocks.map(b=>!b.links?b:{
+    ...b,links:b.links.filter(([url])=>!url.startsWith('/san-pham/') || active.has(url))
+  })}))
+  return {...result,guide:{...result.guide,sections}}
 }
 
 function publicProductDetail(product) {
   const { products, articles } = publicCatalog()
   const visible = detailProfile(product, products)
-  const detail = publicProductDisplay({ ...visible, related: productRelations(visible, products, articles) })
+  const full={...visible,related:productRelations(visible,products,articles)}
+  const db=content.load()
+  if(db)for(const link of full.related.products){
+    const target=products.find(p=>p.canonicalPath===link.href)
+    const label=target && db.rows[target.type+':'+target.id]?.display?.name
+    if(label)link.name=label
+  }
+  const detail=content.project('display',publicProductDisplay(full,true),()=>publicProductDisplay(full))
   return { ...detail, breadcrumbs: productSeoBreadcrumbs(detail) }
 }
 
@@ -1114,9 +1132,13 @@ function publicCatalogItem(record) {
   return { ...item, faqs, editorial: { ...item.editorial, suppressFaq } }
 }
 
+function adminProduct(item){
+  return content.project('admin',item,withCatalogAdditions)
+}
+
 function catalogResponse(req, res, items) {
   res.set('Cache-Control', 'private, no-store')
-  res.json(readAdminSession(req) ? items.map(item => withCatalogAdditions(item)) : items.filter(p=>p.status === 'active').map(publicCatalogItem))
+  res.json(readAdminSession(req) ? items.map(adminProduct) : items.filter(p=>p.status === 'active').map(publicCatalogItem))
 }
 
 app.get('/api/admin/editorial-options', requireAdminApi, (_req, res) => {
@@ -1467,7 +1489,7 @@ const placementsFile = path.join(dataDir,'product-placements.json')
 const sectorPaths = {...publicCategoryBases,microscopes:'/kinh-hien-vi',histology:histologyPath}
 let cachedPlacements
 function placementStamp() {
-  return [placementsFile,productsFile,microscopesFile,forensicProductsFile,piccProductsFile,categoriesFile,microscopeCategoriesFile].map(file=>{
+  return [content.file,placementsFile,productsFile,microscopesFile,forensicProductsFile,piccProductsFile,categoriesFile,microscopeCategoriesFile].map(file=>{
     const stat=fs.statSync(file,{throwIfNoEntry:false})
     return stat && [stat.ino,stat.size,stat.mtimeMs,stat.ctimeMs].join(':')
   }).join('|')
@@ -1607,7 +1629,7 @@ function publicCategoryLinksForPath(pathName) {
       .filter((item) => hasPublicCategoryProducts(item.href, activeProducts))
   }
   if (pathName === '/khang-the/khang-the-vitro') {
-    return Object.entries(vitroPanelNames).map(([slug, name]) => ({ href: `/khang-the/khang-the-vitro/${slug}`, name }))
+    return Object.entries(panelNames()).map(([slug, name]) => ({ href: `/khang-the/khang-the-vitro/${slug}`, name }))
   }
   const parentSlug = Object.entries(publicCategoryBases).find(([, base]) => base === pathName)?.[0]
   if (parts[0] === 'hoi-suc-tich-cuc' && parts.length === 2) {
@@ -1712,7 +1734,7 @@ function categoryTrail(route, title) {
   const items = [{ label: 'Trang chủ', to: '/' }]
   if (slug) {
     const base = '/' + group
-    const label = categoryHeadings[base] || staticSeo[base][0].split(' | ')[0]
+    const label = categoryHeadings[base] || pageMetadata(base)[0].split(' | ')[0]
     items.push({ label, to: base })
     if (sub && group === 'kinh-hien-vi') {
       const parent = readMicroscopeCategories().find(c => c.slug === slug && !c.parentSlug)
@@ -1773,7 +1795,12 @@ function productSeoBreadcrumbs(product) {
 }
 
 const vitroPanels = readJsonFile(new URL('../src/data/vitroPanels.json', import.meta.url), [])
-const vitroPanelNames = Object.fromEntries(vitroPanels.map(({ slug, title }) => [slug, title]))
+const panelImages=readJsonFile(new URL('../server/vitro-panel-images.json',import.meta.url),[])
+const originalNames=readJsonFile(vitroAntibodyNamesFile,{})
+const initialPanels=vitroPanels.map((p,i)=>({...p,names:originalNames[p.slug]||[],cover:panelImages[i][0],icon:panelImages[i][1]}))
+const panels=()=>content.load()?.panels??initialPanels
+function panelNames(){return Object.fromEntries(panels().map(({slug,title})=>[slug,title]))}
+app.get('/api/public/product-panels',(_req,res)=>res.set('Cache-Control','no-cache').json(panels()))
 
 const publicPolicySeo = Object.fromEntries(readJsonFile(sitePoliciesFile, []).map(({slug,title,summary}) => [slug, [title,summary]]))
 
@@ -1789,7 +1816,7 @@ function sitemapEntries(includeImages = false) {
   ;['/', '/gioi-thieu', '/tin-tuc', '/san-pham', '/giai-phau-benh', histologyPath, '/vat-tu-tieu-hao', '/hoa-chat', '/khang-the', '/kinh-hien-vi', '/hoi-suc-tich-cuc', '/giam-dinh-hinh-su', '/lien-he', '/chinh-sach', '/chinh-sach-bao-mat', '/hang-dai-dien', '/dich-vu-ho-tro'].forEach((pathName) => add(pathName))
   for (const slug of Object.keys(publicPolicySeo)) add(`/chinh-sach/${slug}`)
   add('/khang-the/khang-the-vitro')
-  for (const slug of Object.keys(vitroPanelNames)) add(`/khang-the/khang-the-vitro/${slug}`)
+  for (const slug of Object.keys(panelNames())) add(`/khang-the/khang-the-vitro/${slug}`)
   const activeProducts = allSeoProducts({ activeOnly: true })
   for (const category of readCategories().filter((item) => item.status === 'active')) {
     for (const child of category.children.filter((item) => item.status === 'active')) {
@@ -1909,9 +1936,19 @@ app.get('/san-pham/:slug', (req, res, next) => {
 })
 
 app.use(catalogMutations({
-  store,dir:dataDir,revisions,requireAdminApi,versions:publicVersions,placements:currentPlacements,
+  store,content,dir:dataDir,revisions,requireAdminApi,versions:publicVersions,placements:currentPlacements,
   invalidate(){ cachedPlacements=undefined; cachedScopeMenu=undefined },
 }))
+
+editorRoutes(app,{content,requireAdminApi,allSeoProducts,publicProductDetail,antibodyPanelPath,
+  urls:()=>sitemapEntries().urls.keys(),exists:url=>{
+    try{
+      const file=decodeURIComponent(url.split('?')[0])
+      if(file.includes('\\') || file.includes('/.'))return false
+      return ['public','dist'].some(dir=>fs.statSync(path.join(root,dir,file),{throwIfNoEntry:false})?.isFile())
+    }catch{return false}
+  }
+})
 
 app.get('/api/public/placements',(_req,res)=>{
   res.set('Cache-Control','no-cache').json(placementSnapshot(publicPlacements()))
@@ -2525,7 +2562,7 @@ app.post('/api/upload', requireAdminApi, (req, res, next) => {
 })
 
 const isProd = process.env.NODE_ENV === 'production'
-const staticSeo = {
+const fixedSeo = {
   '/': ['Ecolink | Thiết bị khoa học, y tế và an ninh', 'Ecolink cung cấp thiết bị và giải pháp cho khoa học, y tế và an ninh. Xem danh mục sản phẩm và liên hệ tư vấn.'],
   '/san-pham': ['Sản phẩm | Ecolink', 'Sản phẩm Ecolink theo nhóm: giải phẫu bệnh, giám định vi thể và pháp y, giám định hình sự, kính hiển vi, vật tư, hóa chất, kháng thể và tiếp cận mạch máu.'],
   '/gioi-thieu': ['Giới thiệu Ecolink | Thiết bị và giải pháp khoa học', 'Tìm hiểu Ecolink và các lĩnh vực thiết bị giải phẫu bệnh, giám định, an ninh và nghiên cứu khoa học.'],
@@ -2542,16 +2579,21 @@ const staticSeo = {
   '/hoa-chat': ['Hóa chất mô học và tế bào học: H&E, PAP, PAS | Ecolink', 'Tìm hóa chất cho mô học và tế bào học tại Ecolink, gồm Hematoxylin, Eosin, PAP và thuốc thử PAS. Đối chiếu quy cách, tài liệu hãng và yêu cầu báo giá.'],
   '/khang-the': ['Kháng thể hóa mô miễn dịch Vitro theo nhóm bệnh lý | Ecolink', 'Tra cứu nhóm kháng thể hóa mô miễn dịch Vitro theo marker, clone và nhóm bệnh lý tại Ecolink. Đối chiếu tài liệu hãng và yêu cầu tư vấn từng kháng thể.'],
   '/khang-the/khang-the-vitro': ['Kháng thể hóa mô miễn dịch Vitro | Ecolink', 'Tám nhóm kháng thể hóa mô miễn dịch theo danh mục Vitro: thần kinh, bệnh truyền nhiễm, mô mềm, tuyến yên, mô lympho, tiết niệu, phổi và tuyến giáp.'],
-  ...Object.fromEntries(Object.entries(vitroPanelNames).map(([slug, name]) => [
-    `/khang-the/khang-the-vitro/${slug}`,
-    [`Kháng thể Vitro – ${name} | Ecolink`, slug === 'benh-truyen-nhiem'
-      ? `Tìm hiểu nhóm kháng thể ${name.toLocaleLowerCase('vi')} của Vitro và gửi yêu cầu tư vấn tại Ecolink.`
-      : `Xem danh sách kháng thể ${name.toLocaleLowerCase('vi')} theo tài liệu Vitro và gửi yêu cầu báo giá từng kháng thể tại Ecolink.`],
-  ])),
   '/hoi-suc-tich-cuc': ['Đường tiếp cận mạch máu | Ecolink', pageDescriptions['/hoi-suc-tich-cuc']],
   '/hang-dai-dien': ['Hãng đại diện | Ecolink', 'Xem các hãng và đối tác đang được giới thiệu trên website Ecolink, cùng thông tin về lĩnh vực sản phẩm của từng hãng.'],
   '/tin-tuc': ['Tin tức và cập nhật | Ecolink', 'Tin tức về sản phẩm, thiết bị và giải pháp được Ecolink giới thiệu trong lĩnh vực khoa học và y tế.'],
   '/tim-kiem': ['Tìm kiếm | Ecolink', 'Tìm thiết bị, vật tư tiêu hao, hóa chất, kháng thể và bài viết giải pháp tại Ecolink.'],
+}
+function pageMetadata(url){
+  if(!url.startsWith('/khang-the/khang-the-vitro/'))return fixedSeo[url]
+  return ({
+  ...Object.fromEntries(Object.entries(panelNames()).map(([slug, name]) => [
+    `/khang-the/khang-the-vitro/${slug}`,
+    [`Kháng thể Vitro – ${name} | Ecolink`, !panels().find(p=>p.slug===slug)?.names.length
+      ? `Tìm hiểu nhóm kháng thể ${name.toLocaleLowerCase('vi')} của Vitro và gửi yêu cầu tư vấn tại Ecolink.`
+      : `Xem danh sách kháng thể ${name.toLocaleLowerCase('vi')} theo tài liệu Vitro và gửi yêu cầu báo giá từng kháng thể tại Ecolink.`],
+  ])),
+  })[url]
 }
 const decorate = isProd ? presentation(distDir, uploadsDir) : html => html
 if (isProd && fs.existsSync(path.join(distDir, 'index.html'))) {
@@ -2593,7 +2635,7 @@ function renderPublicPage(req, res, next) {
         ? resolvePublicCategorySeo(req.path, readCategories(), readMicroscopeCategories()) : null
     if (!product && match) return missingPage(res)
     if (!article && newsMatch) return missingPage(res)
-    if (!product && !article && !categorySeo && !staticSeo[req.path]
+    if (!product && !article && !categorySeo && !pageMetadata(req.path)
       && req.path !== '/san-pham-chi-tiet' && req.path !== '/LaserSlide'
       && !/^\/admin(?:\/|$)/.test(req.path)) {
       res.set('X-Robots-Tag', 'noindex')
@@ -2645,8 +2687,8 @@ function renderPublicPage(req, res, next) {
       const guide = categoryGuide(req.path)
       if (guide) html = withInitialDetail(html, 'category-guide', { slug: req.path, guide })
       html = html.replace('<div id="root"></div>', () => `<div id="root">${categoryHtml(req.path, title.split(' | ')[0], description, scopeRows || publicProductLinksForPath(req.path), lookup ? [{href:lookup.parent,name:lookup.parentLabel},{href:'/lien-he',name:'Liên hệ Ecolink'}] : publicCategoryLinksForPath(req.path), guide)}</div>`)
-    } else if (staticSeo[req.path]) {
-      const [baseTitle, baseDescription] = scopeMeta ? [scopeMeta.title,scopeMeta.description] : staticSeo[req.path]
+    } else if (pageMetadata(req.path)) {
+      const [baseTitle, baseDescription] = scopeMeta ? [scopeMeta.title,scopeMeta.description] : pageMetadata(req.path)
       const directory = directoryFor(req.path)
       if (directory) {
         const data = JSON.stringify(directory).replace(/</g, '\\u003c')
@@ -2691,23 +2733,23 @@ function renderPublicPage(req, res, next) {
         html = html.replace('<div id="root"></div>', () => `<div id="root">${categoryHtml(req.path, heading, description, scopeRows || publicProductLinksForPath(req.path), publicCategoryLinksForPath(req.path))}</div>`)
       } else {
         const panelSlug = req.path.startsWith('/khang-the/khang-the-vitro/') ? req.path.split('/').at(-1) : ''
-        const names = panelSlug ? readJsonFile(vitroAntibodyNamesFile, {})[panelSlug] || [] : []
+        const names = panelSlug ? panels().find(p=>p.slug===panelSlug)?.names || [] : []
         const policies = req.path.startsWith('/chinh-sach') ? readJsonFile(sitePoliciesFile, []) : []
         const policySlug = req.path.startsWith('/chinh-sach/') ? req.path.split('/').at(-1) : ''
         html = html.replace('<div id="root"></div>', () => `<div id="root">${renderStaticInitialHtml(req.path, title, description, {
-          heading: vitroPanelNames[panelSlug] || ({'/gioi-thieu':'GIỚI THIỆU ECOLINK','/lien-he':'Liên hệ'})[req.path],
+          heading: panelNames()[panelSlug] || ({'/gioi-thieu':'GIỚI THIỆU ECOLINK','/lien-he':'Liên hệ'})[req.path],
           products: directory?.groups[0].links || [],
           articles: directory?.groups[1]?.links || [],
           brands: req.path === '/hang-dai-dien' ? readBrands().filter((brand) => brand.status === 'active') : [],
           policies: req.path === '/chinh-sach' ? policies.map((policy) => ({ name: policy.title, summary: policy.summary, href: `/chinh-sach/${policy.slug}` })) : [],
           policy: policySlug ? policies.find((policy) => policy.slug === policySlug) : null,
-          panelLinks: req.path === '/khang-the/khang-the-vitro' ? Object.entries(vitroPanelNames).map(([slug, name]) => ({ name, href: `/khang-the/khang-the-vitro/${slug}` })) : [],
-          panel: vitroPanels.find((panel) => panel.slug === panelSlug),
+          panelLinks: req.path === '/khang-the/khang-the-vitro' ? Object.entries(panelNames()).map(([slug, name]) => ({ name, href: `/khang-the/khang-the-vitro/${slug}` })) : [],
+          panel: panels().find((panel) => panel.slug === panelSlug),
           antibodyNames: Array.isArray(names) ? names : [],
-        })}${vitroPanelNames[panelSlug] ? trailHtml(req.path, vitroTrail(vitroPanelNames[panelSlug])) : ''}</div>`)
+        })}${panelNames()[panelSlug] ? trailHtml(req.path, vitroTrail(panelNames()[panelSlug])) : ''}</div>`)
       }
     }
-    if (!html.includes('property="og:image"') && (staticSeo[req.path] || categorySeo || product || article)) {
+    if (!html.includes('property="og:image"') && (pageMetadata(req.path) || categorySeo || product || article)) {
       const image = new URL(sharingImage(req.path), SITE_URL).href
       html = html.replace('</head>', () => `<meta property="og:image" content="${escapeHtml(image)}"></head>`)
     }
@@ -2729,10 +2771,23 @@ function renderPublicPage(req, res, next) {
       const mapped=aliases[pathOnly] ? aliases[pathOnly]+canonical.slice(pathOnly.length) : canonical
       return mapped === decoded ? tag : 'href="' + escapeHtml(mapped) + '"'
     })
+    // Include changes to client-rendered media in the same sitemap revision check.
+    const db=content.load()
+    const visual=req.path==='/'?[db?.slides,initialSlides]:
+      req.path==='/khang-the/khang-the-vitro'?[[db?.solutions,db?.panels],[initialSolutions,initialPanels]]:null
+    if(db&&visual&&digest(visual[0])!==digest(visual[1])){
+      html=html.replace('</head>','<meta name="ecolink-content" content="'+digest(visual[0])+'"></head>')
+    }
     if (renderingBatch) return html
     if (!req.path.startsWith('/admin')) {
       if (Object.keys(aliases).length) {
         html=html.replace('</head>',()=>'<script type="application/json" id="category-redirects">'+JSON.stringify(aliases)+'</script></head>')
+      }
+      html=html.replace('</head>',()=>'<script type="application/json" id="product-panels">'+JSON.stringify(panels()).replace(/</g,'\\u003c')+'</script></head>')
+      html=html.replace('</head>',()=>'<script type="application/json" id="product-solutions">'+JSON.stringify(content.load()?.solutions??initialSolutions).replace(/</g,'\\u003c')+'</script></head>')
+      if(req.path==='/'){
+        const slides=content.load()?.slides??initialSlides
+        html=html.replace('</head>',()=>'<script type="application/json" id="product-slides">'+JSON.stringify(slides).replace(/</g,'\\u003c')+'</script></head>')
       }
       const views=publicPlacements()
       if (views.microscopes) {
@@ -2794,7 +2849,25 @@ function publicVersions(before, changed=[]) {
 // instant once. Ordinary processes never substitute their boot time.
 const action=process.argv[2]
 revisions.exclusive(()=>store.recover())
-if (['--preview','--activate','--seed','--rollback'].includes(action)) {
+function snapshotCatalog(){
+  cachedPlacements=undefined
+  cachedScopeMenu=undefined
+  const result={}
+  const all=allSeoProducts()
+  for(const p of all){
+    const key=p.type+':'+p.id
+    if(Object.hasOwn(result,key))throw Error('Duplicate product identity')
+    result[key]=JSON.parse(JSON.stringify([p,publicProductDetail(p)]))
+  }
+  for(const [name,items] of Object.entries({products:readProducts(),microscopes:readMicroscopes(),forensic:readForensicProducts(),picc:readPiccProducts()})){
+    result[name]=JSON.parse(JSON.stringify(items.map(r=>[adminProduct(r),publicCatalogItem(r)])))
+  }
+  result.pages=publicVersions().map(({url,hash})=>[url,hash])
+  return result
+}
+if(action==='--migrate-content'){
+  revisions.exclusive(()=>console.log('CMS_CONTENT_OK',JSON.stringify(content.migrate(snapshotCatalog,initialSlides,initialPanels,initialSolutions))))
+} else if (['--preview','--activate','--seed','--rollback'].includes(action)) {
   revisions.exclusive(()=>{
     const old = revisions.read()
     const entries=publicVersions()

@@ -54,7 +54,7 @@ export function displayFaqs(faqs) {
 }
 
 // The same projection feeds the public API, embedded detail, SSR and React schema.
-export function publicProductDisplay(product) {
+export function publicProductDisplay(product, managed=false) {
   const item = { ...product }
   delete item.sku
   delete item.mpn
@@ -65,7 +65,7 @@ export function publicProductDisplay(product) {
     item.seoTitle = buildProductSeoTitle(item.name, '', '', item.brand, item.seoName)
   }
   if (item.guide) item.guide = displayGuide(item.guide)
-  const result = displayText(item)
+  const result = managed ? item : displayText(item)
   if (result.guide) {
     if (['EM 102','EM 109'].includes(result.model) && result.brand?.toLowerCase() === 'citotest') {
       result.guide.specs = result.guide.specs.map(([label,value]) =>
@@ -75,7 +75,7 @@ export function publicProductDisplay(product) {
     result.specs = result.guide.specs.map(pair=>pair.join(': ')).join('\n')
     result.description = result.guide.sections.flatMap(s=>[s.title,...s.blocks.flatMap(b=>[b.heading,b.text])]).filter(Boolean).join('\n\n')
   } else if (result.specs) {
-    result.specs = result.specs.split(/\r?\n/).filter(line=>!orderField.test(line.split(':')[0].trim())).map(wording).join('\n')
+    result.specs = result.specs.split(/\r?\n/).filter(line=>!orderField.test(line.split(':')[0].trim())).map(s=>managed?s:wording(s)).join('\n')
   }
   return result
 }

@@ -31,3 +31,7 @@ public/uploads/
 *.njsproj
 *.sln
 *.sw?
+
+# Local snapshots and disposable test catalogs
+/tmp/
+/reports/cms/

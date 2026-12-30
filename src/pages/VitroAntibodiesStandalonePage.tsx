@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom'
 import { Breadcrumb } from '../components/Breadcrumb'
 import { SeoHead } from '../components/SeoHead'
 import {
-  VITRO_ANTIBODY_PANELS,
+  VITRO_ANTIBODY_PANELS, solutions,
   VITRO_ANTIBODY_SOURCE,
   vitroPanelUrl,
 } from '../data/vitroAntibodyPanels'
@@ -12,42 +12,7 @@ import styles from './VitroAntibodiesStandalonePage.module.css'
 
 const media = 'https://vitro.bio/wp-content/uploads/2026'
 const detectionSystem = 'https://vitro.bio/en/anatomical-pathology-reagent/anatomical-pathology-immunohistochemistry-reagents/cellular-pathology-immunohistochemistry-reagents-detection-system/'
-const anapath = 'https://vitro.bio/en/pathological-anatomy-anapath-software/'
 
-const panelImages = [
-  ['cabecera-neuropatologia.webp', 'neuropatologia.webp'],
-  ['cabecera-enfermedades-infecciosas.webp', 'enfermedades-infecciosas.webp'],
-  ['cabecera-tejidos-blandos.webp', 'tejidos-blandos.webp'],
-  ['cabecera-hipofisis.webp', 'hipofisis.webp'],
-  ['cabecera-tejido-linfatico.webp', 'tejido-linfatico.webp'],
-  ['cabeceras-uropatologia.webp', 'uropatologia.webp'],
-  ['cabeceras-pleuropulmonar.webp', 'pleuropulmonar.webp'],
-  ['cabeceras-tiroide.webp', 'tiroidea.webp'],
-] as const
-
-const solutions = [
-  {
-    image: 'anticuerpos.webp',
-    title: 'Các nhóm kháng thể',
-    description: 'Danh mục kháng thể và thuốc thử hóa mô miễn dịch được Vitro giới thiệu.',
-    to: '/khang-the',
-    label: 'Xem kháng thể Ecolink',
-  },
-  {
-    image: 'vitrostainer-1.webp',
-    title: 'VitroStainer',
-    description: 'Thiết bị tự động hóa quy trình nhuộm và lai tại phòng xét nghiệm.',
-    to: '/giai-phau-benh/immunohistochemistry',
-    label: 'Xem thiết bị',
-  },
-  {
-    image: 'anapath.webp',
-    title: 'Anapath',
-    description: 'Phần mềm quản lý quy trình giải phẫu bệnh được Vitro giới thiệu.',
-    to: anapath,
-    label: 'Tìm hiểu tại Vitro',
-  },
-] as const
 
 const features = [
   { image: '1-1.webp', label: 'Tính lặp lại' },
@@ -111,11 +76,11 @@ export function VitroAntibodiesStandalonePage() {
 
       <section className={styles.panels} id="vitro-panels" aria-label="Các nhóm kháng thể Vitro">
         <div className={styles.panelGrid}>
-          {VITRO_ANTIBODY_PANELS.map((panel, index) => (
+          {VITRO_ANTIBODY_PANELS.map((panel) => (
             <article className={styles.panelCard} key={panel.original}>
               <div className={styles.panelImage}>
                 <img
-                  src={`${media}/06/${panelImages[index][0]}`}
+                  src={panel.cover}
                   alt={`Hình minh họa nhóm ${panel.title} từ Vitro`}
                   loading="lazy"
                   width="1000"
@@ -123,7 +88,7 @@ export function VitroAntibodiesStandalonePage() {
                 />
                 <img
                   className={styles.panelIcon}
-                  src={`${media}/06/${panelImages[index][1]}`}
+                  src={panel.icon}
                   alt=""
                   loading="lazy"
                   width="512"
@@ -184,7 +149,7 @@ export function VitroAntibodiesStandalonePage() {
           </div>
           {solutions.map((item) => (
             <article className={styles.solutionCard} key={item.title}>
-              <img src={`${media}/05/${item.image}`} alt="" loading="lazy" width="176" height="176" />
+              <img src={item.image} alt="" loading="lazy" width="176" height="176" />
               <h3>{item.title}</h3>
               <p>{item.description}</p>
               {item.to.startsWith('https:') ? (
