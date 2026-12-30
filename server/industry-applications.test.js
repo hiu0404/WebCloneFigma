@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { placementPlan, updatePlacement } from './placements.js'
+import { placementPlan, updatePlacement, syncPlacements } from './placements.js'
 import { industryGroups } from './industry-applications.js'
 
 const active = { status:'active' }
@@ -59,4 +59,14 @@ test('default groups respect pathology-only and histology-only placement',()=>{
     assert.equal(p.views[sector].groups.length,1)
     assert.equal(Object.values(p.views).flatMap(v=>v.groups).length,1)
   }
+})
+
+test('a verified product rename retains reviewed industry membership, a reused ID alone does not',()=>{
+  const before=plan()
+  const renamed={...sample,href:'/san-pham/new-name'}
+  const unverified=plan(undefined,renamed)
+  assert.deepEqual(unverified.admin.items[0].apps,[])
+  const after=plan(syncPlacements(before,unverified,key,false),renamed)
+  assert.deepEqual(after.admin.items[0].apps,before.admin.items[0].apps)
+  assert.equal(after.views.chemicals.groups[0].links[0].href,renamed.href)
 })

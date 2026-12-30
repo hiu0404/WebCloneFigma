@@ -1,3 +1,6 @@
+import { categoryRoutes } from './category-routes.js'
+import { catalogStorage, atomicText } from './catalog-storage.js'
+import { catalogMutations, catalogError } from './catalog-mutations.js'
 import { placementPlan, updatePlacement } from './placements.js'
 import { catalogLookups } from '../src/data/catalogLookup.js'
 import { cmsCategoryPath, cmsEquipmentSlug, publicCategoryPath } from '../src/lib/publicCategoryPaths.js'
@@ -51,6 +54,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const root = path.join(__dirname, '..')
 const publicImages = createPublicImages(root)
 const dataDir = path.join(root, 'server', 'data')
+const store = catalogStorage(dataDir)
 const dataExampleDir = path.join(root, 'server', 'data-example')
 const uploadsDir = path.join(root, 'public', 'uploads')
 const productUploadsDir = path.join(uploadsDir, 'products')
@@ -106,6 +110,7 @@ function ensureRuntimeJsonFile(fileName) {
   const runtimeFile = path.join(dataDir, fileName)
   if (fs.existsSync(runtimeFile)) return
 
+  if (process.env.NODE_ENV === 'production') throw Error('Missing runtime file: '+fileName)
   const exampleFile = path.join(dataExampleDir, fileName)
   if (fs.existsSync(exampleFile)) {
     fs.copyFileSync(exampleFile, runtimeFile)
@@ -132,7 +137,7 @@ function corsOrigin(origin, cb) {
 
 const app = express()
 app.set('trust proxy', 1)
-app.use(cors({ origin: corsOrigin, credentials: true }))
+app.use(cors({ origin: corsOrigin, credentials: true, exposedHeaders:['X-Catalog-Version'] }))
 if (process.env.NODE_ENV === 'production') app.use(delivery(distDir))
 app.use(express.json({ limit: '2mb' }))
 app.use('/api', (_req, res, next) => {
@@ -145,10 +150,11 @@ fs.mkdirSync(uploadsDir, { recursive: true })
 fs.mkdirSync(productUploadsDir, { recursive: true })
 for (const fileName of runtimeJsonFiles) ensureRuntimeJsonFile(fileName)
 
+const contactLock = revisionStore(dataDir, "contact-messages.json")
 const contactMessageStore = createContactMessageStore(contactMessagesFile)
-const newsStore = createNewsStore(newsFile)
+const newsStore = createNewsStore(newsFile,store)
 const translationService = createTranslationService({
-  cacheFile: path.join(dataDir, 'translations-en.json'),
+  cacheFile: path.join(dataDir, 'translations-public-en.json'),
   contactEmail: process.env.TRANSLATION_CONTACT_EMAIL || '',
 })
 const translationRequests = new Map()
@@ -285,18 +291,15 @@ function requireAdminApi(req, res, next) {
 }
 
 function readJsonFile(filePath, fallback) {
-  try {
-    if (!fs.existsSync(filePath)) return fallback
-    return JSON.parse(fs.readFileSync(filePath, 'utf-8'))
-  } catch {
-    return fallback
-  }
+  if (typeof filePath==='string' && path.dirname(filePath)===dataDir &&
+      filePath!==adminAuthFile && filePath!==adminRateLimitFile) return store.read(filePath, fallback)
+  if (!fs.existsSync(filePath)) return fallback
+  return JSON.parse(fs.readFileSync(filePath,'utf8'))
 }
 
 function writeJsonFileAtomic(filePath, value) {
-  const tmp = `${filePath}.${process.pid}.${Date.now()}.tmp`
-  fs.writeFileSync(tmp, `${JSON.stringify(value, null, 2)}\n`, 'utf-8')
-  fs.renameSync(tmp, filePath)
+  if (store.active && filePath!==adminAuthFile && filePath!==adminRateLimitFile) return store.write(filePath,value)
+  atomicText(filePath,JSON.stringify(value,null,2)+'\n')
 }
 
 function readAdminAuthRecord() {
@@ -483,13 +486,7 @@ function logAdminAuthStartup() {
 }
 
 function readProducts() {
-  try {
-    const raw = fs.readFileSync(productsFile, 'utf-8')
-    const parsed = JSON.parse(raw)
-    return Array.isArray(parsed) ? parsed.map(withVerifiedProductContent) : []
-  } catch {
-    return []
-  }
+  return store.read(productsFile).map(withVerifiedProductContent)
 }
 
 function writeProducts(list) {
@@ -519,7 +516,7 @@ function readBrands() {
 }
 
 function writeBrands(list) {
-  writeJsonFileAtomic(brandsFile, normalizeBrands(list))
+  store.write(brandsFile,list)
 }
 
 const defaultMicroscopeCategories = [
@@ -551,7 +548,6 @@ function readMicroscopeCategories() {
   const parsed = readJsonFile(microscopeCategoriesFile, [])
   if (Array.isArray(parsed) && parsed.length > 0) return normalizeMicroscopeCategories(parsed)
   const seeded = normalizeMicroscopeCategories(defaultMicroscopeCategories)
-  if (initializingCatalog) writeMicroscopeCategories(seeded)
   return seeded
 }
 
@@ -569,7 +565,7 @@ function readMicroscopes() {
 }
 
 function writeMicroscopes(list) {
-  writeJsonFileAtomic(microscopesFile, list.map(normalizeMicroscope).filter((item) => item.id && item.name))
+  store.write(microscopesFile, list)
 }
 
 function normalizeMicroscope(item) {
@@ -615,7 +611,7 @@ function readForensicProducts() {
 }
 
 function writeForensicProducts(list) {
-  writeJsonFileAtomic(forensicProductsFile, list.map(normalizeForensicProduct).filter((item) => item.id && item.name))
+  store.write(forensicProductsFile, list)
 }
 
 function normalizeForensicProduct(item) {
@@ -659,7 +655,7 @@ function readPiccProducts() {
 }
 
 function writePiccProducts(list) {
-  writeJsonFileAtomic(piccProductsFile, list.map(normalizePiccProduct).filter((item) => item.id && item.name))
+  store.write(piccProductsFile, list)
 }
 
 function normalizePiccProduct(item) {
@@ -828,12 +824,10 @@ function cloneCategories(categories) {
   }))
 }
 
-let initializingCatalog = false
 function readCategories() {
   const parsed = readJsonFile(categoriesFile, [])
   if (Array.isArray(parsed) && parsed.length > 0) {
     const categories = cloneCategories(parsed)
-    let changed = false
     const equipment = categories.find((item) => item.slug === 'equipment')
     const defaultEquipment = defaultCategories.find((item) => item.slug === 'equipment')
     if (equipment && defaultEquipment && !equipment.equipmentCategoriesInitialized) {
@@ -841,12 +835,10 @@ function readCategories() {
         equipment.children = defaultEquipment.children.map((child) => ({ ...child }))
       }
       equipment.equipmentCategoriesInitialized = true
-      changed = true
     }
     const vascular = categories.find((item) => item.slug === 'intensive-care')
     if (vascular?.label === 'Hồi sức tích cực') {
       vascular.label = 'Đường tiếp cận mạch máu'
-      changed = true
     }
     const forensic = categories.find((item) => item.slug === 'forensic-science')
     const defaultForensic = defaultCategories.find((item) => item.slug === 'forensic-science')
@@ -855,82 +847,20 @@ function readCategories() {
         if (!forensic.children.some((item) => item.slug === child.slug)) forensic.children.push({ ...child })
       }
       forensic.forensicLeicaCategoriesInitialized = true
-      changed = true
     }
     for (const defaultCategory of defaultCategories) {
       if (!categories.some((item) => item.slug === defaultCategory.slug)) {
         categories.push({ ...defaultCategory, children: defaultCategory.children.map((child) => ({ ...child })) })
-        changed = true
       }
     }
-    if (changed && initializingCatalog) writeCategories(categories)
     return cloneCategories(categories)
   }
   const seeded = cloneCategories(defaultCategories)
-  if (initializingCatalog) writeCategories(seeded)
   return seeded
 }
 
 function writeCategories(list) {
   writeJsonFileAtomic(categoriesFile, normalizeCategories(list))
-}
-
-function categorySlugExists(categories, slug, ignoreId) {
-  return categories.some(
-    (category) =>
-      (category.slug === slug && category.id !== ignoreId) ||
-      category.children.some((child) =>
-        (child.slug === slug && child.id !== ignoreId)
-        || child.children?.some((nested) => nested.slug === slug && nested.id !== ignoreId)),
-  )
-}
-
-function findCategoryNode(categories, id) {
-  for (const category of categories) {
-    if (category.id === id) return { type: 'parent', category }
-    const child = category.children.find((item) => item.id === id)
-    if (child) return { type: 'child', parent: category, category: child }
-    for (const child of category.children) {
-      const nested = child.children?.find((item) => item.id === id)
-      if (nested) return { type: 'grandchild', parent: category, group: child, category: nested }
-    }
-  }
-  return null
-}
-
-function productUsesCategory(product, node, parentSlug) {
-  const normalized = normalizeProductCategoryFields(product)
-  if (node.type === 'parent') return normalized.parentCategorySlug === node.category.slug
-  return normalized.parentCategorySlug === parentSlug && normalized.categorySlug === node.category.slug
-}
-
-function migrateProductsForCategoryChange({ oldParentSlug, newParentSlug, oldChildSlug, newChildSlug }) {
-  const list = readProducts().map((item) => {
-    const product = normalizeProductCategoryFields(item)
-    if (oldChildSlug) {
-      if (product.parentCategorySlug === oldParentSlug && product.categorySlug === oldChildSlug) {
-        return normalizeProductCategoryFields({
-          ...product,
-          category: newParentSlug,
-          parentCategorySlug: newParentSlug,
-          categoryId: newChildSlug,
-          categorySlug: newChildSlug,
-          consumableGroup: newParentSlug === 'consumables' ? newChildSlug : product.consumableGroup,
-          chemicalGroup: newParentSlug === 'chemicals' ? newChildSlug : product.chemicalGroup,
-        })
-      }
-      return product
-    }
-    if (product.parentCategorySlug === oldParentSlug) {
-      return normalizeProductCategoryFields({
-        ...product,
-        category: newParentSlug,
-        parentCategorySlug: newParentSlug,
-      })
-    }
-    return product
-  })
-  writeProducts(list)
 }
 
 /** Dev URLs like http://localhost:5175/uploads/x break on VPS; serve as /uploads/x for any host. */
@@ -1442,12 +1372,18 @@ app.post('/api/translate', async (req, res) => {
   }
   const now = Date.now()
   const key = req.ip || 'unknown'
+  if (translationRequests.size>=1000) {
+    for (const [ip,entry] of translationRequests) {
+      if (now-entry.startedAt>=60000) translationRequests.delete(ip)
+    }
+    if (translationRequests.size>=5000 && !translationRequests.has(key)) return res.sendStatus(429)
+  }
   const current = translationRequests.get(key)
   const count = current && now - current.startedAt < 60_000 ? current.count + 1 : 1
   translationRequests.set(key, { count, startedAt: current && now - current.startedAt < 60_000 ? current.startedAt : now })
   if (count > 60) return res.status(429).json({ error: 'Too many translation requests' })
 
-  const unique = [...new Set(texts.map((text) => text.trim()).filter(Boolean))]
+  const unique = [...new Set(texts.map((text) => text.trim()).filter(text=>text && !/@|(?:\d[\s.+()-]*){9,}/u.test(text)))]
   try {
     const results = []
     for (let index = 0; index < unique.length; index += 3) {
@@ -1476,7 +1412,7 @@ app.post('/api/contact-messages', (req, res) => {
   }
 
   try {
-    contactMessageStore.add(result.value)
+    contactLock.exclusive(()=>contactMessageStore.add(result.value))
     contactSubmitTimes.set(ip, [...recent, Date.now()])
     return res.status(201).json({ ok: true })
   } catch (error) {
@@ -1508,7 +1444,7 @@ app.get('/api/admin/contact-messages', requireAdminApi, (_req, res) => {
 app.patch('/api/admin/contact-messages/:id/read', requireAdminApi, (req, res) => {
   res.set('Cache-Control', 'no-store')
   try {
-    const message = contactMessageStore.markRead(req.params.id)
+    const message = contactLock.exclusive(()=>contactMessageStore.markRead(req.params.id))
     if (!message) return res.status(404).json({ error: 'Không tìm thấy yêu cầu liên hệ.' })
     return res.json(message)
   } catch (error) {
@@ -1538,9 +1474,9 @@ function placementStamp() {
 }
 
 function currentPlacements() {
-  const stamp=placementStamp()
+  const stamp=store.active ? 'pending:'+store.changed.join(',') : placementStamp()
   if (cachedPlacements?.stamp===stamp) return cachedPlacements.plan
-  const saved=fs.existsSync(placementsFile) ? JSON.parse(fs.readFileSync(placementsFile,'utf8')) : undefined
+  const saved=store.read(placementsFile)
   const plan=placementPlan(allSeoProducts().map(p=>({...p,href:antibodyPanelPath(p)||p.canonicalPath})),
     readCategories(),readMicroscopeCategories(),saved)
   cachedPlacements={stamp,plan}
@@ -1922,6 +1858,14 @@ app.use((req, res, next) => {
   if (retired) return res.set('X-Robots-Tag', 'noindex').sendStatus(retired.status)
   if (/^\/(?!\/)/.test(req.path) && !/^\/(?:api|uploads|admin)(?:\/|$)/.test(req.path)) {
     const clean = req.path.replace(/\/+$/, '') || '/'
+    const aliases=publicCategorySubpagePattern.test(clean)
+      ? store.read(path.join(dataDir,'category-redirects.json'),{}) : {}
+    const moved=aliases[publicCategoryPath(clean)]
+    if (moved) {
+      const category=resolvePublicCategorySeo(moved,readCategories(),readMicroscopeCategories())
+      if (category && !category.redirect) return res.redirect(301,moved+query)
+      return res.set('X-Robots-Tag','noindex').sendStatus(404)
+    }
     let target = legacyPublicRedirect(req.path + query)
     const slug = clean.match(/^\/san-pham\/([^/]+)$/)?.[1]
     if (slug && clean !== req.path) {
@@ -1964,24 +1908,10 @@ app.get('/san-pham/:slug', (req, res, next) => {
   return next()
 })
 
-// Acquire before reading the editable collection, not just around rename.
-app.use((req,res,next)=>{
-  if (!['POST','PUT','DELETE','PATCH'].includes(req.method) ||
-      !/^\/api\/(?:products(?!\/upload-image)|categories|microscopes|microscope-categories|forensic-products|picc-products|brands|admin\/(?:news|guides|placements))(?:\/|$)/.test(req.path)) return next()
-  return requireAdminApi(req,res,()=>revisions.exclusive(()=>{
-    const before = revisions.read() || revise(null, publicVersions())
-    const send = res.end
-    res.end = function (...args) {
-      res.end = send
-      if (res.statusCode >= 200 && res.statusCode < 300) {
-        const after = revise(before,publicVersions(),Date.now())
-        if (digest(before)!==digest(after)) revisions.save(after)
-      }
-      return send.apply(this,args)
-    }
-    return next()
-  }))
-})
+app.use(catalogMutations({
+  store,dir:dataDir,revisions,requireAdminApi,versions:publicVersions,placements:currentPlacements,
+  invalidate(){ cachedPlacements=undefined; cachedScopeMenu=undefined },
+}))
 
 app.get('/api/public/placements',(_req,res)=>{
   res.set('Cache-Control','no-cache').json(placementSnapshot(publicPlacements()))
@@ -2024,113 +1954,11 @@ app.put('/api/admin/guides',requireAdminApi,(req,res)=>{
   return res.json({route,guide:current,revision:digest([next,current])})
 })
 
-app.get('/api/categories', (_req, res) => {
-  res.json(readCategories())
-})
-
-app.post('/api/categories', requireAdminApi, (req, res) => {
-  const id = String(req.body?.id || req.body?.slug || '').trim()
-  const slug = String(req.body?.slug || '').trim()
-  const label = String(req.body?.label || '').trim()
-  const imageUrl = String(req.body?.imageUrl || '').trim()
-  const sortOrder = Number.isFinite(Number(req.body?.sortOrder)) ? Number(req.body.sortOrder) : undefined
-  const status = req.body?.status === 'hidden' ? 'hidden' : 'active'
-  const parentId = String(req.body?.parentId || '').trim()
-  if (!slug || !label) return res.status(400).json({ error: 'Missing category slug/label' })
-
-  const categories = readCategories()
-  const categoryId = id || slug
-  if (categorySlugExists(categories, slug, categoryId)) {
-    return res.status(409).json({ error: 'Slug danh mục đã tồn tại' })
-  }
-
-  const previous = findCategoryNode(categories, categoryId)
-  const description = String(req.body?.description ?? previous?.category.description ?? '').trim().slice(0,1200)
-  const previousParentSlug = previous?.type === 'parent' ? previous.category.slug : previous?.parent.slug
-  const previousSlug = previous?.category.slug
-  const previousChildren = previous?.type === 'parent' || previous?.type === 'child'
-    ? previous.category.children ?? []
-    : []
-  for (const category of categories) {
-    category.children = category.children.filter((child) => child.id !== categoryId)
-    for (const child of category.children) {
-      child.children = (child.children ?? []).filter((nested) => nested.id !== categoryId)
-    }
-  }
-
-  const parent = parentId ? categories.find((category) => category.id === parentId) : null
-  const groupParent = parentId && !parent
-    ? categories.find((category) => category.children.some((child) => child.id === parentId))
-    : null
-  const group = groupParent?.children.find((child) => child.id === parentId)
-  if (parentId && !parent && !group) return res.status(400).json({ error: 'Danh mục cha không hợp lệ' })
-  if (group && previousChildren.length) return res.status(400).json({ error: 'Không thể đưa nhóm có danh mục con vào danh mục cấp ba' })
-  if (parent) {
-    parent.children.push({ id: categoryId, slug, label, description, imageUrl, sortOrder, status, children: previousChildren })
-  } else if (group) {
-    group.children ??= []
-    group.children.push({ id: categoryId, slug, label, description, imageUrl, sortOrder, status })
-  } else {
-    const existingIndex = categories.findIndex((category) => category.id === categoryId)
-    const next = { id: categoryId, slug, label, description, imageUrl, sortOrder, status, children: previousChildren }
-    if (existingIndex >= 0) categories[existingIndex] = next
-    else categories.push(next)
-  }
-
-  writeCategories(categories)
-
-  if (previous) {
-    if (previous.type === 'parent' && previousSlug !== slug) {
-      migrateProductsForCategoryChange({
-        oldParentSlug: previousSlug,
-        newParentSlug: slug,
-      })
-    }
-    if (previous.type !== 'parent' && (previousSlug !== slug || (previous.type === 'child' ? previous.parent.id : previous.group.id) !== parentId)) {
-      migrateProductsForCategoryChange({
-        oldParentSlug: previousParentSlug,
-        newParentSlug: parent?.slug || groupParent?.slug || previousParentSlug,
-        oldChildSlug: previousSlug,
-        newChildSlug: slug,
-      })
-      if (previousParentSlug === 'intensive-care' && previousSlug !== slug) {
-        writePiccProducts(readPiccProducts().map((item) => item.categorySlug === previousSlug
-          ? { ...item, categorySlug: slug, updatedAt: Date.now() }
-          : item))
-      }
-    }
-  }
-
-  res.json(readCategories())
-})
-
-app.delete('/api/categories/:id', requireAdminApi, (req, res) => {
-  const id = req.params.id
-  const categories = readCategories()
-  const node = findCategoryNode(categories, id)
-  if (!node) return res.status(404).json({ error: 'Không tìm thấy danh mục' })
-  if ((node.type === 'parent' || node.type === 'child') && node.category.children?.length > 0) {
-    return res.status(409).json({ error: 'Không thể xóa danh mục cha khi vẫn còn danh mục con. Hãy chuyển hoặc xóa danh mục con trước.' })
-  }
-
-  const parentSlug = node.type === 'parent' ? node.category.slug : node.parent.slug
-  const used = readProducts().some((product) => productUsesCategory(product, node, parentSlug))
-    || (parentSlug === 'intensive-care' && readPiccProducts().some((item) => item.categorySlug === node.category.slug))
-    || (parentSlug === 'forensic-science' && readForensicProducts().some((item) => item.categorySlug === node.category.slug))
-  if (used) {
-    return res.status(409).json({ error: 'Không thể xóa danh mục khi vẫn còn sản phẩm thuộc danh mục này' })
-  }
-
-  if (node.type === 'parent') {
-    const index = categories.findIndex((category) => category.id === id)
-    categories.splice(index, 1)
-  } else if (node.type === 'child') {
-    node.parent.children = node.parent.children.filter((child) => child.id !== id)
-  } else {
-    node.group.children = node.group.children.filter((child) => child.id !== id)
-  }
-  writeCategories(categories)
-  res.json(readCategories())
+categoryRoutes(app,{
+  store, dataDir, requireAdminApi, publicCategoryBases, readCategories, writeCategories,
+  readMicroscopeCategories, writeMicroscopeCategories, normalizeProductCategoryFields,
+  productsFile, forensicProductsFile, piccProductsFile, microscopesFile, placementsFile, guideFile,
+  defaultCategories, catalogLookups,
 })
 
 app.get('/api/products', (req, res) => {
@@ -2203,7 +2031,7 @@ app.post('/api/products', requireAdminApi, (req, res) => {
     chemicalGroup: normalizedChemicalGroup,
   })
 
-  const list = readProducts()
+  const list = store.read(productsFile)
   const idx = list.findIndex((p) => p.id === id)
   if (idx >= 0) {
     const legacySlugs = list[idx].slug && list[idx].slug !== resolvedSlug
@@ -2285,7 +2113,7 @@ app.post('/api/products', requireAdminApi, (req, res) => {
 
 app.delete('/api/products/:id', requireAdminApi, (req, res) => {
   const id = req.params.id
-  const next = readProducts().filter((p) => p.id !== id)
+  const next = store.read(productsFile).filter((row) => row.id !== id)
   writeProducts(next)
   res.json({ ok: true })
 })
@@ -2311,7 +2139,7 @@ app.post('/api/brands', requireAdminApi, (req, res) => {
     status: req.body?.status === 'hidden' ? 'hidden' : 'active',
     sortOrder: normalizeDisplayOrder(req.body?.sortOrder),
   }
-  const brands = readBrands()
+  const brands = store.read(brandsFile)
   const index = brands.findIndex((brand) => brand.id === id)
   const saved = index >= 0
     ? { ...brands[index], ...input, updatedAt: now }
@@ -2324,7 +2152,7 @@ app.post('/api/brands', requireAdminApi, (req, res) => {
 
 app.delete('/api/brands/:id', requireAdminApi, (req, res) => {
   const id = String(req.params.id || '')
-  const brands = readBrands()
+  const brands = store.read(brandsFile)
   if (!brands.some((brand) => brand.id === id)) return res.status(404).json({ error: 'Không tìm thấy hãng' })
   writeBrands(brands.filter((brand) => brand.id !== id))
   res.json({ ok: true })
@@ -2375,57 +2203,6 @@ app.delete('/api/admin/news/:id', requireAdminApi, (req, res) => {
   }
 })
 
-app.get('/api/microscope-categories', (_req, res) => {
-  res.json(readMicroscopeCategories())
-})
-
-app.post('/api/microscope-categories', requireAdminApi, (req, res) => {
-  const id = String(req.body?.id || req.body?.slug || '').trim()
-  const slug = String(req.body?.slug || '').trim()
-  const label = String(req.body?.label || '').trim()
-  const sortOrder = Number.isFinite(Number(req.body?.sortOrder)) ? Number(req.body.sortOrder) : undefined
-  const status = req.body?.status === 'hidden' ? 'hidden' : 'active'
-  const parentSlug = String(req.body?.parentSlug || '').trim()
-  if (!slug || !label) return res.status(400).json({ error: 'Missing microscope category slug/label' })
-
-  const categories = readMicroscopeCategories()
-  const categoryId = id || slug
-  const duplicate = categories.some((item) => item.slug === slug && item.id !== categoryId)
-  if (duplicate) return res.status(409).json({ error: 'Slug danh mục kính hiển vi đã tồn tại' })
-
-  const previous = categories.find((item) => item.id === categoryId)
-  if (previous?.slug === 'light-microscopes' && slug !== previous.slug) return res.status(409).json({ error: 'Không thể đổi slug danh mục kính hiển vi quang học' })
-  if (parentSlug && (parentSlug !== 'light-microscopes' || !categories.some((item) => item.slug === parentSlug) || slug === parentSlug)) {
-    return res.status(400).json({ error: 'Danh mục cha không hợp lệ' })
-  }
-  const nextCategory = { id: categoryId, slug, label, parentSlug: parentSlug || undefined, sortOrder, status }
-  const index = categories.findIndex((item) => item.id === categoryId)
-  if (index >= 0) categories[index] = nextCategory
-  else categories.push(nextCategory)
-  writeMicroscopeCategories(categories)
-
-  if (previous && previous.slug !== slug) {
-    const nextMicroscopes = readMicroscopes().map((item) =>
-      item.categorySlug === previous.slug ? { ...item, categorySlug: slug, updatedAt: Date.now() } : item,
-    )
-    writeMicroscopes(nextMicroscopes)
-  }
-
-  res.json(readMicroscopeCategories())
-})
-
-app.delete('/api/microscope-categories/:id', requireAdminApi, (req, res) => {
-  const id = req.params.id
-  const categories = readMicroscopeCategories()
-  const category = categories.find((item) => item.id === id)
-  if (!category) return res.status(404).json({ error: 'Không tìm thấy danh mục kính hiển vi' })
-  const used = readMicroscopes().some((item) => item.categorySlug === category.slug)
-  if (used) return res.status(409).json({ error: 'Không thể xóa danh mục khi vẫn còn kính hiển vi thuộc danh mục này' })
-  if (categories.some((item) => item.parentSlug === category.slug)) return res.status(409).json({ error: 'Không thể xóa danh mục khi còn danh mục con' })
-  writeMicroscopeCategories(categories.filter((item) => item.id !== id))
-  res.json(readMicroscopeCategories())
-})
-
 app.get('/api/microscopes', (req, res) => {
   if (req.query.view === 'catalog') {
     const scopes = withDigitalSetting(readMicroscopes().filter(p=>p.status==='active').map(publicCatalogItem))
@@ -2463,7 +2240,7 @@ app.post('/api/microscopes', requireAdminApi, (req, res) => {
   const categoryExists = readMicroscopeCategories().some((item) => item.slug === categorySlug)
   if (!categoryExists) return res.status(400).json({ error: 'Danh mục kính hiển vi không hợp lệ' })
 
-  const list = readMicroscopes()
+  const list = store.read(microscopesFile)
   const index = list.findIndex((item) => item.id === id)
   const previous = index >= 0 ? list[index] : null
   const requestedSlug = String(req.body?.slug || '').trim()
@@ -2517,7 +2294,7 @@ app.post('/api/microscopes', requireAdminApi, (req, res) => {
 
 app.delete('/api/microscopes/:id', requireAdminApi, (req, res) => {
   const id = req.params.id
-  writeMicroscopes(readMicroscopes().filter((item) => item.id !== id))
+  writeMicroscopes(store.read(microscopesFile).filter((row) => row.id !== id))
   res.json({ ok: true })
 })
 
@@ -2545,7 +2322,7 @@ app.post('/api/forensic-products', requireAdminApi, (req, res) => {
   const categoryExists = forensicCategory?.children.some((item) => item.slug === categorySlug)
   if (!categoryExists) return res.status(400).json({ error: 'Danh mục giám định hình sự không hợp lệ' })
 
-  const list = readForensicProducts()
+  const list = store.read(forensicProductsFile)
   const index = list.findIndex((item) => item.id === id)
   const previous = list[index]
   const requestedSlug = String(req.body?.slug || previous?.slug || makeSeoSlug(name) || id).trim()
@@ -2598,7 +2375,7 @@ app.post('/api/forensic-products', requireAdminApi, (req, res) => {
 
 app.delete('/api/forensic-products/:id', requireAdminApi, (req, res) => {
   const id = req.params.id
-  writeForensicProducts(readForensicProducts().filter((item) => item.id !== id))
+  writeForensicProducts(store.read(forensicProductsFile).filter((row) => row.id !== id))
   res.json({ ok: true })
 })
 
@@ -2626,7 +2403,7 @@ app.post('/api/picc-products', requireAdminApi, (req, res) => {
   const categoryExists = piccCategory?.children.some((item) => item.slug === categorySlug || item.children?.some((child) => child.slug === categorySlug))
   if (!categoryExists) return res.status(400).json({ error: 'Danh mục đường tiếp cận mạch máu không hợp lệ' })
 
-  const list = readPiccProducts()
+  const list = store.read(piccProductsFile)
   const index = list.findIndex((item) => item.id === id)
   const previous = list[index]
   const requestedSlug = String(req.body?.slug || previous?.slug || makeSeoSlug(name) || id).trim()
@@ -2678,9 +2455,11 @@ app.post('/api/picc-products', requireAdminApi, (req, res) => {
 
 app.delete('/api/picc-products/:id', requireAdminApi, (req, res) => {
   const id = req.params.id
-  writePiccProducts(readPiccProducts().filter((item) => item.id !== id))
+  writePiccProducts(store.read(piccProductsFile).filter((row) => row.id !== id))
   res.json({ ok: true })
 })
+
+app.use(catalogError)
 
 const uploadMaxMb = Math.min(Math.max(Number(process.env.UPLOAD_MAX_MB) || 50, 1), 200)
 const uploadMaxBytes = uploadMaxMb * 1024 * 1024
@@ -2820,7 +2599,7 @@ function renderPublicPage(req, res, next) {
       res.set('X-Robots-Tag', 'noindex')
       return missingPage(res)
     }
-    let html = fs.readFileSync(path.join(isProd ? distDir : root, 'index.html'), 'utf-8')
+    let html = renderingBatch?.template ?? fs.readFileSync(path.join(isProd ? distDir : root, 'index.html'), 'utf-8')
     const isNews = req.path === '/tin-tuc'
     const installationNews = isNews && req.query['chu-de'] === 'lap-dat'
     const filteredNews = isNews && Boolean(req.query.q || req.query.category || installationNews)
@@ -2833,6 +2612,8 @@ function renderPublicPage(req, res, next) {
     if (product) {
       const canonical = `${SITE_URL}${product.canonicalPath}`
       const detail = publicProductDetail(product)
+      const cached=renderingBatch?.lookup(req.path,product,detail)
+      if (cached) return cached
       const image = product.editorial?.ogImage ? new URL(product.editorial.ogImage, SITE_URL).href : productSeoImageUrls(detail, SITE_URL)[0] || ''
       const schema = buildProductSeoSchema(detail, SITE_URL, detail.breadcrumbs)
       const head = `<meta name="description" content="${escapeHtml(detail.seoDescription)}"><link rel="canonical" href="${escapeHtml(canonical)}"><meta property="og:title" content="${escapeHtml(detail.seoTitle)}"><meta property="og:description" content="${escapeHtml(detail.seoDescription)}"><meta property="og:url" content="${escapeHtml(canonical)}">${image ? `<meta property="og:image" content="${escapeHtml(image)}">` : ''}<script type="application/ld+json" data-ecolink-seo="true">${JSON.stringify(schema).replace(/</g, '\\u003c')}</script>`
@@ -2842,6 +2623,8 @@ function renderPublicPage(req, res, next) {
       html = html.replace('<div id="root"></div>', () => `<div id="root">${renderProductInitialHtml(detail, SITE_URL, detail.related)}</div>`)
     } else if (article) {
       const currentArticle = publicNewsArticle(article)
+      const cached=renderingBatch?.lookup(req.path,article,currentArticle)
+      if (cached) return cached
       html = withInitialDetail(html, 'article', currentArticle)
       const title = article.editorial?.seoTitle || `${article.editorial?.heading || article.title} | Ecolink`
       const canonical = `${SITE_URL}/tin-tuc/${article.slug}`
@@ -2938,13 +2721,19 @@ function renderPublicPage(req, res, next) {
       html = html.replace('</head>', '<meta name="robots" content="noindex,follow"></head>')
     }
     html = html.replace('</head>', () => `<script type="application/ld+json" data-ecolink-organization="true">${JSON.stringify(buildOrganizationSeoSchema(SITE_URL)).replace(/</g, '\\u003c')}</script><script type="application/ld+json" data-ecolink-website="true">${JSON.stringify(buildWebsiteSeoSchema(SITE_URL)).replace(/</g, '\\u003c')}</script></head>`)
+    const aliases=renderingBatch?.aliases ?? store.read(path.join(dataDir,'category-redirects.json'),{})
     html = html.replace(/\bhref="([^"]+)"/g, (tag, value) => {
       const decoded = value.replaceAll('&amp;', '&')
-      const mapped = publicLink(decoded)
+      const canonical=publicLink(decoded)
+      const pathOnly=canonical.split(/[?#]/,1)[0]
+      const mapped=aliases[pathOnly] ? aliases[pathOnly]+canonical.slice(pathOnly.length) : canonical
       return mapped === decoded ? tag : 'href="' + escapeHtml(mapped) + '"'
     })
     if (renderingBatch) return html
     if (!req.path.startsWith('/admin')) {
+      if (Object.keys(aliases).length) {
+        html=html.replace('</head>',()=>'<script type="application/json" id="category-redirects">'+JSON.stringify(aliases)+'</script></head>')
+      }
       const views=publicPlacements()
       if (views.microscopes) {
         const data=placementSnapshot(views)
@@ -2954,27 +2743,57 @@ function renderPublicPage(req, res, next) {
     }
     res.set('Cache-Control','no-cache').type('text/html; charset=utf-8').send(encode(req,res,decorate(html,req.path)))
 }
-function publicVersions() {
-  renderingBatch = {}
+// Bound the memo to the last completed scan. Cache only a hash, never page
+// content. Full scans (CLI, startup and comparison) always render every URL.
+let detailHashes=new Map()
+function publicVersions(before, changed=[]) {
+  // Product, category and news changes can affect related pages anywhere.
+  const only=changed.length===1 ? changed[0] : null
+  const affected=only==='brands' ? url=>url==='/hang-dai-dien'
+    : ['product-placements','category-guides'].includes(only)
+      ? url=>url==='/san-pham' || Object.values(sectorPaths).some(base=>url===base || url.startsWith(base+'/'))
+      : null
+  const template=fs.readFileSync(path.join(isProd ? distDir : root,'index.html'),'utf8')
+  const aliases=store.read(path.join(dataDir,'category-redirects.json'),{})
+  const entriesByPath=new Map()
+  const layout=JSON.stringify([template,aliases,SITE_URL])
+  renderingBatch = {template,aliases,lookup(url,record,detail) {
+    const signature=crypto.createHash('sha256').update(layout).update(JSON.stringify([record,detail])).digest('hex')
+    const previous=before && detailHashes.get(url)
+    const hash=previous?.signature===signature ? previous.hash : null
+    entriesByPath.set(url,{signature,hash})
+    return hash ? {hash} : undefined
+  }}
   try {
     const {urls,keys}=sitemapEntries()
     renderingBatch.urls=urls
-    return [...urls].map(([url,initial])=>{
+    const entries=[...urls].map(([url,initial])=>{
+      const key=keys.get(url)
+      if (affected && !affected(url) && before?.[key]?.url===url) {
+        const cached=detailHashes.get(url)
+        if (cached?.hash===before[key].hash) entriesByPath.set(url,cached)
+        return {key,url,initial,hash:before[key].hash}
+      }
       const page = new URL(url,SITE_URL)
       const req = {method:'GET',path:page.pathname,originalUrl:url,query:Object.fromEntries(page.searchParams)}
       const html=renderPublicPage(req,{set(){return this}},()=>{throw Error('Not rendered: '+url)})
-      return {key:keys.get(url),url,initial,hash:fingerprint(html)}
+      const hash=typeof html==='string' ? fingerprint(html) : html.hash
+      if (entriesByPath.has(url)) entriesByPath.get(url).hash=hash
+      return {key,url,initial,hash}
     })
+    detailHashes=entriesByPath
+    if (before && process.env.ECOLINK_COMPARE_REVISIONS==='1') {
+      const full=publicVersions()
+      if (digest(entries)!==digest(full)) throw Error('Partial and full revision scans differ')
+    }
+    return entries
   } finally { renderingBatch = undefined }
 }
 
 // CLI runs under the same lock as admin. A deploy supplies its real activation
 // instant once. Ordinary processes never substitute their boot time.
 const action=process.argv[2]
-if (!action) revisions.exclusive(()=>{
-  initializingCatalog = true
-  try {readCategories();readMicroscopeCategories()} finally {initializingCatalog = false}
-})
+revisions.exclusive(()=>store.recover())
 if (['--preview','--activate','--seed','--rollback'].includes(action)) {
   revisions.exclusive(()=>{
     const old = revisions.read()

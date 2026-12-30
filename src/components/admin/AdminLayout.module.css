@@ -339,3 +339,13 @@
   .headerRight { width: auto; }
   .content { padding: 14px 12px 28px; }
 }
+
+.alert {
+  background: #fff4de;
+  color: #653500;
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}

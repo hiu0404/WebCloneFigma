@@ -1,3 +1,4 @@
+import { testSender } from './catalog-test-request.mjs'
 // Integration test on a disposable directory containing a build and seeded catalog.
 import { checkPlacements } from './check-placements.mjs'
 import assert from 'node:assert/strict'
@@ -28,7 +29,7 @@ fs.writeFileSync(authFile,JSON.stringify(fixture),{flag:'wx',mode:0o600})
 const start = () => spawn(process.execPath,[path.join(root,'server/index.js')],{
   env:{...process.env,NODE_ENV:'production',API_HOST:'127.0.0.1',API_PORT:'18752',SITE_URL:base,
     ADMIN_SECRET_ENCRYPTION_KEY:encryption,ADMIN_JWT_SECRET:jwt},
-  stdio:'ignore',
+  stdio:['ignore','ignore','inherit'],
 })
 let app = start()
 const waitForApp = async () => {
@@ -45,8 +46,8 @@ const stop = async () => {
   app.kill()
   await exited
 }
-const request = (url, options) => fetch(base+url, {...options,signal:AbortSignal.timeout(10000)})
-const send = (url, body, cookie) => request(url,{method:'POST',headers:{'Content-Type':'application/json',...(cookie?{cookie}:{})},body:JSON.stringify(body)})
+const request = (url, options) => fetch(base+url, {...options,headers:{...options?.headers,connection:'close'},signal:AbortSignal.timeout(20000)})
+const send = testSender(request)
 try {
   await waitForApp()
   assert.equal((await request('/api/admin/me')).status,401)
@@ -98,6 +99,45 @@ try {
     app=start()
     await waitForApp()
   }})
+  // Exercise real authenticated mutations after all baseline assertions.
+  const categories='/api/categories'
+  const categorySnapshot=await request(categories,{headers:{cookie,'X-Catalog-Version':'read'}})
+  const originalVersion=categorySnapshot.headers.get('X-Catalog-Version')
+  const parent=(await categorySnapshot.json()).find(c=>c.slug==='forensic-science')
+  const create={action:'create',slug:'test-category',parentId:parent.id,label:'Test category'}
+  const added=await send(categories,create,cookie)
+  assert.equal(added.status,200)
+  const child=(await added.json()).find(c=>c.id===parent.id).children.find(c=>c.slug===create.slug)
+  assert.notEqual(child.id,child.slug)
+  assert.equal((await send(categories,create,cookie)).status,409)
+  const stale=await request(categories,{method:'POST',headers:{cookie,'X-Catalog-Version':originalVersion,
+    'Content-Type':'application/json'},body:JSON.stringify({...create,slug:'stale'})})
+  assert.equal(stale.status,409)
+  const url='/api/forensic-products'
+  const item={id:'temp-forensic',name:'Test',slug:'temp-forensic',categorySlug:child.slug,status:'active'}
+  assert.equal((await send(url,item,cookie)).status,200)
+  const edit={...create,id:child.id,action:'edit',slug:'test-renamed'}
+  assert.equal((await send(categories,edit,cookie)).status,200)
+  const old=await request('/giam-dinh-hinh-su/'+child.slug,{redirect:'manual'})
+  assert.equal(old.status,301)
+  assert.equal(old.headers.get('location'),'/giam-dinh-hinh-su/'+edit.slug)
+  assert.equal((await request(old.headers.get('location'))).status,200)
+  const record=(await (await request(url,{headers:{cookie}})).json()).find(p=>p.id===item.id)
+  assert.equal(record.categorySlug,edit.slug)
+  const table='/api/admin/placements'
+  const load=async()=> (await request(table,{headers:{cookie}})).json()
+  const key='forensic:'+item.id
+  const assignment={action:'assign',key,revision:(await load()).revision,targets:['equipment'],apps:[]}
+  assert.equal((await send(table,assignment,cookie)).status,200)
+  assert.equal((await send(url,{...record,slug:'product-renamed'},cookie)).status,200)
+  const moved=(await load()).items.find(i=>i.key===key)
+  assert.ok(!moved.stale && moved.targets.includes('equipment') && moved.href.endsWith('/product-renamed'))
+  const snapshot=await request(url,{headers:{cookie,'X-Catalog-Version':'read'}})
+  const removed=await request(url+'/'+item.id,{method:'DELETE',headers:{cookie,
+    'X-Catalog-Version':snapshot.headers.get('X-Catalog-Version')}})
+  assert.equal(removed.status,200)
+  assert.ok(!(await load()).unresolved.some(r=>r.key===key))
+  console.log('CATALOG_RENAME_CONFLICT_DELETE_OK')
 } finally {
   await stop()
   fs.unlinkSync(authFile)

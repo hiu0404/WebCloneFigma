@@ -1,4 +1,4 @@
-import { apiUrl } from '../lib/apiClient'
+import { apiUrl, catalogFetch } from '../lib/apiClient'
 import type { NewsArticle, NewsInput } from '../data/news'
 
 async function json<T>(res: Response, fallback: string): Promise<T> {
@@ -10,19 +10,19 @@ async function json<T>(res: Response, fallback: string): Promise<T> {
 }
 
 export async function apiGetNews(): Promise<NewsArticle[]> {
-  return json(await fetch(apiUrl('/api/news')), 'Không tải được tin tức')
+  return json(await catalogFetch(apiUrl('/api/news')), 'Không tải được tin tức')
 }
 
 export async function apiGetNewsArticle(slug: string): Promise<NewsArticle> {
-  return json(await fetch(apiUrl(`/api/news/${encodeURIComponent(slug)}`)), 'Không tìm thấy bài viết')
+  return json(await catalogFetch(apiUrl(`/api/news/${encodeURIComponent(slug)}`)), 'Không tìm thấy bài viết')
 }
 
 export async function apiGetAdminNews(): Promise<NewsArticle[]> {
-  return json(await fetch(apiUrl('/api/admin/news'), { credentials: 'include' }), 'Không tải được danh sách bài viết')
+  return json(await catalogFetch(apiUrl('/api/admin/news'), { credentials: 'include' }), 'Không tải được danh sách bài viết')
 }
 
 export async function apiSaveNews(input: NewsInput, id?: string): Promise<NewsArticle> {
-  return json(await fetch(apiUrl(id ? `/api/admin/news/${encodeURIComponent(id)}` : '/api/admin/news'), {
+  return json(await catalogFetch(apiUrl(id ? `/api/admin/news/${encodeURIComponent(id)}` : '/api/admin/news'), {
     method: id ? 'PUT' : 'POST',
     headers: { 'content-type': 'application/json' },
     credentials: 'include',
@@ -31,7 +31,7 @@ export async function apiSaveNews(input: NewsInput, id?: string): Promise<NewsAr
 }
 
 export async function apiDeleteNews(id: string): Promise<void> {
-  await json(await fetch(apiUrl(`/api/admin/news/${encodeURIComponent(id)}`), {
+  await json(await catalogFetch(apiUrl(`/api/admin/news/${encodeURIComponent(id)}`), {
     method: 'DELETE', credentials: 'include',
   }), 'Không xóa được bài viết')
 }
@@ -39,7 +39,7 @@ export async function apiDeleteNews(id: string): Promise<void> {
 async function uploadNewsFile(file: File, label: string): Promise<string> {
   const body = new FormData()
   body.append('file', file)
-  const result = await json<{ url: string }>(await fetch(apiUrl('/api/upload'), {
+  const result = await json<{ url: string }>(await catalogFetch(apiUrl('/api/upload'), {
     method: 'POST', credentials: 'include', body,
   }), `Không tải được ${label}`)
   if (!result.url) throw new Error(`Máy chủ không trả về đường dẫn ${label}`)

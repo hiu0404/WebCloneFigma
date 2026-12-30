@@ -10,7 +10,7 @@ import {
 } from '../../data/categories'
 import type { Product } from '../../lib/adminStore'
 import { apiDeleteCategory, apiGetCategories, apiUpsertCategory } from '../../services/categoryService'
-import { apiGetProducts, apiUploadImage, apiUpsertProduct } from '../../services/productService'
+import { apiGetProducts, apiUploadImage } from '../../services/productService'
 import styles from './AdminPages.module.css'
 
 type CategoryFormValues = {
@@ -154,41 +154,19 @@ export function CategoryManagePage() {
     void reload()
   }, [])
 
-  async function migrateLinkedProducts(previous: CategoryRow, next: CategoryFormValues) {
-    const nextParent = categories.find((category) => category.id === next.parentId)
-    const nextParentSlug = nextParent?.slug || next.slug
-    const changedParent = previous.type === 'parent' && previous.slug !== next.slug
-    const changedChild =
-      previous.type === 'child' && (previous.slug !== next.slug || previous.parentId !== next.parentId)
-    if (!changedParent && !changedChild) return
-
-    const list = await apiGetProducts()
-    const updates = list.filter((product) => productUsesRow(product, previous)).map((product) => {
-      if (previous.type === 'parent') {
-        return { ...product, category: next.slug, parentCategorySlug: next.slug }
-      }
-      return {
-        ...product,
-        category: nextParentSlug,
-        parentCategorySlug: nextParentSlug,
-        categoryId: next.slug,
-        categorySlug: next.slug,
-        consumableGroup: nextParentSlug === 'consumables' ? next.slug : product.consumableGroup,
-        chemicalGroup: nextParentSlug === 'chemicals' ? next.slug : product.chemicalGroup,
-      }
-    })
-    for (const product of updates) await apiUpsertProduct(product)
-  }
-
   const onSave = handleSubmit(async (values) => {
     const label = values.label.trim()
+    if (editingRow && editingRow.parentId !== values.parentId &&
+        !window.confirm('Chuyển danh mục và các sản phẩm liên quan sang danh mục cha mới?')) return
     const slug = values.slug.trim() || makeSlug(label)
+    if (editingRow && slug !== editingRow.slug &&
+        !window.confirm('Đổi URL danh mục và chuyển hướng URL cũ sang địa chỉ mới?')) return
     if (!label || !slug) return
 
     setBusy(true)
     try {
       const payload = {
-        id: values.id || slug,
+        id: editingRow?.id,
         label,
         slug,
         parentId: values.parentId || undefined,
@@ -200,7 +178,6 @@ export function CategoryManagePage() {
         previousParentId: editingRow?.parentId,
       }
       const nextCategories = await apiUpsertCategory(payload)
-      if (editingRow) await migrateLinkedProducts(editingRow, { ...values, slug })
       setCategories(nextCategories)
       await reload()
       reset(emptyForm())

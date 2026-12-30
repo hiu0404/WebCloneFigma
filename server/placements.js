@@ -130,7 +130,10 @@ export function placementPlan(products, categories, scopes, saved={version:1,gro
     views[g.sector].groups.push({anchor:g.key,label:g.label,links:sorted})
   }
   const revision=digest({saved,items,areas,groups})
-  return {saved,admin:{items,areas,groups,revision},views}
+  const known=new Set(items.filter(i=>!i.stale).map(i=>i.key))
+  const unresolved=Object.entries(saved.rows).filter(([key])=>!known.has(key))
+    .map(([key,row])=>({key,href:row.href,targets:row.targets,groups:row.add}))
+  return {saved,admin:{items,areas,groups,revision,unresolved},views}
 }
 
 export function updatePlacement({admin,saved}, input) {
@@ -138,9 +141,14 @@ export function updatePlacement({admin,saved}, input) {
   if (!input || input.revision!==admin.revision) return {status:409,error:'Dữ liệu đã thay đổi. Vui lòng tải lại trang.'}
   const next=structuredClone(saved)
   const {action,key}=input
+  if (action==='discard') {
+    if (!admin.unresolved.some(r=>r.key===key)) return fail('Liên kết không còn tồn tại.')
+    delete next.rows[key]
+    return {next}
+  }
   if (action==='assign' || action==='reset') {
     const item=admin.items.find(i=>i.key===key)
-    if (!item || item.stale) return fail('Hồ sơ sản phẩm đã thay đổi. Vui lòng kiểm tra URL.')
+    if (!item || (item.stale && action!=='reset')) return fail('Hồ sơ sản phẩm đã thay đổi. Vui lòng kiểm tra URL.')
     if (action==='reset') delete next.rows[key]
     else {
       const {targets,apps}=input
@@ -158,6 +166,7 @@ export function updatePlacement({admin,saved}, input) {
   if (action!=='create' && !group) return fail('Chỉ có thể sửa nhóm tự tạo.')
   if (action==='delete') {
     if (admin.groups.find(g=>g.key===key)?.count || Object.values(next.rows).some(row=>row.add.includes(key))) return fail('Cần gỡ sản phẩm khỏi nhóm trước khi xóa.')
+    for (const row of Object.values(next.rows)) row.remove=row.remove.filter(k=>k!==key)
     next.groups=next.groups.filter(g=>g.key!==key)
   } else if (action==='toggle') group.hidden=!group.hidden
   else if (action==='create' || action==='rename') {
@@ -171,4 +180,28 @@ export function updatePlacement({admin,saved}, input) {
     else group.label=label
   } else return fail('Thao tác không hợp lệ.')
   return {next}
+}
+
+// Only follow a rename initiated on the known record, never a new or reused ID.
+export function syncPlacements(before, after, key, deleting) {
+  const row=before.saved.rows[key]
+  const old=before.admin.items.find(i=>i.key===key)
+  const current=after.admin.items.find(i=>i.key===key)
+  if (!old || old.stale) return
+  const saved=structuredClone(before.saved)
+  if (deleting && !current && row) delete saved.rows[key]
+  else if (current && current.href!==old.href) {
+    // Reviewed industry defaults are URL-bound. Freeze their active memberships
+    // on a verified rename, without bypassing restrictions on Leica groups.
+    const reviewed=old.apps.filter(k=>industryGroups.some(g=>g.key===k))
+    if (!row && !reviewed.length) return
+    const prior=row || {targets:old.targets,add:[],remove:[]}
+    saved.rows[key]={...prior,href:current.href,add:unique([...prior.add,...reviewed])}
+  } else return
+  return saved
+}
+
+export function placementUsesCategory(saved, sector, id) {
+  const roots=sector==='equipment' ? ['equipment','histology'] : [sector]
+  return Object.values(saved?.rows || {}).some(row=>roots.some(root=>row.targets.includes(root+':'+id)))
 }

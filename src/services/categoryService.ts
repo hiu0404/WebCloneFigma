@@ -1,4 +1,4 @@
-import { apiUrl } from '../lib/apiClient'
+import { apiUrl, catalogFetch } from '../lib/apiClient'
 import {
   cloneCategories,
   DEFAULT_CATEGORIES,
@@ -16,10 +16,6 @@ class ApiError extends Error {
     super(message)
     this.status = status
   }
-}
-
-function isAuthError(err: unknown) {
-  return err instanceof ApiError && (err.status === 401 || err.status === 403)
 }
 
 function safeJsonParse<T>(raw: string | null, fallback: T): T {
@@ -85,89 +81,6 @@ function mergeDefaultCategories(categories: AdminCategory[]) {
   return changed ? normalizeCategories(next) : next
 }
 
-function findDuplicateSlug(categories: AdminCategory[], slug: string, ignoreId?: string) {
-  return categories.some(
-    (category) =>
-      (category.slug === slug && category.id !== ignoreId) ||
-      category.children.some((child) =>
-        (child.slug === slug && child.id !== ignoreId)
-        || child.children?.some((nested) => nested.slug === slug && nested.id !== ignoreId)),
-  )
-}
-
-function upsertLocalCategory(input: CategoryInput) {
-  const categories = cloneCategories(readLocalCategories())
-  const id = input.id || input.slug
-  if (findDuplicateSlug(categories, input.slug, id)) {
-    throw new Error('Slug danh mục đã tồn tại')
-  }
-
-  const previous = categories.flatMap((category) => category.children).find((child) => child.id === id)
-  for (const category of categories) {
-    category.children = category.children.filter((child) => child.id !== id)
-    for (const child of category.children) child.children = (child.children ?? []).filter((nested) => nested.id !== id)
-  }
-
-  const parent = categories.find((category) => category.id === input.parentId)
-  const group = categories.flatMap((category) => category.children).find((child) => child.id === input.parentId)
-  if (input.parentId && !parent && !group) throw new Error('Danh mục cha không hợp lệ')
-  if (group && previous?.children?.length) throw new Error('Không thể đưa nhóm có danh mục con vào danh mục cấp ba')
-  if (parent) {
-    parent.children.push({
-      id,
-      slug: input.slug,
-      label: input.label,
-      description: input.description,
-      imageUrl: input.imageUrl,
-      sortOrder: Number(input.sortOrder) || parent.children.length + 1,
-      status: input.status ?? 'active',
-      children: previous?.children ?? [],
-    })
-  } else if (group) {
-    group.children ??= []
-    group.children.push({
-      id, slug: input.slug, label: input.label, description: input.description,
-      imageUrl: input.imageUrl, sortOrder: Number(input.sortOrder) || group.children.length + 1,
-      status: input.status ?? 'active',
-    })
-  } else {
-    const existingIndex = categories.findIndex((category) => category.id === id)
-    const children = existingIndex >= 0 ? categories[existingIndex].children : []
-    const next = {
-      id,
-      slug: input.slug,
-      label: input.label,
-      description: input.description,
-      imageUrl: input.imageUrl,
-      sortOrder: Number(input.sortOrder) || existingIndex + 1 || categories.length + 1,
-      status: input.status ?? 'active',
-      children,
-    }
-    if (existingIndex >= 0) categories[existingIndex] = next
-    else categories.push(next)
-  }
-
-  writeLocalCategories(categories)
-  return categories
-}
-
-function deleteLocalCategory(id: string) {
-  const categories = cloneCategories(readLocalCategories())
-  const parentIndex = categories.findIndex((category) => category.id === id)
-  if (parentIndex >= 0) {
-    if (categories[parentIndex].children.length) throw new Error('Hãy xóa các danh mục con trước')
-    categories.splice(parentIndex, 1)
-  } else {
-    for (const category of categories) {
-      if (category.children.some((child) => child.id === id && child.children?.length)) throw new Error('Hãy xóa các danh mục con trước')
-      category.children = category.children.filter((child) => child.id !== id)
-      for (const child of category.children) child.children = (child.children ?? []).filter((nested) => nested.id !== id)
-    }
-  }
-  writeLocalCategories(categories)
-  return categories
-}
-
 async function readApiError(res: Response, fallback: string) {
   try {
     const body = (await res.json()) as { error?: string }
@@ -184,7 +97,7 @@ async function apiErrorFromResponse(res: Response, fallback: string) {
 
 export async function apiGetCategories(): Promise<AdminCategory[]> {
   try {
-    const res = await fetch(apiUrl('/api/categories'), { credentials: 'include' })
+    const res = await catalogFetch(apiUrl('/api/categories'), { credentials: 'include' })
     if (!res.ok) throw new Error('Không tải được danh mục')
     const data = (await res.json()) as unknown
     return Array.isArray(data) ? mergeDefaultCategories(data as AdminCategory[]) : cloneCategories(DEFAULT_CATEGORIES)
@@ -196,30 +109,28 @@ export async function apiGetCategories(): Promise<AdminCategory[]> {
 
 export async function apiUpsertCategory(input: CategoryInput): Promise<AdminCategory[]> {
   try {
-    const res = await fetch(apiUrl('/api/categories'), {
+    const res = await catalogFetch(apiUrl('/api/categories'), {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
       credentials: 'include',
-      body: JSON.stringify(input),
+      body: JSON.stringify({...input,action:input.id?'edit':'create',confirmMove:!!input.previousParentId && input.previousParentId!==input.parentId}),
     })
     if (!res.ok) throw await apiErrorFromResponse(res, 'Không lưu được danh mục')
     return (await res.json()) as AdminCategory[]
   } catch (err) {
-    if (import.meta.env.DEV && !isAuthError(err)) return upsertLocalCategory(input)
     throw err instanceof Error ? err : new Error('Không lưu được danh mục')
   }
 }
 
 export async function apiDeleteCategory(id: string): Promise<AdminCategory[]> {
   try {
-    const res = await fetch(apiUrl(`/api/categories/${encodeURIComponent(id)}`), {
+    const res = await catalogFetch(apiUrl(`/api/categories/${encodeURIComponent(id)}`), {
       method: 'DELETE',
       credentials: 'include',
     })
     if (!res.ok) throw await apiErrorFromResponse(res, 'Không xóa được danh mục')
     return (await res.json()) as AdminCategory[]
   } catch (err) {
-    if (import.meta.env.DEV && !isAuthError(err)) return deleteLocalCategory(id)
     throw err instanceof Error ? err : new Error('Không xóa được danh mục')
   }
 }

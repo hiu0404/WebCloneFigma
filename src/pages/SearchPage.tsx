@@ -207,7 +207,7 @@ export function SearchPage() {
       {!query ? <div className={styles.discovery}>
         {searchHistory.length > 0 && <section className={styles.history} aria-label="Lịch sử tìm kiếm">
           <div className={styles.historyHeading}><h2>Lịch sử tìm kiếm</h2><button type="button" onClick={clearSearchHistory}>Xóa lịch sử</button></div>
-          <ul>{searchHistory.map((term) => <li key={term}>
+          <ul>{searchHistory.map((term) => <li data-no-translate key={term}>
             <button className={styles.historyTerm} type="button" onClick={() => updateQuery(term)}><FiClock aria-hidden="true" /><span>{term}</span></button>
             <button className={styles.historyRemove} type="button" aria-label={`Xóa ${term} khỏi lịch sử`} onClick={() => removeSearchHistory(term)}><FiX aria-hidden="true" /></button>
           </li>)}</ul>
@@ -222,7 +222,7 @@ export function SearchPage() {
           </Link>)}</div> : <p className={styles.state}>Chưa có sản phẩm gợi ý lúc này.</p>}
         </section>
       </div> : <>
-        <p className={styles.summary}>Kết quả cho <strong>“{query}”</strong>: {loading ? 'đang tìm...' : `${filtered.length} nội dung`}</p>
+        <p className={styles.summary}>Kết quả cho <strong data-no-translate>“{query}”</strong>: {loading ? 'đang tìm...' : `${filtered.length} nội dung`}</p>
         <div className={styles.tabs} role="tablist" aria-label="Loại kết quả">
           {tabs.map((tab) => <button type="button" key={tab.key} role="tab" aria-selected={activeTab === tab.key} className={activeTab === tab.key ? styles.activeTab : ''} onClick={() => setParams((previous) => { const next = new URLSearchParams(previous); if (tab.key === 'equipment') next.delete('tab'); else next.set('tab', tab.key); return next })}>{tab.label} <span>({counts[tab.key]})</span></button>)}
         </div>

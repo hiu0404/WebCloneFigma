@@ -10,7 +10,7 @@ type Item = Assignment & {
   key:string; href:string; name:string; model?:string; locked:string[]; primary:string
   visible:boolean; custom:boolean; stale:boolean; restricted:string[]
 }
-type Catalog = {areas:Industry[]; items:Item[]; groups:Group[]; revision:string}
+type Catalog = {unresolved:{key:string;href:string;targets:string[];groups:string[]}[]; areas:Industry[]; items:Item[]; groups:Group[]; revision:string}
 const endpoint = '/api/admin/placements'
 const fold = (s:string)=>s.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'').replace(/đ/g,'d').replace(/[^a-z0-9]/g,'')
 const change = (list:string[],key:string)=>list.includes(key)?list.filter(k=>k!==key):[...list,key]
@@ -86,6 +86,15 @@ export default function PlacementManager() {
       <p>Mỗi sản phẩm dùng chung một hồ sơ và đường dẫn ở tất cả các ngành. Các vị trí gốc được giữ nguyên.</p>
     </header>
     <fieldset disabled={busy}>
+      {!!data.unresolved.length && <details className={styles.box}>
+        <summary>Cần đối chiếu {data.unresolved.length} liên kết cũ</summary>
+        <p>Hồ sơ đã bị xóa hoặc đổi URL. Kiểm tra thông tin trước khi gỡ phân loại cũ.</p>
+        {data.unresolved.map(row=><div key={row.key} className={styles.group}>
+          <strong>{row.key} · {row.href}</strong>
+          <span>{row.targets.join(', ')} {row.groups.map(k=>groups.find(g=>g.key===k)?.label || k).join(', ')}</span>
+          <button disabled={dirty} onClick={()=>{if(window.confirm('Gỡ các phân loại cũ của '+row.href+'?'))save('discard',row.key)}}>Gỡ liên kết cũ</button>
+        </div>)}
+      </details>}
       <div className={styles.row}>
         <button aria-pressed={productTab} onClick={()=>{if(!productTab && leave())open('product')}}>Gán danh mục</button>
         <button aria-pressed={!productTab} onClick={()=>{if(productTab && leave())open('groups')}}>Quản lý nhóm ứng dụng</button>
@@ -162,7 +171,7 @@ export default function PlacementManager() {
         {productTab && item && <>
           <button className={styles.primary} disabled={!draft||item.stale} onClick={()=>save('assign',item.key,draft)}>Lưu phân loại</button>
           <button disabled={!draft} onClick={()=>{edit(undefined);notify('')}}>Hủy thay đổi</button>
-          <button disabled={!item.custom||item.stale} onClick={()=>{if(window.confirm('Khôi phục danh mục và nhóm ứng dụng mặc định của sản phẩm này?'))save('reset',item.key)}}>Khôi phục mặc định</button>
+          <button disabled={!item.custom && !item.stale} onClick={()=>{if(window.confirm('Khôi phục danh mục và nhóm ứng dụng mặc định của sản phẩm này?'))save('reset',item.key)}}>Khôi phục mặc định</button>
         </>}
         <span role="status">{message || (draft?'Chưa lưu':'')}</span>
       </div>

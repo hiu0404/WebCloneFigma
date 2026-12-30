@@ -1,6 +1,6 @@
 import type { Product } from './adminStore'
 import { deleteProduct, getProducts, normalizeLegacyProduct, sortProductsByDisplayOrder, upsertProduct } from './adminStore'
-import { apiBase, apiUrl } from './apiClient'
+import { apiBase, apiUrl, catalogFetch } from './apiClient'
 
 class ApiError extends Error {
   status: number
@@ -40,7 +40,7 @@ function fileToDataUrl(file: File): Promise<string> {
 
 export async function apiGetProducts(): Promise<Product[]> {
   try {
-    const res = await fetch(apiUrl('/api/products'), { credentials: 'include' })
+    const res = await catalogFetch(apiUrl('/api/products'), { credentials: 'include' })
     if (!res.ok) throw new Error('Failed to load products')
     const data = (await res.json()) as unknown
     return Array.isArray(data) ? sortProductsByDisplayOrder((data as Product[]).map(normalizeLegacyProduct)) : []
@@ -53,7 +53,7 @@ export async function apiGetProducts(): Promise<Product[]> {
 export async function apiUpsertProduct(p: Omit<Product, 'createdAt' | 'updatedAt'>, requireServer = false): Promise<Product> {
   const payload = normalizeLegacyProduct(p)
   try {
-    const res = await fetch(apiUrl('/api/products'), {
+    const res = await catalogFetch(apiUrl('/api/products'), {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
       credentials: 'include',
@@ -62,20 +62,20 @@ export async function apiUpsertProduct(p: Omit<Product, 'createdAt' | 'updatedAt
     if (!res.ok) throw await apiErrorFromResponse(res, 'Failed to save product')
     return normalizeLegacyProduct((await res.json()) as Product)
   } catch (err) {
-    if (import.meta.env.DEV && !requireServer && !isAuthError(err)) return upsertProduct(p)
+    if (import.meta.env.DEV && !window.location.pathname.startsWith("/admin") && !requireServer && !isAuthError(err)) return upsertProduct(p)
     throw err instanceof Error ? err : new Error('Failed to save product')
   }
 }
 
 export async function apiDeleteProduct(id: string): Promise<void> {
   try {
-    const res = await fetch(apiUrl(`/api/products/${encodeURIComponent(id)}`), {
+    const res = await catalogFetch(apiUrl(`/api/products/${encodeURIComponent(id)}`), {
       method: 'DELETE',
       credentials: 'include',
     })
     if (!res.ok) throw await apiErrorFromResponse(res, 'Failed to delete product')
   } catch (err) {
-    if (import.meta.env.DEV && !isAuthError(err)) {
+    if (import.meta.env.DEV && !window.location.pathname.startsWith("/admin") && !isAuthError(err)) {
       deleteProduct(id)
       return
     }
@@ -87,7 +87,7 @@ export async function apiUploadImage(file: File): Promise<string> {
   try {
     const fd = new FormData()
     fd.append('file', file)
-    const res = await fetch(apiUrl('/api/upload'), { method: 'POST', credentials: 'include', body: fd })
+    const res = await catalogFetch(apiUrl('/api/upload'), { method: 'POST', credentials: 'include', body: fd })
     if (!res.ok) throw await apiErrorFromResponse(res, 'Upload failed')
     const data = (await res.json()) as { url?: string }
     if (!data.url) throw new Error('Upload missing url')
@@ -103,7 +103,7 @@ export async function apiUploadImage(file: File): Promise<string> {
 export async function apiUploadProductImage(file: File): Promise<string> {
   const fd = new FormData()
   fd.append('file', file)
-  const res = await fetch(apiUrl('/api/products/upload-image'), {
+  const res = await catalogFetch(apiUrl('/api/products/upload-image'), {
     method: 'POST',
     credentials: 'include',
     body: fd,

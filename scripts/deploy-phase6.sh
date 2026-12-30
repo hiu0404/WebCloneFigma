@@ -161,6 +161,7 @@ test -d public/uploads
 test ! -L public/uploads
 test ! -L server/data
 test ! -e server/data/public-revisions.json.lock
+test ! -e server/data/.catalog-transaction.json
 test -s server/data/public-revisions.json
 test -s server/data/release-revisions.json
 test -x node_modules/.bin/vite
@@ -260,6 +261,7 @@ done
 cp -p "$B/verify/server/data/public-revisions.json" "$S/server/data/"
 if test -f "$B/verify/server/data/category-guides.json"; then cp -p "$B/verify/server/data/category-guides.json" "$S/server/data/"; fi
 if test -f "$B/verify/server/data/product-placements.json"; then cp -p "$B/verify/server/data/product-placements.json" "$S/server/data/"; fi
+if test -f "$B/verify/server/data/category-redirects.json"; then cp -p "$B/verify/server/data/category-redirects.json" "$S/server/data/"; fi
 site=https://eco-link.vn
 node "$S/scripts/phase5-baseline.mjs" "$LOOPBACK" "$B/old.json" "$site"
 (
@@ -297,6 +299,9 @@ node "$S/scripts/phase5-baseline.mjs" "$LOOPBACK" "$B/old.json" "$site"
   test -s dist/.vite/manifest.json
   export NODE_ENV=production SITE_URL="$site"
   node server/index.js --preview > "$B/preview.json"
+  if [[ "${ECOLINK_UNCHANGED_SEO:-0}" == 1 ]]; then
+    node -e 'const p=require(process.argv[1]); if(p.changed.length || p.removed.length) throw Error("Unexpected public SEO changes")' "$B/preview.json"
+  fi
   token=$(node -p 'require(process.argv[1]).token' "$B/preview.json")
   node server/index.js --activate "$token" > "$B/trial.json"
   cmp "$B/preview.json" "$B/trial.json"

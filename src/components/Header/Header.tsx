@@ -253,7 +253,7 @@ export function Header() {
               {!trimmed ? <>
                 {searchHistory.length > 0 && <section className={styles.searchHistory} aria-label="Lịch sử tìm kiếm">
                   <div className={styles.historyHeading}><strong>Lịch sử tìm kiếm</strong><button type="button" onClick={clearSearchHistory}>Xóa lịch sử</button></div>
-                  <ul>{searchHistory.map((term) => <li key={term}>
+                  <ul>{searchHistory.map((term) => <li data-no-translate key={term}>
                     <button className={styles.historyTerm} type="button" onClick={() => goSearch(term)}><FiClock aria-hidden="true" /><span>{term}</span></button>
                     <button className={styles.historyRemove} type="button" aria-label={`Xóa ${term} khỏi lịch sử`} onClick={() => removeSearchHistory(term)}><FiX aria-hidden="true" /></button>
                   </li>)}</ul>
@@ -282,7 +282,7 @@ export function Header() {
               ) : (
                 <div className={styles.searchEmpty}>Không tìm thấy sản phẩm phù hợp</div>
               )}
-              {trimmed && <button className={styles.searchAll} type="button" onClick={() => goSearch(trimmed)}>Xem tất cả kết quả cho “{trimmed}” →</button>}
+              {trimmed && <button data-no-translate className={styles.searchAll} type="button" onClick={() => goSearch(trimmed)}>Xem tất cả kết quả cho “{trimmed}” →</button>}
             </div>
           ) : null}
         </div>

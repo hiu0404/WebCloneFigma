@@ -177,3 +177,7 @@
 @media (prefers-reduced-motion: reduce) {
   .actions a, .note a { transition: none; }
 }
+
+.panels {
+  min-width: 0;
+}

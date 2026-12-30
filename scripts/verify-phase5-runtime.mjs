@@ -1,3 +1,4 @@
+import { testSender } from './catalog-test-request.mjs'
 // Integration test on a disposable directory containing a build and seeded catalog.
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
@@ -45,7 +46,7 @@ const stop = async () => {
   await exited
 }
 const request = (url, options) => fetch(base+url, {...options,signal:AbortSignal.timeout(10000)})
-const send = (url, body, cookie) => request(url,{method:'POST',headers:{'Content-Type':'application/json',...(cookie?{cookie}:{})},body:JSON.stringify(body)})
+const send = testSender(request)
 try {
   await waitForApp()
   assert.equal((await request('/api/admin/me')).status,401)
@@ -59,7 +60,7 @@ try {
   const pages=async()=>Object.fromEntries([...(await xml()).matchAll(/<url><loc>[^<]*?8296([^<]*)<\/loc>(?:<lastmod>([^<]+)<\/lastmod>)?/g)].map(m=>[m[1],m[2]||'-']))
   const diff=(a,b)=>[...new Set([...Object.keys(a),...Object.keys(b)])].filter(k=>a[k]!==b[k])
   const json=async(url,obj,method='PUT',status=200)=>{
-    const reply=await request(url,{method,headers:{cookie,'Content-Type':'application/json'},body:JSON.stringify(obj)})
+    const reply=await send(url,obj,cookie,method)
     assert.equal(reply.status,status,url)
     return reply.json()
   }
@@ -239,7 +240,7 @@ try {
   const parent=categories.find(a=>a.slug==='equipment')
   const child=parent.children.find(a=>a.slug==='laminating-machine')
   const description='Nội dung quản trị dùng để kiểm thử danh mục.'
-  assert.equal((await send('/api/categories',{...child,description,parentId:parent.id},cookie)).status,200)
+  assert.equal((await send('/api/categories',{...child,action:'edit',description,parentId:parent.id},cookie)).status,200)
   const checkpoint=await xml()
   await stop()
   app=start()

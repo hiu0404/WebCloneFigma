@@ -1,0 +1,10 @@
+.categoryFilter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.filterActive {
+  color: #fff;
+  background: #006458;
+}

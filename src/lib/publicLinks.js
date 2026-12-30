@@ -47,12 +47,16 @@ function legacyPublicPath(pathname) {
   return segments.length === 1 ? (Object.hasOwn(legacyCategoryPages, segments[0]?.toLowerCase()) ? legacyCategoryPages[segments[0].toLowerCase()] : null) : null
 }
 
+const categoryRedirects=typeof document==='undefined' ? {} :
+  JSON.parse(document.getElementById('category-redirects')?.textContent || '{}')
+
 export function publicLink(href) {
   const parsed = /^(https?:\/\/(?:www\.)?eco-link\.vn)?(\/(?!\/)[^?#]*)(\?[^#]*)?(#.*)?$/i.exec(href)
   if (!parsed) return href
   const [, origin, pathname, query = '', hash = ''] = parsed
   const clean = pathname.replace(/\/+$/, '') || '/'
-  const path = publicCategoryPath(legacyPublicPath(clean) || clean)
+  const original = publicCategoryPath(legacyPublicPath(clean) || clean)
+  const path = categoryRedirects[original] || original
   let search = query
   if (path === '/giam-dinh-vi-the-phap-y' && query) {
     const params = new URLSearchParams(query)

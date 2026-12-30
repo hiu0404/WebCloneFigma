@@ -39,15 +39,17 @@ export function GoogleAnalytics() {
     if (pathname === '/san-pham-chi-tiet') return
 
     initializeAnalytics()
-    const pageLocation = `${window.location.origin}${pathname}${search}`
+    const params = new URLSearchParams(search)
+    for (const key of ['q','query','search']) params.delete(key)
+    const pageLocation = window.location.origin + pathname + (params.size ? '?' + params : '')
     const timeout = window.setTimeout(() => {
       if (pageLocation === analyticsState.lastTrackedLocation) return
 
       gtag('event', 'page_view', {
         send_to: measurementId,
-        page_title: document.title,
+        page_title: pathname === '/tim-kiem' ? 'Tìm kiếm | Ecolink' : document.title,
         page_location: pageLocation,
-        page_referrer: analyticsState.lastTrackedLocation || document.referrer,
+        page_referrer: analyticsState.lastTrackedLocation || document.referrer.split('?')[0],
       })
       analyticsState.lastTrackedLocation = pageLocation
     }, 0)

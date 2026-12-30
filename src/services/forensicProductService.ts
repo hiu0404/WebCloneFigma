@@ -1,4 +1,4 @@
-import { apiUrl } from '../lib/apiClient'
+import { apiUrl, catalogFetch } from '../lib/apiClient'
 import { normalizeForensicProducts, type ForensicProduct, type ForensicProductInput } from '../data/forensicProducts'
 
 const LS_KEY = 'admin_forensic_products_v1'
@@ -51,7 +51,7 @@ async function readApiError(res: Response, fallback: string) {
 
 export async function apiGetForensicProducts(): Promise<ForensicProduct[]> {
   try {
-    const res = await fetch(apiUrl('/api/forensic-products'), { credentials: 'include' })
+    const res = await catalogFetch(apiUrl('/api/forensic-products'), { credentials: 'include' })
     if (!res.ok) throw new Error('Không tải được sản phẩm giám định hình sự')
     const data = (await res.json()) as ForensicProduct[]
     return normalizeForensicProducts(Array.isArray(data) ? data : [])
@@ -63,7 +63,7 @@ export async function apiGetForensicProducts(): Promise<ForensicProduct[]> {
 
 export async function apiUpsertForensicProduct(input: ForensicProductInput, requireServer = false): Promise<ForensicProduct> {
   try {
-    const res = await fetch(apiUrl('/api/forensic-products'), {
+    const res = await catalogFetch(apiUrl('/api/forensic-products'), {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
       credentials: 'include',
@@ -72,20 +72,20 @@ export async function apiUpsertForensicProduct(input: ForensicProductInput, requ
     if (!res.ok) throw new Error(await readApiError(res, 'Không lưu được sản phẩm giám định hình sự'))
     return (await res.json()) as ForensicProduct
   } catch (err) {
-    if (import.meta.env.DEV && !requireServer) return upsertLocal(input)
+    if (import.meta.env.DEV && !window.location.pathname.startsWith("/admin") && !requireServer) return upsertLocal(input)
     throw err instanceof Error ? err : new Error('Không lưu được sản phẩm giám định hình sự')
   }
 }
 
 export async function apiDeleteForensicProduct(id: string): Promise<void> {
   try {
-    const res = await fetch(apiUrl(`/api/forensic-products/${encodeURIComponent(id)}`), {
+    const res = await catalogFetch(apiUrl(`/api/forensic-products/${encodeURIComponent(id)}`), {
       method: 'DELETE',
       credentials: 'include',
     })
     if (!res.ok) throw new Error(await readApiError(res, 'Không xóa được sản phẩm giám định hình sự'))
   } catch (err) {
-    if (import.meta.env.DEV) {
+    if (import.meta.env.DEV && !window.location.pathname.startsWith("/admin")) {
       deleteLocal(id)
       return
     }
@@ -96,7 +96,7 @@ export async function apiDeleteForensicProduct(id: string): Promise<void> {
 export async function apiUploadForensicProductImage(file: File): Promise<string> {
   const formData = new FormData()
   formData.append('file', file)
-  const res = await fetch(apiUrl('/api/upload'), {
+  const res = await catalogFetch(apiUrl('/api/upload'), {
     method: 'POST',
     credentials: 'include',
     body: formData,

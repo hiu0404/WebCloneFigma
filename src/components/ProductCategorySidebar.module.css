@@ -196,3 +196,7 @@
     box-shadow: none;
   }
 }
+
+.childItem {
+  min-width: 0;
+}

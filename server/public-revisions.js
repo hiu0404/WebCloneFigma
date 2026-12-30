@@ -47,10 +47,15 @@ export function publicLastmod(state, key, url) {
   return record?.url === url ? validTime(record.modified) : null
 }
 
-export function revisionStore(dir) {
-  const file=path.join(dir,'public-revisions.json')
+export function revisionStore(dir, filename='public-revisions.json') {
+  const file=path.join(dir,filename)
   const lock=file+'.lock'
-  const read=()=>fs.existsSync(file)?JSON.parse(fs.readFileSync(file,'utf8')):null
+  function read() {
+    if (!fs.existsSync(file)) return null
+    const value=JSON.parse(fs.readFileSync(file,'utf8'))
+    if (!value || Array.isArray(value) || typeof value!=='object') throw Error('Invalid revision ledger')
+    return value
+  }
   function save(state) {
     const temp=file+'.'+randomUUID()
     fs.writeFileSync(temp,JSON.stringify(state),{flag:'wx',mode:0o600})
@@ -62,10 +67,35 @@ export function revisionStore(dir) {
     for (;;) {
       try { fs.mkdirSync(lock); break } catch(e) {
         if(e.code!=='EEXIST'||Date.now()>until)throw e
+        // Only reclaim a marker belonging to a demonstrably exited local process.
+        // An unknown or live owner always keeps the lock.
+        try {
+          const [owner]=fs.readdirSync(lock)
+          const pid=owner?.match(/^(\d+)-[a-f0-9-]+$/)?.[1]
+          if (pid) {
+            try { process.kill(Number(pid),0) }
+            catch (probe) {
+              if (probe.code==='ESRCH') {
+                fs.unlinkSync(path.join(lock,owner))
+                fs.rmdirSync(lock)
+                continue
+              }
+            }
+          }
+        } catch (race) {
+          if (race.code!=='ENOENT') throw race
+        }
         Atomics.wait(new Int32Array(new SharedArrayBuffer(4)),0,0,35)
       }
     }
-    try { return fn() } finally { fs.rmdirSync(lock) }
+    const marker=path.join(lock,process.pid+'-'+randomUUID())
+    try {
+      fs.writeFileSync(marker,'',{flag:'wx',mode:0o600})
+      return fn()
+    } finally {
+      fs.rmSync(marker,{force:true})
+      fs.rmdirSync(lock)
+    }
   }
   return {read,save,exclusive}
 }

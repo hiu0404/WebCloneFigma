@@ -1,4 +1,4 @@
-import { apiUrl } from '../lib/apiClient'
+import { apiUrl, catalogFetch } from '../lib/apiClient'
 import { normalizeMicroscopes, type Microscope, type MicroscopeInput } from '../data/microscopes'
 
 const LS_KEY = 'admin_microscopes_v1'
@@ -50,7 +50,7 @@ async function readApiError(res: Response, fallback: string) {
 }
 
 export async function apiGetMicroscopeCatalog() {
-  const response = await fetch(apiUrl('/api/microscopes?view=catalog'), { credentials:'include' })
+  const response = await catalogFetch(apiUrl('/api/microscopes?view=catalog'), { credentials:'include' })
   if (!response.ok) throw new Error('Không tải được danh mục kính hiển vi')
   const data: {items:Microscope[]; comparison:Microscope[]; quick:import('../lib/MicroscopeApplications.js').Shortcut[]; techniques:import('../lib/MicroscopeApplications.js').ApplicationGroup['links']; groups:import('../lib/MicroscopeApplications.js').ApplicationGroup[]} = await response.json()
   return {...data, items:normalizeMicroscopes(data.items)}
@@ -58,7 +58,7 @@ export async function apiGetMicroscopeCatalog() {
 
 export async function apiGetMicroscopes(): Promise<Microscope[]> {
   try {
-    const res = await fetch(apiUrl('/api/microscopes'), { credentials: 'include' })
+    const res = await catalogFetch(apiUrl('/api/microscopes'), { credentials: 'include' })
     if (!res.ok) throw new Error('Không tải được kính hiển vi')
     const data = (await res.json()) as Microscope[]
     return normalizeMicroscopes(Array.isArray(data) ? data : [])
@@ -70,7 +70,7 @@ export async function apiGetMicroscopes(): Promise<Microscope[]> {
 
 export async function apiUpsertMicroscope(input: MicroscopeInput, requireServer = false): Promise<Microscope> {
   try {
-    const res = await fetch(apiUrl('/api/microscopes'), {
+    const res = await catalogFetch(apiUrl('/api/microscopes'), {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
       credentials: 'include',
@@ -79,20 +79,20 @@ export async function apiUpsertMicroscope(input: MicroscopeInput, requireServer 
     if (!res.ok) throw new Error(await readApiError(res, 'Không lưu được kính hiển vi'))
     return (await res.json()) as Microscope
   } catch (err) {
-    if (import.meta.env.DEV && !requireServer) return upsertLocal(input)
+    if (import.meta.env.DEV && !window.location.pathname.startsWith("/admin") && !requireServer) return upsertLocal(input)
     throw err instanceof Error ? err : new Error('Không lưu được kính hiển vi')
   }
 }
 
 export async function apiDeleteMicroscope(id: string): Promise<void> {
   try {
-    const res = await fetch(apiUrl(`/api/microscopes/${encodeURIComponent(id)}`), {
+    const res = await catalogFetch(apiUrl(`/api/microscopes/${encodeURIComponent(id)}`), {
       method: 'DELETE',
       credentials: 'include',
     })
     if (!res.ok) throw new Error(await readApiError(res, 'Không xóa được kính hiển vi'))
   } catch (err) {
-    if (import.meta.env.DEV) {
+    if (import.meta.env.DEV && !window.location.pathname.startsWith("/admin")) {
       deleteLocal(id)
       return
     }
@@ -103,7 +103,7 @@ export async function apiDeleteMicroscope(id: string): Promise<void> {
 export async function apiUploadMicroscopeImage(file: File): Promise<string> {
   const formData = new FormData()
   formData.append('file', file)
-  const res = await fetch(apiUrl('/api/upload'), {
+  const res = await catalogFetch(apiUrl('/api/upload'), {
     method: 'POST',
     credentials: 'include',
     body: formData,

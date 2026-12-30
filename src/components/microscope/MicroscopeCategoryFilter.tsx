@@ -1,5 +1,5 @@
 import type { MicroscopeCategory } from '../../data/microscopes'
-import styles from '../../pages/kinh-hien-vi.module.css'
+import styles from './MicroscopeCategoryFilter.module.css'
 
 type Props = {
   categories: MicroscopeCategory[]

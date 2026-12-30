@@ -81,6 +81,8 @@ export function MicroscopeCategoryManagePage() {
   const onSave = handleSubmit(async (values) => {
     const label = values.label.trim()
     const slug = values.slug.trim() || makeMicroscopeSlug(label)
+    if (editing && slug !== editing.slug &&
+        !window.confirm('Đổi URL danh mục và chuyển hướng URL cũ sang địa chỉ mới?')) return
     if (!label || !slug) return
     if (values.parentSlug && (!opticalCategory || slug === LIGHT_MICROSCOPE_SLUG)) {
       showToast('Chọn danh mục cha hợp lệ')
@@ -89,7 +91,7 @@ export function MicroscopeCategoryManagePage() {
     setBusy(true)
     try {
       const next = await apiUpsertMicroscopeCategory({
-        id: values.id || slug,
+        id: editing?.id,
         label,
         slug,
         parentSlug: values.parentSlug || undefined,

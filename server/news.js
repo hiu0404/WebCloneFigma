@@ -3,6 +3,7 @@ import { editorialFields } from './editorial.js'
 import crypto from 'node:crypto'
 import fs from 'node:fs'
 import path from 'node:path'
+import { checkData, atomicText } from './catalog-storage.js'
 
 export class NewsError extends Error {
   constructor(message, status = 400) {
@@ -45,21 +46,17 @@ function sortNews(items) {
     Number(b.createdAt || 0) - Number(a.createdAt || 0))
 }
 
-export function createNewsStore(filePath) {
+export function createNewsStore(filePath, store) {
   function read() {
-    try {
-      const items = JSON.parse(fs.readFileSync(filePath, 'utf-8'))
-      return sortNews(Array.isArray(items) ? items.filter((item) => item?.id && item?.slug) : [])
-    } catch {
-      return []
-    }
+    if (store) return sortNews(store.read(filePath))
+    if (!fs.existsSync(filePath)) return []
+    return sortNews(checkData('news',JSON.parse(fs.readFileSync(filePath,'utf8'))))
   }
 
   function write(items) {
+    if (store) return store.write(filePath,items)
     fs.mkdirSync(path.dirname(filePath), { recursive: true })
-    const tmp = `${filePath}.${process.pid}.${Date.now()}.tmp`
-    fs.writeFileSync(tmp, `${JSON.stringify(items, null, 2)}\n`, 'utf-8')
-    fs.renameSync(tmp, filePath)
+    atomicText(filePath,JSON.stringify(checkData('news',items),null,2)+'\n')
   }
 
   function save(raw, id = null) {

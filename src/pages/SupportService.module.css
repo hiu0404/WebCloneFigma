@@ -147,3 +147,7 @@
 @media (prefers-reduced-motion: reduce) {
   .highlightStrip a, .serviceCard, .faqList summary svg { transition: none; }
 }
+
+.faqSection {
+  min-width: 0;
+}

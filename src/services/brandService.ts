@@ -1,4 +1,4 @@
-import { apiUrl } from '../lib/apiClient'
+import { apiUrl, catalogFetch } from '../lib/apiClient'
 import { sortBrands, type Brand, type BrandInput } from '../data/brands'
 
 const LS_KEY = 'admin_brands_v1'
@@ -32,7 +32,7 @@ export function apiGetBrands() {
 
 async function loadBrands(): Promise<Brand[]> {
   try {
-    const res = await fetch(apiUrl('/api/brands'), { credentials: 'include' })
+    const res = await catalogFetch(apiUrl('/api/brands'), { credentials: 'include' })
     if (!res.ok) throw new Error('Không tải được danh sách hãng')
     const data = await res.json() as unknown
     return sortBrands(Array.isArray(data) ? data as Brand[] : [])
@@ -43,7 +43,7 @@ async function loadBrands(): Promise<Brand[]> {
 
 export async function apiUpsertBrand(input: BrandInput): Promise<Brand> {
   try {
-    const res = await fetch(apiUrl('/api/brands'), {
+    const res = await catalogFetch(apiUrl('/api/brands'), {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
       credentials: 'include',
@@ -52,7 +52,7 @@ export async function apiUpsertBrand(input: BrandInput): Promise<Brand> {
     if (!res.ok) throw new Error(await responseError(res, 'Không lưu được hãng'))
     return await res.json() as Brand
   } catch (error) {
-    if (!import.meta.env.DEV) throw error
+    if (!import.meta.env.DEV || window.location.pathname.startsWith('/admin')) throw error
     const now = Date.now()
     const brands = readLocal()
     const index = brands.findIndex((brand) => brand.id === input.id)
@@ -70,13 +70,13 @@ export async function apiUpsertBrand(input: BrandInput): Promise<Brand> {
 
 export async function apiDeleteBrand(id: string): Promise<void> {
   try {
-    const res = await fetch(apiUrl(`/api/brands/${encodeURIComponent(id)}`), {
+    const res = await catalogFetch(apiUrl(`/api/brands/${encodeURIComponent(id)}`), {
       method: 'DELETE',
       credentials: 'include',
     })
     if (!res.ok) throw new Error(await responseError(res, 'Không xóa được hãng'))
   } catch (error) {
-    if (!import.meta.env.DEV) throw error
+    if (!import.meta.env.DEV || window.location.pathname.startsWith('/admin')) throw error
     writeLocal(readLocal().filter((brand) => brand.id !== id))
   }
 }

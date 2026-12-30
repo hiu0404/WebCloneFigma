@@ -33,3 +33,21 @@ test('translation keeps requests below provider byte limit and reuses saved tran
     fs.rmdirSync(directory)
   }
 })
+
+test('translation provider concurrency is bounded and invalid caches are preserved', async t=>{
+  const dir=fs.mkdtempSync(path.join(os.tmpdir(),'translation-'))
+  t.after(()=>fs.rmSync(dir,{recursive:true,force:true}))
+  const cacheFile=path.join(dir,'cache.json')
+  fs.writeFileSync(cacheFile,'{')
+  let active=0, peak=0
+  const service=createTranslationService({cacheFile,fetchImpl:async()=>{
+    peak=Math.max(peak,++active)
+    await new Promise(resolve=>setTimeout(resolve,5))
+    active--
+    return {ok:true,json:async()=>({responseStatus:200,responseData:{translatedText:'OK'}})}
+  }})
+  await Promise.all(Array.from({length:24},(_,i)=>service.translate('Sản phẩm '+i)))
+  assert.equal(peak,6)
+  service.save()
+  assert.equal(fs.readFileSync(cacheFile,'utf8'),'{')
+})

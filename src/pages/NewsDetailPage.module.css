@@ -47,3 +47,7 @@
 @media (max-width: 1024px) { .page { width: 100%; } .content { width: 100%; max-width: 100%; margin-top: calc(156px / var(--figma-scale, 1)); padding: 26px 20px 76px; } }
 @media (max-width: 680px) { .article h1 { font-size: 30px; } .lead { font-size: 18px; } .body { font-size: 17px; } .body h2 { font-size: 23px; } .photoGrid a { height: 420px; } .notice h1 { font-size: 26px; } .notice .body { font-size: 17px; } .noticeCategory { font-size: 17px; } .noticeMeta { font-size: 14px; } .pdfPreview { padding: 4px; } .pdfPreview iframe { height: 70vh; } }
 @media (prefers-reduced-motion: reduce) { .photoGrid img { transition: none; } }
+
+.noticeAttachment {
+  min-width: 0;
+}

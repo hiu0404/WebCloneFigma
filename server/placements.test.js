@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { placementPlan, updatePlacement } from './placements.js'
+import { placementPlan, updatePlacement, syncPlacements, placementUsesCategory } from './placements.js'
 import { leica } from './leica.js'
 
 const active={status:'active'}
@@ -73,4 +73,25 @@ test('reviewed microscope memberships keep variant restrictions and support remo
   assert.ok(!view.groups.flatMap(g=>g.links).some(l=>l.href===mateo.href))
   const dmi=p.admin.items.find(i=>i.model==='DMi1')
   assert.equal(change(p,'assign',{key:dmi.key,targets:[],apps:['ung-dung-huynh-quang']}).status,400)
+})
+
+test('intentional rename keeps targets, deletion releases groups and stale links require review',()=>{
+  const p=plan(change(plan(),'create',{sector:'equipment',label:'Demo'}).next)
+  const group=p.admin.groups.at(-1)
+  const key='product:one'
+  const original=plan(assign(p,['equipment:second'],[group.key]).next)
+  const renamed=[{...item,href:'/san-pham/new'}]
+  const stale=plan(original.saved,renamed)
+  assert.equal(stale.admin.unresolved.length,1)
+  assert.deepEqual(change(stale,'reset',{key}).next.rows,{})
+  const moved=plan(syncPlacements(original,stale,key,false),renamed)
+  assert.equal(moved.views.equipment.groups[0].links[0].href,renamed[0].href)
+  assert.equal(placementUsesCategory(moved.saved,'equipment','second'),true)
+  const orphan=plan(moved.saved,[])
+  assert.equal(change(orphan,'delete',{key:group.key}).status,400)
+  assert.deepEqual(change(orphan,'discard',{key}).next.rows,{})
+  const deleted=plan(syncPlacements(moved,orphan,key,true),[])
+  assert.deepEqual(deleted.saved.rows,{})
+  assert.equal(change(deleted,'delete',{key:group.key}).next.groups.length,0)
+  assert.equal(syncPlacements(orphan,moved,key,false),undefined)
 })

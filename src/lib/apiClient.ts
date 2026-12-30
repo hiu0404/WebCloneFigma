@@ -39,3 +39,25 @@ export function apiUrl(path: string) {
   const p = path.startsWith('/') ? path : `/${path}`
   return `${apiBase()}${p}`
 }
+
+// One editor tab holds its own optimistic concurrency token for each collection.
+const versions = new Map<string,string>()
+export async function catalogFetch(url:string, init:RequestInit = {}) {
+  const match = new URL(url, window.location.origin).pathname.match(/\/api\/(admin\/news|products|categories|microscopes|microscope-categories|brands|forensic-products|picc-products)(?:\/|$)/)
+  if (!match || !window.location.pathname.startsWith('/admin') || url.endsWith('/upload-image')) return fetch(url,init)
+  const key=match[1]
+  const headers=new Headers(init.headers)
+  const writing=!!init.method && init.method!=='GET'
+  const token=versions.get(key)
+  if (writing && !token) throw new Error('Hãy tải lại danh sách trước khi lưu.')
+  headers.set('X-Catalog-Version',writing ? token! : 'read')
+  if (!writing) versions.delete(key)
+  const response=await fetch(url,{...init,headers}).catch(error=>{
+    if (!writing) window.dispatchEvent(new Event('catalog-load-failed'))
+    throw error
+  })
+  if (!writing && !response.ok) window.dispatchEvent(new Event('catalog-load-failed'))
+  const next=response.headers.get('X-Catalog-Version')
+  if (response.ok && next) versions.set(key,next)
+  return response
+}

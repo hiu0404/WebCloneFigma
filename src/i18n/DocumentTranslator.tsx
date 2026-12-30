@@ -7,7 +7,7 @@ type OriginalValue = { source: string; applied: string }
 type TranslationResponse = { translations?: Record<string, string> }
 
 const translatedAttributes = ['placeholder', 'title', 'aria-label', 'alt'] as const
-const skippedParents = 'script, style, noscript, textarea, input, select, option, [contenteditable], [data-no-translate]'
+const skippedParents = 'script, style, noscript, textarea, input, select, option, form [role=status], form [role=alert], [contenteditable], [data-no-translate]'
 const skippedAttributeParents = 'script, style, noscript, [data-no-translate]'
 
 function withOriginalSpacing(original: string, translated: string) {
@@ -23,7 +23,7 @@ export function DocumentTranslator() {
   const failures = useRef(new Map<string, number>())
 
   useEffect(() => {
-    if (location.pathname.startsWith('/admin')) return
+    if (location.pathname.toLowerCase().startsWith('/admin')) return
     let cancelled = false
     let scanTimer: number | undefined
     let requestTimer: number | undefined
@@ -36,8 +36,10 @@ export function DocumentTranslator() {
     }
 
     function requestTranslation(source: string) {
+      if (window.location.pathname.toLowerCase().startsWith('/admin') ||
+          /@|(?:\d[\s.+()-]*){9,}/u.test(source)) return
       const key = normalizeTranslationKey(source)
-      if (!key || !needsMachineTranslation(key)) return
+      if (!key || key.length>4000 || !needsMachineTranslation(key)) return
       if ((failures.current.get(key) ?? 0) > Date.now()) return
       queue.add(key)
       if (requestTimer === undefined && !requesting) requestTimer = window.setTimeout(flushQueue, 30)
@@ -86,7 +88,7 @@ export function DocumentTranslator() {
     }
 
     function scan() {
-      if (cancelled) return
+      if (cancelled || window.location.pathname !== location.pathname) return
       document.querySelectorAll('[data-i18n-root]').forEach((root) => {
         const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT)
         let node: Node | null
@@ -97,7 +99,7 @@ export function DocumentTranslator() {
         for (const name of translatedAttributes) applyAttribute(root, name)
       })
       const title = document.querySelector('title')?.firstChild
-      if (title?.nodeType === Node.TEXT_NODE) applyText(title as Text)
+      if (!/^\/tim-kiem\/?$/i.test(location.pathname) && title?.nodeType === Node.TEXT_NODE) applyText(title as Text)
     }
 
     function scheduleScan() {
@@ -111,7 +113,13 @@ export function DocumentTranslator() {
       requesting = true
       try {
         while (!cancelled && queue.size > 0) {
-          const texts = [...queue].slice(0, 20)
+          const texts: string[] = []
+          let length=0
+          for (const text of queue) {
+            if (texts.length===20 || length+text.length>12000) break
+            texts.push(text)
+            length+=text.length
+          }
           texts.forEach((text) => queue.delete(text))
           try {
             const response = await fetch('/api/translate', {
