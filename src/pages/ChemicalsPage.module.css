@@ -522,7 +522,9 @@
   .heroWrapper {
     position: relative;
     margin-top: calc(156px / var(--figma-scale, 1));
-    height: calc(340px / var(--figma-scale, 1));
+    display: grid;
+    align-items: center;
+    min-height: calc(180px / var(--figma-scale, 1));
   }
 
   .hero,
@@ -536,8 +538,10 @@
   }
 
   .heroTitle {
-    left: calc(18px / var(--figma-scale, 1));
-    top: calc(54px / var(--figma-scale, 1));
+    position: relative;
+    inset: auto;
+    margin: calc(24px / var(--figma-scale, 1)) auto;
+    overflow-wrap: anywhere;
     width: calc(100% - (36px / var(--figma-scale, 1)));
     max-width: 100%;
   }
@@ -646,6 +650,14 @@
     min-height: 0;
     font-size: calc(17px / var(--figma-scale, 1));
   }
+}
+
+@media (max-width: 600px) {
+  .container { display: flex; flex-direction: column; }
+  .container > * { min-width: 0; }
+  .benefitBar { order: 3; margin: 30px 0 0; }
+  .benefitItem { min-height: 64px; padding-inline: 16px; }
+  .heroTitle > div:first-child { font-size: 30px; }
 }
 
 @media (max-width: 560px) {

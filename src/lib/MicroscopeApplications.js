@@ -10,7 +10,7 @@ export function MicroscopeApplications({groups,generic=false,link='a',quick=[],t
       quick.map(({href,label,count})=>h('span',{key:href},anchor(href,label+' ('+count+')'))),
       techniques.length>0 && anchor('/kinh-hien-vi#ky-thuat-tu-dong-hoa','Có tính năng tự động hóa ('+techniques.length+')'),
       anchor('/kinh-hien-vi#danh-sach-kinh','Xem danh sách sản phẩm')),
-    h('section',{className:'microscope-apps','aria-labelledby':'chon-kinh'},
+    h('section',{className:generic?'microscope-apps industry-apps':'microscope-apps','aria-labelledby':'chon-kinh'},
       h('details',{open:typeof window==='undefined'||window.innerWidth>768},
         h('summary',null,h('h2',{id:'chon-kinh'},generic?'Chọn sản phẩm theo ứng dụng':'Chọn kính hiển vi theo ứng dụng')),
         h('div',null,groups.map(({anchor,label,links})=>

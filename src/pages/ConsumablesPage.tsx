@@ -94,18 +94,20 @@ export function ConsumablesPage() {
     <div className={styles.page}>
       <CategorySeo title={selectedTitle} description={selectedCategory?.description} canonical={canonical} noindex={selectedGroup !== 'all' && !total} breadcrumbs={[{ label: 'Trang chủ', to: '/' }, { label: 'Vật tư tiêu hao', to: '/vat-tu-tieu-hao' }, ...(selectedGroup === 'all' ? [] : [{ label: selectedTitle }])]} />
 
-      <FigmaImage
-        className={styles.hero}
-        src="/assetsFull/page-banner-dna.png"
-        alt=""
-        ariaHidden
-        width={1920}
-        height={461}
-      />
+      <div className={styles.heroWrapper}>
+        <FigmaImage
+          className={styles.hero}
+          src="/assetsFull/page-banner-dna.png"
+          alt=""
+          ariaHidden
+          width={1920}
+          height={461}
+        />
 
-      <div className={styles.heroTitle}>
-        <div>Vật tư tiêu hao</div>
-        <div className={styles.heroTitleSmall}>Trang chủ / Vật tư tiêu hao</div>
+        <div className={styles.heroTitle}>
+          <div>Vật tư tiêu hao</div>
+          <div className={styles.heroTitleSmall}>Trang chủ / Vật tư tiêu hao</div>
+        </div>
       </div>
 
       <main className={styles.container}>

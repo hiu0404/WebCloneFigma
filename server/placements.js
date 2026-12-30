@@ -1,3 +1,4 @@
+import { industryGroups, reviewedGroups } from './industry-applications.js'
 import { randomUUID } from 'node:crypto'
 import { histologyLabel, histologyOnly, pathologyOnly } from '../src/data/forensicHistology.js'
 import { applicationGroups, comparisonScope, leica } from './leica.js'
@@ -44,6 +45,20 @@ export function placementPlan(products, categories, scopes, saved={version:1,gro
   const areas = sectors(categories,scopes)
   const sector = byKey(areas)
   const choices = byKey(areas.filter(a=>a.available).flatMap(a=>a.choices))
+  const rootsFor = p => p.parentCategorySlug==='equipment' ?
+    [...(histologyOnly(p)?[]:['equipment']),...(pathologyOnly(p)?[]:['histology'])] : [p.parentCategorySlug]
+  const matches=new Map(products.map(p=>[p,reviewedGroups(p,rootsFor(p))]))
+  // Offer defaults without writing the CMS on GET or deploy. On the first explicit
+  // save, persist the editable groups (including omissions) so deletions stay deleted.
+  if (!saved.industryDefaults) {
+    const defaults=industryGroups.filter(g=>
+      products.some(p=>matches.get(p).includes(g)) &&
+      !saved.groups.some(existing=>existing.key===g.key || (existing.sector===g.sector &&
+        existing.label.localeCompare(g.label,'vi',{sensitivity:'accent'})===0)))
+    if (defaults.length) saved={...saved,industryDefaults:1,groups:[
+      ...defaults.map(({key,sector,label})=>({key,sector,label,hidden:false})),...saved.groups,
+    ]}
+  }
   const groups = [
     ...builtins.map(({anchor,label})=>({key:anchor,label,sector:'microscopes',builtin:true})),
     ...saved.groups,
@@ -58,8 +73,7 @@ export function placementPlan(products, categories, scopes, saved={version:1,gro
     const stored=saved.rows[key]
     const row=stored?.href===href ? stored : undefined
     const primary=p.parentCategorySlug
-    const roots=primary==='equipment' ?
-      [...(histologyOnly(p)?[]:['equipment']),...(pathologyOnly(p)?[]:['histology'])] : [primary]
+    const roots=rootsFor(p)
     const locked=[]
     const source=sector.get(primary)
     const visible=active(p) && !p.editorial?.noindex && !!source?.available &&
@@ -77,6 +91,11 @@ export function placementPlan(products, categories, scopes, saved={version:1,gro
     if (mateo && digital && !targets.includes(digital.key)) views.microscopes.excludeDigital=p.id
     const allowed=new Set([...locked,...targets].map(k=>k.split(':')[0]))
     const inherited=approved.filter(g=>g.links.some(l=>l.href===href)).map(g=>g.anchor)
+    if (!stored || row) {
+      for (const g of matches.get(p)) {
+        if (groupMap.get(g.key)?.sector===g.sector) inherited.push(g.key)
+      }
+    }
     const restricted=groups.filter(g=>g.builtin && !inherited.includes(g.key) &&
       ['ung-dung-huynh-quang','ung-dung-vi-phau-laser','ung-dung-giam-dinh-hinh-su'].includes(g.key)).map(g=>g.key)
     const apps=unique([...inherited.filter(k=>!row?.remove.includes(k)),...(row?.add||[])])
@@ -138,7 +157,7 @@ export function updatePlacement({admin,saved}, input) {
   const group=next.groups.find(g=>g.key===key)
   if (action!=='create' && !group) return fail('Chỉ có thể sửa nhóm tự tạo.')
   if (action==='delete') {
-    if (Object.values(next.rows).some(row=>row.add.includes(key))) return fail('Cần gỡ sản phẩm khỏi nhóm trước khi xóa.')
+    if (admin.groups.find(g=>g.key===key)?.count || Object.values(next.rows).some(row=>row.add.includes(key))) return fail('Cần gỡ sản phẩm khỏi nhóm trước khi xóa.')
     next.groups=next.groups.filter(g=>g.key!==key)
   } else if (action==='toggle') group.hidden=!group.hidden
   else if (action==='create' || action==='rename') {

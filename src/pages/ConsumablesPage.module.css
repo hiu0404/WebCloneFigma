@@ -471,7 +471,9 @@
   .heroWrapper {
     position: relative;
     margin-top: calc(156px / var(--figma-scale, 1));
-    height: calc(340px / var(--figma-scale, 1));
+    display: grid;
+    align-items: center;
+    min-height: calc(180px / var(--figma-scale, 1));
   }
 
   .hero,
@@ -485,8 +487,10 @@
   }
 
   .heroTitle {
-    left: calc(18px / var(--figma-scale, 1));
-    top: calc(54px / var(--figma-scale, 1));
+    position: relative;
+    inset: auto;
+    margin: calc(24px / var(--figma-scale, 1)) auto;
+    overflow-wrap: anywhere;
     width: calc(100% - (36px / var(--figma-scale, 1)));
     max-width: 100%;
   }
@@ -597,11 +601,9 @@
   .histologyIntro { font-size: 16px; margin-bottom: 22px; }
   .equipmentMeta > div { grid-template-columns: minmax(0, 42%) minmax(0, 1fr); }
   .container { display: flex; flex-direction: column; }
-  .heroWrapper { height: 220px; }
-  .heroTitle { top: 32px; }
   .heroTitle h1,
   .heroTitle > div:first-child { font-size: 30px; }
-  .title { order: 1; }
+  .histologyIntro { order: 0; }
   .categorypage { order: 2; }
   .benefitBar { order: 3; margin: 30px 0 0; }
   .benefitItem { min-height: 64px; padding-inline: 16px; }

@@ -38,6 +38,9 @@ verify_public_urls() {
     node scripts/verify-url-vi-release.mjs "$B/old.json" "$audit_file"
     node scripts/verify-search-coverage.mjs "$base_url"
     node scripts/verify-placements-release.mjs "$base_url"
+    if [[ "${ECOLINK_INDUSTRY_ROLLOUT:-0}" == 1 ]]; then
+      node scripts/verify-industry.mjs "$base_url"
+    fi
     if [[ "$release_mode" = leica || "$release_mode" = h1-search || "$release_mode" = standard ]]; then
       node scripts/verify-leica.mjs "$base_url" "$audit_file.leica.json" "$B/leica-before.json"
       if [[ "${ECOLINK_MICROSCOPE_PHASE1:-0}" == 1 ]]; then

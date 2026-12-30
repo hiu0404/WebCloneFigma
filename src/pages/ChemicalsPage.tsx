@@ -93,18 +93,20 @@ export function ChemicalsPage() {
     <div className={styles.page}>
       <CategorySeo title={selectedTitle} description={selectedCategory?.description} canonical={canonical} noindex={selectedGroup !== 'all' && !total} breadcrumbs={[{ label: 'Trang chủ', to: '/' }, { label: 'Hóa chất', to: '/hoa-chat' }, ...(selectedGroup === 'all' ? [] : [{ label: selectedTitle }])]} />
 
-      <FigmaImage
-        className={styles.hero}
-        src="/assetsFull/page-banner-dna.png"
-        alt=""
-        ariaHidden
-        width={1920}
-        height={461}
-      />
+      <div className={styles.heroWrapper}>
+        <FigmaImage
+          className={styles.hero}
+          src="/assetsFull/page-banner-dna.png"
+          alt=""
+          ariaHidden
+          width={1920}
+          height={461}
+        />
 
-      <div className={styles.heroTitle}>
-        <div>Hóa chất và kháng thể</div>
-        <div className={styles.heroTitleSmall}>Trang chủ / Hóa chất và kháng thể</div>
+        <div className={styles.heroTitle}>
+          <div>Hóa chất</div>
+          <div className={styles.heroTitleSmall}>Trang chủ / Hóa chất</div>
+        </div>
       </div>
 
       <main className={styles.container}>

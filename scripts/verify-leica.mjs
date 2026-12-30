@@ -29,7 +29,8 @@ assert.equal(new Set(paths).size,paths.length)
 if(prior)assert.deepEqual(paths,prior.paths)
 const catalog=await get(catalogPath)
 const configured = catalog.includes('id="product-placements"')
-const groups = configured ? JSON.parse(await get('/api/microscopes?view=catalog')).groups : undefined
+// Compare the effective groups even when the predecessor used only defaults.
+const groups = JSON.parse(await get('/api/microscopes?view=catalog')).groups
 if (prior) assert.deepEqual(groups,prior.groups,'Public application groups changed during deploy')
 const forensic='/giam-dinh-hinh-su/giam-dinh-truyen-thong-co-hoc-sung-dan'
 for (const path of paths.filter(x=>x.startsWith(catalogPath+'/')||x===forensic||x==='/giam-dinh-hinh-su')) {

@@ -98,18 +98,20 @@ export default function PICC() {
     <div className={styles.page}>
       <CategorySeo title={selectedTitle} description={selectedCategory?.description} canonical={canonical} breadcrumbs={breadcrumbs} />
 
-      <FigmaImage
-        className={styles.hero}
-        src="/assetsFull/page-banner-dna.png"
-        alt=""
-        ariaHidden
-        width={1920}
-        height={461}
-      />
+      <div className={styles.heroWrapper}>
+        <FigmaImage
+          className={styles.hero}
+          src="/assetsFull/page-banner-dna.png"
+          alt=""
+          ariaHidden
+          width={1920}
+          height={461}
+        />
 
-      <div className={styles.heroTitle}>
-        <div>{pageTitle}</div>
-        <div className={styles.heroTitleSmall}>Trang chủ / {pageTitle}</div>
+        <div className={styles.heroTitle}>
+          <div>{pageTitle}</div>
+          <div className={styles.heroTitleSmall}>Trang chủ / {pageTitle}</div>
+        </div>
       </div>
 
       <main className={styles.container}>

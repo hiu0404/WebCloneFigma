@@ -84,8 +84,9 @@ export function AntibodiesPage() {
 
   const antibodyDestination = (product: Product) => {
     const name = normalizeSiteSearch(product.title)
+    const slug = product.slug === 'benh-ly-lympho' ? 'benh-ly-mo-lympho' : product.slug
     const panel = VITRO_ANTIBODY_PANELS.find((item) =>
-      product.slug === item.slug || name.includes(normalizeSiteSearch(item.title)) || name.includes(normalizeSiteSearch(item.original)),
+      slug === item.slug || name.includes(normalizeSiteSearch(item.title)) || name.includes(normalizeSiteSearch(item.original)),
     )
     if (panel) return '/khang-the/khang-the-vitro/' + panel.slug
     return name.includes('vitro') || normalizeSiteSearch(product.brand || '').includes('vitro')
@@ -110,18 +111,20 @@ export function AntibodiesPage() {
     <div className={styles.page}>
       <CategorySeo title={selectedTitle} description={selectedCategory?.description || (isVitroCategory ? VITRO_ANTIBODY_DESCRIPTION : undefined)} canonical={canonical} image={isVitroCategory ? '/assetsFull/vitro.png' : undefined} noindex={selectedGroup !== 'all' && !isVitroCategory && !total} breadcrumbs={breadcrumbs} />
 
-      <FigmaImage
-        className={styles.hero}
-        src="/assetsFull/page-banner-dna.png"
-        alt=""
-        ariaHidden
-        width={1920}
-        height={461}
-      />
+      <div className={styles.heroWrapper}>
+        <FigmaImage
+          className={styles.hero}
+          src="/assetsFull/page-banner-dna.png"
+          alt=""
+          ariaHidden
+          width={1920}
+          height={461}
+        />
 
-      <div className={styles.heroTitle}>
-        <div>{selectedTitle}</div>
-        <div className={styles.heroTitleSmall}>Trang chủ / Kháng thể{selectedGroup === 'all' ? '' : ` / ${selectedTitle}`}</div>
+        <div className={styles.heroTitle}>
+          <div>{selectedTitle}</div>
+          <div className={styles.heroTitleSmall}>Trang chủ / Kháng thể{selectedGroup === 'all' ? '' : ` / ${selectedTitle}`}</div>
+        </div>
       </div>
 
       <main className={styles.container}>

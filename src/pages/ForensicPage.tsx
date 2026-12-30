@@ -134,18 +134,20 @@ export default function ForensicPage({ categoryKey }: ForensicPageProps) {
     <div className={styles.page}>
       <CategorySeo title={selectedTitle} description={selectedCategory?.description} canonical={canonical} breadcrumbs={[{ label: 'Trang chủ', to: '/' }, { label: pageTitle, to: '/giam-dinh-hinh-su' }, ...(selectedGroup === 'all' ? [] : [{ label: selectedTitle }])]} />
 
-      <FigmaImage
-        className={styles.hero}
-        src="/assetsFull/Giamdinh.png"
-        alt=""
-        ariaHidden
-        width={1920}
-        height={461}
-      />
+      <div className={styles.heroWrapper}>
+        <FigmaImage
+          className={styles.hero}
+          src="/assetsFull/Giamdinh.png"
+          alt=""
+          ariaHidden
+          width={1920}
+          height={461}
+        />
 
-      <div className={styles.heroTitle}>
-        <div>{pageTitle}</div>
-        <div className={styles.heroTitleSmall}>Trang chủ / {pageTitle}</div>
+        <div className={styles.heroTitle}>
+          <div>{pageTitle}</div>
+          <div className={styles.heroTitleSmall}>Trang chủ / {pageTitle}</div>
+        </div>
       </div>
 
       <main className={styles.container}>

@@ -1549,7 +1549,7 @@ function currentPlacements() {
 
 function publicPlacements() {
   if (renderingBatch?.views) return renderingBatch.views
-  const views=fs.existsSync(placementsFile) ? currentPlacements().views : {}
+  const views=currentPlacements().views
   if (renderingBatch) renderingBatch.views=views
   return views
 }

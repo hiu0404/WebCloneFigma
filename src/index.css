@@ -249,6 +249,20 @@ th {
 @media (min-width:1200px) {
   .microscope-apps details > div { grid-template-columns:repeat(5,minmax(0,1fr)); }
 }
+/* Let the industry panels use the full row, including sectors with only one application. */
+@media (min-width: 601px) {
+  .industry-apps details > div {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, max(350px, calc(280px / var(--figma-scale, 1)))), 1fr));
+  }
+  .industry-apps details > div:has(> section:nth-child(6):last-child) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (min-width: 601px) and (max-width: 1024px) {
+  .industry-apps details > div:has(> section:nth-child(6):last-child) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
 .microscope-apps section[data-scope-target], .scope-tech[data-scope-target] {
   outline:3px solid #137599; outline-offset:3px;
 }
