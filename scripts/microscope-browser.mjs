@@ -62,15 +62,23 @@ try{
         await snap('overview')
         await page.evaluate(()=>window.scrollTo(0,0))
         const burger=page.locator('[aria-label="Mở menu"]')
-        if(await burger.isVisible()){
+        const mobileMenu=await burger.isVisible()
+        if(mobileMenu){
           await burger.click()
           await page.locator('[aria-controls=mobile-product-menu]').click()
         }else await page.locator('nav a[href="/san-pham"]').first().hover()
-        await page.locator('#mobile-product-menu a[href*="ung-dung-vi-phau-laser"]').waitFor()
+        const menu=page.locator('#mobile-product-menu')
+        await menu.locator('a[href="/kinh-hien-vi"]').waitFor()
+        assert.deepEqual(await menu.locator('a').evaluateAll(links=>links.map(a=>a.getAttribute('href'))),[
+          '/giai-phau-benh','/giam-dinh-vi-the-phap-y','/giam-dinh-hinh-su','/kinh-hien-vi',
+          '/vat-tu-tieu-hao','/hoa-chat','/khang-the','/hoi-suc-tich-cuc'
+        ])
         await page.waitForTimeout(300)
         await snap('menu')
+        if(mobileMenu) await page.getByRole('button',{name:'Đóng menu'}).click()
+        else await page.mouse.move(0,0)
         for(const [id,count] of [['ung-dung-giam-dinh-hinh-su',1],['ung-dung-vi-phau-laser',2]]){
-          const link=page.locator((count===1?'#mobile-product-menu':'.scope-quick')+' a[href$="#'+id+'"]')
+          const link=page.locator('.scope-quick a[href$="#'+id+'"]')
           assert.ok((await link.textContent()).includes('('+count+')'))
           await link.click()
           await page.waitForTimeout(450)

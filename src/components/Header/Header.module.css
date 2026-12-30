@@ -303,7 +303,7 @@
 }
 
 @media (min-width: 1025px) {
-  .dropdownMenu:has(a[href*="#ung-dung-vi-phau-laser"]) { min-width: max(318px,calc(236px / var(--figma-scale,1))); }
+  .dropdownMenu:has(a[href="/kinh-hien-vi"]) { min-width: max(318px,calc(236px / var(--figma-scale,1))); }
 }
 
 .dropdown:hover .dropdownMenu,
