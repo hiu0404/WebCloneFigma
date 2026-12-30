@@ -28,6 +28,9 @@ const paths=[...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>new URL(m[1]).pathnam
 assert.equal(new Set(paths).size,paths.length)
 if(prior)assert.deepEqual(paths,prior.paths)
 const catalog=await get(catalogPath)
+const configured = catalog.includes('id="product-placements"')
+const groups = configured ? JSON.parse(await get('/api/microscopes?view=catalog')).groups : undefined
+if (prior) assert.deepEqual(groups,prior.groups,'Public application groups changed during deploy')
 const forensic='/giam-dinh-hinh-su/giam-dinh-truyen-thong-co-hoc-sung-dan'
 for (const path of paths.filter(x=>x.startsWith(catalogPath+'/')||x===forensic||x==='/giam-dinh-hinh-su')) {
   const html=await get(path)
@@ -97,20 +100,30 @@ if(prior){
     assert.ok(upright.includes('<a href="'+p.path+'">'+term+' – Leica '+p.modelLabel+'</a>'),term)
   }
   console.log('H1_SEARCH_VERIFIED',searches.size)
-  const block=catalog.match(/<section class="microscope-apps".*?<\/div><\/details><\/section>/s)[0]
-  assert.equal((block.match(/<h3>/g)||[]).length,10)
-  assert.equal((block.match(/<a href=/g)||[]).length,28)
-  assert.ok(block.includes('>Chọn kính hiển vi theo ứng dụng</h2>'))
-  for(const group of applications){
-    const html=block.split('id="'+group.anchor+'">')[1].split('</section>')[0]
-    assert.ok(html.startsWith('<h3>'+group.label+'</h3>'))
-    const actual=[...html.matchAll(/<a href="([^"]+)">([^<]+)<\/a>/g)].map(m=>[m[1],norm(m[2])])
-    const expected=group.items.map(item=>{
-      const p=products.find(p=>p.ref===item.ref)
-      return [p.path,item.scope==='Chỉ Mateo FL'?'Leica Mateo FL – Kính hiển vi huỳnh quang nuôi cấy tế bào':p.cardName]
-    })
-    assert.deepEqual(actual,expected)
+  if (configured) {
+    const sections=[...catalog.matchAll(/<section id="((?:app-|ung-dung-)[^"]+)"><h3>(.*?)<\/h3>(.*?)<\/section>/gs)]
+    assert.deepEqual(sections.map(m=>[m[1],norm(m[2]),[...m[3].matchAll(/<a href="([^"]+)">([^<]+)<\/a>/g)].map(a=>[a[1],norm(a[2])])]),
+      groups.map(g=>[g.anchor,norm(g.label),g.links.map(l=>[l.href,norm(l.name)])]))
+    for (const g of groups) {
+      assert.ok(g.links.length && g.links.every(l=>paths.includes(l.href)))
+      assert.equal(new Set(g.links.map(l=>l.href)).size,g.links.length)
+    }
+  } else {
+    const block=catalog.match(/<section class="microscope-apps".*?<\/div><\/details><\/section>/s)[0]
+    assert.equal((block.match(/<h3>/g)||[]).length,10)
+    assert.equal((block.match(/<a href=/g)||[]).length,28)
+    assert.ok(block.includes('>Chọn kính hiển vi theo ứng dụng</h2>'))
+    for(const group of applications){
+      const html=block.split('id="'+group.anchor+'">')[1].split('</section>')[0]
+      assert.ok(html.startsWith('<h3>'+group.label+'</h3>'))
+      const actual=[...html.matchAll(/<a href="([^"]+)">([^<]+)<\/a>/g)].map(m=>[m[1],norm(m[2])])
+      const expected=group.items.map(item=>{
+        const p=products.find(p=>p.ref===item.ref)
+        return [p.path,item.scope==='Chỉ Mateo FL'?'Leica Mateo FL – Kính hiển vi huỳnh quang nuôi cấy tế bào':p.cardName]
+      })
+      assert.deepEqual(actual,expected)
+    }
   }
 }
-fs.writeFileSync(file,JSON.stringify({time:new Date().toISOString(),base,paths,rows},null,2))
-console.log(prior?'LEICA_VERIFIED 15 PAGES 60 FIELDS 10 GROUPS 28 LINKS':'LEICA_BEFORE 15',paths.length)
+fs.writeFileSync(file,JSON.stringify({time:new Date().toISOString(),base,paths,rows,groups},null,2))
+console.log(prior?'LEICA_VERIFIED 15 PAGES 60 FIELDS '+(groups?.length??10)+' GROUPS '+(groups?.flatMap(g=>g.links).length??28)+' LINKS':'LEICA_BEFORE 15',paths.length)

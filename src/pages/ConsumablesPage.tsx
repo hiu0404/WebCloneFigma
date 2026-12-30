@@ -1,3 +1,5 @@
+import { usePlacements } from '../lib/placements'
+import { PlacementGroups, PlacementCards } from '../components/Placements'
 import { ModelRow } from '../components/ModelRow'
 import { CategoryBuyingGuide } from '../components/CategoryBuyingGuide'
 import { useEffect, useMemo, useState } from 'react'
@@ -86,9 +88,11 @@ export function ConsumablesPage() {
   const selectedCategory = childCategories.find((item) => item.slug === selectedGroup)
   const canonical = selectedGroup === 'all' ? '/vat-tu-tieu-hao' : `/vat-tu-tieu-hao/${selectedGroup}`
 
+  const extra = usePlacements('consumables',selectedGroup,groupCounts)
+  const total = shownProducts.length + extra.cards.length
   return (
     <div className={styles.page}>
-      <CategorySeo title={selectedTitle} description={selectedCategory?.description} canonical={canonical} noindex={selectedGroup !== 'all' && !shownProducts.length} breadcrumbs={[{ label: 'Trang chủ', to: '/' }, { label: 'Vật tư tiêu hao', to: '/vat-tu-tieu-hao' }, ...(selectedGroup === 'all' ? [] : [{ label: selectedTitle }])]} />
+      <CategorySeo title={selectedTitle} description={selectedCategory?.description} canonical={canonical} noindex={selectedGroup !== 'all' && !total} breadcrumbs={[{ label: 'Trang chủ', to: '/' }, { label: 'Vật tư tiêu hao', to: '/vat-tu-tieu-hao' }, ...(selectedGroup === 'all' ? [] : [{ label: selectedTitle }])]} />
 
       <FigmaImage
         className={styles.hero}
@@ -127,16 +131,17 @@ export function ConsumablesPage() {
         <h1 className={styles.title}>{selectedTitle}</h1>
         <CategoryLandingIntro canonical={canonical} deferGuide />
 
+        <PlacementGroups groups={extra.groups}/>
         <div className={styles.categorypage}>
-          <ProductCategorySidebar activeGroup="consumables" selectedSlug={selectedGroup} subcategories={childCategories} subcategoryUrl={(slug) => `/vat-tu-tieu-hao/${slug}`} counts={groupCounts} categories={categories} />
+          <ProductCategorySidebar activeGroup="consumables" selectedSlug={selectedGroup} subcategories={childCategories} subcategoryUrl={(slug) => `/vat-tu-tieu-hao/${slug}`} counts={extra.counts} categories={categories} />
 
           <section className={styles.content}>
             <div className={styles.groupHeader}>
               <h2>{selectedTitle}</h2>
-              <p>{shownProducts.length} sản phẩm</p>
+              <p>{total} sản phẩm</p>
             </div>
 
-            {shownProducts.length > 0 ? (
+            {total > 0 ? (
               <div className={styles.productgrid}>
                 {shownProducts.map((item) => {
                   const src = productMainImageUrl(item)
@@ -158,6 +163,7 @@ export function ConsumablesPage() {
                     </Link>
                   )
                 })}
+                <PlacementCards cards={extra.cards} styles={styles}/>
               </div>
             ) : (
               <div className={styles.emptyState}>Chưa có sản phẩm trong danh mục này.</div>

@@ -15,9 +15,14 @@ const equipment = visibleEquipment(JSON.parse(await read('/api/products')), cate
 const products = equipment.filter(p => !pathologyOnly(p))
 const html = await read(histologyPath)
 assert.ok(html.includes('<h1>' + histologyTitle + '</h1>'))
-const links = source => [...source.matchAll(/<a href="(\/san-pham\/[^"]+)"/g)].map(m => m[1]).sort()
+const links = source => {
+  const section = source.match(/aria-label="Sản phẩm trong danh mục">([\s\S]*?)<\/section>/)?.[1] || ''
+  return [...section.matchAll(/<a href="(\/(?:san-pham|khang-the)\/[^"]+)"/g)].map(m=>m[1]).sort()
+}
+const snapshot=JSON.parse(html.match(/id="product-placements">(.*?)<\/script>/)?.[1] || '{}')
+const assigned=(sector,slug='all')=>(snapshot[sector]?.cards || []).filter(c=>c.slugs.includes(slug)).map(c=>c.href)
 
-assert.equal(links(html).length, products.length)
+assert.equal(links(html).length, products.length+assigned("histology").length)
 const path = item => '/san-pham/' + encodeURIComponent(item.slug)
 const pathology = equipment.filter(p => !histologyOnly(p))
 const excluded = products.filter(histologyOnly)
@@ -25,14 +30,14 @@ assert.equal(excluded.length, 7)
 const pathologyExclusive = equipment.filter(pathologyOnly)
 assert.equal(pathologyExclusive.filter(p => p.equipmentScope !== 'pathology').length, 4)
 assert.equal(pathologyExclusive.filter(p => p.equipmentScope === 'pathology').length, 5)
-assert.deepEqual(links(html), products.map(path).sort())
+assert.deepEqual(links(html), [...products.map(path),...assigned("histology")].sort())
 for (const p of pathologyExclusive) {
   assert.ok(pathology.includes(p))
   const detail = await read(path(p))
   assert.ok(detail.includes('"path":"/giai-phau-benh"'), p.title)
 }
 const root = await read('/giai-phau-benh')
-assert.deepEqual(links(root), pathology.map(path).sort())
+assert.deepEqual(links(root), [...pathology.map(path),...assigned("equipment")].sort())
 for (const p of excluded) {
   const detail = await read(path(p))
   assert.ok(detail.includes('href="' + histologyPath + '"') || detail.includes('"path":"' + histologyPath + '"'), p.title)
@@ -46,12 +51,12 @@ for (const product of products) {
 for (const group of groups.filter(c => c.status === 'active')) {
   if (equipment.some(p => p.categorySlug === group.slug)) {
     const category = await read(publicCategoryPath('/giai-phau-benh/' + group.slug))
-    for (const item of excluded) assert.ok(!category.includes(path(item) + '"'), item.slug)
+    for (const item of excluded) assert.equal(links(category).includes(path(item)),assigned('equipment',group.slug).includes(path(item)),item.slug)
     for (const item of pathology.filter(p => p.categorySlug === group.slug)) assert.ok(links(category).includes(path(item)), item.slug)
     if (!pathology.some(p => p.categorySlug === group.slug)) assert.ok(category.includes('category-guide'), group.slug)
   }
   const filtered = await read(histologyFilterUrl(group.slug))
-  assert.deepEqual(links(filtered), products.filter(p => p.categorySlug === group.slug).map(path).sort(), group.slug)
+  assert.deepEqual(links(filtered), [...products.filter(p => p.categorySlug === group.slug).map(path),...assigned('histology',group.slug)].sort(), group.slug)
 }
 for (const page of ['/', '/san-pham']) assert.ok((await read(page)).includes('href="' + histologyPath + '"'), page)
 assert.ok((await read('/sitemap.xml')).includes(histologyPath + '</loc>'))

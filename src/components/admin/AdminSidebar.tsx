@@ -21,6 +21,7 @@ import styles from './AdminLayout.module.css'
 
 const navItems = [
   { to: '/admin', label: 'Dashboard', icon: FiGrid, end: true },
+  { to: '/admin/placements', label: 'Phân loại sản phẩm', icon: FiLayers },
   { to: '/admin/products', label: 'Quản lý sản phẩm', icon: FiPackage },
   { to: '/admin/contact-messages', label: 'Yêu cầu liên hệ', icon: FiMail },
   { to: '/admin/equipment-categories', label: 'Danh mục sản phẩm thiết bị', icon: FiBox },

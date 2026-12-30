@@ -37,6 +37,7 @@ verify_public_urls() {
   if [ "$release_mode" != url-vi ]; then
     node scripts/verify-url-vi-release.mjs "$B/old.json" "$audit_file"
     node scripts/verify-search-coverage.mjs "$base_url"
+    node scripts/verify-placements-release.mjs "$base_url"
     if [[ "$release_mode" = leica || "$release_mode" = h1-search || "$release_mode" = standard ]]; then
       node scripts/verify-leica.mjs "$base_url" "$audit_file.leica.json" "$B/leica-before.json"
       if [[ "${ECOLINK_MICROSCOPE_PHASE1:-0}" == 1 ]]; then
@@ -255,6 +256,7 @@ for f in products news categories microscope-categories microscopes forensic-pro
 done
 cp -p "$B/verify/server/data/public-revisions.json" "$S/server/data/"
 if test -f "$B/verify/server/data/category-guides.json"; then cp -p "$B/verify/server/data/category-guides.json" "$S/server/data/"; fi
+if test -f "$B/verify/server/data/product-placements.json"; then cp -p "$B/verify/server/data/product-placements.json" "$S/server/data/"; fi
 site=https://eco-link.vn
 node "$S/scripts/phase5-baseline.mjs" "$LOOPBACK" "$B/old.json" "$site"
 (

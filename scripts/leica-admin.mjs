@@ -1,4 +1,5 @@
 // Integration test on a disposable directory containing a build and seeded catalog.
+import { checkPlacements } from './check-placements.mjs'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import path from 'node:path'
@@ -92,6 +93,11 @@ try {
   assert.equal(catalog.groups.flatMap(g=>g.links).length,28)
   await verifyList(2)
   console.log('LEICA_ADMIN_RESTART_OK',saved.length)
+  await checkPlacements({base,cookie,dataDir,request,send,restart:async()=>{
+    await stop()
+    app=start()
+    await waitForApp()
+  }})
 } finally {
   await stop()
   fs.unlinkSync(authFile)

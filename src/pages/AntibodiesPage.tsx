@@ -1,3 +1,5 @@
+import { usePlacements } from '../lib/placements'
+import { PlacementGroups, PlacementCards } from '../components/Placements'
 import { useEffect, useMemo, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { FigmaImage } from '../components/FigmaImage'
@@ -102,9 +104,11 @@ export function AntibodiesPage() {
     ...(selectedGroup === 'all' ? [] : [{ label: selectedTitle }]),
   ]
 
+  const extra = usePlacements('antibodies',selectedGroup,groupCounts)
+  const total = shownProducts.length + extra.cards.length
   return (
     <div className={styles.page}>
-      <CategorySeo title={selectedTitle} description={selectedCategory?.description || (isVitroCategory ? VITRO_ANTIBODY_DESCRIPTION : undefined)} canonical={canonical} image={isVitroCategory ? '/assetsFull/vitro.png' : undefined} noindex={selectedGroup !== 'all' && !isVitroCategory && !shownProducts.length} breadcrumbs={breadcrumbs} />
+      <CategorySeo title={selectedTitle} description={selectedCategory?.description || (isVitroCategory ? VITRO_ANTIBODY_DESCRIPTION : undefined)} canonical={canonical} image={isVitroCategory ? '/assetsFull/vitro.png' : undefined} noindex={selectedGroup !== 'all' && !isVitroCategory && !total} breadcrumbs={breadcrumbs} />
 
       <FigmaImage
         className={styles.hero}
@@ -143,8 +147,9 @@ export function AntibodiesPage() {
         <h1 className={styles.title}>{selectedTitle}</h1>
         <CategoryLandingIntro canonical={canonical} />
 
+        <PlacementGroups groups={extra.groups}/>
         <div className={styles.categorypage}>
-          <ProductCategorySidebar activeGroup="antibodies" selectedSlug={selectedGroup} subcategories={childCategories} subcategoryUrl={(slug) => `/khang-the/${slug}`} counts={groupCounts} categories={categories} />
+          <ProductCategorySidebar activeGroup="antibodies" selectedSlug={selectedGroup} subcategories={childCategories} subcategoryUrl={(slug) => `/khang-the/${slug}`} counts={extra.counts} categories={categories} />
 
           <section className={styles.content}>
             {selectedGroup === 'all' && childCategories.length > 0 && (
@@ -159,10 +164,10 @@ export function AntibodiesPage() {
             {isVitroCategory && <div className={styles.vitroShowcase}><VitroAntibodyShowcase /></div>}
             <div className={styles.groupHeader}>
               <h2>{isVitroCategory ? 'Sản phẩm Vitro hiện có tại Ecolink' : selectedTitle}</h2>
-              <p>{shownProducts.length} sản phẩm</p>
+              <p>{total} sản phẩm</p>
             </div>
 
-            {shownProducts.length > 0 ? (
+            {total > 0 ? (
               <div className={styles.productgrid}>
                 {shownProducts.map((item) => {
                   const src = productMainImageUrl(item)
@@ -186,6 +191,7 @@ export function AntibodiesPage() {
                     </Link>
                   )
                 })}
+                <PlacementCards cards={extra.cards} styles={styles}/>
               </div>
             ) : (
               <div className={styles.emptyState}>

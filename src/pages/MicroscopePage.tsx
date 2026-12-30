@@ -1,3 +1,5 @@
+import { usePlacements } from '../lib/placements'
+import { PlacementGroups, PlacementCards } from '../components/Placements'
 import { cmsCategoryPath } from '../lib/publicCategoryPaths'
 import { CategoryBuyingGuide } from '../components/CategoryBuyingGuide'
 import { useEffect, useMemo, useState } from 'react'
@@ -104,7 +106,9 @@ const MicroscopePage = () => {
   const selectedTitle =
     selectedSlug === 'all' ? 'Kính hiển vi' : getMicroscopeCategoryLabel(categories, selectedSlug)
   const canonical = requestedCategory ? microscopeCategoryUrl(requestedCategory) : '/kinh-hien-vi'
-  const meta = scopeSeo(canonical,shownMicroscopes)
+  const extra = usePlacements('microscopes',selectedSlug,counts)
+  const total = shownMicroscopes.length + extra.cards.length
+  const meta = scopeSeo(canonical,[...shownMicroscopes,...extra.cards])
   const breadcrumbs = [
     { label: 'Trang chủ', to: '/' },
     { label: 'Kính hiển vi', to: '/kinh-hien-vi' },
@@ -114,7 +118,7 @@ const MicroscopePage = () => {
 
   return (
     <div className={styles.page}>
-      <CategorySeo title={meta?.heading || selectedTitle} metadata={meta} items={shownMicroscopes} canonical={canonical} noindex={!loading && selectedSlug !== 'all' && shownMicroscopes.length === 0} breadcrumbs={breadcrumbs} />
+      <CategorySeo title={meta?.heading || selectedTitle} metadata={meta} items={[...shownMicroscopes,...extra.cards]} canonical={canonical} noindex={!loading && selectedSlug !== 'all' && total === 0} breadcrumbs={breadcrumbs} />
 
       <div className={styles.heroWrapper}>
         <FigmaImage className={styles.hero} src="/assetsFull/page-banner-dna.png" alt="" ariaHidden width={1920} height={461} />
@@ -148,6 +152,7 @@ const MicroscopePage = () => {
 
         {!categorySlug && <MicroscopeApplications groups={groups} quick={quick} techniques={techniques} link={Link} />}
 
+        <PlacementGroups groups={extra.groups}/>
         <div className={styles.categorypage}>
           <ProductCategorySidebar
             activeGroup="microscopes"
@@ -155,19 +160,19 @@ const MicroscopePage = () => {
             subcategories={sidebarCategories}
             subcategoryUrl={(slug) => microscopeCategoryUrl(categories.find((category) => category.slug === slug) ?? { slug })}
             scopeShortcuts={quick}
-            counts={counts}
+            counts={extra.counts}
             microscopeCategories={categories}
           />
 
           <section id="danh-sach-kinh" className={styles.content}>
             <div className={styles.groupHeader+" scope-count"}>
               <h2>{selectedTitle}</h2>
-              <p>{loading ? 'Đang tải…' : shownMicroscopes.length+' kết quả'}</p>
+              <p>{loading ? 'Đang tải…' : total+' kết quả'}</p>
             </div>
 
             {loading ? (
               <div className={styles.emptyState}>Đang tải kính hiển vi...</div>
-            ) : shownMicroscopes.length > 0 ? (
+            ) : total > 0 ? (
               <div className={styles.productgrid}>
                 {shownMicroscopes.map((microscope) => (
                   <MicroscopeCard
@@ -175,6 +180,7 @@ const MicroscopePage = () => {
                     microscope={microscope}
                   />
                 ))}
+                <PlacementCards cards={extra.cards} styles={styles}/>
               </div>
             ) : (
               <div className={styles.emptyState}>Chưa có kính hiển vi trong danh mục này.</div>

@@ -1,3 +1,4 @@
+import { placementPlan, updatePlacement } from './placements.js'
 import { catalogLookups } from '../src/data/catalogLookup.js'
 import { cmsCategoryPath, cmsEquipmentSlug, publicCategoryPath } from '../src/lib/publicCategoryPaths.js'
 import { publicLink, publicProductSlug } from '../src/lib/publicLinks.js'
@@ -1526,20 +1527,67 @@ const publicCategoryBases = {
 }
 const publicCategorySubpagePattern = /^\/(?:giai-phau-benh|vat-tu-tieu-hao|hoa-chat|khang-the|giam-dinh-hinh-su|hoi-suc-tich-cuc|kinh-hien-vi)\//
 
+const placementsFile = path.join(dataDir,'product-placements.json')
+const sectorPaths = {...publicCategoryBases,microscopes:'/kinh-hien-vi',histology:histologyPath}
+let cachedPlacements
+function placementStamp() {
+  return [placementsFile,productsFile,microscopesFile,forensicProductsFile,piccProductsFile,categoriesFile,microscopeCategoriesFile].map(file=>{
+    const stat=fs.statSync(file,{throwIfNoEntry:false})
+    return stat && [stat.ino,stat.size,stat.mtimeMs,stat.ctimeMs].join(':')
+  }).join('|')
+}
+
+function currentPlacements() {
+  const stamp=placementStamp()
+  if (cachedPlacements?.stamp===stamp) return cachedPlacements.plan
+  const saved=fs.existsSync(placementsFile) ? JSON.parse(fs.readFileSync(placementsFile,'utf8')) : undefined
+  const plan=placementPlan(allSeoProducts().map(p=>({...p,href:antibodyPanelPath(p)||p.canonicalPath})),
+    readCategories(),readMicroscopeCategories(),saved)
+  cachedPlacements={stamp,plan}
+  return plan
+}
+
+function publicPlacements() {
+  if (renderingBatch?.views) return renderingBatch.views
+  const views=fs.existsSync(placementsFile) ? currentPlacements().views : {}
+  if (renderingBatch) renderingBatch.views=views
+  return views
+}
+
+function placementSnapshot(views) {
+  return Object.fromEntries(Object.entries(views).map(([key,v])=>[key,{cards:v.cards,groups:key==='microscopes'?[]:v.groups}]))
+}
+
+function additionalCards(pathName,filter) {
+  const parts=cmsCategoryPath(pathName).split('/').filter(Boolean)
+  const key=Object.keys(sectorPaths).find(k=>sectorPaths[k]==='/'+parts[0])
+  const slug=filter || (parts.length===1?'all':parts.at(-1))
+  return publicPlacements()[key]?.cards.filter(c=>c.slugs.includes(slug)) || []
+}
+
+function categoryApplications(path,filter) {
+  if (filter) return []
+  const key=Object.keys(sectorPaths).find(k=>sectorPaths[k]===path)
+  return publicPlacements()[key]?.groups ?? (key==='microscopes'
+    ? applicationGroups(scopeMembers(allSeoProducts({activeOnly:true}))) : [])
+}
+
+function withDigitalSetting(scopes) {
+  const excluded=publicPlacements().microscopes?.excludeDigital
+  return excluded ? scopes.map(p=>p.id===excluded?{...p,excludeDigital:true}:p) : scopes
+}
+
 function scopeMembers(active, slug='all') {
-  return scopeList(active.filter(p=>p.type==='microscope'),
+  return scopeList(withDigitalSetting(active.filter(p=>p.type==='microscope')),
     active.filter(p=>p.type==='forensic' && comparisonScope(p)),readMicroscopeCategories(),slug)
 }
 
 // Cache public counts only. Atomic admin saves replace the inode.
 let cachedScopeMenu
 function scopeMenuJson() {
-  const key = [microscopesFile,forensicProductsFile,microscopeCategoriesFile].map(file=>{
-    const info=fs.statSync(file,{throwIfNoEntry:false})
-    return info && [info.ino,info.size,info.mtimeMs,info.ctimeMs].join(':')
-  }).join('|')
+  const key = placementStamp()
   if (cachedScopeMenu?.key!==key) {
-    const {quick}=scopeNavigation(applicationGroups(scopeList(readMicroscopes(),
+    const {quick}=scopeNavigation(publicPlacements().microscopes?.groups ?? applicationGroups(scopeList(readMicroscopes(),
       readForensicProducts().filter(comparisonScope),readMicroscopeCategories())))
     cachedScopeMenu={key,json:JSON.stringify(quick).replace(/</g,'\\u003c')}
   }
@@ -1552,6 +1600,7 @@ function scopeMetadata(path, rows) {
 }
 
 function hasPublicCategoryProducts(pathName, activeProducts) {
+  if (additionalCards(pathName).length) return true
   const parts = cmsCategoryPath(pathName).split('/').filter(Boolean)
   const categorySlug = parts.at(-1)
   if (parts[0] === 'kinh-hien-vi') {
@@ -1589,6 +1638,9 @@ function publicProductLinksForPath(pathName, filter) {
       image: productSeoImageUrls({ imageUrl: product.imageUrl }, SITE_URL)[0],
       featured: product.type === 'product' && product.featured,
     })
+  }
+  for (const {href,name,model,image,brand} of additionalCards(pathName,filter)) {
+    if (!links.has(href)) links.set(href,{href,name,model,image,brand})
   }
   if (isScope) return [...links.values()]
   return [...links.values()].sort((a,b)=>(a.order??Infinity)-(b.order??Infinity))
@@ -1745,7 +1797,7 @@ function trailHtml(route, items) {
   return '<script type="application/ld+json">' + JSON.stringify(schema).replace(/</g, '\\u003c') + '</script>'
 }
 
-function categoryHtml(path, title, description, products, categories, guide = categoryGuide(path)) {
+function categoryHtml(path, title, description, products, categories, guide = categoryGuide(path), filter) {
   const meta = scopeMetadata(path, products)
   const slug = cmsCategoryPath(path).split('/').at(-1)
   const trailTitle = categoryHeadings[cmsCategoryPath(path)] ||
@@ -1755,7 +1807,7 @@ function categoryHtml(path, title, description, products, categories, guide = ca
   const json = JSON.stringify(schema).replace(/</g, '\\u003c')
   const dossier = path === vitroPath ? '<p><a href="' + vitroDossier + '">Tài liệu tổng hợp kháng thể Vitro (PDF)</a></p>' : ''
   return renderCategoryInitialHtml(title, description, products, categories, guide, dossier,
-    path === '/kinh-hien-vi' ? applicationGroups(scopeMembers(allSeoProducts({ activeOnly:true }))) : [], !!meta) +
+    categoryApplications(path,filter), !!meta, path !== '/kinh-hien-vi') +
     trailHtml(path, categoryTrail(path, trailTitle)) +
     '<script type="application/ld+json" id="ecolink-collection">' + json + '</script>'
 }
@@ -1914,7 +1966,7 @@ app.get('/san-pham/:slug', (req, res, next) => {
 // Acquire before reading the editable collection, not just around rename.
 app.use((req,res,next)=>{
   if (!['POST','PUT','DELETE','PATCH'].includes(req.method) ||
-      !/^\/api\/(?:products(?!\/upload-image)|categories|microscopes|microscope-categories|forensic-products|picc-products|brands|admin\/(?:news|guides))(?:\/|$)/.test(req.path)) return next()
+      !/^\/api\/(?:products(?!\/upload-image)|categories|microscopes|microscope-categories|forensic-products|picc-products|brands|admin\/(?:news|guides|placements))(?:\/|$)/.test(req.path)) return next()
   return requireAdminApi(req,res,()=>revisions.exclusive(()=>{
     const before = revisions.read() || revise(null, publicVersions())
     const send = res.end
@@ -1928,6 +1980,20 @@ app.use((req,res,next)=>{
     }
     return next()
   }))
+})
+
+app.get('/api/public/placements',(_req,res)=>{
+  res.set('Cache-Control','no-cache').json(placementSnapshot(publicPlacements()))
+})
+app.get('/api/admin/placements',requireAdminApi,(_req,res)=>{
+  res.set('Cache-Control','private, no-store').json(currentPlacements().admin)
+})
+app.post('/api/admin/placements',requireAdminApi,(req,res)=>{
+  const result=updatePlacement(currentPlacements(),req.body)
+  if (result.error) return res.status(result.status).json({error:result.error})
+  writeJsonFileAtomic(placementsFile,result.next)
+  cachedPlacements=undefined
+  res.set('Cache-Control','private, no-store').json(currentPlacements().admin)
 })
 
 app.get('/api/admin/guides',requireAdminApi,(_req,res)=>{
@@ -2361,9 +2427,9 @@ app.delete('/api/microscope-categories/:id', requireAdminApi, (req, res) => {
 
 app.get('/api/microscopes', (req, res) => {
   if (req.query.view === 'catalog') {
-    const scopes = readMicroscopes().filter(p=>p.status==='active').map(publicCatalogItem)
+    const scopes = withDigitalSetting(readMicroscopes().filter(p=>p.status==='active').map(publicCatalogItem))
     const comparison = readForensicProducts().filter(p=>p.status==='active' && comparisonScope(p)).map(publicCatalogItem)
-    const groups = applicationGroups(scopeList(scopes,comparison,readMicroscopeCategories()))
+    const groups = publicPlacements().microscopes?.groups ?? applicationGroups(scopeList(scopes,comparison,readMicroscopeCategories()))
     return res.set('Cache-Control','private, no-store').json({
       items: scopes, comparison, groups, ...scopeNavigation(groups),
     })
@@ -2834,7 +2900,7 @@ function renderPublicPage(req, res, next) {
         const groups = publicCategoryLinksForPath(histologyPath)
         const filter = groups.find(group => group.slug === cmsEquipmentSlug(req.query.nhom))
         const products = publicProductLinksForPath(histologyPath, filter?.slug)
-        const content = categoryHtml(histologyPath, histologyTitle, histologyIntro, products, groups)
+        const content = categoryHtml(histologyPath, histologyTitle, histologyIntro, products, groups, undefined, filter?.slug)
         html = html.replace('<div id="root"></div>', () => '<div id="root">' + content + '</div>')
       } else if (req.path === '/san-pham' || Object.values(publicCategoryBases).includes(req.path) || req.path === '/kinh-hien-vi' || req.path === '/khang-the/khang-the-vitro') {
         const heading = req.path === '/giai-phau-benh' ? 'Thiết bị giải phẫu bệnh' : title.split(' | ')[0]
@@ -2878,6 +2944,11 @@ function renderPublicPage(req, res, next) {
     })
     if (renderingBatch) return html
     if (!req.path.startsWith('/admin')) {
+      const views=publicPlacements()
+      if (views.microscopes) {
+        const data=placementSnapshot(views)
+        html=html.replace('</head>',()=>'<script type="application/json" id="product-placements">'+JSON.stringify(data).replace(/</g,'\\u003c')+'</script></head>')
+      }
       html = html.replace('</head>', () => '<script type="application/json" id="scope-menu">'+scopeMenuJson()+'</script></head>')
     }
     res.set('Cache-Control','no-cache').type('text/html; charset=utf-8').send(encode(req,res,decorate(html,req.path)))

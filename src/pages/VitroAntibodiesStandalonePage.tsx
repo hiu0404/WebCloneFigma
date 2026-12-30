@@ -1,3 +1,4 @@
+import { usePlacements } from '../lib/placements'
 import { breadcrumbSchema, vitroTrail, vitroPath, vitroDossier as dossier } from '../lib/publicSeo'
 import { Link } from 'react-router-dom'
 import { SeoHead } from '../components/SeoHead'
@@ -76,6 +77,7 @@ const guides = [
 ] as const
 
 export function VitroAntibodiesStandalonePage() {
+  const {cards} = usePlacements('antibodies','khang-the-vitro',new Map())
   return (
     <div className={styles.shell}>
       <SeoHead
@@ -135,6 +137,13 @@ export function VitroAntibodiesStandalonePage() {
               </div>
             </article>
           ))}
+          {cards.map(card=><article key={card.href} className={styles.panelCard}>
+            {card.image && <div className={styles.panelImage}><img src={card.image} alt={card.name} loading="lazy" style={{objectFit:'contain'}}/></div>}
+            <div className={styles.panelCopy}>
+              <h2>{card.name}</h2>
+              <Link to={card.href}>Xem chi tiết <span aria-hidden="true">→</span></Link>
+            </div>
+          </article>)}
         </div>
       </section>
 

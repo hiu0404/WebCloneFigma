@@ -1,3 +1,5 @@
+import { usePlacements } from '../lib/placements'
+import { PlacementGroups, PlacementCards } from '../components/Placements'
 import { cmsEquipmentSlug, publicCategoryPath } from '../lib/publicCategoryPaths'
 import { initialPage, responsive } from '../lib/responsive'
 import { pathologyOnly, histologyOnly, histologyDescription, histologyFilterUrl, histologyIntro, histologyNote, histologyPath, histologyTitle, visibleEquipment } from '../data/forensicHistology'
@@ -76,13 +78,15 @@ export function EquipmentCatalogPage({ categorySlug, histology = false }: Props)
   const selectedCategory = childCategories.find((item) => item.slug === selectedSlug)
   const canonical = histology || selectedSlug === 'all' ? rootPath : equipmentCategoryUrl(selectedSlug)
   // Keep established editorial pages accessible when the only machines belong to histology.
-  const guideOnly = !histology && !loading && !shownProducts.length && equipment.some(item =>
+  const extra = usePlacements(histology?'histology':'equipment',selectedSlug,counts)
+  const total = shownProducts.length + extra.cards.length
+  const guideOnly = !histology && !loading && !total && equipment.some(item =>
     histologyOnly(item) && getProductChildCategorySlug(item) === selectedSlug)
   const breadcrumbs = [{ label: 'Trang chủ', to: '/' }, { label: rootTitle, to: rootPath }, ...(selectedSlug === 'all' ? [] : [{ label: title }])]
 
   return (
     <div className={styles.page}>
-      <CategorySeo title={histology ? rootTitle : title} description={histology ? histologyDescription : selectedCategory?.description} canonical={canonical} noindex={!guideOnly && !histology && !loading && selectedSlug !== 'all' && shownProducts.length === 0} breadcrumbs={breadcrumbs} />
+      <CategorySeo title={histology ? rootTitle : title} description={histology ? histologyDescription : selectedCategory?.description} canonical={canonical} noindex={!guideOnly && !histology && !loading && selectedSlug !== 'all' && total === 0} breadcrumbs={breadcrumbs} />
       <div className={styles.heroWrapper}>
         <FigmaImage className={styles.hero} src="/assetsFull/page-banner-dna.png" alt="" ariaHidden width={1920} height={461} />
         <div className={styles.heroOverlay} />
@@ -98,12 +102,13 @@ export function EquipmentCatalogPage({ categorySlug, histology = false }: Props)
         </section>
         <h1 className={styles.title}>{histology ? rootTitle : title}</h1>
         {histology ? <p className={styles.histologyIntro}>{histologyIntro}</p> : <CategoryLandingIntro canonical={canonical} deferGuide />}
+        <PlacementGroups groups={extra.groups}/>
         <div className={styles.categorypage}>
-          <ProductCategorySidebar activeGroup={histology ? 'histology' : 'equipment'} selectedSlug={selectedSlug} subcategories={childCategories} subcategoryUrl={histology ? histologyFilterUrl : equipmentCategoryUrl} counts={counts} categories={categories} />
+          <ProductCategorySidebar activeGroup={histology ? 'histology' : 'equipment'} selectedSlug={selectedSlug} subcategories={childCategories} subcategoryUrl={histology ? histologyFilterUrl : equipmentCategoryUrl} counts={extra.counts} categories={categories} />
           <section className={styles.content}>
             {guideOnly ? <CategoryBuyingGuide canonical={canonical} /> : <>
-            <div className={styles.groupHeader} id="product-list"><h2>{histology && selectedSlug === 'all' ? 'Danh sách thiết bị' : title}</h2>{histology && selectedSlug !== 'all' && <Link to={rootPath}>Xem tất cả thiết bị</Link>}<p>{shownProducts.length} sản phẩm</p></div>
-            {loading ? <div className={styles.emptyState}>Đang tải sản phẩm...</div> : shownProducts.length ? (
+            <div className={styles.groupHeader} id="product-list"><h2>{histology && selectedSlug === 'all' ? 'Danh sách thiết bị' : title}</h2>{histology && selectedSlug !== 'all' && <Link to={rootPath}>Xem tất cả thiết bị</Link>}<p>{total} sản phẩm</p></div>
+            {loading ? <div className={styles.emptyState}>Đang tải sản phẩm...</div> : total ? (
               <div className={styles.productgrid}>{shownProducts.map((item) => {
                 const image = productMainImageUrl(item)
                 const note = histology && histologyNote(item)
@@ -119,7 +124,8 @@ export function EquipmentCatalogPage({ categorySlug, histology = false }: Props)
                     <span className={styles.detailButton}>Xem chi tiết <b>→</b></span>
                   </div>
                 </Link>
-              })}</div>
+              })}
+                <PlacementCards cards={extra.cards} styles={styles}/></div>
             ) : <div className={styles.emptyState}>Chưa có sản phẩm trong danh mục này.</div>}
             </>}
           </section>

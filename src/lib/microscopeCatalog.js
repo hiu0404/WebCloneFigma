@@ -46,7 +46,7 @@ export function scopeList(scopes, comparison, categories, slug='all') {
   const active = new Set(categories.filter(c=>c.status==='active').map(c=>c.slug))
   const parents = new Map(categories.map(c=>[c.slug,c.parentSlug]))
   const byPath = new Map()
-  const extra = p => slug==='digital-microscopes' && p.id==='jopto8gur3t4' &&
+  const extra = p => !p.excludeDigital && slug==='digital-microscopes' && p.id==='jopto8gur3t4' &&
     p.categorySlug==='kinh-hien-vi-dao-nguoc' && p.model==='Mateo FL, Mateo TL'
   function add(item) {
     if (!item.slug || item.status!=='active' || item.editorial?.noindex) return

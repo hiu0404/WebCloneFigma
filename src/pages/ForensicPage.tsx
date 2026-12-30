@@ -1,3 +1,5 @@
+import { usePlacements } from '../lib/placements'
+import { PlacementGroups, PlacementCards } from '../components/Placements'
 import { ModelRow } from '../components/ModelRow'
 import { CategoryBuyingGuide } from '../components/CategoryBuyingGuide'
 import { useEffect, useMemo, useState } from 'react'
@@ -126,6 +128,8 @@ export default function ForensicPage({ categoryKey }: ForensicPageProps) {
   const selectedCategory = childCategories.find((item) => item.slug === selectedGroup)
   const canonical = selectedGroup === 'all' ? '/giam-dinh-hinh-su' : categoryPath(selectedGroup)
 
+  const extra = usePlacements('forensic-science',selectedGroup,groupCounts,shownProducts.map(({item})=>productUrl(item)))
+  const total = shownProducts.length + extra.cards.length
   return (
     <div className={styles.page}>
       <CategorySeo title={selectedTitle} description={selectedCategory?.description} canonical={canonical} breadcrumbs={[{ label: 'Trang chủ', to: '/' }, { label: pageTitle, to: '/giam-dinh-hinh-su' }, ...(selectedGroup === 'all' ? [] : [{ label: selectedTitle }])]} />
@@ -166,16 +170,17 @@ export default function ForensicPage({ categoryKey }: ForensicPageProps) {
                 </section>
         <h1 className={styles.title}>{selectedTitle}</h1>
 
+        <PlacementGroups groups={extra.groups}/>
         <div className={styles.categorypage}>
-          <ProductCategorySidebar activeGroup="forensic-science" selectedSlug={selectedGroup} subcategories={childCategories} subcategoryUrl={categoryPath} counts={groupCounts} categories={categories} />
+          <ProductCategorySidebar activeGroup="forensic-science" selectedSlug={selectedGroup} subcategories={childCategories} subcategoryUrl={categoryPath} counts={extra.counts} categories={categories} />
 
           <section className={styles.content}>
             <div className={styles.groupHeader}>
               <h2>{selectedTitle}</h2>
-              <p>{shownProducts.length} sản phẩm</p>
+              <p>{total} sản phẩm</p>
             </div>
 
-            {shownProducts.length > 0 ? (
+            {total > 0 ? (
               <div className={styles.productgrid}>
                 {shownProducts.map(({ item, kind }) => {
                   return (
@@ -196,6 +201,7 @@ export default function ForensicPage({ categoryKey }: ForensicPageProps) {
                     </Link>
                   )
                 })}
+                <PlacementCards cards={extra.cards} styles={styles}/>
               </div>
             ) : (
               <div className={styles.emptyState}>Chưa có sản phẩm trong danh mục này.</div>

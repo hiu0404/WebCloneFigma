@@ -1,3 +1,5 @@
+import { usePlacements } from '../lib/placements'
+import { PlacementGroups, PlacementCards } from '../components/Placements'
 import { ModelRow } from '../components/ModelRow'
 import { CategoryBuyingGuide } from '../components/CategoryBuyingGuide'
 import { useEffect, useMemo, useState } from 'react'
@@ -90,6 +92,8 @@ export default function PICC() {
   const canonical = selectedGroup === 'all' ? '/hoi-suc-tich-cuc' : `/hoi-suc-tich-cuc/${selectedGroup}`
   const breadcrumbs = [{ label: 'Trang chủ', to: '/' }, { label: pageTitle, to: '/hoi-suc-tich-cuc' }, ...(selectedParent ? [{ label: selectedParent.label, to: `/hoi-suc-tich-cuc/${selectedParent.slug}` }] : []), ...(selectedGroup === 'all' ? [] : [{ label: selectedTitle }])]
 
+  const extra = usePlacements('intensive-care',selectedGroup,groupCounts)
+  const total = shownProducts.length + extra.cards.length
   return (
     <div className={styles.page}>
       <CategorySeo title={selectedTitle} description={selectedCategory?.description} canonical={canonical} breadcrumbs={breadcrumbs} />
@@ -130,8 +134,9 @@ export default function PICC() {
                 </section>
         <h1 className={styles.title}>{selectedTitle}</h1>
 
+        <PlacementGroups groups={extra.groups}/>
         <div className={styles.categorypage}>
-          <ProductCategorySidebar activeGroup="intensive-care" selectedSlug={selectedGroup} subcategories={childCategories} subcategoryUrl={(slug) => `/hoi-suc-tich-cuc/${slug}`} counts={groupCounts} categories={categories} />
+          <ProductCategorySidebar activeGroup="intensive-care" selectedSlug={selectedGroup} subcategories={childCategories} subcategoryUrl={(slug) => `/hoi-suc-tich-cuc/${slug}`} counts={extra.counts} categories={categories} />
 
           <section className={styles.content}>
             {categoryCards.length > 0 ? (
@@ -140,17 +145,17 @@ export default function PICC() {
                   <Link className={styles.vascularCategoryCard} key={category.id} to={`/hoi-suc-tich-cuc/${category.slug}`}>
                     {category.imageUrl ? <img src={category.imageUrl} alt="" loading="lazy" /> : <span className={styles.vascularCategoryPlaceholder} aria-hidden="true">✚</span>}
                     <span className={styles.vascularCategoryTitle}>{category.label}</span>
-                    <span className={styles.vascularCategoryCount}>{groupCounts.get(category.slug) ?? 0} sản phẩm <b aria-hidden="true">→</b></span>
+                    <span className={styles.vascularCategoryCount}>{extra.counts.get(category.slug) ?? 0} sản phẩm <b aria-hidden="true">→</b></span>
                   </Link>
                 ))}
               </div>
             ) : null}
             <div className={styles.groupHeader}>
               <h2>{selectedTitle}</h2>
-              <p>{shownProducts.length} sản phẩm</p>
+              <p>{total} sản phẩm</p>
             </div>
 
-            {shownProducts.length > 0 ? (
+            {total > 0 ? (
               <div className={styles.productgrid}>
                 {shownProducts.map((item) => (
                   <Link className={`${styles.productcard} ${styles.equipmentCard}`} key={item.id} to={productUrl(item, 'picc')}>
@@ -169,6 +174,7 @@ export default function PICC() {
                     </div>
                   </Link>
                 ))}
+                <PlacementCards cards={extra.cards} styles={styles}/>
               </div>
             ) : (
               <div className={styles.emptyState}>{selectedGroup === 'all' && categoryCards.length ? 'Chọn một danh mục để xem sản phẩm.' : 'Chưa có sản phẩm trong danh mục này.'}</div>

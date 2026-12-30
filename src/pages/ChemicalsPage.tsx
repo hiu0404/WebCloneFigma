@@ -1,3 +1,5 @@
+import { usePlacements } from '../lib/placements'
+import { PlacementGroups, PlacementCards } from '../components/Placements'
 import { ModelRow } from '../components/ModelRow'
 import { useEffect, useMemo, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
@@ -85,9 +87,11 @@ export function ChemicalsPage() {
   const selectedCategory = childCategories.find((item) => item.slug === selectedGroup)
   const canonical = selectedGroup === 'all' ? '/hoa-chat' : `/hoa-chat/${selectedGroup}`
 
+  const extra = usePlacements('chemicals',selectedGroup,groupCounts)
+  const total = shownProducts.length + extra.cards.length
   return (
     <div className={styles.page}>
-      <CategorySeo title={selectedTitle} description={selectedCategory?.description} canonical={canonical} noindex={selectedGroup !== 'all' && !shownProducts.length} breadcrumbs={[{ label: 'Trang chủ', to: '/' }, { label: 'Hóa chất', to: '/hoa-chat' }, ...(selectedGroup === 'all' ? [] : [{ label: selectedTitle }])]} />
+      <CategorySeo title={selectedTitle} description={selectedCategory?.description} canonical={canonical} noindex={selectedGroup !== 'all' && !total} breadcrumbs={[{ label: 'Trang chủ', to: '/' }, { label: 'Hóa chất', to: '/hoa-chat' }, ...(selectedGroup === 'all' ? [] : [{ label: selectedTitle }])]} />
 
       <FigmaImage
         className={styles.hero}
@@ -126,16 +130,17 @@ export function ChemicalsPage() {
         <h1 className={styles.title}>{selectedTitle}</h1>
         <CategoryLandingIntro canonical={canonical} />
 
+        <PlacementGroups groups={extra.groups}/>
         <div className={styles.categorypage}>
-          <ProductCategorySidebar activeGroup="chemicals" selectedSlug={selectedGroup} subcategories={childCategories} subcategoryUrl={(slug) => `/hoa-chat/${slug}`} counts={groupCounts} categories={categories} />
+          <ProductCategorySidebar activeGroup="chemicals" selectedSlug={selectedGroup} subcategories={childCategories} subcategoryUrl={(slug) => `/hoa-chat/${slug}`} counts={extra.counts} categories={categories} />
 
           <section className={styles.content}>
             <div className={styles.groupHeader}>
               <h2>{selectedTitle}</h2>
-              <p>{shownProducts.length} sản phẩm</p>
+              <p>{total} sản phẩm</p>
             </div>
 
-            {shownProducts.length > 0 ? (
+            {total > 0 ? (
               <div className={styles.productgrid}>
                 {shownProducts.map((item) => {
                   const src = productMainImageUrl(item)
@@ -157,6 +162,7 @@ export function ChemicalsPage() {
                     </Link>
                   )
                 })}
+                <PlacementCards cards={extra.cards} styles={styles}/>
               </div>
             ) : (
               <div className={styles.emptyState}>Chưa có sản phẩm trong danh mục này.</div>

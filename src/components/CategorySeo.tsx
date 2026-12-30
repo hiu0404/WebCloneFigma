@@ -10,7 +10,7 @@ import { categoryLandingCopy } from '../data/categoryLandingCopy'
 
 type Props = {
   metadata?: {title:string;description:string}
-  items?: {slug?:string;name:string;imageUrl?:string}[]
+  items?: {href?:string;slug?:string;name:string;imageUrl?:string}[]
   title: string; description?: string; canonical: string; image?: string; breadcrumbs: BreadcrumbItem[]; noindex?: boolean
 }
 
@@ -32,7 +32,7 @@ export function CategorySeo({ metadata, items, title, description, canonical, im
       '@type':'CollectionPage', '@id':site + canonical, name:title, url:site+canonical,
       ...(items?.length ? {mainEntity:{'@type':'ItemList',numberOfItems:items.length,
         itemListElement:items.map((p,index)=>({'@type':'ListItem',position:index+1,name:p.name,
-          url:site+'/san-pham/'+encodeURIComponent(p.slug || ""),
+          url:site+(p.href || '/san-pham/'+encodeURIComponent(p.slug || "")),
           ...(/^\/(?!\/)|^https?:\/\//.test(p.imageUrl || '') ? {image:new URL(p.imageUrl!,site).href} : {})
         }))}} : {}), isPartOf:{'@id':site+'/#website'},
     }, breadcrumbSchema(site, canonical, breadcrumbs)],
