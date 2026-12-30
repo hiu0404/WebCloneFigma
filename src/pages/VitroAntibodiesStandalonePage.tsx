@@ -1,6 +1,7 @@
 import { usePlacements } from '../lib/placements'
 import { breadcrumbSchema, vitroTrail, vitroPath, vitroDossier as dossier } from '../lib/publicSeo'
 import { Link } from 'react-router-dom'
+import { Breadcrumb } from '../components/Breadcrumb'
 import { SeoHead } from '../components/SeoHead'
 import {
   VITRO_ANTIBODY_PANELS,
@@ -96,6 +97,7 @@ export function VitroAntibodiesStandalonePage() {
       <section className={styles.hero} aria-labelledby="vitro-page-title">
         <div className={styles.heroInner}>
           <div className={styles.heroCopy}>
+            <Breadcrumb items={vitroTrail()} />
             <span className={styles.eyebrow}>VITRO · HÓA MÔ MIỄN DỊCH</span>
             <h1 id="vitro-page-title">Kháng thể cho hóa mô miễn dịch</h1>
             <span className={styles.rule} aria-hidden="true" />

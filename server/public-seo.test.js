@@ -234,3 +234,16 @@ test('verified manufacturer FAQs have sources and never replace catalog FAQs', (
     assert.match(html, /Nguồn tham khảo/)
   }
 })
+
+test('category HTML exposes one trail, escaped labels and one heading before React', () => {
+  const trail = [
+    { label: 'Trang chủ', to: '/' },
+    { label: 'Kính hiển vi', to: '/kinh-hien-vi' },
+    { label: 'Mẫu <A> & B' },
+  ]
+  const html = renderCategoryInitialHtml('Kính hiển vi Leica', 'Mô tả', [], [], null, '', [], false, true, trail)
+  assert.equal(html.match(/<h1>/g)?.length, 1)
+  assert.equal(html.match(/<nav /g)?.length, 1)
+  assert.ok(html.includes('<nav aria-label="Breadcrumb"><a href="/">Trang chủ</a> / <a href="/kinh-hien-vi">Kính hiển vi</a> / <span aria-current="page">Mẫu &lt;A&gt; &amp; B</span></nav>'))
+  assert.ok(html.includes('<h1>Kính hiển vi Leica</h1>'))
+})

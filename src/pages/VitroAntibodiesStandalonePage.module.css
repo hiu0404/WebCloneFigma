@@ -37,6 +37,7 @@
   margin: 0 auto;
 }
 .heroCopy { width: min(590px, 58%); padding: 25px 0; }
+.heroCopy nav { margin-top: 0; color: #183c72; line-height: 1.6; }
 .eyebrow { color: #183c72; font-size: max(calc(12px + var(--small-text-increase, 2px)), calc(14px / var(--figma-scale, 1))); font-weight: 800; letter-spacing: .1em; }
 .hero h1 {
   margin: 14px 0 20px;

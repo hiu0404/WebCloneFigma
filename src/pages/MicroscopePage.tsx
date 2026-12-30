@@ -4,7 +4,6 @@ import { cmsCategoryPath } from '../lib/publicCategoryPaths'
 import { CategoryBuyingGuide } from '../components/CategoryBuyingGuide'
 import { useEffect, useMemo, useState } from 'react'
 import { useLocation, useParams } from 'react-router-dom'
-import { FigmaImage } from '../components/FigmaImage'
 import { MicroscopeCard } from '../components/microscope/MicroscopeCard'
 import { ProductCategorySidebar } from '../components/ProductCategorySidebar'
 import {
@@ -19,9 +18,8 @@ import { MicroscopeApplications, type Shortcut, type ApplicationGroup } from '..
 import { Link } from 'react-router-dom'
 import { apiGetMicroscopeCatalog } from '../services/microscopeService'
 import { scopeList, scopeSeo } from '../lib/microscopeCatalog.js'
-import { CategorySeo } from '../components/CategorySeo'
+import { CategoryHeader } from '../components/CategoryHeader'
 import { CategoryLandingIntro } from '../components/CategoryLandingIntro'
-import { Breadcrumb } from '../components/Breadcrumb'
 import styles from './ConsumablesPage.module.css'
 
 const MicroscopePage = () => {
@@ -34,6 +32,7 @@ const MicroscopePage = () => {
   const [quick, setQuick] = useState<Shortcut[]>([])
   const [techniques, setTechniques] = useState<ApplicationGroup['links']>([])
   const {hash,key} = useLocation()
+  const [failed, setFailed] = useState(false)
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
@@ -59,6 +58,7 @@ const MicroscopePage = () => {
       })
       .catch(() => {
         if (!alive) return
+        setFailed(true)
         setCategories([])
         setMicroscopes([])
       })
@@ -117,17 +117,9 @@ const MicroscopePage = () => {
   ]
 
   return (
-    <div className={styles.page}>
-      <CategorySeo title={meta?.heading || selectedTitle} metadata={meta} items={[...shownMicroscopes,...extra.cards]} canonical={canonical} noindex={!loading && selectedSlug !== 'all' && total === 0} breadcrumbs={breadcrumbs} />
-
-      <div className={styles.heroWrapper}>
-        <FigmaImage className={styles.hero} src="/assetsFull/page-banner-dna.png" alt="" ariaHidden width={1920} height={461} />
-        <div className={styles.heroOverlay} />
-        <div className={styles.heroTitle}><div>Kính hiển vi</div><p>Trang chủ / Kính hiển vi</p></div>
-      </div>
-
-      <main className={styles.container}>
-        <Breadcrumb items={breadcrumbs} />
+    <main className={styles.page}>
+      <CategoryHeader pending={loading || failed} title={meta?.heading || selectedTitle} metadata={meta} items={[...shownMicroscopes,...extra.cards]} canonical={canonical} noindex={!loading && selectedSlug !== 'all' && total === 0} breadcrumbs={breadcrumbs} />
+      <div className={styles.container}>
                 <section className={styles.benefitBar}>
                     <div className={styles.benefitItem}>
                         <span aria-hidden>&#9678;</span>
@@ -146,7 +138,6 @@ const MicroscopePage = () => {
                         <div><strong>Hỗ trợ kỹ thuật 24/7</strong><small>Đồng hành cùng bạn</small></div>
                     </div>
                 </section>
-        <h1 className={styles.title+" scope-heading"}>{meta?.heading || selectedTitle}</h1>
         {meta && categorySlug && <p className="scope-intro">{meta.description}</p>}
         <CategoryLandingIntro canonical={canonical} deferGuide names={new Map(microscopes.map(p=>[`/san-pham/${p.slug}`,p.name]))} />
 
@@ -166,12 +157,14 @@ const MicroscopePage = () => {
 
           <section id="danh-sach-kinh" className={styles.content}>
             <div className={styles.groupHeader+" scope-count"}>
-              <h2>{selectedTitle}</h2>
+              <h2>Danh sách kính hiển vi</h2>
               <p>{loading ? 'Đang tải…' : total+' kết quả'}</p>
             </div>
 
             {loading ? (
               <div className={styles.emptyState}>Đang tải kính hiển vi...</div>
+            ) : failed ? (
+              <p role="alert">Chưa tải được danh sách kính hiển vi. Vui lòng tải lại trang.</p>
             ) : total > 0 ? (
               <div className={styles.productgrid}>
                 {shownMicroscopes.map((microscope) => (
@@ -188,8 +181,8 @@ const MicroscopePage = () => {
           </section>
         </div>
         <CategoryBuyingGuide canonical={canonical} />
-      </main>
-    </div>
+      </div>
+    </main>
   )
 }
 

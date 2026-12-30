@@ -1806,9 +1806,10 @@ function categoryHtml(path, title, description, products, categories, guide = ca
   const schema = collectionSchema(SITE_URL, path, title, products)
   const json = JSON.stringify(schema).replace(/</g, '\\u003c')
   const dossier = path === vitroPath ? '<p><a href="' + vitroDossier + '">Tài liệu tổng hợp kháng thể Vitro (PDF)</a></p>' : ''
+  const trail = categoryTrail(path, trailTitle)
   return renderCategoryInitialHtml(title, description, products, categories, guide, dossier,
-    categoryApplications(path,filter), !!meta, path !== '/kinh-hien-vi') +
-    trailHtml(path, categoryTrail(path, trailTitle)) +
+    categoryApplications(path,filter), !!meta, path !== '/kinh-hien-vi', trail) +
+    trailHtml(path, trail) +
     '<script type="application/ld+json" id="ecolink-collection">' + json + '</script>'
 }
 

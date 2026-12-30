@@ -22,6 +22,17 @@ for (const p of pages) {
     assert.equal(p.schema.filter(type => type === 'BreadcrumbList').length, 1, p.path)
   }
 }
+// Check the actual initial HTML both before activation and on the public host.
+const collections = pages.filter(p => p.schema.includes('CollectionPage'))
+for (const {path} of collections) {
+  const html = await (await get(path)).text()
+  const trails = [...html.matchAll(/<nav aria-label="Breadcrumb">([\s\S]*?)<\/nav>/g)]
+  assert.equal(trails.length, 1, path + ' breadcrumb')
+  assert.equal((html.match(/<h1\b/g) || []).length, 1, path + ' H1')
+  assert.equal((trails[0][1].match(/aria-current="page"/g) || []).length, 1, path + ' current page')
+  assert.ok(trails[0][1].includes('<a href="/">'), path + ' home link')
+}
+console.log('CATEGORY_HTML_OK', collections.length)
 const notice = page('/tin-tuc/thong-bao-thu-hoi-ban-cong-bo-tieu-chuan-ap-dung-thiet-bi-y-te-loai-a')
 assert.ok(notice?.articleImage && notice.ogImage, 'Missing notice image')
 if (new URL(notice.articleImage).origin === base) localImages.add(notice.articleImage)

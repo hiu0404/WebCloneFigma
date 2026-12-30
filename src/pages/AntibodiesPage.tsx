@@ -2,7 +2,6 @@ import { usePlacements } from '../lib/placements'
 import { PlacementGroups, PlacementCards } from '../components/Placements'
 import { useEffect, useMemo, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { FigmaImage } from '../components/FigmaImage'
 import styles from './ChemicalsPage.module.css'
 import type { Product } from '../lib/adminStore'
 import { apiGetProducts } from '../services/productService'
@@ -10,9 +9,8 @@ import { apiGetCategories } from '../services/categoryService'
 import { productMainImageUrl } from '../lib/productImages'
 import { compareByDisplayOrder } from '../lib/adminStore'
 import { productUrl } from '../lib/seo'
-import { CategorySeo } from '../components/CategorySeo'
+import { CategoryHeader } from '../components/CategoryHeader'
 import { CategoryLandingIntro } from '../components/CategoryLandingIntro'
-import { Breadcrumb } from '../components/Breadcrumb'
 import { ProductCategorySidebar } from '../components/ProductCategorySidebar'
 import { VitroAntibodyShowcase } from '../components/VitroAntibodyShowcase'
 import { VITRO_ANTIBODY_DESCRIPTION, VITRO_ANTIBODY_PANELS } from '../data/vitroAntibodyPanels'
@@ -108,27 +106,9 @@ export function AntibodiesPage() {
   const extra = usePlacements('antibodies',selectedGroup,groupCounts)
   const total = shownProducts.length + extra.cards.length
   return (
-    <div className={styles.page}>
-      <CategorySeo title={selectedTitle} description={selectedCategory?.description || (isVitroCategory ? VITRO_ANTIBODY_DESCRIPTION : undefined)} canonical={canonical} image={isVitroCategory ? '/assetsFull/vitro.png' : undefined} noindex={selectedGroup !== 'all' && !isVitroCategory && !total} breadcrumbs={breadcrumbs} />
-
-      <div className={styles.heroWrapper}>
-        <FigmaImage
-          className={styles.hero}
-          src="/assetsFull/page-banner-dna.png"
-          alt=""
-          ariaHidden
-          width={1920}
-          height={461}
-        />
-
-        <div className={styles.heroTitle}>
-          <div>{selectedTitle}</div>
-          <div className={styles.heroTitleSmall}>Trang chủ / Kháng thể{selectedGroup === 'all' ? '' : ` / ${selectedTitle}`}</div>
-        </div>
-      </div>
-
-      <main className={styles.container}>
-        <Breadcrumb items={breadcrumbs} />
+    <main className={styles.page}>
+      <CategoryHeader pending={categories.length === 0} title={selectedTitle} description={selectedCategory?.description || (isVitroCategory ? VITRO_ANTIBODY_DESCRIPTION : undefined)} canonical={canonical} image={isVitroCategory ? '/assetsFull/vitro.png' : undefined} noindex={selectedGroup !== 'all' && !isVitroCategory && !total} breadcrumbs={breadcrumbs} />
+      <div className={styles.container}>
         {!isVitroCategory && <section className={styles.benefitBar}>
                     <div className={styles.benefitItem}>
                         <span aria-hidden>&#9678;</span>
@@ -147,7 +127,6 @@ export function AntibodiesPage() {
                         <div><strong>Hỗ trợ kỹ thuật 24/7</strong><small>Đồng hành cùng bạn</small></div>
                     </div>
                 </section>}
-        <h1 className={styles.title}>{selectedTitle}</h1>
         <CategoryLandingIntro canonical={canonical} />
 
         <PlacementGroups groups={extra.groups}/>
@@ -166,7 +145,7 @@ export function AntibodiesPage() {
             )}
             {isVitroCategory && <div className={styles.vitroShowcase}><VitroAntibodyShowcase /></div>}
             <div className={styles.groupHeader}>
-              <h2>{isVitroCategory ? 'Sản phẩm Vitro hiện có tại Ecolink' : selectedTitle}</h2>
+              <h2>{isVitroCategory ? 'Sản phẩm Vitro hiện có tại Ecolink' : 'Danh sách sản phẩm'}</h2>
               <p>{total} sản phẩm</p>
             </div>
 
@@ -203,8 +182,8 @@ export function AntibodiesPage() {
             )}
           </section>
         </div>
-      </main>
-    </div>
+      </div>
+    </main>
   )
 }
 

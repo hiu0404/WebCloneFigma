@@ -240,7 +240,6 @@ th {
   .scope-tech { margin:calc(18px / var(--figma-scale,1)) 0; }
 }
 
-.scope-heading.scope-heading { order:0; }
 .scope-intro { margin:0 0 20px; }
 .scope-count { flex-wrap:wrap; }
 .scope-count p { white-space:nowrap; }

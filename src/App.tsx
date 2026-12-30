@@ -1,3 +1,4 @@
+import { initialCategory } from './lib/initialCategory'
 import { catalogLookups } from './data/catalogLookup'
 import { publicLink } from './lib/publicLinks'
 import type { ReactNode } from 'react'
@@ -13,6 +14,16 @@ import { GoogleAnalytics } from './components/GoogleAnalytics'
 import { FloatingHotline } from './components/FloatingHotline'
 import { LanguageProvider } from './i18n/LanguageProvider'
 import { DocumentTranslator } from './i18n/DocumentTranslator'
+
+function RoutePending() {
+  const { pathname, key } = useLocation()
+  if (initialCategory?.canonical === pathname && initialCategory.entryKey === key) {
+    return <main className="seo-initial-category" aria-busy="true" style={{maxWidth:960,margin:'32px auto',padding:'0 24px'}}>
+      <h1>{initialCategory.title}</h1>
+    </main>
+  }
+  return <div role="status">Đang tải trang...</div>
+}
 
 const HomePage = lazy(() => import('./pages/HomePage').then(module => ({default:module.HomePage})))
 const CatalogLookupPage = lazy(() => import('./pages/CatalogLookupPage'))
@@ -79,7 +90,7 @@ export default function App() {
       <ScrollToTop />
       <GoogleAnalytics />
       <FloatingHotline />
-      <CanonicalLocation><Suspense fallback={<div role="status">Đang tải trang...</div>}><Routes>
+      <CanonicalLocation><Suspense fallback={<RoutePending />}><Routes>
         <Route element={<FigmaScaledLayout />}>
           <Route path="/khang-the/khang-the-vitro" element={<VitroAntibodiesStandalonePage />} />
           <Route path="/khang-the/khang-the-vitro/:panelSlug" element={<VitroAntibodyPanelPage />} />

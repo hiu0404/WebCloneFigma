@@ -8,68 +8,11 @@
   color: #113d5b;
 }
 
-.heroWrapper {
-  position: relative;
-}
-
-.hero {
-  position: absolute;
-  left: 0;
-  top: 194px;
-  z-index: 1;
-  width: 1920px;
-  height: 425px;
-  object-fit: cover;
-  opacity: 0.18;
-}
-
-.heroOverlay {
-  position: absolute;
-  left: 0;
-  top: 194px;
-  z-index: 2;
-  width: 1920px;
-  height: 425px;
-  background:
-    linear-gradient(90deg, rgba(246, 251, 254, 0.98) 0 32%, rgba(246, 251, 254, 0.78) 48%, rgba(246, 251, 254, 0.18) 100%),
-    var(--dna-banner) center / cover no-repeat;
-}
-
-.heroTitle {
-  position: absolute;
-  left: 120px;
-  top: 284px;
-  z-index: 3;
-  width: 760px;
-  color: #123f61;
-}
-
-.heroTitle h1,
-.heroTitle > div:first-child {
-  margin: 0 0 18px;
-  color: #123f61;
-  font-size: 54px;
-  line-height: 1.12;
-  font-weight: 900;
-  letter-spacing: 0;
-  text-transform: uppercase;
-}
-
-.heroTitle p,
-.heroTitleSmall {
-  display: block;
-  margin: 0;
-  color: #174d70;
-  font-size: max(18px, calc(14px / var(--figma-scale, 1)));
-  line-height: 1.65;
-  font-weight: 800;
-}
-
 .container {
   position: relative;
   z-index: 4;
   width: 1680px;
-  margin: 560px auto 70px;
+  margin: 34px auto 70px;
 }
 
 .benefitBar {
@@ -125,15 +68,6 @@
   color: #506b79;
   font-size: max(14px, calc(14px / var(--figma-scale, 1)));
   font-weight: 700;
-}
-
-.title {
-  margin: 0 0 26px;
-  color: var(--c-primary);
-  font-size: 30px;
-  line-height: 1.25;
-  font-weight: 900;
-  text-transform: uppercase;
 }
 
 .categorypage {
@@ -468,43 +402,6 @@
     overflow: visible;
   }
 
-  .heroWrapper {
-    position: relative;
-    margin-top: calc(156px / var(--figma-scale, 1));
-    display: grid;
-    align-items: center;
-    min-height: calc(180px / var(--figma-scale, 1));
-  }
-
-  .hero,
-  .heroOverlay {
-    position: absolute;
-    left: 0;
-    top: 0;
-    width: 100%;
-    max-width: 100%;
-    height: 100%;
-  }
-
-  .heroTitle {
-    position: relative;
-    inset: auto;
-    margin: calc(24px / var(--figma-scale, 1)) auto;
-    overflow-wrap: anywhere;
-    width: calc(100% - (36px / var(--figma-scale, 1)));
-    max-width: 100%;
-  }
-
-  .heroTitle h1,
-  .heroTitle > div:first-child {
-    font-size: calc(34px / var(--figma-scale, 1));
-  }
-
-  .heroTitle p,
-  .heroTitleSmall {
-    font-size: calc(15px / var(--figma-scale, 1));
-  }
-
   .container {
     width: 100%;
     max-width: 100%;
@@ -601,8 +498,6 @@
   .histologyIntro { font-size: 16px; margin-bottom: 22px; }
   .equipmentMeta > div { grid-template-columns: minmax(0, 42%) minmax(0, 1fr); }
   .container { display: flex; flex-direction: column; }
-  .heroTitle h1,
-  .heroTitle > div:first-child { font-size: 30px; }
   .histologyIntro { order: 0; }
   .categorypage { order: 2; }
   .benefitBar { order: 3; margin: 30px 0 0; }

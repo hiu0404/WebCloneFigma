@@ -4,7 +4,6 @@ import { ModelRow } from '../components/ModelRow'
 import { CategoryBuyingGuide } from '../components/CategoryBuyingGuide'
 import { useEffect, useMemo, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { FigmaImage } from '../components/FigmaImage'
 import styles from './ChemicalsPage.module.css'
 import { apiGetCategories } from '../services/categoryService'
 import { apiGetForensicProducts } from '../services/forensicProductService'
@@ -13,8 +12,7 @@ import type { ForensicProduct } from '../data/forensicProducts'
 import type { Microscope } from '../data/microscopes'
 import { compareByDisplayOrder } from '../lib/adminStore'
 import { productUrl } from '../lib/seo'
-import { CategorySeo } from '../components/CategorySeo'
-import { Breadcrumb } from '../components/Breadcrumb'
+import { CategoryHeader } from '../components/CategoryHeader'
 import { ProductCategorySidebar } from '../components/ProductCategorySidebar'
 import {
   getChildCategoryLabel,
@@ -131,27 +129,9 @@ export default function ForensicPage({ categoryKey }: ForensicPageProps) {
   const extra = usePlacements('forensic-science',selectedGroup,groupCounts,shownProducts.map(({item})=>productUrl(item)))
   const total = shownProducts.length + extra.cards.length
   return (
-    <div className={styles.page}>
-      <CategorySeo title={selectedTitle} description={selectedCategory?.description} canonical={canonical} breadcrumbs={[{ label: 'Trang chủ', to: '/' }, { label: pageTitle, to: '/giam-dinh-hinh-su' }, ...(selectedGroup === 'all' ? [] : [{ label: selectedTitle }])]} />
-
-      <div className={styles.heroWrapper}>
-        <FigmaImage
-          className={styles.hero}
-          src="/assetsFull/Giamdinh.png"
-          alt=""
-          ariaHidden
-          width={1920}
-          height={461}
-        />
-
-        <div className={styles.heroTitle}>
-          <div>{pageTitle}</div>
-          <div className={styles.heroTitleSmall}>Trang chủ / {pageTitle}</div>
-        </div>
-      </div>
-
-      <main className={styles.container}>
-        <Breadcrumb items={[{ label: 'Trang chủ', to: '/' }, { label: pageTitle, to: '/giam-dinh-hinh-su' }, ...(selectedGroup === 'all' ? [] : [{ label: selectedTitle }])]} />
+    <main className={styles.page}>
+      <CategoryHeader pending={categories.length === 0} forensic title={selectedTitle} description={selectedCategory?.description} canonical={canonical} breadcrumbs={[{ label: 'Trang chủ', to: '/' }, { label: pageTitle, to: '/giam-dinh-hinh-su' }, ...(selectedGroup === 'all' ? [] : [{ label: selectedTitle }])]} />
+      <div className={styles.container}>
                 <section className={styles.benefitBar}>
                     <div className={styles.benefitItem}>
                         <span aria-hidden>&#9678;</span>
@@ -170,7 +150,6 @@ export default function ForensicPage({ categoryKey }: ForensicPageProps) {
                         <div><strong>Hỗ trợ kỹ thuật 24/7</strong><small>Đồng hành cùng bạn</small></div>
                     </div>
                 </section>
-        <h1 className={styles.title}>{selectedTitle}</h1>
 
         <PlacementGroups groups={extra.groups}/>
         <div className={styles.categorypage}>
@@ -178,7 +157,7 @@ export default function ForensicPage({ categoryKey }: ForensicPageProps) {
 
           <section className={styles.content}>
             <div className={styles.groupHeader}>
-              <h2>{selectedTitle}</h2>
+              <h2>Danh sách sản phẩm</h2>
               <p>{total} sản phẩm</p>
             </div>
 
@@ -211,7 +190,7 @@ export default function ForensicPage({ categoryKey }: ForensicPageProps) {
           </section>
         </div>
         <CategoryBuyingGuide canonical={canonical} />
-      </main>
-    </div>
+      </div>
+    </main>
   )
 }

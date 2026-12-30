@@ -4,15 +4,13 @@ import { ModelRow } from '../components/ModelRow'
 import { CategoryBuyingGuide } from '../components/CategoryBuyingGuide'
 import { useEffect, useMemo, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { FigmaImage } from '../components/FigmaImage'
 import styles from './ChemicalsPage.module.css'
 import { apiGetCategories } from '../services/categoryService'
 import { apiGetPiccProducts } from '../services/piccProductService'
 import type { PiccProduct } from '../data/piccProducts'
 import { compareByDisplayOrder } from '../lib/adminStore'
 import { productUrl } from '../lib/seo'
-import { CategorySeo } from '../components/CategorySeo'
-import { Breadcrumb } from '../components/Breadcrumb'
+import { CategoryHeader } from '../components/CategoryHeader'
 import { ProductCategorySidebar } from '../components/ProductCategorySidebar'
 import {
   getChildCategoryLabel,
@@ -95,27 +93,9 @@ export default function PICC() {
   const extra = usePlacements('intensive-care',selectedGroup,groupCounts)
   const total = shownProducts.length + extra.cards.length
   return (
-    <div className={styles.page}>
-      <CategorySeo title={selectedTitle} description={selectedCategory?.description} canonical={canonical} breadcrumbs={breadcrumbs} />
-
-      <div className={styles.heroWrapper}>
-        <FigmaImage
-          className={styles.hero}
-          src="/assetsFull/page-banner-dna.png"
-          alt=""
-          ariaHidden
-          width={1920}
-          height={461}
-        />
-
-        <div className={styles.heroTitle}>
-          <div>{pageTitle}</div>
-          <div className={styles.heroTitleSmall}>Trang chủ / {pageTitle}</div>
-        </div>
-      </div>
-
-      <main className={styles.container}>
-        <Breadcrumb items={breadcrumbs} />
+    <main className={styles.page}>
+      <CategoryHeader pending={categories.length === 0} title={selectedTitle} description={selectedCategory?.description} canonical={canonical} breadcrumbs={breadcrumbs} />
+      <div className={styles.container}>
                 <section className={styles.benefitBar}>
                     <div className={styles.benefitItem}>
                         <span aria-hidden>&#9678;</span>
@@ -134,7 +114,6 @@ export default function PICC() {
                         <div><strong>Hỗ trợ kỹ thuật 24/7</strong><small>Đồng hành cùng bạn</small></div>
                     </div>
                 </section>
-        <h1 className={styles.title}>{selectedTitle}</h1>
 
         <PlacementGroups groups={extra.groups}/>
         <div className={styles.categorypage}>
@@ -153,7 +132,7 @@ export default function PICC() {
               </div>
             ) : null}
             <div className={styles.groupHeader}>
-              <h2>{selectedTitle}</h2>
+              <h2>Danh sách sản phẩm</h2>
               <p>{total} sản phẩm</p>
             </div>
 
@@ -184,8 +163,8 @@ export default function PICC() {
           </section>
         </div>
         <CategoryBuyingGuide canonical={canonical} />
-      </main>
-    </div>
+      </div>
+    </main>
   )
 }
 

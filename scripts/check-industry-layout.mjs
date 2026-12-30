@@ -29,18 +29,22 @@ try {
       const row=await page.evaluate(()=>{
         const get=s=>document.querySelector(s).getBoundingClientRect()
         const header=get('header').bottom
-        const hero=get('[class*="heroTitle"]')
-        const crumb=get('nav[aria-label="Breadcrumb"]').top
+        const hero=get('[data-category-header] h1')
+        const trail=get('nav[aria-label="Breadcrumb"]')
+        const crumb=trail.top
         const h1=get('h1').top
         const benefit=get('main [class*="benefitItem"]').top
         const links=s=>[...document.querySelectorAll(s)].map(a=>a.pathname)
-        return {header,hero:hero.top,heroEnd:hero.bottom,crumb,h1,benefit,overflow:document.documentElement.scrollWidth-innerWidth,
+        return {header,crumbEnd:trail.bottom,
+          headings:document.querySelectorAll('h1').length,
+          trails:document.querySelectorAll('nav[aria-label="Breadcrumb"]').length,hero:hero.top,heroEnd:hero.bottom,crumb,h1,benefit,overflow:document.documentElement.scrollWidth-innerWidth,
           canonical:new URL(document.querySelector('link[rel=canonical]').href).pathname,
           cards:links('main [class*="productgrid"] a'),apps:links('.microscope-apps section a')}
       })
       const issues=[]
       if (Math.min(row.h1,row.crumb,row.benefit,row.hero)<row.header-1)issues.push('header')
-      if (row.heroEnd>row.crumb+1) issues.push('banner')
+      if (row.crumbEnd>row.hero+1 || row.heroEnd>row.benefit+1) issues.push('banner')
+      if (row.headings!==1 || row.trails!==1) issues.push('duplicate heading/trail')
       if (row.canonical!==path || row.overflow>1) issues.push('canonical/overflow')
       if (new Set(row.cards).size!==row.cards.length) issues.push('duplicates')
       if (sectors.includes(path)) {
